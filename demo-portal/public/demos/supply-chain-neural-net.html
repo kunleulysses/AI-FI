@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Supply Chain - AI-Fi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body style="background: #000;">
+    <!-- Floating HUD -->
+    <!-- Floating HUD -->
+    <div class="glass-panel-dark animate-entry"
+        style="position: absolute; top: 2rem; left: 2rem; padding: 1.5rem; z-index: 10;">
+        <a href="../index.html" class="nav-back nav-back-dark">&larr; Portal</a>
+        <h1 style="color: white; text-shadow: 0 0 20px rgba(59,130,246,0.8); margin: 0;">Smart Supply Chain</h1>
+        <div class="mono text-sm text-subtle mt-1">Route Optimization: ON</div>
+    </div>
+
+    <canvas id="c" style="display: block;"></canvas>
+
+    <script>
+        const c = document.getElementById('c');
+        const ctx = c.getContext('2d');
+
+        function resize() {
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+        }
+        window.onresize = resize;
+        resize();
+
+        // Particle System with Depth
+        const nodes = [];
+        const mouse = { x: -1000, y: -1000 };
+        window.onmousemove = e => { mouse.x = e.clientX; mouse.y = e.clientY; };
+
+        class Node {
+            constructor() {
+                this.x = Math.random() * c.width;
+                this.y = Math.random() * c.height;
+                // z represents depth (0 is close, 1 is far)
+                this.z = Math.random();
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = (1 - this.z) * 4 + 1; // Closer = bigger
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > c.width) this.vx *= -1;
+                if (this.y < 0 || this.y > c.height) this.vy *= -1;
+
+                // Interaction
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 200) {
+                    this.x -= dx * 0.01;
+                    this.y -= dy * 0.01;
+                }
+            }
+            draw() {
+                const alpha = 1 - this.z;
+                ctx.fillStyle = `rgba(59, 130, 246, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) nodes.push(new Node());
+
+        function loop() {
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.3)'; // Trail effect
+            ctx.fillRect(0, 0, c.width, c.height);
+
+            nodes.forEach(n => n.update());
+
+            // Connection lines based on depth match
+            nodes.forEach((n1, i) => {
+                nodes.slice(i + 1).forEach(n2 => {
+                    const dist = Math.hypot(n1.x - n2.x, n1.y - n2.y);
+                    const depthDiff = Math.abs(n1.z - n2.z);
+
+                    if (dist < 150 && depthDiff < 0.2) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(59, 130, 246, ${(1 - dist / 150) * 0.2})`;
+                        ctx.lineWidth = (1 - n1.z) * 2;
+                        ctx.moveTo(n1.x, n1.y);
+                        ctx.lineTo(n2.x, n2.y);
+                        ctx.stroke();
+                    }
+                });
+                n1.draw();
+            });
+
+            requestAnimationFrame(loop);
+        }
+        loop();
+    </script>
+</body>
+
+</html>

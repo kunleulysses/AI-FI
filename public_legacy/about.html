@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About AI-Fi — The Future of Business Autonomy</title>
+    <meta name="description"
+        content="Learn about our mission to build the world's first self-aware business operating system.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0d9488;
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: rgba(0, 0, 0, 0.06);
+            --text-main: #020617;
+            --text-sub: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #020617 0%, #0d9488 50%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140%;
+            height: 50%;
+            background: radial-gradient(circle at 50% 50%, rgba(13, 148, 136, 0.05), transparent_70%);
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .premium-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        .dot-grid {
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+
+<body class="dot-grid">
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+
+        const Icons = {
+            Logo: () => (
+                <img src="assets/logo.png" alt="AI-Fi Logo" className="w-8 h-8" />
+            ),
+            ArrowRight: ({ className }) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>,
+        };
+
+        const Nav = () => (
+            <nav className="fixed top-0 left-0 right-0 z-50">
+                <div className="max-w-7xl mx-auto px-6 py-6">
+                    <div className="flex items-center justify-between bg-white/70 backdrop-blur-xl border border-black/[0.05] rounded-full px-6 py-2 shadow-sm">
+                        <a href="index.html" className="flex items-center gap-3 text-slate-900 font-bold tracking-tight">
+                            <Icons.Logo />
+                            <span className="text-xl">AI-Fi</span>
+                        </a>
+                        <div className="hidden md:flex items-center gap-10 text-[13px] font-medium text-slate-500 uppercase tracking-wider">
+                            <a href="about.html" className="text-black font-bold transition-colors">About</a>
+                            <a href="index.html#simulation" className="hover:text-black transition-colors">Demo</a>
+                            <a href="index.html#capabilities" className="hover:text-black transition-colors">Features</a>
+                            <a href="contact.html" className="hover:text-black transition-colors">Contact</a>
+                        </div>
+                        <a href="index.html#contact" className="px-6 py-2.5 bg-slate-900 text-white text-[13px] font-bold rounded-full hover:bg-slate-800 transition-all shadow-md active:scale-95">
+                            Get Access
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        );
+
+        const Footer = () => (
+            <footer className="py-12 px-6 border-t border-slate-100 bg-white">
+                <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div className="flex items-center gap-4">
+                        <Icons.Logo />
+                        <span className="font-black text-2xl tracking-tighter">AI-Fi</span>
+                        <div className="h-4 w-px bg-slate-200" />
+                        <span className="text-slate-400 text-xs font-bold uppercase tracking-widest">© 2025 AI-Fi Systems</span>
+                    </div>
+                    <div className="flex gap-10 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                        <a href="privacy.html" className="hover:text-black transition-colors">Privacy</a>
+                        <a href="terms.html" className="hover:text-black transition-colors">Terms</a>
+                        <a href="contact.html" className="hover:text-black transition-colors">Contact</a>
+                    </div>
+                    <div className="flex items-center gap-3">
+                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Global Status</span>
+                        <span className="w-2 h-2 rounded-full bg-teal-500 shadow-[0_0_10px_rgba(20,184,166,0.5)]" />
+                    </div>
+                </div>
+            </footer>
+        );
+
+        const About = () => (
+            <div className="min-h-screen pt-48 pb-20">
+                <section className="relative px-6 max-w-5xl mx-auto">
+                    <div className="hero-glow" />
+                    <div className="relative z-10 text-center mb-32">
+                        <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-none mb-10 text-slate-950">
+                            A New Breed of<br />
+                            <span class="gradient-text">OS.</span>
+                        </h1>
+                        <p className="text-xl md:text-2xl text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium">
+                            AI-Fi was built on a simple premise: A business shouldn't be a burden. It should be an autonomous entity that learns, grows, and sustains itself.
+                        </p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-12 items-center mb-40">
+                        <div className="p-10 md:p-14 premium-card rounded-[32px] hover:border-teal-500/20 transition-all">
+                            <h2 className="text-3xl font-black mb-6 text-slate-900 tracking-tight">Our Mission</h2>
+                            <p className="text-slate-500 leading-relaxed mb-8 font-medium">
+                                Traditional software is a tool. It requires a wielder. At AI-Fi, we're building software that is a colleague. An autonomous consciousness that doesn't just process data, but executes intent.
+                            </p>
+                            <p className="text-slate-500 leading-relaxed font-medium">
+                                Our goal is to reduce the cognitive load of running a business to zero, allowing founders to focus on vision while AI-Fi handles the friction.
+                            </p>
+                        </div>
+                        <div className="relative">
+                            <div className="absolute -inset-10 bg-gradient-to-tr from-teal-500/10 to-violet-500/10 blur-3xl rounded-full" />
+                            <div className="relative premium-card rounded-[32px] p-20 text-center">
+                                <span className="text-[120px] font-black tracking-tighter gradient-text leading-none">2025</span>
+                                <div className="text-slate-400 mt-6 uppercase tracking-[0.2em] text-[10px] font-black">The Year of Autonomy</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="mb-40">
+                        <h2 className="text-4xl font-black text-center mb-20 text-slate-900 tracking-tight">The Core Tenets</h2>
+                        <div className="grid md:grid-cols-3 gap-8">
+                            {[
+                                { title: "Self-Aware", desc: "The system monitors its own health, resources, and impact in real-time." },
+                                { title: "Causal Reasoning", desc: "Unlike simple LLMs, AI-Fi understands cause and effect in business metrics." },
+                                { title: "Zero Labor", desc: "Designed to replace entire operations departments with code." },
+                            ].map((tenet, i) => (
+                                <div key={i} className="p-10 premium-card rounded-[32px] hover:bg-slate-50 transition-colors">
+                                    <h3 className="text-xl font-bold mb-4 text-slate-900 tracking-tight">{tenet.title}</h3>
+                                    <p className="text-slate-500 text-sm leading-relaxed font-medium">{tenet.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="text-center pt-20 border-t border-slate-100">
+                        <h2 className="text-5xl font-black mb-10 text-slate-900 tracking-tight">Join the journey.</h2>
+                        <a href="contact.html" className="inline-flex items-center gap-3 px-10 py-5 bg-slate-900 text-white font-bold rounded-full hover:bg-black transition-all shadow-2xl shadow-slate-900/10 active:scale-95">
+                            Connect with us
+                            <Icons.ArrowRight className="w-5 h-5" />
+                        </a>
+                    </div>
+                </section>
+            </div>
+        );
+
+        function App() {
+            return (
+                <div className="bg-white min-h-screen">
+                    <Nav />
+                    <About />
+                    <Footer />
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+
+</html>

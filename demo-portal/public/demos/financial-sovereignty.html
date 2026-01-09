@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Sovereignty - AI-Fi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .balance-container {
+            text-align: center;
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .balance-val {
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            color: var(--primary);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .ticker-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: background 0.2s;
+        }
+
+        .ticker-row:hover {
+            background: rgba(37, 99, 235, 0.03);
+        }
+
+        .ticker-icon {
+            width: 32px;
+            height: 32px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container w-800 animate-entry">
+        <div class="flex justify-between items-center mb-8">
+            <a href="../index.html" class="nav-back">&larr; Dashboard</a>
+            <div class="badge badge-green">TRADING ACTIVE</div>
+        </div>
+
+        <div class="grid grid-2 gap-8">
+            <!-- Balance Card -->
+            <div class="card bg-white">
+                <div class="text-sm text-muted uppercase font-bold mb-2">Portfolio Value</div>
+                <div class="flex items-baseline gap-2 mb-4">
+                    <h1 class="text-4xl font-bold mb-0 text-gradient" id="equity">$14,240.52</h1>
+                    <span class="text-sm text-green-500 font-bold">+12.4%</span>
+                </div>
+                <div class="h-16 flex items-end gap-1 mb-4">
+                    <div class="bg-blue-100 w-full rounded-t" style="height: 40%"></div>
+                    <div class="bg-blue-200 w-full rounded-t" style="height: 60%"></div>
+                    <div class="bg-blue-300 w-full rounded-t" style="height: 50%"></div>
+                    <div class="bg-blue-400 w-full rounded-t" style="height: 80%"></div>
+                    <div class="bg-blue-500 w-full rounded-t" style="height: 65%"></div>
+                    <div class="bg-blue-600 w-full rounded-t" style="height: 90%"></div>
+                </div>
+                <div class="flex gap-2">
+                    <button class="btn btn-sm btn-success w-full" onclick="trade('BUY')">Buy Asset</button>
+                    <button class="btn btn-sm btn-danger w-full" onclick="trade('SELL')">Sell Asset</button>
+                </div>
+            </div>
+
+            <div class="card bg-white">
+                <div class="text-sm text-muted uppercase font-bold mb-2">Performance (24h)</div>
+                <div style="height: 160px;">
+                    <canvas id="chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-0">
+            <div class="p-4 border-b border-gray-100 bg-gray-50 bg-opacity-50">
+                <span class="text-sm font-bold text-muted">Active Positions</span>
+            </div>
+
+            <div class="ticker-row">
+                <div class="flex items-center gap-4">
+                    <div class="ticker-icon text-warning">₿</div>
+                    <div>
+                        <div class="font-bold">Bitcoin</div>
+                        <div class="text-xs text-muted">BTC/USD</div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="mono font-bold">$94,231.50</div>
+                    <div class="text-success text-xs font-bold">+1.2%</div>
+                </div>
+            </div>
+
+            <div class="ticker-row">
+                <div class="flex items-center gap-4">
+                    <div class="ticker-icon" style="color: #627eea;">E</div>
+                    <div>
+                        <div class="font-bold">Ethereum</div>
+                        <div class="text-xs text-muted">ETH/USD</div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="mono font-bold">$3,842.10</div>
+                    <div class="text-danger text-xs font-bold">-0.4%</div>
+                </div>
+            </div>
+            <div class="ticker-row">
+                <div class="flex items-center gap-4">
+                    <div class="ticker-icon" style="color: #14f195;">S</div>
+                    <div>
+                        <div class="font-bold">Solana</div>
+                        <div class="text-xs text-muted">SOL/USD</div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="mono font-bold">$142.80</div>
+                    <div class="text-success text-xs font-bold">+3.5%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trade Modal -->
+    <div id="trade-modal" class="modal-overlay hidden">
+        <div class="modal-content" id="modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <div class="text-xs text-muted uppercase font-bold">Execute Order</div>
+                    <div class="font-bold text-xl" id="modal-ticker">BTC/USD</div>
+                </div>
+                <button onclick="closeModal()" class="black-text-hover text-muted"
+                    style="font-size: 1.5rem; background:none; border:none; cursor:pointer;">&times;</button>
+            </div>
+
+            <div class="bg-subtle p-4 rounded-lg mb-4 text-center">
+                <div class="text-sm text-muted mb-1">Current Price</div>
+                <div class="font-mono text-2xl font-bold" id="modal-price">$0.00</div>
+            </div>
+
+            <div class="grid grid-2 gap-3 mb-4">
+                <button onclick="executeTrade('BUY')" class="btn btn-success w-full">BUY</button>
+                <button onclick="executeTrade('SELL')" class="btn btn-danger w-full">SELL</button>
+            </div>
+
+            <div class="text-xs text-center text-muted">
+                AI-Fi Smart Order Routing Active
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('chart').getContext('2d');
+        // Green Gradient
+        const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+        gradient.addColorStop(0, 'rgba(16, 185, 129, 0.2)');
+        gradient.addColorStop(1, 'rgba(16, 185, 129, 0)');
+
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: Array.from({ length: 50 }, (_, i) => i),
+                datasets: [{
+                    data: Array.from({ length: 50 }, () => 20000 + Math.random() * 5000),
+                    borderColor: '#10b981',
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    pointHoverRadius: 4,
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: gradient
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { x: { display: false }, y: { display: false } },
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                }
+            }
+        });
+
+        // Ticker Logic
+        const tickers = {
+            'BTC': { price: 94231.50, el: null },
+            'ETH': { price: 3842.10, el: null },
+            'SOL': { price: 142.80, el: null }
+        };
+
+        // Attach click handlers
+        document.querySelectorAll('.ticker-row').forEach(row => {
+            const sym = row.querySelector('.font-bold').innerText; // Bitcoin
+            let ticker = 'BTC';
+            if (sym === 'Ethereum') ticker = 'ETH';
+            if (sym === 'Solana') ticker = 'SOL';
+
+            row.style.cursor = 'pointer';
+            row.onclick = () => openModal(ticker);
+        });
+
+        let currentTicker = null;
+        const modal = document.getElementById('trade-modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function openModal(ticker) {
+            currentTicker = ticker;
+            document.getElementById('modal-ticker').innerText = `${ticker}/USD`;
+            document.getElementById('modal-price').innerText = '$' + tickers[ticker].price.toLocaleString('en-US', { minimumFractionDigits: 2 });
+
+            modal.classList.remove('hidden');
+            // Trigger reflow
+            void modal.offsetWidth;
+            modal.classList.add('open');
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function executeTrade(side) {
+            // Fake execution
+            closeModal();
+
+            // Show toast/notification
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-4 right-4 bg-white shadow-xl p-4 rounded-lg flex items-center gap-3 transform translate-y-10 opacity-0 transition-all duration-300 z-50 border-l-4 ${side === 'BUY' ? 'border-green-500' : 'border-red-500'}`;
+            toast.innerHTML = `
+                <div class="text-2xl">${side === 'BUY' ? '🚀' : '💰'}</div>
+                <div>
+                    <div class="font-bold text-sm">Order Filled</div>
+                    <div class="text-xs text-muted">${side} 0.1 ${currentTicker} @ Market</div>
+                </div>
+            `;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 100);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+
+            // Update Balance
+            const impact = (Math.random() * 500) + 100; // Random gain/loss simulation
+            currentBalance += (side === 'BUY' ? -50 : 50); // Fee/Profit logic simplified
+
+            // Trigger chart update
+            const newData = chart.data.datasets[0].data;
+            newData.shift();
+            newData.push(newData[newData.length - 1] + (Math.random() - 0.45) * 200);
+            chart.update();
+        }
+
+        // Rolling number logic
+        let currentBalance = 24892.41;
+        const equityEl = document.getElementById('equity');
+
+        setInterval(() => {
+            const delta = (Math.random() - 0.45) * 15; // Increased volatility
+            currentBalance += delta;
+
+            // Format like a odometer
+            equityEl.innerText = '$' + currentBalance.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            // Color flash based on tick
+            if (delta > 0) {
+                equityEl.style.color = '#10b981'; // Green flash
+                setTimeout(() => equityEl.style.color = '', 300);
+            } else {
+                equityEl.style.color = '#ef4444'; // Red flash
+                setTimeout(() => equityEl.style.color = '', 300);
+            }
+
+            // Live update modal price too if open
+            if (!modal.classList.contains('hidden')) {
+                // Simulate live price movement in modal
+                const p = tickers[currentTicker].price;
+                tickers[currentTicker].price = p + (Math.random() - 0.5) * (p * 0.0001);
+                document.getElementById('modal-price').innerText = '$' + tickers[currentTicker].price.toLocaleString('en-US', { minimumFractionDigits: 2 });
+            }
+
+        }, 1000);
+    </script>
+</body>
+
+</html>

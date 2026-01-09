@@ -1,0 +1,223 @@
+import React from 'react';
+import { Terminal, Users, Cpu } from 'lucide-react';
+
+const styles = {
+  app: {
+    backgroundColor: '#0d1117',
+    color: '#c9d1d9',
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"',
+    minHeight: '100vh',
+  },
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: '1rem 2rem',
+    borderBottom: '1px solid #30363d',
+  },
+  logo: {
+    fontSize: '1.5rem',
+    fontWeight: 'bold',
+    color: '#f0f6fc',
+    textDecoration: 'none',
+  },
+  nav: {
+    display: 'flex',
+    gap: '1.5rem',
+  },
+  navLink: {
+    color: '#c9d1d9',
+    textDecoration: 'none',
+    fontSize: '1rem',
+    transition: 'color 0.2s',
+  },
+  main: {
+    padding: '0 2rem',
+  },
+  hero: {
+    textAlign: 'center',
+    padding: '6rem 1rem',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heroTitle: {
+    fontSize: '4rem',
+    fontWeight: '800',
+    color: '#f0f6fc',
+    marginBottom: '0.5rem',
+  },
+  heroSubtitle: {
+    fontSize: '1.75rem',
+    fontWeight: '400',
+    color: '#8b949e',
+    marginBottom: '1.5rem',
+    background: 'linear-gradient(90deg, #a27bce, #5a87e5)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+  },
+  heroDescription: {
+    fontSize: '1.25rem',
+    color: '#8b949e',
+    maxWidth: '600px',
+    lineHeight: '1.6',
+    marginBottom: '2.5rem',
+  },
+  ctaContainer: {
+    display: 'flex',
+    gap: '1rem',
+    marginTop: '1rem',
+  },
+  ctaButton: {
+    padding: '0.8rem 2rem',
+    borderRadius: '8px',
+    fontSize: '1rem',
+    fontWeight: '600',
+    textDecoration: 'none',
+    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+    border: '1px solid transparent',
+    cursor: 'pointer',
+    display: 'inline-block',
+  },
+  ctaPrimary: {
+    backgroundColor: '#5865f2',
+    color: '#ffffff',
+    background: 'linear-gradient(90deg, #a27bce, #5a87e5)',
+  },
+  ctaSecondary: {
+    color: '#c9d1d9',
+    backgroundColor: 'transparent',
+    border: '1px solid #30363d',
+  },
+  features: {
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '2rem',
+    padding: '2rem 0 6rem 0',
+    flexWrap: 'wrap',
+  },
+  card: {
+    backgroundColor: '#161b22',
+    border: '1px solid #30363d',
+    borderRadius: '8px',
+    padding: '2rem',
+    maxWidth: '350px',
+    textAlign: 'left',
+  },
+  cardHeader: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.75rem',
+    marginBottom: '1rem',
+  },
+  cardTitle: {
+    fontSize: '1.25rem',
+    fontWeight: '600',
+    color: '#f0f6fc',
+  },
+  cardDescription: {
+    fontSize: '1rem',
+    color: '#8b949e',
+    lineHeight: '1.6',
+  },
+};
+
+const Header = () => (
+  <header style={styles.header}>
+    <a href="/" style={styles.logo}>AI-FI Systems</a>
+    <nav style={styles.nav}>
+      <a href="/about" style={styles.navLink} onMouseOver={e => e.target.style.color='#58a6ff'} onMouseOut={e => e.target.style.color='#c9d1d9'}>About</a>
+      <a href="/docs" style={styles.navLink} onMouseOver={e => e.target.style.color='#58a6ff'} onMouseOut={e => e.target.style.color='#c9d1d9'}>Docs</a>
+      <a href="/blog" style={styles.navLink} onMouseOver={e => e.target.style.color='#58a6ff'} onMouseOut={e => e.target.style.color='#c9d1d9'}>Blog</a>
+      <a href="/community" style={styles.navLink} onMouseOver={e => e.target.style.color='#58a6ff'} onMouseOut={e => e.target.style.color='#c9d1d9'}>Community</a>
+      <a href="/contact" style={styles.navLink} onMouseOver={e => e.target.style.color='#58a6ff'} onMouseOut={e => e.target.style.color='#c9d1d9'}>Contact</a>
+    </nav>
+  </header>
+);
+
+const Hero = () => (
+  <section style={styles.hero}>
+    <h1 style={styles.heroTitle}>AI-FI Systems</h1>
+    <h2 style={styles.heroSubtitle}>Decentralized AI Agents for Web3</h2>
+    <p style={styles.heroDescription}>
+      AI-FI Systems is building a decentralized network of AI agents that can perform on-chain and off-chain tasks for users and protocols.
+    </p>
+    {/* START: Fix for missing primary CTA */}
+    <div style={styles.ctaContainer}>
+        <a 
+            href="/docs" 
+            style={{ ...styles.ctaButton, ...styles.ctaPrimary }}
+            onMouseOver={e => {
+                e.target.style.transform = 'translateY(-2px)';
+                e.target.style.boxShadow = '0 4px 20px rgba(90, 135, 229, 0.4)';
+            }}
+            onMouseOut={e => {
+                e.target.style.transform = 'translateY(0)';
+                e.target.style.boxShadow = 'none';
+            }}
+        >
+            Explore Docs
+        </a>
+        <a 
+            href="/community" 
+            style={{ ...styles.ctaButton, ...styles.ctaSecondary }}
+            onMouseOver={e => {
+                e.target.style.backgroundColor = 'rgba(139, 148, 158, 0.1)';
+                e.target.style.borderColor = '#8b949e';
+            }}
+            onMouseOut={e => {
+                e.target.style.backgroundColor = 'transparent';
+                e.target.style.borderColor = '#30363d';
+            }}
+        >
+            Join Community
+        </a>
+    </div>
+    {/* END: Fix */}
+  </section>
+);
+
+const FeatureCard = ({ icon, title, description }) => (
+  <div style={styles.card}>
+    <div style={styles.cardHeader}>
+      {icon}
+      <h3 style={styles.cardTitle}>{title}</h3>
+    </div>
+    <p style={styles.cardDescription}>{description}</p>
+  </div>
+);
+
+const Features = () => (
+  <section style={styles.features}>
+    <FeatureCard
+      icon={<Cpu size={24} color="#8b949e" />}
+      title="Agent Network"
+      description="A decentralized network of AI agents that can execute complex tasks autonomously."
+    />
+    <FeatureCard
+      icon={<Terminal size={24} color="#8b949e" />}
+      title="Agent Services"
+      description="Leverage pre-built agent services for DeFi, DAOs, and other Web3 applications."
+    />
+    <FeatureCard
+      icon={<Users size={24} color="#8b949e" />}
+      title="Agent Economy"
+      description="Participate in a new economy of agent developers, operators, and users."
+    />
+  </section>
+);
+
+function App() {
+  return (
+    <div style={styles.app}>
+      <Header />
+      <main style={styles.main}>
+        <Hero />
+        <Features />
+      </main>
+    </div>
+  );
+}
+
+export default App;

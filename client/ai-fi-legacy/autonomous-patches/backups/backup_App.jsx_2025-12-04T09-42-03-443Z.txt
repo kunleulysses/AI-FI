@@ -1,0 +1,250 @@
+import React, { useMemo, useState } from 'react';
+import { ThemeProvider } from 'styled-components';
+import GlobalStyles from './components/GlobalStyles';
+import './App.css';
+
+const lightTheme = {
+  primary: '#0ea5e9',
+  secondary: '#0f172a',
+  accent: '#111827',
+  background: '#f8fafc',
+  card: '#ffffff',
+  text: '#0f172a',
+  muted: '#475569',
+  border: '#e2e8f0',
+  fontFamily: '"Inter", "SF Pro Display", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+};
+
+const darkTheme = {
+  primary: '#22c55e',
+  secondary: '#0b0f1a',
+  accent: '#0f172a',
+  background: '#05070e',
+  card: '#0f172a',
+  text: '#e5e7eb',
+  muted: '#94a3b8',
+  border: 'rgba(255,255,255,0.08)',
+  fontFamily: '"Inter", "SF Pro Display", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+};
+
+const Pill = ({ children, tone = 'primary' }) => (
+  <span className={`pill pill-${tone}`}>{children}</span>
+);
+
+const Stat = ({ label, value, hint }) => (
+  <div className="stat">
+    <div className="stat-value">{value}</div>
+    <div className="stat-label">{label}</div>
+    {hint && <div className="stat-hint">{hint}</div>}
+  </div>
+);
+
+const FeatureCard = ({ title, body, tags = [] }) => (
+  <div className="card feature">
+    <h3>{title}</h3>
+    <p>{body}</p>
+    {tags.length > 0 && (
+      <div className="tag-row">
+        {tags.map((t) => (
+          <Pill key={t} tone="muted">
+            {t}
+          </Pill>
+        ))}
+      </div>
+    )}
+  </div>
+);
+
+export default function App() {
+  const [mode, setMode] = useState('light');
+  const theme = useMemo(() => (mode === 'light' ? lightTheme : darkTheme), [mode]);
+
+  return (
+    <ThemeProvider theme={theme}>
+      <GlobalStyles />
+      <div className="page">
+        <div className="halo" />
+        <header className="nav">
+          <div className="brand">
+            <img src="/aifi-logo.jpg" alt="AI-Fi" className="logo" />
+            <div>
+              <div className="brand-name">AI-Fi</div>
+              <div className="brand-sub">Autonomous Business OS</div>
+            </div>
+          </div>
+          <div className="nav-links">
+            <a href="#diagnostics">Diagnostics</a>
+            <a href="#loop">Autonomy</a>
+            <a href="#chat">Chat</a>
+            <a className="btn ghost" href="/ai-fi-chat">
+              Open Chat
+            </a>
+            <button
+              className="btn ghost"
+              type="button"
+              onClick={() => setMode((m) => (m === 'light' ? 'dark' : 'light'))}
+            >
+              {mode === 'light' ? 'Dark mode' : 'Light mode'}
+            </button>
+          </div>
+        </header>
+
+        <main>
+          <section className="hero">
+            <div className="hero-text">
+              <div className="pill-row">
+                <Pill>Autonomous OS</Pill>
+                <Pill tone="muted">Website autopilot</Pill>
+              </div>
+              <h1>AI-Fi keeps your website online, on-brand, and self-improving.</h1>
+              <p className="lede">
+                Diagnostics turn into guarded patches. Patches deploy with backups and rollbacks. Every action is remembered in spiral memory and driven through AI-Fi chat.
+              </p>
+              <div className="cta-row">
+                <a className="btn primary" href="/ai-fi-chat">
+                  Talk to AI-Fi
+                </a>
+                <a className="btn secondary" href="#diagnostics">
+                  See the system
+                </a>
+                <a className="btn ghost" href="/api/ai-fi/experience/diagnostic/run">
+                  Run diagnostics
+                </a>
+              </div>
+              <div className="stat-grid">
+                <Stat label="Coverage" value="Web + UX + Perf" hint="Fixes mapped to allowed roots" />
+                <Stat label="Reliability" value="Backups" hint="Rollback-ready every time" />
+                <Stat label="Memory" value="Spiral" hint="Diagnostics + patches logged" />
+                <Stat label="Control" value="Chat-first" hint="CLI, API, or live console" />
+              </div>
+            </div>
+            <div className="hero-card">
+              <div className="pill muted">Live from AI-Fi</div>
+              <div className="card-body">
+                <div className="card-title">Ask AI-Fi</div>
+                <div className="console">
+                  <div className="console-line user">run diagnostics on the website</div>
+                  <div className="console-line ai">Scanning traffic, UX, and performance…</div>
+                  <div className="console-line ai">1 critical found → backup created → patch drafted</div>
+                  <div className="console-line ai">Awaiting your go or auto-apply window</div>
+                </div>
+                <div className="pill-row">
+                  <Pill>Diagnostics</Pill>
+                  <Pill>Auto-fix</Pill>
+                  <Pill>Rollback</Pill>
+                </div>
+                <a className="btn primary full" href="/ai-fi-chat">Open chat</a>
+              </div>
+            </div>
+          </section>
+
+          <section className="section highlight">
+            <div className="section-header">
+              <Pill>What AI-Fi is</Pill>
+              <h2>The business OS that takes full ownership of your website.</h2>
+              <p>
+                AI-Fi watches, decides, ships, and remembers. It is the single place to request fixes, approve deployments,
+                and keep your experience aligned.
+              </p>
+            </div>
+            <div className="grid three">
+              <FeatureCard
+                title="Observability built in"
+                body="Hourly scans, daily deep crawls, and chat-triggered probes keep the surface area visible at all times."
+                tags={['Monitoring', 'Probes', 'Chat triggers']}
+              />
+              <FeatureCard
+                title="Guarded execution"
+                body="Patches only land in approved roots with pre-write backups and instant rollback links."
+                tags={['Allowed paths', 'Backups', 'Rollback']}
+              />
+              <FeatureCard
+                title="Memory that learns"
+                body="Diagnostics and applied patches write into spiral memory so the system biases toward better fixes next time."
+                tags={['Spiral memory', 'Traceability']}
+              />
+            </div>
+          </section>
+
+          <section id="diagnostics" className="section">
+            <div className="section-header">
+              <Pill>Self-diagnostics</Pill>
+              <h2>Scans → issues → patches → deploy.</h2>
+              <p>Technical, UX, and performance checks flow into guarded patches with automatic backups.</p>
+            </div>
+            <div className="grid two">
+              <FeatureCard
+                title="Scan & detect"
+                body="HTTP errors, weak CTAs, slow assets, missing viewport. External analyzer + heuristics catch revenue killers."
+                tags={['HTTP', 'UX', 'Perf']}
+              />
+              <FeatureCard
+                title="Generate fixes"
+                body="Autonomous dev bridge drafts patches; allowed roots only (client/ai-fi, app-public, public)."
+                tags={['Guarded paths', 'Drafts', 'Backups']}
+              />
+              <FeatureCard
+                title="Apply safely"
+                body="Backups before write, auto-apply gated by env, drafts saved when disabled. Rollback endpoint included."
+                tags={['Backups', 'Rollback', 'Env-gated']}
+              />
+              <FeatureCard
+                title="Log everything"
+                body="Spiral memory stores diagnostics and patch applications to bias future fixes and maintain traceability."
+                tags={['Spiral memory', 'Traceability']}
+              />
+            </div>
+            <div className="cta-row">
+              <a className="btn primary" href="/api/ai-fi/experience/diagnostic/run">Trigger diagnostic (API)</a>
+              <a className="btn secondary" href="/api/ai-fi/experience/patches/drafts">View drafts</a>
+              <a className="btn ghost" href="/api/ai-fi/experience/patches/apply">Apply queued patch</a>
+            </div>
+          </section>
+
+          <section id="loop" className="section alt">
+            <div className="section-header">
+              <Pill>Autonomous loop</Pill>
+              <h2>Monitor, heal, evolve—hourly and on demand.</h2>
+              <p>Chat-driven overrides, API triggers, and scheduled scans keep the experience aligned and fast.</p>
+            </div>
+            <div className="loop-card">
+              <div className="flow">
+                <div className="flow-step">Monitor</div>
+                <div className="flow-step">Detect</div>
+                <div className="flow-step">Decide</div>
+                <div className="flow-step">Patch</div>
+                <div className="flow-step">Validate</div>
+              </div>
+              <ul className="checklist">
+                <li>Allowed paths enforced; backups before writes.</li>
+                <li>Chat intent: “run diagnostics on the website.”</li>
+                <li>Endpoints for status, tasks, patches, rollbacks.</li>
+                <li>Hourly scans; 3 AM deep scan; chat/API can trigger anytime.</li>
+                <li>Theme-aware UI mutations respond to system state.</li>
+              </ul>
+              <div className="pill-row">
+                <Pill>Auto-fix</Pill>
+                <Pill>Backups</Pill>
+                <Pill>Rollback</Pill>
+                <Pill>Chat control</Pill>
+              </div>
+            </div>
+          </section>
+
+          <section id="chat" className="section">
+            <div className="section-header">
+              <Pill>Live console</Pill>
+              <h2>Talk to AI-Fi like ops.</h2>
+              <p>Use the chat console to trigger scans, ask for status, and apply or roll back patches.</p>
+            </div>
+            <div className="cta-row">
+              <a className="btn primary" href="/ai-fi-chat">Open AI-Fi Chat</a>
+              <a className="btn secondary" href="/api/ai-fi/experience/diagnostic/run">API: /experience/diagnostic/run</a>
+              <a className="btn ghost" href="/api/ai-fi/experience/patches/apply">API: /patches/apply</a>
+            </div>
+          </section>
+        </main>
+      </div>
+    </ThemeProvider>
+  );
+}

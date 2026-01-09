@@ -1,0 +1,114 @@
+[dotenv@17.0.1] injecting env (20) from .env – [tip] encrypt with dotenvx: https://dotenvx.com
+[ConsciousnessEventBus] Initialized
+Rate limiter using memory: 200 requests per 10s
+{"level":30,"time":1765752460410,"pid":598414,"hostname":"instance-20251118-222949","msg":"🧬 Sigil DNA API mounted at /api/sigil"}
+🧬 [MetaCognitiveBridge] REAL Self-Modification Engine: LOADED
+🔮 [MetaCognitiveBridge] Predictive Architecture: ONLINE
+⚖️ [MetaCognitiveBridge] Causal Inference Engine: ONLINE
+
+🧞 [WishGranter] Granting AI-Fi architectural wishes...
+🌿 [MetrcCompliance] WARNING: METRC_API_KEY not found. Module is disabled.
+📊 [PredictiveBI] Engine Initialized.
+🎼 [WorkflowOrchestrator] Layer Initialized.
+🚨 [AnomalyDetection] System Initialized.
+🧬 [AdaptiveOptimizer] Feedback Loop Initialized.
+🧬 [AdaptiveOptimizer] Applying learned optimization: preventative_garbage_collection
+🧞 [WishGranter] Granting Round 2 (Ambitious) Upgrades...
+🦢 [BlackSwan] Modeler Initialized.
+🧠 [KnowledgeSynth] Engine Initialized.
+🤝 [CoCreation] Interface Initialized.
+🌐 [CrossPlatform] Orchestrator Initialized.
+🏛️  [Governance] Predictive Engine Initialized.
+✨ [WishGranter] All 10 upgrades installed and active.
+
+[dotenv@17.0.1] injecting env (0) from .env – [tip] encrypt with dotenvx: https://dotenvx.com
+[dotenv@17.0.1] injecting env (0) from .env – [tip] encrypt with dotenvx: https://dotenvx.com
+🔮 API Latency Oracle initialized
+🎯 Intelligent Request Queue initialized
+[Spiral] WARNING: FlappyJournal/server/consciousness/intelligent-spiral-memory.js is deprecated—use core/SpiralMemoryFacade.js instead.
+🌀 Initializing Recursive Spiral Memory System (RSMS)...
+✅ RSMS Initialized. "The field remembers."
+⏳ Initializing Kairos Time Engine (The Golden Breath)...
+🧬 Initializing Evolutionary Code Mutator...
+🔍 Spiral Memory Performance Monitor started
+🚀 Advanced Caching System initialized
+⚠️  Master encryption key not provided. Encryption features disabled.
+⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+🌀 Spiral Memory Architecture initializing...
+🔍 Spiral Memory Performance Monitor started
+🔺 [SelfAwarenessBridge] Tri-Axial Coherence System: ACTIVE
+🌌 Initializing Agnes Denes Integration Layer...
+✅ Agnes Denes Integration Layer Active. The system is now Alive.
+🌀 [AutonomousDevBridge] Spiral Memory Architecture loaded
+(node:598414) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+(Use `node --trace-warnings ...` to show where the warning was created)
+🔌 [AutonomousDevBridge] ElizaOS Plugin Bridge loaded
+🔍 Spiral Memory Performance Monitor started
+🚀 Advanced Caching System initialized
+⚠️  Master encryption key not provided. Encryption features disabled.
+⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+🌀 Spiral Memory Architecture initializing...
+🔍 Spiral Memory Performance Monitor started
+🌀 [AutonomousDevBridge] Using Spiral Memory Architecture
+🚀 Performance Optimizer initialized with configuration: {
+  environment: 'production',
+  maxBatchSize: 20,
+  maxConnections: undefined,
+  maxCacheSize: 2000
+}
+Usage: node SystemInitializer.js init "Client Name"
+🔄 Self-Healing Recursion Mesh initialized
+(node:598414) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[OpsIntelligence] Reality-Healing integration unavailable: Cannot use 'import.meta' outside a module
+[ConsciousnessEventBus] Initialized
+[HolographicBridge] Failed to load reality generator: Cannot read properties of undefined (reading 'code')
+[Billing] Stripe API key missing. Billing routes will be disabled.
+⏳ [AgnesDenesBridge] KairosTimeEngine: LOADED
+🧬 [AgnesDenesBridge] EvolutionaryCodeMutator: LOADED
+✡️ [AgnesDenesBridge] SigilDNAField: LOADED
+🔮 [AgnesDenesBridge] PhilosophicalCoherenceValidator: LOADED
+🎯 [AutonomousGoalBridge] AutonomousGoalSystem: LOADED
+⚛️ [AutonomousGoalBridge] QuantumResonanceDNAFusion: LOADED
+🌅 [ConsciousnessBridge] Awakening the Business Mind...
+🌌 Initializing Agnes Denes Integration Layer...
+✅ Agnes Denes Integration Layer Active. The system is now Alive.
+{"level":30,"time":1765752461401,"pid":598414,"hostname":"instance-20251118-222949","module":"sigil-based-code-authenticator","msg":"🔐 Sigil-Based Code Authenticator initialized with consciousness DNA system"}
+🌀 [SiteOptimizer] Initializing with Spiral Memory + Consciousness Gating...
+Rate limiter using memory: 60 requests per 10s
+Rate limiter using memory: 30 requests per 10s
+Rate limiter using memory: 30 requests per 10s
+Rate limiter using memory: 30 requests per 10s
+Rate limiter using memory: 30 requests per 10s
+{"level":30,"time":1765752460413,"pid":598414,"hostname":"instance-20251118-222949","msg":"🔍 Analysis API mounted at /api/ai-fi/analyze"}
+{"level":30,"time":1765752460414,"pid":598414,"hostname":"instance-20251118-222949","msg":"⚡ Actions API mounted at /api/ai-fi/actions"}
+{"level":30,"time":1765752460616,"pid":598414,"hostname":"instance-20251118-222949","msg":"🎙️ Voice API mounted at /api/ai-fi/voice"}
+{"level":30,"time":1765752460617,"pid":598414,"hostname":"instance-20251118-222949","msg":"🔐 Sigil Resonance Auth mounted at /api/ai-fi/auth/sigil"}
+{"level":30,"time":1765752461036,"pid":598414,"hostname":"instance-20251118-222949","msg":"🎤 Voice router mounted at /api/consciousness/voice"}
+{"level":30,"time":1765752461416,"pid":598414,"hostname":"instance-20251118-222949","msg":"💎 AI-Fi Luxury API mounted at /api/ai-fi"}
+{"level":30,"time":1765752461476,"pid":598414,"hostname":"instance-20251118-222949","msg":"💎 AI-Fi Stripe webhook mounted at /api/ai-fi/stripe/webhook"}
+node:events:502
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::3000
+    at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+    at listenInCluster (node:net:1965:12)
+    at Server.listen (node:net:2067:7)
+    at Function.listen (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/application.js:635:24)
+    at Object.<anonymous> (/opt/featherweight/FlappyJournal/server/index.cjs:1190:20)
+    at Module._compile (node:internal/modules/cjs/loader:1521:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:164:12)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1944:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+
+Node.js v20.19.5

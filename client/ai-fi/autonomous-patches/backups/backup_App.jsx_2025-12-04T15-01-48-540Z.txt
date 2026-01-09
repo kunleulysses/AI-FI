@@ -1,0 +1,157 @@
+import React from 'react';
+import './App.css';
+
+// Importing assets
+import logo from './assets/logo.png';
+import heroVideo from './assets/hero-background.mp4';
+import powerIconOne from './assets/one.png';
+import powerIconTwo from './assets/two.png';
+import powerIconThree from './assets/three.png';
+import whatWeDoImg from './assets/what_we_do.png';
+import useCaseOneImg from './assets/use_case_one.png';
+import useCaseTwoImg from './assets/use_case_two.png';
+import useCaseThreeImg from './assets/use_case_three.png';
+import useCaseFourImg from './assets/use_case_four.png';
+import ourTechImg from './assets/our_tech.png';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container header-container">
+          <a href="/" className="logo-link">
+            <img src={logo} alt="AiFi Systems logo" className="logo-img" />
+          </a>
+          <nav className="main-nav">
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#technology">Technology</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+          <button className="cta-button">Get Started</button>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="video-background">
+            <video autoPlay loop muted playsInline>
+              <source src={heroVideo} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div className="hero-overlay"></div>
+          <div className="container hero-content">
+            <h1>The Future of Intelligence is Here</h1>
+            <p>Unlocking unparalleled insights and efficiency with Ai-Fi Systems.</p>
+            <button className="cta-button hero-button">Learn More</button>
+          </div>
+        </section>
+
+        <section id="about" className="power-section">
+          <div className="container">
+            <h2 className="section-title">THE POWER OF AI-FI</h2>
+            <div className="power-grid">
+              <div className="power-card">
+                <img src={powerIconOne} alt="Icon of a brain with circuit patterns" />
+                <h3>REAL-TIME INSIGHTS</h3>
+                <p>Harness the power of AI to get actionable insights from your data in real-time.</p>
+              </div>
+              <div className="power-card">
+                <img src={powerIconTwo} alt="Icon of a gear with a lightning bolt" />
+                <h3>ENHANCED EFFICIENCY</h3>
+                <p>Automate processes and optimize operations with our intelligent systems.</p>
+              </div>
+              <div className="power-card">
+                <img src={powerIconThree} alt="Icon of two interlocking puzzle pieces" />
+                <h3>SEAMLESS INTEGRATION</h3>
+                <p>Our solutions are designed to integrate flawlessly with your existing infrastructure.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" className="what-we-do-section">
+          <div className="container what-we-do-container">
+            <div className="what-we-do-image">
+              <img src={whatWeDoImg} alt="Abstract futuristic user interface with data visualizations and network nodes" />
+            </div>
+            <div className="what-we-do-content">
+              <h2 className="section-title">WHAT WE DO</h2>
+              <p>At Ai-Fi Systems, we are pioneering the next wave of artificial intelligence and wireless technology. Our mission is to create intelligent, connected environments that are more efficient, secure, and responsive.</p>
+              <p>We specialize in developing cutting-edge AI algorithms and integrating them with state-of-the-art wireless communication systems to provide solutions for smart cities, autonomous systems, and the Internet of Things (IoT).</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="use-cases-section">
+          <div className="container">
+            <h2 className="section-title">USE CASES</h2>
+            <div className="use-cases-grid">
+              <div className="use-case-card">
+                <img src={useCaseOneImg} alt="A modern city skyline at night with glowing digital overlays representing smart city data" />
+                <div className="use-case-overlay"><h3>SMART CITIES</h3></div>
+              </div>
+              <div className="use-case-card">
+                <img src={useCaseTwoImg} alt="A futuristic autonomous drone flying over a landscape" />
+                <div className="use-case-overlay"><h3>AUTONOMOUS SYSTEMS</h3></div>
+              </div>
+              <div className="use-case-card">
+                <img src={useCaseThreeImg} alt="Close-up of a complex circuit board with glowing components" />
+                <div className="use-case-overlay"><h3>IOT & EDGE COMPUTING</h3></div>
+              </div>
+              <div className="use-case-card">
+                <img src={useCaseFourImg} alt="A 3D holographic projection of a rising line graph, symbolizing predictive analytics" />
+                <div className="use-case-overlay"><h3>PREDICTIVE ANALYTICS</h3></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="technology" className="our-technology-section">
+          <div className="container our-technology-container">
+            <div className="our-technology-content">
+              <h2 className="section-title">OUR TECHNOLOGY</h2>
+              <p>Our proprietary technology stack is built on a foundation of advanced machine learning models, neural networks, and next-generation wireless protocols. This enables us to deliver solutions that are not only powerful but also scalable and secure.</p>
+              <ul>
+                <li>Decentralized AI Networks</li>
+                <li>Low-Latency Communication</li>
+                <li>Predictive Data Modeling</li>
+                <li>End-to-End Encryption</li>
+              </ul>
+            </div>
+            <div className="our-technology-image">
+              <img src={ourTechImg} alt="A visual representation of a complex neural network with interconnected nodes and data streams" />
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section">
+          <div className="container">
+            <h2 className="section-title">GET IN TOUCH</h2>
+            <p>Ready to revolutionize your industry? Let's talk about how Ai-Fi Systems can help you achieve your goals.</p>
+            <form className="contact-form">
+              <input type="text" placeholder="Your Name" aria-label="Your Name" />
+              <input type="email" placeholder="Your Email" aria-label="Your Email" />
+              <textarea placeholder="Your Message" aria-label="Your Message"></textarea>
+              <button type="submit" className="cta-button">Send Message</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-container">
+          <div className="footer-logo-container">
+            <img src={logo} alt="AiFi Systems logo" className="footer-logo-img" />
+          </div>
+          <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All Rights Reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

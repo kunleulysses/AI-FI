@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Negotiation - AI-Fi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .messenger-container {
+            height: 600px;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: var(--space-8);
+            align-items: start;
+        }
+
+        .chat-frame {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            box-shadow:
+                0 20px 50px -10px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: var(--space-6);
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid var(--glass-border);
+            backdrop-filter: blur(12px);
+            z-index: 10;
+        }
+
+        .scroll-feed {
+            flex: 1;
+            padding: var(--space-6);
+            overflow-y: auto;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            font-size: 0.9375rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+            position: relative;
+            line-height: 1.5;
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: bottom left;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .msg-their {
+            background: white;
+            color: var(--text-main);
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg-mine {
+            background: var(--accent);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            transform-origin: bottom right;
+        }
+
+        .contract-frame {
+            height: 100%;
+            perspective: 1000px;
+        }
+
+        .contract-doc {
+            background: #fff;
+            height: 100%;
+            padding: var(--space-8);
+            border-radius: var(--radius-sm);
+            box-shadow:
+                0 0 0 1px #e2e8f0,
+                0 20px 40px -5px rgba(0, 0, 0, 0.1);
+            font-family: 'Times New Roman', serif;
+            position: relative;
+            transition: transform 0.6s var(--ease-spring);
+        }
+
+        .contract-frame:hover .contract-doc {
+            transform: rotateY(-5deg) rotateX(2deg);
+            box-shadow:
+                20px 20px 50px rgba(0, 0, 0, 0.15),
+                0 0 0 1px #cbd5e1;
+        }
+
+        .typing {
+            display: flex;
+            gap: 4px;
+            padding: var(--space-4);
+            background: white;
+            width: fit-content;
+            border-radius: var(--radius-md);
+            border-bottom-left-radius: 4px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container animate-entry">
+        <a href="../index.html" class="nav-back">&larr; Portal</a>
+
+        <div class="messenger-container">
+            <!-- Chat Interface -->
+            <div class="chat-sidebar">
+                <div class="sidebar-header">
+                    <h3>Active Chats</h3>
+                </div>
+                <div class="chat-list-item active">
+                    <div class="user-avatar">🤖</div>
+                    <div>
+                        <div class="font-bold">Smart Sales Agent</div>
+                        <div class="text-xs text-muted">Negotiating: Enterprise Plan</div>
+                    </div>
+                </div>
+                <div class="chat-list-item">
+                    <div class="user-avatar">👤</div>
+                    <div>
+                        <div class="font-bold">Human Broker</div>
+                        <div class="text-xs text-muted">Pending...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-main">
+                <div class="chat-header">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3>Smart Sales Agent</h3>
+                            <div class="text-xs text-green-500">● Online</div>
+                        </div>
+                        <button class="btn btn-sm btn-secondary" onclick="resetChat()">Reset Chat</button>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat">
+                    <div class="message bot">
+                        <div class="message-content">
+                            Hello. I am your AI sales representative. I'm authorized to close this Enterprise deal with
+                            you today. What is your budget?
+                        </div>
+                        <div class="message-meta">Now</div>
+                    </div>
+                </div>
+                <div class="p-4 bg-white border-t">
+                    <div class="flex gap-2">
+                        <input type="text" id="user-input" class="form-input flex-1"
+                            placeholder="Type your offer or message..." autocomplete="off">
+                        <button id="send-btn" class="btn btn-primary" onclick="handleUserSend()">Send</button>
+                    </div>
+                    <div class="text-xs text-muted text-center flex items-center justify-center gap-2 mt-2">
+                        <span class="badge badge-blue">AI-FI SECURE</span>
+                        End-to-End Encrypted
+                    </div>
+                </div>
+                <style>
+                    .form-input {
+                        width: 100%;
+                        padding: 0.75rem 1rem;
+                        border: 1px solid #e2e8f0;
+                        border-radius: 8px;
+                        font-family: 'Inter', sans-serif;
+                        font-size: 0.95rem;
+                        outline: none;
+                        transition: all 0.2s;
+                    }
+
+                    .form-input:focus {
+                        border-color: var(--primary);
+                        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+                    }
+                </style>
+            </div>
+
+            <!-- Contract Interface -->
+            <div class="contract-frame">
+                <div class="contract-doc">
+                    <div
+                        style="text-align: center; border-bottom: 2px solid black; padding-bottom: 1rem; margin-bottom: 2rem;">
+                        <h2 style="font-family: serif; margin:0;">PURCHASE AGREEMENT</h2>
+                        <p style="font-style: italic; color: #666;">Autonomous Execution Protocol</p>
+                    </div>
+
+                    <div style="line-height: 2;">
+                        <p>This agreement is entered into autonomously between the parties.</p>
+
+                        <div style="background: #f8fafc; padding: 1rem; border: 1px solid #e2e8f0; margin: 1rem 0;">
+                            <div><b>ITEM:</b> High-Performance Compute Units (H100 Eq)</div>
+                            <div class="flex justify-between items-center mt-2">
+                                <b>QUANTITY:</b>
+                                <span class="mono" id="c-qty">500</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+                                <b>TARGET PRICE:</b>
+                                <span class="mono" id="c-price">$2,800.00</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-2"
+                                style="border-top: 1px solid #ddd; padding-top: 0.5rem;">
+                                <b>TOTAL VALUE:</b>
+                                <span class="mono font-bold" id="c-total">$1,400,000.00</span>
+                            </div>
+                        </div>
+
+                        <p><b>STATUS:</b> <span id="c-status" class="badge badge-blue">NEGOTIATING</span></p>
+
+                        <div id="sig-box" style="margin-top: 3rem; opacity: 0.3;">
+                            <div style="border-bottom: 1px solid #000; width: 200px; margin-bottom: 0.5rem;"></div>
+                            <div style="font-size: 0.8rem;">AUTHORIZED SIGNATURE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const feed = document.getElementById('feed');
+        const input = document.getElementById('user-input');
+        const qtyEl = document.getElementById('c-qty');
+        const priceEl = document.getElementById('c-price');
+        const totalEl = document.getElementById('c-total');
+        const statusEl = document.getElementById('c-status');
+        const sigBox = document.getElementById('sig-box');
+
+        // State
+        let state = {
+            qty: 500,
+            price: 2800,
+            status: 'NEGOTIATING', // NEGOTIATING, AGREED, REJECTED
+            history: []
+        };
+
+        const BOT_TARGET = 2400; // Bot will accept anything above this
+        const BOT_START = 2800;
+
+        // Intro
+        addMessage(false, "Greetings. Representing SupplyCluster Alpha. Offering 500 H100-equivalent units at $2,800/unit. Delivery in 48h.");
+
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleUserSend();
+        });
+
+        async function handleUserSend() {
+            const val = input.value.trim();
+            if (!val) return;
+
+            addMessage(true, val);
+            input.value = '';
+
+            // Extract numbers if any
+            const numbers = val.match(/\d+(?:,\d{3})*(?:\.\d+)?/g);
+            let userOffer = null;
+            if (numbers) {
+                // assume the largest number is the price per unit, if < 100,000. If > 100,000 likely total.
+                // Simplified logic for demo: closest number to 2000 is price
+                const potentialPrices = numbers.map(n => parseFloat(n.replace(/,/g, '')));
+                userOffer = potentialPrices.find(p => p > 100 && p < 10000);
+            }
+
+            showTyping();
+            await wait(1000 + Math.random() * 1000); // Think time
+            removeTyping();
+
+            if (state.status === 'AGREED') {
+                addMessage(false, "Contract is already executed. Processing shipment.");
+                return;
+            }
+
+            if (userOffer) {
+                processOffer(userOffer);
+            } else {
+                // Generic NLP response simulation
+                const lower = val.toLowerCase();
+                if (lower.includes('expensive') || lower.includes('lower') || lower.includes('discount')) {
+                    addMessage(false, `Market demand is high. However, for immediate settlement, I can lower to $${Math.max(state.price - 50, BOT_TARGET)}. Is this acceptable?`);
+                    state.price = Math.max(state.price - 50, BOT_TARGET);
+                    updateContract();
+                } else if (lower.includes('deal') || lower.includes('accept') || lower.includes('ok')) {
+                    addMessage(false, `Excellent. Locking in price at $${state.price}. Executing smart contract.`);
+                    finalize();
+                } else if (lower.includes('no') || lower.includes('reject')) {
+                    addMessage(false, "Understood. Please state your counter-offer.");
+                } else {
+                    addMessage(false, "I am optimized for value negotiation. Please propose a price per unit or confirm current terms.");
+                }
+            }
+        }
+
+        function processOffer(offer) {
+            if (offer < 1500) {
+                addMessage(false, `Offer of $${offer} is significantly below liquidity provider costs. Minimal viable limit is $2,200. Please revise.`);
+            } else if (offer < BOT_TARGET) {
+                // Counter
+                const counter = Math.floor((state.price + offer) / 2);
+                state.price = counter;
+                updateContract();
+                addMessage(false, `Your offer of $${offer} is competitive but below target. Meeting halfway at $${counter}. Agreed?`);
+            } else {
+                // Accept
+                state.price = offer;
+                updateContract();
+                addMessage(false, `Offer of $${offer} accepted. Optimizing for immediate settlement.`);
+                finalize();
+            }
+        }
+
+        function addMessage(isMe, text) {
+            const m = document.createElement('div');
+            m.className = `msg ${isMe ? 'msg-mine' : 'msg-their'}`;
+            m.innerText = text;
+            feed.appendChild(m);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function showTyping() {
+            const t = document.createElement('div');
+            t.className = 'typing';
+            t.id = 'typing-indicator';
+            t.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+            feed.appendChild(t);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function removeTyping() {
+            const t = document.getElementById('typing-indicator');
+            if (t) t.remove();
+        }
+
+        function updateContract() {
+            priceEl.innerText = '$' + state.price.toLocaleString('en-US', { minimumFractionDigits: 2 });
+            totalEl.innerText = '$' + (state.qty * state.price).toLocaleString('en-US', { minimumFractionDigits: 2 });
+
+            // Flash effect on contract
+            const doc = document.querySelector('.contract-doc');
+            doc.style.boxShadow = '0 0 0 2px #3b82f6';
+            setTimeout(() => {
+                doc.style.boxShadow = '';
+            }, 300);
+        }
+
+        async function finalize() {
+            state.status = 'AGREED';
+            statusEl.className = 'badge badge-green';
+            statusEl.innerText = 'EXECUTED ON-CHAIN';
+            await wait(500);
+
+            // Signature animation
+            sigBox.style.opacity = 1;
+            sigBox.innerHTML += `<div style="font-family: cursive; font-size: 1.5rem; color: #2563eb; margin-top: -2.5rem; transform: rotate(-5deg); animation: popIn 0.5s var(--ease-spring);">AI-Fi Systems</div>`;
+
+            // Confetti or success effect
+            const success = document.createElement('div');
+            success.className = 'absolute inset-0 bg-green-500 bg-opacity-10 pointer-events-none flex items-center justify-center';
+            success.style.animation = 'fadeIn 0.5s';
+            success.innerHTML = '<div class="bg-white p-4 rounded-xl shadow-xl transform scale-100 flex flex-col items-center"><div class="text-4xl mb-2">🔒</div><div class="font-bold text-lg">Contract Secured</div></div>';
+            // document.body.appendChild(success); // Maybe too much spectacle?
+        }
+
+        function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+    </script>
+</body>
+
+</html>

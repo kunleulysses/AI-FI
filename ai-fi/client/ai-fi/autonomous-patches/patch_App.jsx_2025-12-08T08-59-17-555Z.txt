@@ -1,0 +1,89 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-08T08:59:17.555Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// A simple SVG logo component for demonstration
+const Logo = () => (
+  <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" stroke="currentColor" strokeWidth="4"/>
+    <path d="M30 70L50 30L70 70" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M40 55H60" stroke="currentColor" strokeWidth="6" strokeLinecap="round"/>
+  </svg>
+);
+
+function App() {
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <div className="logo">
+          <Logo />
+          <span className="logo-text">AI-Fi</span>
+        </div>
+        <nav className="main-nav">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div className="header-actions">
+          <button className="btn btn-secondary">Log In</button>
+        </div>
+      </header>
+
+      <main>
+        {/* FIX START: Added a clear, specific call-to-action (CTA) above the fold */}
+        <section className="hero-section">
+          <div className="hero-content">
+            <h1 className="hero-headline">
+              Unlock Your Financial Future with AI
+            </h1>
+            <p className="hero-subheadline">
+              Leverage cutting-edge artificial intelligence to optimize your investments, manage risk, and achieve your financial goals faster.
+            </p>
+            <button className="btn btn-primary cta-button">
+              Get Started for Free
+            </button>
+            <p className="cta-subtext">
+              14-day trial. No credit card required.
+            </p>
+          </div>
+          <div className="hero-image-placeholder">
+            {/* A visual element or illustration would go here */}
+          </div>
+        </section>
+        {/* FIX END */}
+
+        <section id="features" className="features-section">
+          <h2>Why AI-Fi?</h2>
+          <div className="features-grid">
+            <div className="feature-card">
+              <h3>Intelligent Insights</h3>
+              <p>Get AI-powered recommendations tailored to your portfolio.</p>
+            </div>
+            <div className="feature-card">
+              <h3>Automated Strategies</h3>
+              <p>Deploy and backtest trading strategies with a single click.</p>
+            </div>
+            <div className="feature-card">
+              <h3>Risk Analysis</h3>
+              <p>Understand your portfolio's risk exposure in real-time.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer className="app-footer">
+        <p>&copy; {new Date().getFullYear()} AI-Fi. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

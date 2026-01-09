@@ -1,0 +1,173 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T08:02:20.979Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Assuming images are in an assets folder
+import logo from './assets/logo.svg';
+import heroBg from './assets/hero-bg.png';
+import howItWorks1 from './assets/how-it-works-1.jpg';
+import howItWorks2 from './assets/how-it-works-2.jpg';
+import howItWorks3 from './assets/how-it-works-3.jpg';
+import openaiLogo from './assets/openai-logo.svg';
+import huggingfaceLogo from './assets/huggingface-logo.svg';
+import langchainLogo from './assets/langchain-logo.svg';
+import pineconeLogo from './assets/pinecone-logo.svg';
+import useCaseLegal from './assets/use-case-legal.jpg';
+import useCaseFinance from './assets/use-case-finance.jpg';
+import useCaseHealth from './assets/use-case-health.jpg';
+import useCaseEducation from './assets/use-case-education.jpg';
+import teamMember1 from './assets/team-sam.jpg';
+import teamMember2 from './assets/team-alex.jpg';
+import teamMember3 from './assets/team-jordan.jpg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container">
+          <nav className="navbar">
+            <a href="/" className="nav-logo">
+              <img src={logo} alt="ai-fi systems logo" />
+            </a>
+            <ul className="nav-menu">
+              <li><a href="#how-it-works">How It Works</a></li>
+              <li><a href="#use-cases">Use Cases</a></li>
+              <li><a href="#team">Team</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="hero-background">
+            <img src={heroBg} alt="Abstract network of interconnected nodes and lines representing artificial intelligence" />
+          </div>
+          <div className="container">
+            <h1>Intelligent Automation for a Smarter Future</h1>
+            <p>We build custom AI-powered solutions to streamline your business operations.</p>
+            <a href="#contact" className="cta-button">Get a Demo</a>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="how-it-works">
+          <div className="container">
+            <h2>How It Works</h2>
+            <div className="steps-container">
+              <div className="step">
+                <img src={howItWorks1} alt="User interacting with a large touchscreen interface displaying data visualizations." />
+                <h3>1. Connect Your Data</h3>
+                <p>Securely integrate your existing data sources with our platform.</p>
+              </div>
+              <div className="step">
+                <img src={howItWorks2} alt="Laptop displaying code and graphs with a futuristic AI interface overlay." />
+                <h3>2. AI-Powered Insights</h3>
+                <p>Our models analyze your data to uncover patterns and opportunities.</p>
+              </div>
+              <div className="step">
+                <img src={howItWorks3} alt="Abstract visualization of a complex neural network or data structure." />
+                <h3>3. Automate & Scale</h3>
+                <p>Implement intelligent workflows that grow with your business.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="powered-by">
+            <div className="container">
+                <h3>Powered By Leading AI Technology</h3>
+                <div className="logos-container">
+                    <img src={openaiLogo} alt="OpenAI logo" />
+                    <img src={huggingfaceLogo} alt="Hugging Face logo" />
+                    <img src={langchainLogo} alt="LangChain logo" />
+                    <img src={pineconeLogo} alt="Pinecone logo" />
+                </div>
+            </div>
+        </section>
+
+
+        <section id="use-cases" className="use-cases">
+          <div className="container">
+            <h2>Use Cases Across Industries</h2>
+            <div className="cases-container">
+              <div className="case-card">
+                <img src={useCaseLegal} alt="Gavel and law books, representing legal technology." />
+                <h4>Legal Tech</h4>
+                <p>Automate document review and legal research.</p>
+              </div>
+              <div className="case-card">
+                <img src={useCaseFinance} alt="Stock market charts and financial data on a screen." />
+                <h4>Finance</h4>
+                <p>Enhance fraud detection and algorithmic trading.</p>
+              </div>
+              <div className="case-card">
+                <img src={useCaseHealth} alt="Doctor reviewing patient data on a tablet with a stethoscope nearby." />
+                <h4>Healthcare</h4>
+                <p>Improve diagnostic accuracy and treatment plans.</p>
+              </div>
+              <div className="case-card">
+                <img src={useCaseEducation} alt="Student using a laptop in a library for e-learning." />
+                <h4>Education</h4>
+                <p>Personalize learning paths and automate grading.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="team">
+          <div className="container">
+            <h2>Our Team</h2>
+            <div className="team-container">
+              <div className="team-member">
+                <img src={teamMember1} alt="Portrait of Sam, CEO." />
+                <h5>Sam</h5>
+                <span>CEO</span>
+              </div>
+              <div className="team-member">
+                <img src={teamMember2} alt="Portrait of Alex, CTO." />
+                <h5>Alex</h5>
+                <span>CTO</span>
+              </div>
+              <div className="team-member">
+                <img src={teamMember3} alt="Portrait of Jordan, Lead AI Engineer." />
+                <h5>Jordan</h5>
+                <span>Lead AI Engineer</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact">
+          <div className="container">
+            <h2>Get in Touch</h2>
+            <form className="contact-form">
+              <input type="text" placeholder="Your Name" required />
+              <input type="email" placeholder="Your Email" required />
+              <textarea placeholder="Your Message" rows="5" required></textarea>
+              <button type="submit" className="cta-button">Send Message</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container">
+            <a href="/" className="footer-logo">
+              <img src={logo} alt="ai-fi systems logo" />
+            </a>
+            <p>&copy; {new Date().getFullYear()} ai-fi systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

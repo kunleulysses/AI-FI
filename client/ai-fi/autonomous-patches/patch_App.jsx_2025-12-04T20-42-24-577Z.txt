@@ -1,0 +1,123 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:42:24.577Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Mock imports for assets, assuming they are in src/assets
+import logo from './assets/logo.svg';
+import heroIllustration from './assets/hero-illustration.png';
+import consultingIcon from './assets/consulting-icon.svg';
+import mlDevIcon from './assets/ml-dev-icon.svg';
+import analyticsIcon from './assets/analytics-icon.svg';
+import techStackDiagram from './assets/tech-stack-diagram.png';
+import evelynReedPhoto from './assets/evelyn-reed.jpg';
+import benCarterPhoto from './assets/ben-carter.jpg';
+import oliviaChenPhoto from './assets/olivia-chen.jpg';
+import twitterIcon from './assets/twitter-icon.svg';
+import linkedinIcon from './assets/linkedin-icon.svg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="app-header">
+        <nav className="navbar">
+          <a href="/">
+            <img src={logo} className="logo" alt="AI-FI Systems company logo" />
+          </a>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section id="hero" className="hero-section">
+          <div className="hero-content">
+            <h1>Unleashing the Power of AI</h1>
+            <p>We build intelligent systems that drive business growth and innovation.</p>
+            <button>Get Started</button>
+          </div>
+          <div className="hero-image-container">
+            <img src={heroIllustration} alt="Abstract visualization of a glowing artificial intelligence network" />
+          </div>
+        </section>
+
+        <section id="services" className="services-section">
+          <h2>What We Do</h2>
+          <div className="services-grid">
+            <div className="service-card">
+              <img src={consultingIcon} alt="Icon of a brain with gears, representing AI strategy" />
+              <h3>AI Consulting</h3>
+              <p>Strategic guidance to help you integrate AI and machine learning into your business.</p>
+            </div>
+            <div className="service-card">
+              <img src={mlDevIcon} alt="Icon of interconnected nodes, representing machine learning development" />
+              <h3>Machine Learning Development</h3>
+              <p>Custom model development, training, and deployment tailored to your specific needs.</p>
+            </div>
+            <div className="service-card">
+              <img src={analyticsIcon} alt="Icon of a rising bar chart, representing data analytics" />
+              <h3>Data Analytics</h3>
+              <p>Unlock insights from your data with our advanced analytics and visualization services.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="technology" className="technology-section">
+          <h2>Our Technology</h2>
+          <p>We leverage a modern, scalable technology stack to deliver robust AI solutions.</p>
+          <img src={techStackDiagram} className="tech-stack-image" alt="Diagram of the AI-FI technology stack, illustrating data ingestion, processing, and output layers" />
+        </section>
+
+        <section id="team" className="team-section">
+          <h2>Meet The Team</h2>
+          <div className="team-grid">
+            <div className="team-member">
+              <img src={evelynReedPhoto} alt="Headshot of Dr. Evelyn Reed, CEO & Founder" />
+              <h3>Dr. Evelyn Reed</h3>
+              <p>CEO & Founder</p>
+            </div>
+            <div className="team-member">
+              <img src={benCarterPhoto} alt="Headshot of Ben Carter, CTO" />
+              <h3>Ben Carter</h3>
+              <p>CTO</p>
+            </div>
+            <div className="team-member">
+              <img src={oliviaChenPhoto} alt="Headshot of Olivia Chen, Lead AI Scientist" />
+              <h3>Olivia Chen</h3>
+              <p>Lead AI Scientist</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" className="app-footer">
+        <div className="footer-content">
+          <div className="footer-info">
+            <img src={logo} className="footer-logo" alt="AI-FI Systems company logo" />
+            <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+          </div>
+          <div className="footer-socials">
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="AI-FI Systems on Twitter">
+              <img src={twitterIcon} alt="Twitter logo" />
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="AI-FI Systems on LinkedIn">
+              <img src={linkedinIcon} alt="LinkedIn logo" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,259 @@
+[2025-12-17T07:20:24.814Z] Request received for https://shakawear.com
+[2025-12-17T07:20:24.815Z] Service loaded
+[2025-12-17T07:20:36.995Z] Analysis success
+[2025-12-17T07:31:40.001Z] Request received for https://shakawear.com
+[2025-12-17T07:31:40.002Z] Service loaded
+[2025-12-17T07:31:51.726Z] Analysis success
+[2025-12-17T17:18:09.665Z] Request received for https://shakawear.com
+[2025-12-17T17:18:09.668Z] Service loaded
+[2025-12-17T17:18:22.180Z] Analysis success
+[2025-12-17T17:18:39.996Z] Request received for https://shakawear.com
+[2025-12-17T17:18:39.996Z] Service loaded
+[2025-12-17T17:18:49.520Z] Analysis success
+[2025-12-17T17:28:19.689Z] Request received for https://shakawear.com
+[2025-12-17T17:28:19.690Z] Service loaded
+[2025-12-17T17:28:29.977Z] Analysis success
+[2025-12-17T17:48:40.088Z] Request received for https://shakawear.com
+[2025-12-17T17:48:40.090Z] Service loaded
+[2025-12-17T17:48:52.275Z] Analysis success
+[2025-12-17T17:58:56.593Z] Request received for https://shakawear.com
+[2025-12-17T17:58:56.594Z] Service loaded
+[2025-12-17T17:59:11.191Z] Analysis success
+[2025-12-17T18:06:31.084Z] Request received for https://shakawear.com
+[2025-12-17T18:06:31.085Z] Service loaded
+[2025-12-17T18:06:44.555Z] Analysis success
+[2025-12-17T18:14:32.961Z] Request received for https://shakawear.com
+[2025-12-17T18:14:32.966Z] Service loaded
+[2025-12-17T18:14:45.556Z] Analysis success
+[2025-12-17T18:30:27.310Z] Request received for https://shakawear.com
+[2025-12-17T18:30:27.311Z] Service loaded
+[2025-12-17T18:30:42.265Z] Analysis success
+[2025-12-17T18:36:44.371Z] Request received for https://shakawear.com
+[2025-12-17T18:36:44.372Z] Service loaded
+[2025-12-17T18:36:56.292Z] Analysis success
+[2025-12-17T18:45:07.796Z] Request received for https://shakawear.com
+[2025-12-17T18:45:07.797Z] Service loaded
+[2025-12-17T18:45:17.803Z] Analysis success
+[2025-12-17T18:52:24.917Z] Request received for https://shakawear.com
+[2025-12-17T18:52:24.918Z] Service loaded
+[2025-12-17T18:52:34.725Z] Analysis success
+[2025-12-17T19:01:55.208Z] Request received for https://shakawear.com
+[2025-12-17T19:01:55.209Z] Service loaded
+[2025-12-17T19:02:05.345Z] Analysis success
+[2025-12-17T19:24:31.473Z] Request received for https://shakawear.com
+[2025-12-17T19:24:31.474Z] Service loaded
+[2025-12-17T19:24:41.268Z] Analysis success
+[2025-12-17T19:32:34.237Z] Request received for https://shakawear.com
+[2025-12-17T19:32:34.238Z] Service loaded
+[2025-12-17T19:32:47.086Z] Analysis success
+[2025-12-17T19:52:48.972Z] Request received for https://shakawear.com
+[2025-12-17T19:52:48.972Z] Service loaded
+[2025-12-17T19:52:58.816Z] Analysis success
+[2025-12-17T20:08:33.975Z] Request received for https://shakawear.com
+[2025-12-17T20:08:33.984Z] Service loaded
+[2025-12-17T20:08:45.890Z] Analysis success
+[2025-12-17T20:57:40.846Z] Request received for https://shakawear.com
+[2025-12-17T20:57:40.848Z] ERROR: /opt/featherweight/FlappyJournal/ai-fi/services/AnalysisService.cjs:12
+let ReplicateBridge;
+    ^
+
+SyntaxError: Identifier 'ReplicateBridge' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1464:18)
+    at Module._compile (node:internal/modules/cjs/loader:1495:20)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Module.require (node:internal/modules/cjs/loader:1289:19)
+    at Hook._require.Module.require (/usr/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:182:18)
+    at /opt/featherweight/FlappyJournal/server/routes/analyze.cjs:19:33
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at Function.handle (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:175:3)
+    at router (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:47:12)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:328:13)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at urlencodedParser (/opt/featherweight/FlappyJournal/server/node_modules/body-parser/lib/types/urlencoded.js:85:7)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:328:13)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at /opt/featherweight/FlappyJournal/server/node_modules/body-parser/lib/read.js:137:5
+    at AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    at invokeCallback (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:238:16)
+    at done (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:227:7)
+    at IncomingMessage.onEnd (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:287:7)
+    at IncomingMessage.emit (node:events:524:28)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+[2025-12-17T20:57:50.451Z] Request received for https://shakawear.com
+[2025-12-17T20:57:50.453Z] ERROR: /opt/featherweight/FlappyJournal/ai-fi/services/AnalysisService.cjs:12
+let ReplicateBridge;
+    ^
+
+SyntaxError: Identifier 'ReplicateBridge' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1464:18)
+    at Module._compile (node:internal/modules/cjs/loader:1495:20)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Module.require (node:internal/modules/cjs/loader:1289:19)
+    at Hook._require.Module.require (/usr/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:182:18)
+    at /opt/featherweight/FlappyJournal/server/routes/analyze.cjs:19:33
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at Function.handle (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:175:3)
+    at router (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:47:12)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:328:13)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at urlencodedParser (/opt/featherweight/FlappyJournal/server/node_modules/body-parser/lib/types/urlencoded.js:85:7)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:328:13)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at /opt/featherweight/FlappyJournal/server/node_modules/body-parser/lib/read.js:137:5
+    at AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    at invokeCallback (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:238:16)
+    at done (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:227:7)
+    at IncomingMessage.onEnd (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:287:7)
+    at IncomingMessage.emit (node:events:524:28)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+[2025-12-17T21:02:07.150Z] Request received for https://shakawear.com
+[2025-12-17T21:02:07.152Z] ERROR: /opt/featherweight/FlappyJournal/ai-fi/services/AnalysisService.cjs:12
+let ReplicateBridge;
+    ^
+
+SyntaxError: Identifier 'ReplicateBridge' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1464:18)
+    at Module._compile (node:internal/modules/cjs/loader:1495:20)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Module.require (node:internal/modules/cjs/loader:1289:19)
+    at Hook._require.Module.require (/usr/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:182:18)
+    at /opt/featherweight/FlappyJournal/server/routes/analyze.cjs:19:33
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at Function.handle (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:175:3)
+    at router (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:47:12)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:328:13)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at urlencodedParser (/opt/featherweight/FlappyJournal/server/node_modules/body-parser/lib/types/urlencoded.js:85:7)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:328:13)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at /opt/featherweight/FlappyJournal/server/node_modules/body-parser/lib/read.js:137:5
+    at AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    at invokeCallback (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:238:16)
+    at done (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:227:7)
+    at IncomingMessage.onEnd (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:287:7)
+    at IncomingMessage.emit (node:events:524:28)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+[2025-12-17T21:13:38.901Z] Request received for https://example.com
+[2025-12-17T21:13:38.903Z] ERROR: /opt/featherweight/FlappyJournal/ai-fi/services/AnalysisService.cjs:12
+let ReplicateBridge;
+    ^
+
+SyntaxError: Identifier 'ReplicateBridge' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1464:18)
+    at Module._compile (node:internal/modules/cjs/loader:1495:20)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Module.require (node:internal/modules/cjs/loader:1289:19)
+    at Hook._require.Module.require (/usr/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:182:18)
+    at /opt/featherweight/FlappyJournal/server/routes/analyze.cjs:19:33
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at Function.handle (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:175:3)
+    at router (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:47:12)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:328:13)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at urlencodedParser (/opt/featherweight/FlappyJournal/server/node_modules/body-parser/lib/types/urlencoded.js:85:7)
+    at Layer.handle [as handle_request] (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:328:13)
+    at /opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:346:12)
+    at next (/opt/featherweight/FlappyJournal/server/node_modules/express/lib/router/index.js:280:10)
+    at /opt/featherweight/FlappyJournal/server/node_modules/body-parser/lib/read.js:137:5
+    at AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    at invokeCallback (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:238:16)
+    at done (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:227:7)
+    at IncomingMessage.onEnd (/opt/featherweight/FlappyJournal/server/node_modules/raw-body/index.js:287:7)
+    at IncomingMessage.emit (node:events:524:28)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+[2025-12-17T21:16:59.563Z] Request received for https://example.com
+[2025-12-17T21:16:59.565Z] Service loaded
+[2025-12-17T21:17:30.022Z] Analysis success
+[2025-12-17T21:21:34.740Z] Request received for https://shakawear.com
+[2025-12-17T21:21:34.741Z] Service loaded
+[2025-12-17T21:22:07.952Z] Analysis success
+[2025-12-17T21:26:09.402Z] Request received for https://shakawear.com
+[2025-12-17T21:26:09.403Z] Service loaded
+[2025-12-17T21:26:39.980Z] Analysis success
+[2025-12-17T21:44:21.038Z] Request received for https://shakawear.com
+[2025-12-17T21:44:21.041Z] Service loaded
+[2025-12-17T21:44:53.371Z] Analysis success
+[2025-12-17T21:59:53.880Z] Request received for https://shakawear.com
+[2025-12-17T21:59:53.881Z] Service loaded
+[2025-12-17T22:00:26.461Z] Analysis success
+[2025-12-17T22:09:24.133Z] Request received for https://shakawear.com
+[2025-12-17T22:09:24.133Z] Service loaded
+[2025-12-17T22:09:57.068Z] Analysis success
+[2025-12-17T22:44:22.123Z] Request received for https://shakawear.com
+[2025-12-17T22:44:22.124Z] Service loaded
+[2025-12-17T22:45:09.770Z] Analysis success
+[2025-12-17T22:51:19.224Z] Request received for https://shakawear.com
+[2025-12-17T22:51:19.224Z] Service loaded
+[2025-12-17T22:51:53.708Z] Analysis success
+[2025-12-17T22:57:42.663Z] Request received for https://shakawear.com
+[2025-12-17T22:57:42.664Z] Service loaded
+[2025-12-17T22:58:11.450Z] Analysis success
+[2025-12-17T23:27:04.166Z] Request received for https://shakawear.com
+[2025-12-17T23:27:04.167Z] Service loaded
+[2025-12-17T23:27:32.920Z] Analysis success
+[2025-12-18T06:03:53.234Z] Request received for https://shakawear.com
+[2025-12-18T06:03:53.238Z] Service loaded
+[2025-12-18T06:04:31.163Z] Analysis success

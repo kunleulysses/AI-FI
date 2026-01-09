@@ -1,0 +1,47 @@
+.world-whispers {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 2s ease-in-out, transform 2s ease-out;
+    z-index: 1000;
+    width: 80%;
+    max-width: 600px;
+}
+
+.world-whispers.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-20px);
+}
+
+.whisper-content {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    line-height: 1.4;
+}
+
+/* Mood Styles */
+.world-whispers.calm .whisper-content {
+    color: #aaddff;
+    text-shadow: 0 0 15px rgba(100, 200, 255, 0.6);
+}
+
+.world-whispers.chaotic .whisper-content {
+    color: #ffaa88;
+    text-shadow: 0 0 15px rgba(255, 100, 50, 0.6);
+    font-style: italic;
+}
+
+.world-whispers.mysterious .whisper-content {
+    color: #d8aaff;
+    text-shadow: 0 0 15px rgba(180, 100, 255, 0.6);
+}
+
+.world-whispers.playful .whisper-content {
+    color: #aaffaa;
+    text-shadow: 0 0 15px rgba(100, 255, 150, 0.6);
+}

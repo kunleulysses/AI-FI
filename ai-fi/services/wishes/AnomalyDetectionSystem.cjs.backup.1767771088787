@@ -1,0 +1,165 @@
+/**
+ * Wish 4: Real-time Anomaly Detection System
+ * 
+ * Purpose: Proactively identify operational irregularities.
+ * Function: Statistical analysis of real-time metrics stream.
+ */
+
+class AnomalyDetectionSystem {
+    constructor() {
+        // Configuration for the adaptive and predictive algorithm
+        this.config = {
+            alpha: 0.1, // Smoothing factor for EWMA. Lower values adapt slower.
+            warmupPeriod: 50, // Number of data points to observe before flagging anomalies.
+            anomalyThreshold: 3.5, // Z-score threshold for definite anomaly detection.
+            predictiveThreshold: 2.8, // Z-score threshold for predictive warnings.
+            severityMultipliers: { // Multipliers for dynamic severity calculation
+                high: 1.5,
+                critical: 2.0
+            },
+            staleThresholdMs: 1000 * 60 * 60, // 1 hour: Time after which an inactive metric is pruned.
+            pruneIntervalMs: 1000 * 60 * 10 // 10 minutes: How often to check for stale metrics.
+        };
+        // Use a Map to store the state for any number of metrics dynamically.
+        this.metrics = new Map();
+        this.pruneIntervalId = null;
+    }
+
+    initialize() {
+        console.log('🚨 [AnomalyDetection] Predictive System Initialized.');
+        console.log(`   - Warmup Period: ${this.config.warmupPeriod} data points`);
+        console.log(`   - EWMA Alpha: ${this.config.alpha}`);
+        console.log(`   - Anomaly Z-Score Threshold: ${this.config.anomalyThreshold}`);
+        console.log(`   - Predictive Z-Score Threshold: ${this.config.predictiveThreshold}`);
+        console.log(`   - Stale Metric Pruning Interval: ${this.config.pruneIntervalMs / 1000}s`);
+
+        // Start the preventative garbage collection for stale metrics
+        this.pruneIntervalId = setInterval(
+            () => this._pruneStaleMetrics(),
+            this.config.pruneIntervalMs
+        );
+    }
+
+    shutdown() {
+        if (this.pruneIntervalId) {
+            clearInterval(this.pruneIntervalId);
+            this.pruneIntervalId = null;
+            console.log('🚨 [AnomalyDetection] Stale metric pruning stopped.');
+        }
+    }
+
+    _pruneStaleMetrics() {
+        const now = Date.now();
+        let prunedCount = 0;
+        for (const [name, state] of this.metrics.entries()) {
+            if (now - state.lastSeen > this.config.staleThresholdMs) {
+                this.metrics.delete(name);
+                prunedCount++;
+            }
+        }
+        if (prunedCount > 0) {
+            console.log(`🗑️ [AnomalyDetection] Pruned ${prunedCount} stale metrics. Current count: ${this.metrics.size}.`);
+        }
+    }
+
+    _getSeverity(zScore) {
+        const absZ = Math.abs(zScore);
+        const { anomalyThreshold, severityMultipliers } = this.config;
+
+        if (absZ > anomalyThreshold * severityMultipliers.critical) {
+            return 'critical';
+        }
+        if (absZ > anomalyThreshold * severityMultipliers.high) {
+            return 'high';
+        }
+        return 'medium';
+    }
+
+    analyzeMetric(name, value) {
+        const now = new Date();
+        const dayOfWeek = now.getDay(); // 0=Sunday, 1=Monday, ..., 6=Saturday
+        const hourOfDay = now.getHours(); // 0-23
+        const seasonalIndex = (dayOfWeek * 24) + hourOfDay; // Unique index from 0 to 167
+
+        // Get or initialize the state for the metric.
+        if (!this.metrics.has(name)) {
+            this.metrics.set(name, {
+                // Use a Map for seasonal buckets to save memory. Buckets are created on-demand.
+                seasonalBuckets: new Map(),
+                // previousZScore is now stored per-bucket to track seasonal trends correctly.
+                lastSeen: now.getTime()
+            });
+        }
+        const state = this.metrics.get(name);
+
+        // Get or initialize the specific seasonal bucket for this day and hour.
+        if (!state.seasonalBuckets.has(seasonalIndex)) {
+            state.seasonalBuckets.set(seasonalIndex, {
+                count: 0,
+                mean: 0, // EWMA for this specific day and hour
+                variance: 0, // EWMA Variance for this specific day and hour
+                previousZScore: 0 // Tracks trend velocity within this specific time slot
+            });
+        }
+        const bucket = state.seasonalBuckets.get(seasonalIndex);
+
+        state.lastSeen = now.getTime();
+        bucket.count++;
+
+        // Update statistics for the current seasonal bucket using EWMA
+        const oldMean = bucket.mean;
+        if (bucket.count === 1) {
+            bucket.mean = value;
+            bucket.variance = 0;
+        } else {
+            const diff = value - oldMean;
+            bucket.mean = oldMean + this.config.alpha * diff;
+            // Use a numerically stable EWMA variance calculation
+            bucket.variance = (1 - this.config.alpha) * (bucket.variance + this.config.alpha * (diff * diff));
+        }
+
+        // Do not flag anomalies during the warmup period for this specific time slot
+        if (bucket.count < this.config.warmupPeriod) {
+            return { isAnomaly: false, isPredictive: false };
+        }
+
+        const stdDev = Math.sqrt(bucket.variance);
+        if (stdDev < 1e-6) { // Avoid division by zero if variance is negligible
+            bucket.previousZScore = 0;
+            return { isAnomaly: false, isPredictive: false };
+        }
+
+        const zScore = (value - bucket.mean) / stdDev;
+        const absZScore = Math.abs(zScore);
+        const seasonalityInfo = { dayOfWeek, hourOfDay };
+
+        // 1. Check for a definite, reactive anomaly against the seasonal baseline
+        if (absZScore > this.config.anomalyThreshold) {
+            const severity = this._getSeverity(zScore);
+            console.warn(`🚨 [AnomalyDetection] ${severity.toUpperCase()} ANOMALY (D${dayOfWeek}/H${hourOfDay}): ${name} = ${value} (Z=${zScore.toFixed(2)})`);
+            bucket.previousZScore = zScore; // Update the bucket's Z-score
+            return { isAnomaly: true, isPredictive: false, severity, metric: name, details: { zScore, mean: bucket.mean, stdDev, seasonality: seasonalityInfo } };
+        }
+
+        // 2. Evolved Predictive Check using Z-score velocity for robust trend detection
+        // This now correctly compares the Z-score to the previous Z-score *from the same seasonal time slot*.
+        const zScoreVelocity = zScore - bucket.previousZScore;
+        const VELOCITY_THRESHOLD = 0.1; // This could be moved to config
+
+        // A trend is significant if the Z-score is moving away from the mean (0)
+        const isTrendingSignificantlyWorse = Math.sign(zScore) === Math.sign(zScoreVelocity) &&
+                                             Math.abs(zScoreVelocity) > VELOCITY_THRESHOLD;
+
+        if (absZScore > this.config.predictiveThreshold && isTrendingSignificantlyWorse) {
+            console.info(`📈 [AnomalyDetection] PREDICTIVE WARNING (D${dayOfWeek}/H${hourOfDay}): ${name} is trending. Val=${value}, Z=${zScore.toFixed(2)}, Vel=${zScoreVelocity.toFixed(2)}`);
+            bucket.previousZScore = zScore; // Update the bucket's Z-score
+            return { isAnomaly: false, isPredictive: true, severity: 'warning', metric: name, details: { zScore, mean: bucket.mean, stdDev, zScoreVelocity, seasonality: seasonalityInfo } };
+        }
+        
+        // Update state for next iteration and return normal status
+        bucket.previousZScore = zScore; // Update the bucket's Z-score
+        return { isAnomaly: false, isPredictive: false };
+    }
+}
+
+module.exports = new AnomalyDetectionSystem();

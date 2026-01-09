@@ -1,0 +1,120 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T16:54:28.705Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css'; // Assuming a base CSS file for styling
+
+// Icon components (placeholders for actual SVG imports)
+const ArrowRightIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6 ml-2">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+  </svg>
+);
+
+const App = () => {
+  return (
+    <div className="bg-black text-white min-h-screen font-sans">
+      <Header />
+      <main>
+        <HeroSection />
+        <FeatureGrid />
+        {/* Other sections of the page would follow */}
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+const Header = () => (
+  <header className="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-80 backdrop-blur-md">
+    <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
+      <div className="text-2xl font-bold">
+        <a href="/">ai•fi</a>
+      </div>
+      <div className="hidden md:flex items-center space-x-8">
+        <a href="#features" className="hover:text-gray-300">Features</a>
+        <a href="#ecosystem" className="hover:text-gray-300">Ecosystem</a>
+        <a href="/docs" className="hover:text-gray-300">Docs</a>
+        <a href="/blog" className="hover:text-gray-300">Blog</a>
+      </div>
+      <a
+        href="/get-started"
+        className="border border-gray-600 px-4 py-2 rounded-lg hover:bg-gray-800 transition-colors"
+      >
+        Get Started
+      </a>
+    </nav>
+  </header>
+);
+
+const HeroSection = () => (
+  <section className="pt-32 pb-20 text-center relative overflow-hidden">
+    <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-600 rounded-full blur-3xl opacity-20"></div>
+    <div className="container mx-auto px-6 relative z-10">
+      <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-4">
+        Decentralized AI for a Better World.
+      </h1>
+      <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-8">
+        Access a global, permissionless network of GPUs for training, fine-tuning, and deploying advanced AI models at a fraction of the cost.
+      </p>
+      
+      {/* --- FIX START --- */}
+      {/* Added a clear, primary call-to-action button */}
+      <div className="flex justify-center">
+        <a
+          href="/get-started"
+          style={{
+            background: 'linear-gradient(90deg, #4F46E5, #9333EA)',
+            boxShadow: '0 0 25px rgba(147, 51, 234, 0.5)'
+          }}
+          className="text-white font-semibold text-lg px-8 py-4 rounded-full inline-flex items-center justify-center transition-transform transform hover:scale-105"
+        >
+          Launch Your AI Project Now
+          <ArrowRightIcon />
+        </a>
+      </div>
+      {/* --- FIX END --- */}
+
+    </div>
+  </section>
+);
+
+const FeatureGrid = () => (
+  <section id="features" className="container mx-auto px-6 py-16">
+    <div className="grid md:grid-cols-3 gap-8 text-center">
+      <div className="bg-gray-900 p-8 rounded-xl border border-gray-800">
+        <h3 className="text-2xl font-semibold mb-2">GPU Infrastructure</h3>
+        <p className="text-gray-400">Leverage a distributed network of compute resources for unparalleled performance and scalability.</p>
+      </div>
+      <div className="bg-gray-900 p-8 rounded-xl border border-gray-800">
+        <h3 className="text-2xl font-semibold mb-2">LLM Training & Fine-tuning</h3>
+        <p className="text-gray-400">Cost-effective solutions for training large language models without centralized control.</p>
+      </div>
+      <div className="bg-gray-900 p-8 rounded-xl border border-gray-800">
+        <h3 className="text-2xl font-semibold mb-2">AI Applications</h3>
+        <p className="text-gray-400">Deploy and run sophisticated AI applications with high availability and censorship resistance.</p>
+      </div>
+    </div>
+  </section>
+);
+
+const Footer = () => (
+  <footer className="border-t border-gray-800 mt-20">
+    <div className="container mx-auto px-6 py-8 flex justify-between items-center">
+      <p>&copy; {new Date().getFullYear()} AI-Fi Systems. All rights reserved.</p>
+      <div className="flex space-x-6">
+        <a href="/twitter" className="hover:text-gray-300">Twitter</a>
+        <a href="/discord" className="hover:text-gray-300">Discord</a>
+        <a href="/github" className="hover:text-gray-300">GitHub</a>
+      </div>
+    </div>
+  </footer>
+);
+
+export default App;

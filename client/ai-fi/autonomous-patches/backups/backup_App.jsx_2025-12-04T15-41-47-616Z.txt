@@ -1,0 +1,199 @@
+import React, more useState, useEffect } from 'react';
+import './App.css';
+
+// Assuming assets are imported from a local directory
+import logo from './assets/logo.svg';
+import logoWhite from './assets/logo-white.svg';
+import heroImage from './assets/hero-image.png';
+import forbesLogo from './assets/forbes.svg';
+import yahooFinanceLogo from './assets/yahoo-finance.svg';
+import entrepreneurLogo from './assets/entrepreneur.svg';
+import incLogo from './assets/inc.svg';
+import marketwatchLogo from './assets/marketwatch.svg';
+import depinDiagram from './assets/depin-diagram.png';
+import sourceIcon from './assets/source-icon.svg';
+import nodeIcon from './assets/node-icon.svg';
+import finetuneIcon from './assets/finetune-icon.svg';
+import deployIcon from './assets/deploy-icon.svg';
+import worldMap from './assets/world-map.png';
+import personalizedAiIcon from './assets/personalized-ai-icon.svg';
+import aiMarketplaceIcon from './assets/ai-marketplace-icon.svg';
+import decentralizedScienceIcon from './assets/decentralized-science-icon.svg';
+import aiArtIcon from './assets/ai-art-icon.svg';
+import twitterIcon from './assets/twitter.svg';
+import telegramIcon from './assets/telegram.svg';
+import discordIcon from './assets/discord.svg';
+import mediumIcon from './assets/medium.svg';
+import sunIcon from './assets/sun-icon.svg';
+import moonIcon from './assets/moon-icon.svg';
+
+
+function App() {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
+  }, [isDarkMode]);
+
+  const toggleDarkMode = () => {
+    setIsDarkMode(!isDarkMode);
+  };
+
+  const navLinks = ['About', 'DePIN', 'Ecosystem', 'Developers', 'Community'];
+  const featuredLogos = [
+    { src: forbesLogo, alt: 'Forbes logo' },
+    { src: yahooFinanceLogo, alt: 'Yahoo Finance logo' },
+    { src: entrepreneurLogo, alt: 'Entrepreneur logo' },
+    { src: incLogo, alt: 'Inc. Magazine logo' },
+    { src: marketwatchLogo, alt: 'MarketWatch logo' },
+  ];
+  const howItWorksSteps = [
+    { icon: sourceIcon, title: 'Source', description: 'Connect to any private or public data source.' },
+    { icon: nodeIcon, title: 'Node', description: 'AI-Fi nodes fetch and process data locally, ensuring privacy.' },
+    { icon: finetuneIcon, title: 'Fine-tune', description: 'Continuously fine-tune AI models with new, relevant data.' },
+    { icon: deployIcon, title: 'Deploy', description: 'Deploy your customized AI models for any application.' },
+  ];
+  const useCases = [
+    { icon: personalizedAiIcon, title: 'Personalized AI', description: 'Create AI assistants and agents tailored to your unique data and needs.' },
+    { icon: aiMarketplaceIcon, title: 'AI Marketplaces', description: 'Build platforms for trading specialized AI models and services.' },
+    { icon: decentralizedScienceIcon, title: 'Decentralized Science', description: 'Accelerate research by securely collaborating with sensitive datasets.' },
+    { icon: aiArtIcon, title: 'AI Art & Creativity', description: 'Train generative models on unique artistic styles and personal data.' },
+  ];
+  const footerLinks = {
+    'Company': ['About Us', 'Contact', 'Careers'],
+    'Resources': ['Documentation', 'Blog', 'Whitepaper'],
+    'Community': ['Twitter', 'Telegram', 'Discord', 'Medium'],
+  };
+  const socialIcons = [
+    { src: twitterIcon, alt: 'AIFI Systems on Twitter', url: '#' },
+    { src: telegramIcon, alt: 'AIFI Systems on Telegram', url: '#' },
+    { src: discordIcon, alt: 'AIFI Systems on Discord', url: '#' },
+    { src: mediumIcon, alt: 'AIFI Systems on Medium', url: '#' },
+  ];
+
+  return (
+    <div className="app-container">
+      <header className="main-header">
+        <nav className="navbar">
+          <a href="/" className="logo-link">
+            <img src={isDarkMode ? logoWhite : logo} alt="AIFI Systems logo" className="logo" />
+          </a>
+          <ul className="nav-links">
+            {navLinks.map(link => <li key={link}><a href="#">{link}</a></li>)}
+          </ul>
+          <div className="header-actions">
+            <button className="theme-toggle" onClick={toggleDarkMode} aria-label="Toggle dark mode">
+              <img src={isDarkMode ? sunIcon : moonIcon} alt={isDarkMode ? "Switch to light mode" : "Switch to dark mode"} />
+            </button>
+            <button className="cta-button primary">Launch App</button>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero-section">
+          <h1>The Decentralized AI Protocol</h1>
+          <p>Unlocking the power of AI with verifiable, real-world data.</p>
+          <div className="hero-buttons">
+            <button className="cta-button primary">Explore Ecosystem</button>
+            <button className="cta-button secondary">Read Docs</button>
+          </div>
+          <img src={heroImage} alt="Abstract visualization of a decentralized AI network" className="hero-image" />
+          <div className="featured-logos">
+            <p>AS FEATURED IN</p>
+            <div className="logos-container">
+              {featuredLogos.map(logo => <img key={logo.alt} src={logo.src} alt={logo.alt} />)}
+            </div>
+          </div>
+        </section>
+
+        <section className="depin-section">
+          <h2>AI-Fi's decentralized physical infrastructure network (DePIN)</h2>
+          <p>AI-Fi connects your data to the AI economy. Our DePIN allows anyone to deploy AI-Fi Nodes that connect data sources to AI models, enabling a new generation of AI applications built on verifiable, real-world information.</p>
+          <img src={depinDiagram} alt="Diagram of a decentralized network connecting data sources, AI-Fi nodes, and AI models" className="depin-diagram" />
+        </section>
+
+        <section className="how-it-works-section">
+          <h2>How It Works</h2>
+          <div className="steps-container">
+            {howItWorksSteps.map((step, index) => (
+              <div className="step-card" key={step.title}>
+                <div className="step-header">
+                  <img src={step.icon} alt={`${step.title} icon`} className="step-icon" />
+                  <h3><span>0{index + 1}</span> {step.title}</h3>
+                </div>
+                <p>{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="collaborative-future-section">
+            <div className="text-content">
+                <h2>The Future of AI is Collaborative</h2>
+                <p>Break down data silos and unlock new possibilities. AI-Fi empowers developers, researchers, and enterprises to securely connect and utilize data from any source, creating a more intelligent and interconnected world.</p>
+                <button className="cta-button primary">Become a Node Operator</button>
+            </div>
+            <img src={worldMap} alt="World map illustrating global network connectivity for AI collaboration" className="world-map-image" />
+        </section>
+
+        <section className="use-cases-section">
+            <h2>Use Cases</h2>
+            <div className="use-cases-grid">
+                {useCases.map(useCase => (
+                    <div className="use-case-card" key={useCase.title}>
+                        <img src={useCase.icon} alt={`Icon for ${useCase.title}`} className="use-case-icon" />
+                        <h3>{useCase.title}</h3>
+                        <p>{useCase.description}</p>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <section className="join-revolution-section">
+            <h2>Join the Revolution</h2>
+            <p>Become a part of the decentralized AI movement. Build, contribute, and shape the future of artificial intelligence with AI-Fi.</p>
+            <div className="join-buttons">
+                <button className="cta-button primary">Start Building</button>
+                <button className="cta-button secondary">Join Community</button>
+            </div>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <div className="footer-content">
+            <div className="footer-branding">
+                <img src={isDarkMode ? logoWhite : logo} alt="AIFI Systems logo" className="footer-logo" />
+                <p>The Decentralized AI Protocol</p>
+                <div className="social-links">
+                    {socialIcons.map(social => (
+                        <a href={social.url} key={social.alt} target="_blank" rel="noopener noreferrer">
+                            <img src={social.src} alt={social.alt} />
+                        </a>
+                    ))}
+                </div>
+            </div>
+            <div className="footer-links-container">
+                {Object.entries(footerLinks).map(([title, links]) => (
+                    <div className="footer-column" key={title}>
+                        <h4>{title}</h4>
+                        <ul>
+                            {links.map(link => <li key={link}><a href="#">{link}</a></li>)}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </div>
+        <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} AIFI Systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

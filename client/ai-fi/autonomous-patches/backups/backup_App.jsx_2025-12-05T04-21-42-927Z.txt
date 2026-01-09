@@ -1,0 +1,244 @@
+import React from 'react';
+
+const App = () => {
+  // Styles are embedded here to keep the patch self-contained in a single file.
+  // In a real-world scenario, these would be in a separate .css file.
+  const styles = `
+    :root {
+      --background-color: #000000;
+      --text-color: #ffffff;
+      --subtext-color: #a0a0a0;
+      --primary-accent-start: #0077ff;
+      --primary-accent-end: #00aaff;
+      --header-bg: rgba(0, 0, 0, 0.5);
+      --header-border: rgba(255, 255, 255, 0.1);
+      --btn-secondary-border: #00aaff;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--background-color);
+      color: var(--text-color);
+    }
+
+    .App {
+      text-align: center;
+      background-color: var(--background-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* A pseudo particle background to mimic the original site's feel */
+    .App::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: radial-gradient(circle at 25% 25%, var(--primary-accent-end) 0%, transparent 30%),
+                        radial-gradient(circle at 75% 75%, var(--primary-accent-start) 0%, transparent 30%);
+      opacity: 0.1;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .App-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      width: 90%;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--header-border);
+    }
+
+    .App-logo a {
+        display: flex;
+        align-items: center;
+    }
+
+    .launch-app-btn-header {
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      color: var(--text-color);
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease-in-out;
+      font-size: 0.9rem;
+    }
+
+    .launch-app-btn-header:hover {
+      background-color: #30363d;
+      border-color: #8b949e;
+    }
+
+    .hero {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 120px 20px 60px; /* Adjust padding for header */
+      z-index: 1;
+      min-height: 90vh;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 700;
+      margin: 0;
+      background: -webkit-linear-gradient(45deg, var(--primary-accent-start), var(--text-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -2px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      margin-top: 1rem;
+      max-width: 600px;
+      color: var(--subtext-color);
+      line-height: 1.6;
+    }
+
+    /* --- FIX STARTS HERE: Primary Call-to-Action section --- */
+    .cta-container {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cta-button {
+      padding: 15px 35px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 170, 255, 0.2);
+    }
+
+    .cta-primary {
+      background: linear-gradient(45deg, var(--primary-accent-start), var(--primary-accent-end));
+      color: white;
+    }
+
+    .cta-secondary {
+      background-color: transparent;
+      color: var(--btn-secondary-border);
+      border: 2px solid var(--btn-secondary-border);
+    }
+    /* --- FIX ENDS HERE --- */
+
+    .content-section {
+        padding: 100px 5%;
+        background-color: #050505;
+        z-index: 1;
+        position: relative;
+        border-top: 1px solid var(--header-border);
+    }
+
+    .content-section h2 {
+        font-size: 2.5rem;
+        color: var(--primary-accent-end);
+    }
+  `;
+
+  // Replicated SVG logo from aifi.systems for completeness
+  const logoSvg = (
+    <svg width="121" height="32" viewBox="0 0 121 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AiFi Systems Logo">
+        <path d="M12.5746 31.36L0 27.04V4.96L12.5746 0.64L25.1492 4.96V12.08L12.5746 7.76V14.88L20.9577 17.92V10.8L12.5746 7.76L4.19154 10.8V21.2L12.5746 24.24L25.1492 19.92V27.04L12.5746 31.36Z" fill="url(#paint0_linear_1_2)" />
+        <path d="M38.8313 1.28V31.36H30.4482V1.28H38.8313Z" fill="url(#paint1_linear_1_2)" />
+        <path d="M53.1558 1.28V31.36H47.1642V8.32L44.881 10.16V1.28H53.1558Z" fill="url(#paint2_linear_1_2)" />
+        <path d="M67.1423 1.28V31.36H58.7592V1.28H67.1423Z" fill="url(#paint3_linear_1_2)" />
+        <path d="M81.045 1.28V31.36H72.6619V1.28H81.045Z" fill="url(#paint4_linear_1_2)" />
+        <path d="M96.223 27.68C94.498 29.84 92.051 31.36 88.8821 31.36C83.5071 31.36 82.5441 27.28 82.5441 24.56V1.28H90.9272V23.6C90.9272 24.8 91.2463 25.2 92.2093 25.2C93.0048 25.2 93.3239 24.64 93.3239 23.92V1.28H101.707V16.32L102.026 18.08H102.186C102.744 16.8 104.049 15.68 106.177 15.68C109.186 15.68 110.149 17.84 110.149 20.88V31.36H101.766V21.2C101.766 19.84 101.363 19.28 100.161 19.28C99.2818 19.28 98.6436 19.76 98.3245 20.4V31.36H89.9414V16.32L96.223 27.68Z" fill="url(#paint5_linear_1_2)"/>
+        <path d="M120.301 1.28V31.36H111.918V1.28H120.301Z" fill="url(#paint6_linear_1_2)" />
+        <defs>
+            <linearGradient id="paint0_linear_1_2" x1="12.5746" y1="0.64" x2="12.5746" y2="31.36" gradientUnits="userSpaceOnUse"><stop stopColor="white" /><stop offset="1" stopColor="#B8B8B8" /></linearGradient>
+            <linearGradient id="paint1_linear_1_2" x1="34.6397" y1="1.28" x2="34.6397" y2="31.36" gradientUnits="userSpaceOnUse"><stop stopColor="white" /><stop offset="1" stopColor="#B8B8B8" /></linearGradient>
+            <linearGradient id="paint2_linear_1_2" x1="49.02" y1="1.28" x2="49.02" y2="31.36" gradientUnits="userSpaceOnUse"><stop stopColor="white" /><stop offset="1" stopColor="#B8B8B8" /></linearGradient>
+            <linearGradient id="paint3_linear_1_2" x1="62.9507" y1="1.28" x2="62.9507" y2="31.36" gradientUnits="userSpaceOnUse"><stop stopColor="white" /><stop offset="1" stopColor="#B8B8B8" /></linearGradient>
+            <linearGradient id="paint4_linear_1_2" x1="76.8535" y1="1.28" x2="76.8535" y2="31.36" gradientUnits="userSpaceOnUse"><stop stopColor="white" /><stop offset="1" stopColor="#B8B8B8" /></linearGradient>
+            <linearGradient id="paint5_linear_1_2" x1="96.3468" y1="1.28" x2="96.3468" y2="31.36" gradientUnits="userSpaceOnUse"><stop stopColor="white" /><stop offset="1" stopColor="#B8B8B8" /></linearGradient>
+            <linearGradient id="paint6_linear_1_2" x1="116.11" y1="1.28" x2="116.11" y2="31.36" gradientUnits="userSpaceOnUse"><stop stopColor="white" /><stop offset="1" stopColor="#B8B8B8" /></linearGradient>
+        </defs>
+    </svg>
+  );
+
+  return (
+    <div className="App">
+      <style>{styles}</style>
+      
+      {/* Placeholder for a particle background component like react-tsparticles */}
+
+      <header className="App-header">
+        <div className='App-logo'>
+            <a href="/" aria-label="Home">
+                {logoSvg}
+            </a>
+        </div>
+        <a href="https://app.aifi.systems/" target="_blank" rel="noopener noreferrer" className="launch-app-btn-header">
+          Launch App
+        </a>
+      </header>
+
+      <main className="hero">
+        <h1 className="hero-title">Decentralized AI</h1>
+        <p className="hero-subtitle">
+          Unlocking the power of collaborative intelligence.
+        </p>
+        
+        {/* --- START: ADDED PRIMARY CTA --- */}
+        <div className="cta-container">
+          <a
+            href="https://app.aifi.systems/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cta-button cta-primary"
+            aria-label="Launch the AiFi application"
+          >
+            Launch App
+          </a>
+          <a href="#about" className="cta-button cta-secondary">
+            Learn More
+          </a>
+        </div>
+        {/* --- END: ADDED PRIMARY CTA --- */}
+      </main>
+      
+      {/* Example of a subsequent section for the "Learn More" link to scroll to */}
+      <section id="about" className="content-section">
+        <h2>A Paradigm Shift in AI</h2>
+        <p>Discover how AiFi Systems is revolutionizing the AI landscape with decentralized, collaborative networks.</p>
+      </section>
+    </div>
+  );
+};
+
+export default App;

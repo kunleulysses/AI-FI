@@ -1,0 +1,184 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T07:21:31.757Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Asset imports (assuming a standard CRA or Vite setup)
+import logo from './assets/logo.svg';
+import heroImage from './assets/hero-image.jpg';
+import aboutImage from './assets/about-section-image.jpg';
+import whyChooseUsImage from './assets/why-choose-us-image.jpg';
+import itConsultingIcon from './assets/icon-consulting.svg';
+import managedServicesIcon from './assets/icon-managed-services.svg';
+import cybersecurityIcon from './assets/icon-cybersecurity.svg';
+import cloudSolutionsIcon from './assets/icon-cloud.svg';
+import microsoftLogo from './assets/partners/microsoft.png';
+import ciscoLogo from './assets/partners/cisco.png';
+import dellLogo from './assets/partners/dell.png';
+import hpLogo from './assets/partners/hp.png';
+import vmwareLogo from './assets/partners/vmware.png';
+import veeamLogo from './assets/partners/veeam.png';
+import linkedinIcon from './assets/social/linkedin.svg';
+import twitterIcon from './assets/social/twitter.svg';
+
+
+function App() {
+  const services = [
+    {
+      icon: itConsultingIcon,
+      title: 'IT Consulting',
+      description: 'Strategic guidance to align your technology with your business goals.',
+    },
+    {
+      icon: managedServicesIcon,
+      title: 'Managed Services',
+      description: 'Proactive management of your IT infrastructure for optimal performance and reliability.',
+    },
+    {
+      icon: cybersecurityIcon,
+      title: 'Cybersecurity',
+      description: 'Protecting your valuable digital assets from evolving and sophisticated threats.',
+    },
+    {
+      icon: cloudSolutionsIcon,
+      title: 'Cloud Solutions',
+      description: 'Leverage the power and scalability of the cloud for enhanced business efficiency.',
+    },
+  ];
+
+  const partners = [
+    { src: microsoftLogo, alt: 'Microsoft logo' },
+    { src: ciscoLogo, alt: 'Cisco logo' },
+    { src: dellLogo, alt: 'Dell Technologies logo' },
+    { src: hpLogo, alt: 'HP logo' },
+    { src: vmwareLogo, alt: 'VMware logo' },
+    { src: veeamLogo, alt: 'Veeam logo' },
+  ];
+
+  return (
+    <div className="App">
+      <header className="main-header">
+        <div className="container">
+          <a href="/" className="logo-link">
+            <img src={logo} className="logo" alt="Ai-Fi Systems logo" />
+          </a>
+          <nav>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#partners">Partners</a></li>
+              <li><a href="#contact" className="contact-button">Contact Us</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section id="hero" className="hero-section">
+          <div className="hero-image-container">
+             <img src={heroImage} className="hero-background-image" alt="Person working on a laptop in a modern office, representing Ai-Fi's technology solutions." />
+          </div>
+          <div className="container hero-content">
+            <h1>Revolutionizing IT with Intelligent Solutions</h1>
+            <p>Your trusted partner in navigating the complexities of modern technology.</p>
+            <a href="#services" className="cta-button">Learn More</a>
+          </div>
+        </section>
+
+        <section id="about" className="about-section">
+          <div className="container">
+            <div className="about-content-wrapper">
+              <div className="about-text">
+                <h2>What is AI-FI?</h2>
+                <p>
+                  AI-FI Systems is a premier provider of comprehensive IT solutions designed to empower businesses. We specialize in creating robust, secure, and scalable technology infrastructures that drive growth and innovation. Our team of certified experts is dedicated to delivering excellence and building long-term partnerships with our clients.
+                </p>
+              </div>
+              <div className="about-image">
+                <img src={aboutImage} alt="Close-up of a complex network switch with multiple connected ethernet cables, symbolizing Ai-Fi's infrastructure." />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" className="services-section">
+          <div className="container">
+            <h2>Our Services</h2>
+            <div className="service-cards-grid">
+              {services.map((service) => (
+                <div key={service.title} className="service-card">
+                  <img src={service.icon} alt="" className="service-icon" />
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        
+        <section id="why-choose-us" className="why-choose-us-section">
+           <div className="container">
+               <div className="why-choose-us-content">
+                    <div className="why-choose-us-image">
+                        <img src={whyChooseUsImage} alt="Two colleagues collaborating over a laptop and documents in an office setting." />
+                    </div>
+                    <div className="why-choose-us-text">
+                        <h2>Why Choose Us?</h2>
+                        <p>With a focus on customer success, we provide tailored solutions that deliver tangible results.</p>
+                        <ul>
+                            <li><strong>Expert Team:</strong> Industry-certified professionals with years of experience.</li>
+                            <li><strong>Customer-Centric:</strong> Solutions designed around your unique business needs.</li>
+                            <li><strong>Proven Track Record:</strong> A history of successful projects and satisfied clients.</li>
+                            <li><strong>24/7 Support:</strong> Always here to help you when you need it most.</li>
+                        </ul>
+                    </div>
+               </div>
+           </div>
+        </section>
+
+        <section id="partners" className="partners-section">
+          <div className="container">
+            <h2>Our Partners</h2>
+            <div className="partner-logos-container">
+              {partners.map((partner) => (
+                <div key={partner.alt} className="partner-logo">
+                  <img src={partner.src} alt={partner.alt} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <div className="container">
+          <div className="footer-top">
+            <div className="footer-logo-area">
+              <img src={logo} className="footer-logo" alt="Ai-Fi Systems logo" />
+              <p>Intelligent IT Solutions for a Connected World.</p>
+            </div>
+            <div className="footer-social-links">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Follow Ai-Fi on LinkedIn">
+                    <img src={linkedinIcon} alt="LinkedIn" />
+                </a>
+                <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Follow Ai-Fi on Twitter">
+                    <img src={twitterIcon} alt="Twitter" />
+                </a>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

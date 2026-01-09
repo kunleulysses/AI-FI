@@ -1,0 +1,122 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T01:20:57.874Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+import logo from './assets/logo.png';
+
+const LoadingSpinner = () => (
+  <div className="spinner-container">
+    <div className="loading-spinner"></div>
+    <p>Generating your financial advisor persona...</p>
+  </div>
+);
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [response, setResponse] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim()) {
+      setError('Please describe your financial situation to generate a persona.');
+      return;
+    }
+
+    setIsLoading(true);
+    setError('');
+    setResponse('');
+
+    try {
+      // Using the actual API endpoint from the target site
+      const apiResponse = await fetch('https://aifi.systems/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!apiResponse.ok) {
+        const errData = await apiResponse.json().catch(() => ({ error: 'An unknown server error occurred.' }));
+        throw new Error(errData.error || 'Failed to generate response. The server may be busy.');
+      }
+
+      const data = await apiResponse.json();
+      setResponse(data.text);
+    } catch (err) {
+      setError(err.message || 'An unexpected error occurred. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src={logo} alt="AI-FI Logo" className="logo" />
+        <h1>AI-FI</h1>
+        <p>Your AI-Powered Financial Advisor Persona</p>
+      </header>
+
+      <main>
+        <div className="container">
+          <form onSubmit={handleSubmit} className="prompt-form">
+            <label htmlFor="financial-prompt">
+              Describe your financial situation, goals, and risk tolerance.
+            </label>
+            <textarea
+              id="financial-prompt"
+              rows="8"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="e.g., I am a 30-year-old with $50k in savings, looking to invest for retirement with a moderate risk tolerance..."
+              disabled={isLoading}
+            />
+            <button type="submit" disabled={isLoading || !prompt.trim()}>
+              {isLoading ? 'Generating...' : 'Generate My Persona'}
+            </button>
+          </form>
+
+          <div className="response-area">
+            {isLoading && <LoadingSpinner />}
+            
+            {error && !isLoading && (
+              <div className="error-message">
+                <p><strong>Error:</strong> {error}</p>
+              </div>
+            )}
+            
+            {response && !isLoading && (
+              <div className="response-content">
+                <h2>Your AI-FI Persona:</h2>
+                {/* Using <pre> to preserve formatting like newlines */}
+                <pre>{response}</pre>
+              </div>
+            )}
+
+            {!isLoading && !error && !response && (
+                <div className="placeholder-text">
+                    <p>Your personalized financial advisor persona will appear here.</p>
+                </div>
+            )}
+          </div>
+        </div>
+      </main>
+
+      <footer className="App-footer">
+        <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+        <p>Disclaimer: This is an AI-generated persona and not financial advice. Consult with a qualified professional.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

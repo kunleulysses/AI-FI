@@ -1,0 +1,257 @@
+import React from 'react';
+
+// For demonstration, using react-icons. In a real project, these would be properly imported.
+// npm install react-icons
+import { FiBox, FiSend, FiTrendingUp } from 'react-icons/fi';
+
+const App = () => {
+  return (
+    <>
+      <style>{`
+        :root {
+          --background-color: #000000;
+          --text-color: #EAEAEA;
+          --text-secondary-color: #9CA3AF;
+          --border-color: #222222;
+          --primary-accent-start: #4F46E5;
+          --primary-accent-end: #8B5CF6;
+          --primary-accent-text: #FFFFFF;
+        }
+
+        body {
+          margin: 0;
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+            sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          background-color: var(--background-color);
+          color: var(--text-color);
+        }
+
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+
+        .cta-primary {
+          display: inline-block;
+          background: linear-gradient(90deg, var(--primary-accent-start), var(--primary-accent-end));
+          color: var(--primary-accent-text);
+          padding: 14px 28px;
+          border-radius: 8px;
+          font-weight: 600;
+          font-size: 1rem;
+          transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+          border: none;
+          cursor: pointer;
+        }
+
+        .cta-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .cta-secondary {
+          display: inline-block;
+          background: transparent;
+          color: #A5B4FC;
+          padding: 12px 26px;
+          border-radius: 8px;
+          font-weight: 600;
+          font-size: 1rem;
+          border: 2px solid var(--primary-accent-start);
+          transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+          cursor: pointer;
+        }
+
+        .cta-secondary:hover {
+          background-color: var(--primary-accent-start);
+          color: var(--primary-accent-text);
+        }
+      `}</style>
+      <div style={styles.app}>
+        <header style={styles.header}>
+          <div style={styles.logo}>ai.fi</div>
+          <nav>
+            <a href="https://app.aifi.systems/" target="_blank" rel="noopener noreferrer" style={styles.launchButton}>Launch app</a>
+          </nav>
+        </header>
+        
+        <main style={styles.main}>
+          <section style={styles.hero}>
+            <div style={styles.heroContent}>
+              <h1 style={styles.heroTitle}>AI money.</h1>
+              <p style={styles.heroSubtitle}>
+                Programmable, privacy-preserving digital assets for the new financial system.
+              </p>
+              
+              {/* --- FIX START --- */}
+              {/* Added a clear, specific call-to-action section below the main heading */}
+              <div style={styles.ctaContainer}>
+                <a 
+                  href="https://app.aifi.systems/" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="cta-primary"
+                >
+                  Explore the Ecosystem
+                </a>
+                <a 
+                  href="https://docs.aifi.systems/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="cta-secondary"
+                >
+                  Read the Docs
+                </a>
+              </div>
+              {/* --- FIX END --- */}
+            </div>
+          </section>
+
+          <section style={styles.features}>
+            <div style={styles.featureCard}>
+              <FiBox size={24} style={styles.featureIcon} />
+              <h3 style={styles.featureTitle}>Build</h3>
+              <p style={styles.featureText}>Create custom digital assets with unique rules and behaviors.</p>
+            </div>
+            <div style={styles.featureCard}>
+              <FiSend size={24} style={styles.featureIcon} />
+              <h3 style={styles.featureTitle}>Transact</h3>
+              <p style={styles.featureText}>Execute confidential transactions that protect user data and privacy.</p>
+            </div>
+            <div style={styles.featureCard}>
+              <FiTrendingUp size={24} style={styles.featureIcon} />
+              <h3 style={styles.featureTitle}>Invest</h3>
+              <p style={styles.featureText}>Access a new generation of decentralized financial products and services.</p>
+            </div>
+          </section>
+
+          {/* Placeholder for other page sections to demonstrate a complete file structure */}
+          <section style={styles.placeholderSection}>
+            <h2>Ecosystem & Developer sections would follow here...</h2>
+          </section>
+        </main>
+
+        <footer style={styles.footer}>
+          <p>© {new Date().getFullYear()} AI.FI Systems. All rights reserved.</p>
+        </footer>
+      </div>
+    </>
+  );
+};
+
+const styles = {
+  app: {
+    display: 'flex',
+    flexDirection: 'column',
+    minHeight: '100vh',
+  },
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: '1.5rem 5%',
+    borderBottom: '1px solid var(--border-color)',
+    position: 'sticky',
+    top: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    backdropFilter: 'blur(10px)',
+    zIndex: 10,
+  },
+  logo: {
+    fontSize: '1.5rem',
+    fontWeight: 'bold',
+  },
+  launchButton: {
+    border: '1px solid #555',
+    padding: '0.5rem 1rem',
+    borderRadius: '6px',
+    fontSize: '0.9rem',
+    fontWeight: 500,
+    transition: 'background-color 0.2s, border-color 0.2s',
+  },
+  main: {
+    flex: '1',
+  },
+  hero: {
+    padding: 'clamp(4rem, 12vh, 8rem) 1rem',
+    display: 'flex',
+    justifyContent: 'center',
+    background: 'radial-gradient(ellipse at top, #1a0c2e, #000000 70%)',
+  },
+  heroContent: {
+    textAlign: 'center',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    maxWidth: '1200px',
+  },
+  heroTitle: {
+    fontSize: 'clamp(3rem, 10vw, 5.5rem)',
+    margin: '0',
+    fontWeight: 700,
+    letterSpacing: '-0.02em',
+    background: 'linear-gradient(90deg, #ffffff, #aaaaaa)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+  },
+  heroSubtitle: {
+    fontSize: 'clamp(1rem, 4vw, 1.25rem)',
+    color: 'var(--text-secondary-color)',
+    maxWidth: '600px',
+    margin: '1.5rem 0 2.5rem 0',
+    lineHeight: '1.6',
+  },
+  ctaContainer: {
+    display: 'flex',
+    gap: '1rem',
+    marginTop: '1rem',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexWrap: 'wrap',
+  },
+  features: {
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '2rem',
+    padding: '4rem 5%',
+    flexWrap: 'wrap',
+  },
+  featureCard: {
+    border: '1px solid var(--border-color)',
+    borderRadius: '12px',
+    padding: '2rem',
+    maxWidth: '350px',
+    flex: 1,
+    minWidth: '280px',
+    backgroundColor: 'rgba(255, 255, 255, 0.02)',
+  },
+  featureIcon: {
+    color: 'var(--primary-accent-end)',
+    marginBottom: '1rem',
+  },
+  featureTitle: {
+    fontSize: '1.25rem',
+    margin: '0 0 0.5rem 0',
+  },
+  featureText: {
+    color: 'var(--text-secondary-color)',
+    lineHeight: '1.6',
+  },
+  placeholderSection: {
+    textAlign: 'center',
+    padding: '4rem 1rem',
+    color: '#555',
+  },
+  footer: {
+    textAlign: 'center',
+    padding: '2rem 5%',
+    borderTop: '1px solid var(--border-color)',
+    color: '#777',
+    fontSize: '0.9rem',
+  }
+};
+
+export default App;

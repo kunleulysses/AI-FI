@@ -1,0 +1,171 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T12:21:41.617Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Mock asset imports - in a real app, these would point to actual image files
+import logo from './assets/aifi-logo.svg';
+import heroImage from './assets/hero-image.jpg';
+import checkoutIcon from './assets/icon-checkout.svg';
+import visionIcon from './assets/icon-vision.svg';
+import actionIcon from './assets/icon-action.svg';
+import howItWorks1 from './assets/how-it-works-1.jpg';
+import howItWorks2 from './assets/how-it-works-2.jpg';
+import howItWorks3 from './assets/how-it-works-3.jpg';
+import howItWorks4 from './assets/how-it-works-4.jpg';
+import solutionNano from './assets/solution-nanostore.jpg';
+import solutionHybrid from './assets/solution-hybrid.jpg';
+import solutionRetrofit from './assets/solution-retrofit.jpg';
+import microsoftLogo from './assets/logo-microsoft.png';
+import nvidiaLogo from './assets/logo-nvidia.png';
+import lenovoLogo from './assets/logo-lenovo.png';
+import zebraLogo from './assets/logo-zebra.png';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <nav>
+          <a href="/">
+            <img src={logo} className="logo" alt="AiFi Systems logo" />
+          </a>
+          <ul>
+            <li><a href="#solutions">Solutions</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact" className="contact-button">Contact Us</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero" style={{ backgroundImage: `url(${heroImage})` }}>
+          <h1>The World's Most Advanced AI for Autonomous Retail</h1>
+          <p>Scale your business with AiFi's flexible, camera-only solution.</p>
+          <a href="#demo" className="demo-button">Request a Demo</a>
+        </section>
+
+        <section id="what-we-do" className="feature-section">
+          <h2>What We Do</h2>
+          <div className="features-grid">
+            <div className="feature-card">
+              <img src={checkoutIcon} alt="Icon of a shopping cart with a checkmark representing autonomous checkout" />
+              <h3>Autonomous Checkout</h3>
+              <p>Create a seamless grab-and-go shopping experience with our frictionless checkout technology.</p>
+            </div>
+            <div className="feature-card">
+              <img src={visionIcon} alt="Icon of an eye with a circuit pattern representing computer vision" />
+              <h3>Computer Vision</h3>
+              <p>Our advanced AI algorithms track products and shoppers with unparalleled accuracy using only cameras.</p>
+            </div>
+            <div className="feature-card">
+              <img src={actionIcon} alt="Icon of a running figure representing action recognition" />
+              <h3>Action Recognition</h3>
+              <p>Understand shopper behavior and optimize store layouts with powerful in-store analytics.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="how-it-works-section">
+          <h2>How It Works</h2>
+          <div className="steps-container">
+            <div className="step">
+              <img src={howItWorks1} alt="A shopper entering a store and scanning a QR code on their phone" />
+              <h4>1. Enter & Shop</h4>
+              <p>Customers enter the store using a credit card or mobile app.</p>
+            </div>
+            <div className="step">
+              <img src={howItWorks2} alt="Diagram showing a network of overhead cameras monitoring the store" />
+              <h4>2. AI Tracks Purchases</h4>
+              <p>Our camera-only system anonymously tracks what shoppers pick up.</p>
+            </div>
+            <div className="step">
+              <img src={howItWorks3} alt="An illustration of a computer server processing data streams" />
+              <h4>3. Real-time Processing</h4>
+              <p>The AI creates a virtual shopping cart for each customer in real-time.</p>
+            </div>
+            <div className="step">
+              <img src={howItWorks4} alt="A smartphone displaying a digital receipt after a shopper leaves the store" />
+              <h4>4. Just Walk Out</h4>
+              <p>Shoppers leave, and a receipt is sent to their phone automatically.</p>
+            </div>
+          </div>
+        </section>
+        
+        <section id="solutions" className="solutions-section">
+          <h2>Flexible Solutions for Any Store Format</h2>
+          <div className="solutions-grid">
+            <div className="solution-card">
+              <img src={solutionNano} alt="AiFi NanoStore, a compact and portable autonomous retail unit" />
+              <h3>NanoStore</h3>
+              <p>A turnkey, portable autonomous store for ultimate convenience.</p>
+            </div>
+            <div className="solution-card">
+              <img src={solutionHybrid} alt="A customer using an AiFi-powered hybrid checkout in a large grocery store" />
+              <h3>Hybrid</h3>
+              <p>Integrate autonomous checkout into your existing store alongside traditional checkouts.</p>
+            </div>
+            <div className="solution-card">
+              <img src={solutionRetrofit} alt="The interior of a fully retrofitted autonomous grocery store powered by AiFi" />
+              <h3>Full Retrofit</h3>
+              <p>Transform your entire store into a 100% frictionless shopping experience.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="partners-section">
+          <h2>Trusted by Leading Partners</h2>
+          <div className="partner-logos">
+            <img src={microsoftLogo} alt="Microsoft logo" />
+            <img src={nvidiaLogo} alt="NVIDIA logo" />
+            <img src={lenovoLogo} alt="Lenovo logo" />
+            <img src={zebraLogo} alt="Zebra Technologies logo" />
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-logo">
+            <img src={logo} alt="AiFi Systems logo" />
+            <p>The future of retail is here.</p>
+          </div>
+          <div className="footer-links">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#careers">Careers</a></li>
+              <li><a href="#press">Press</a></li>
+            </ul>
+          </div>
+          <div className="footer-links">
+            <h4>Solutions</h4>
+            <ul>
+              <li><a href="#solutions">NanoStore</a></li>
+              <li><a href="#solutions">Hybrid</a></li>
+              <li><a href="#solutions">Retrofit</a></li>
+            </ul>
+          </div>
+          <div className="footer-links">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="#contact">Contact Us</a></li>
+              <li><a href="#support">Support</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>&copy; {new Date().getFullYear()} AiFi Systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

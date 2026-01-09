@@ -1,0 +1,152 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T18:01:39.899Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Assume assets are imported for use with build tools like Vite or Create React App
+import logo from './assets/logo.svg';
+import insightsIcon from './assets/insights-icon.svg';
+import analyticsIcon from './assets/analytics-icon.svg';
+import solutionsIcon from './assets/solutions-icon.svg';
+import whyUsImage from './assets/why-us-image.jpg';
+import teamMember1 from './assets/team-member-1.jpg';
+import teamMember2 from './assets/team-member-2.jpg';
+import teamMember3 from './assets/team-member-3.jpg';
+import facebookIcon from './assets/facebook.svg';
+import twitterIcon from './assets/twitter.svg';
+import linkedinIcon from './assets/linkedin.svg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container">
+          <nav className="navbar">
+            <a href="/" className="nav-logo">
+              <img src={logo} alt="AIFI Systems logo" />
+            </a>
+            <ul className="nav-menu">
+              <li><a href="#services">Services</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#team">Team</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="container">
+            <h1>Intelligent Solutions for a Smarter Future</h1>
+            <p>We leverage cutting-edge AI to drive business growth and innovation.</p>
+            <button className="cta-button">Learn More</button>
+          </div>
+        </section>
+
+        <section id="services" className="services">
+          <div className="container">
+            <h2>Our Services</h2>
+            <div className="services-grid">
+              <div className="service-card">
+                <img src={insightsIcon} alt="Icon of a brain with interconnected gears, representing AI-driven insights" />
+                <h3>AI-Driven Insights</h3>
+                <p>Unlock the power of your data with our advanced analytics and machine learning models.</p>
+              </div>
+              <div className="service-card">
+                <img src={analyticsIcon} alt="Icon of a rising bar chart, representing predictive analytics" />
+                <h3>Predictive Analytics</h3>
+                <p>Forecast future trends and make proactive, data-informed decisions.</p>
+              </div>
+              <div className="service-card">
+                <img src={solutionsIcon} alt="Icon of a puzzle piece fitting into a larger gear, representing custom AI solutions" />
+                <h3>Custom AI Solutions</h3>
+                <p>Tailor-made AI systems designed to meet your unique business challenges.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="about-us">
+          <div className="container about-us-content">
+            <div className="about-us-text">
+              <h2>Why Choose Us?</h2>
+              <p>At AIFI Systems, we are dedicated to pushing the boundaries of artificial intelligence. Our team of experts brings together years of experience in machine learning, data science, and software engineering to deliver robust, scalable, and impactful AI solutions. We partner with our clients to understand their needs and create technology that delivers real-world value.</p>
+            </div>
+            <div className="about-us-image">
+              <img src={whyUsImage} alt="A diverse team of developers collaborating on a project in a modern office." />
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="team">
+          <div className="container">
+            <h2>Our Team</h2>
+            <div className="team-grid">
+              <div className="team-member">
+                <img src={teamMember1} alt="Portrait of Jane Doe, CEO" />
+                <h3>Jane Doe</h3>
+                <p>Chief Executive Officer</p>
+              </div>
+              <div className="team-member">
+                <img src={teamMember2} alt="Portrait of John Smith, CTO" />
+                <h3>John Smith</h3>
+                <p>Chief Technology Officer</p>
+              </div>
+              <div className="team-member">
+                <img src={teamMember3} alt="Portrait of Emily Jones, Lead AI Engineer" />
+                <h3>Emily Jones</h3>
+                <p>Lead AI Engineer</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact">
+          <div className="container">
+            <h2>Contact Us</h2>
+            <p>Have a project in mind? We’d love to hear from you.</p>
+            <form className="contact-form">
+              <input type="text" name="name" placeholder="Your Name" required aria-label="Your Name" />
+              <input type="email" name="email" placeholder="Your Email" required aria-label="Your Email" />
+              <textarea name="message" placeholder="Your Message" rows="5" required aria-label="Your Message"></textarea>
+              <button type="submit" className="cta-button">Send Message</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container">
+          <div className="footer-content">
+            <div className="footer-logo">
+               <img src={logo} alt="AIFI Systems logo" />
+            </div>
+            <div className="footer-socials">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
+                <img src={facebookIcon} alt="Facebook icon" />
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Twitter">
+                <img src={twitterIcon} alt="Twitter icon" />
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on LinkedIn">
+                <img src={linkedinIcon} alt="LinkedIn icon" />
+              </a>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} AIFI Systems. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

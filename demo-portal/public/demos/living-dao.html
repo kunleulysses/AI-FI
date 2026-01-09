@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living DAO - AI-Fi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .proposal-card {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 2rem;
+        }
+
+        .vote-track {
+            height: 12px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            margin: 1.5rem 0 0.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .vote-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent) 0%, #60a5fa 100%);
+            width: 0%;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .vote-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+            animation: shimmer 1s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .feed-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container animate-entry">
+        <div class="flex justify-between items-center mb-8">
+            <a href="../index.html" class="nav-back">&larr; Portal</a>
+        </div>
+
+        <div class="flex justify-between items-center mb-8">
+            <h1>Sovereign Governance</h1>
+            <div class="text-right">
+                <div class="font-bold text-xl mono" id="treasury">$14,293,102</div>
+                <div class="text-xs text-muted uppercase">DAO Treasury</div>
+                <h1>Automated Boardroom</h1>
+                <div class="badge badge-green">VOTING OPEN</div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>Active Proposal</h3>
+                    <p class="text-sm text-subtle mb-4">Should we increase the marketing budget by 20%?</p>
+
+                    <div class="p-4 bg-subtle rounded-lg mb-4">
+                        <div class="flex justify-between text-xs text-muted mb-2">
+                            <span>VOTES FORECAST</span>
+                            <span id="pct">84% CONFIDENCE</span>
+                        </div>
+                        <div class="h-2 bg-white rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-500 w-3/4" id="bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button class="btn w-full btn-success" onclick="vote('YES')">Approve Deal</button>
+                        <button class="btn w-full btn-danger" onclick="vote('NO')">Reject Deal</button>
+                    </div>
+                    <div class="text-center mt-4 hidden" id="voted-msg">
+                        <span class="badge badge-green">VOTE CAST ON-CHAIN &bull; TX: 0x8a...4b2</span>
+                    </div>
+                </div>
+
+                <!-- Vote Feed -->
+                <div class="card bg-white">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3>Governance Stream</h3>
+                        <button id="connect-btn" onclick="connect()" class="btn btn-sm btn-secondary">Connect
+                            Wallet</button>
+                    </div>
+                    <div id="feed" style="height: 300px; overflow: hidden; position: relative;"></div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const feed = document.getElementById('feed');
+            const bar = document.getElementById('bar');
+            const pct = document.getElementById('pct');
+            const connectBtn = document.getElementById('connect-btn');
+            let yesVotes = 65;
+            let isConnected = false;
+            let hasVoted = false;
+
+            function connect() {
+                isConnected = true;
+                connectBtn.innerText = '0x' + Math.random().toString(16).substr(2, 4) + '...';
+                connectBtn.className = 'btn btn-sm btn-primary';
+                connectBtn.disabled = true;
+            }
+
+            function vote(choice) {
+                if (!isConnected) {
+                    // Auto connect
+                    connect();
+                    setTimeout(() => vote(choice), 500); // retry
+                    return;
+                }
+                if (hasVoted) return;
+                hasVoted = true;
+
+                // Visual feedback
+                document.getElementById('btn-yes').style.display = 'none';
+                document.getElementById('btn-no').style.display = 'none';
+                document.getElementById('voted-msg').classList.remove('hidden');
+
+                // Add my vote
+                const row = document.createElement('div');
+                row.className = 'feed-item bg-subtle border-l-4 border-blue-500 pl-3';
+                row.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <div style="width:24px; height:24px; background: #2563eb; border-radius: 50%;"></div>
+                    <span class="mono font-bold text-primary">YOU</span>
+                </div>
+                <div>
+                    <span class="font-bold">250,000 VP</span>
+                    <span class="badge badge-${choice === 'YES' ? 'green' : 'red'} ml-2">${choice}</span>
+                </div>
+             `;
+                feed.prepend(row);
+
+                // Move needle
+                if (choice === 'YES') yesVotes += 5.2; // heavy whale vote
+                else yesVotes -= 5.2;
+
+                updateBar();
+            }
+
+            function updateBar() {
+                if (yesVotes > 98) yesVotes = 98;
+                if (yesVotes < 2) yesVotes = 2;
+                bar.style.width = yesVotes + '%';
+                pct.innerText = yesVotes.toFixed(1) + '% YES';
+            }
+
+            setInterval(() => {
+                // Add vote
+                const addr = '0x' + Math.random().toString(16).substr(2, 4) + '...' + Math.random().toString(16).substr(2, 4);
+                const amt = (Math.random() * 1000).toFixed(0);
+                const isYes = Math.random() > 0.3;
+
+                const row = document.createElement('div');
+                row.className = 'feed-item';
+                row.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <div style="width:24px; height:24px; background: #eff6ff; border-radius: 50%;"></div>
+                    <span class="mono text-primary">${addr}</span>
+                </div>
+                <div>
+                    <span class="font-bold">${amt} VP</span>
+                    <span class="badge badge-${isYes ? 'green' : 'red'} ml-2">${isYes ? 'YES' : 'NO'}</span>
+                </div>
+            `;
+                feed.prepend(row);
+                if (feed.children.length > 7) feed.lastElementChild.remove();
+
+                // Update bar randomly
+                yesVotes += (isYes ? 0.05 : -0.05);
+                updateBar();
+
+            }, 1200);
+        </script>
+</body>
+
+</html>

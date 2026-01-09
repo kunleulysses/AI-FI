@@ -1,0 +1,200 @@
+import React from 'react';
+import { FaArrowRight, FaChevronDown } from 'react-icons/fa';
+import './App.css';
+
+// Importing assets
+import logo from './assets/logo.svg';
+import heroPhone from './assets/hero-phone.png';
+import connectIcon from './assets/icon-connect.svg';
+import analyzeIcon from './assets/icon-analyze.svg';
+import executeIcon from './assets/icon-execute.svg';
+import featureAi from './assets/feature-ai.svg';
+import featureAnalysis from './assets/feature-analysis.svg';
+import featureSecurity from './assets/feature-security.svg';
+import featureUi from './assets/feature-ui.svg';
+import aboutImage from './assets/about-image.png';
+import twitterIcon from './assets/twitter.svg';
+import telegramIcon from './assets/telegram.svg';
+import discordIcon from './assets/discord.svg';
+
+
+function App() {
+  const faqItems = [
+    { question: 'What is AI-FI?', answer: 'AI-FI is a decentralized platform that leverages artificial intelligence to provide users with advanced trading signals and automated portfolio management in the DeFi space.' },
+    { question: 'How does the AI work?', answer: 'Our proprietary AI analyzes vast amounts of on-chain and off-chain data, including market trends, transaction volumes, and social sentiment, to identify high-potential trading opportunities.' },
+    { question: 'Is my data secure?', answer: 'Yes, security is our top priority. The platform is built on a decentralized architecture, and we employ state-of-the-art encryption and smart contract auditing to protect your assets and data.' },
+    { question: 'What wallets are supported?', answer: 'We support a wide range of Web3 wallets, including MetaMask, Trust Wallet, and WalletConnect, ensuring seamless integration for most users.' }
+  ];
+
+  return (
+    <div className="bg-gray-900 text-white font-sans">
+      {/* Header */}
+      <header className="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div className="flex items-center">
+          <img src={logo} alt="AI-FI logo" className="h-8 w-auto" />
+        </div>
+        <nav className="hidden md:flex items-center space-x-8">
+          <a href="#features" className="hover:text-cyan-400 transition-colors">Features</a>
+          <a href="#about" className="hover:text-cyan-400 transition-colors">About</a>
+          <a href="#roadmap" className="hover:text-cyan-400 transition-colors">Roadmap</a>
+          <a href="#faq" className="hover:text-cyan-400 transition-colors">FAQ</a>
+        </nav>
+        <button className="bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-2 px-6 rounded-full transition-transform transform hover:scale-105">
+          Launch App
+        </button>
+      </header>
+
+      <main>
+        {/* Hero Section */}
+        <section className="container mx-auto px-6 py-20 flex flex-col md:flex-row items-center">
+          <div className="md:w-1/2 text-center md:text-left mb-10 md:mb-0">
+            <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-4">
+              AI-Powered Insights for <span className="text-cyan-400">Smarter DeFi Trading</span>
+            </h1>
+            <p className="text-lg text-gray-400 mb-8">
+              Leverage institutional-grade artificial intelligence to navigate the complexities of decentralized finance.
+            </p>
+            <button className="bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-transform transform hover:scale-105 flex items-center mx-auto md:mx-0">
+              Get Started <FaArrowRight className="ml-2" />
+            </button>
+          </div>
+          <div className="md:w-1/2 flex justify-center">
+            <img src={heroPhone} alt="Smartphone displaying the AI-FI application interface with charts and data" className="max-w-xs md:max-w-sm" />
+          </div>
+        </section>
+
+        {/* How It Works Section */}
+        <section id="how-it-works" className="py-20 bg-gray-800">
+            <div className="container mx-auto px-6 text-center">
+                <h2 className="text-3xl font-bold mb-12">Simple Steps to Get Started</h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div className="flex flex-col items-center">
+                        <img src={connectIcon} alt="Connect wallet icon" className="h-20 w-20 mb-4" />
+                        <h3 className="text-xl font-semibold mb-2">1. Connect Your Wallet</h3>
+                        <p className="text-gray-400">Securely connect your favorite Web3 wallet in just a few clicks.</p>
+                    </div>
+                    <div className="flex flex-col items-center">
+                        <img src={analyzeIcon} alt="Analyze transactions icon" className="h-20 w-20 mb-4" />
+                        <h3 className="text-xl font-semibold mb-2">2. Analyze with AI</h3>
+                        <p className="text-gray-400">Let our AI analyze your portfolio and market data for optimal insights.</p>
+                    </div>
+                    <div className="flex flex-col items-center">
+                        <img src={executeIcon} alt="Execute trades icon" className="h-20 w-20 mb-4" />
+                        <h3 className="text-xl font-semibold mb-2">3. Execute Trades</h3>
+                        <p className="text-gray-400">Execute trades confidently based on AI-driven recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        {/* Features Section */}
+        <section id="features" className="py-20">
+          <div className="container mx-auto px-6">
+            <h2 className="text-3xl font-bold text-center mb-12">Core Features</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="bg-gray-800 p-6 rounded-lg">
+                <img src={featureAi} alt="AI-powered trading icon" className="h-12 w-12 mb-4 text-cyan-400" />
+                <h3 className="text-xl font-semibold mb-2">AI-Powered Trading</h3>
+                <p className="text-gray-400">Our advanced algorithms provide predictive insights to maximize your returns.</p>
+              </div>
+              <div className="bg-gray-800 p-6 rounded-lg">
+                <img src={featureAnalysis} alt="Real-time data analysis icon" className="h-12 w-12 mb-4 text-cyan-400" />
+                <h3 className="text-xl font-semibold mb-2">Real-time Analysis</h3>
+                <p className="text-gray-400">Monitor assets and get live market data analysis 24/7.</p>
+              </div>
+              <div className="bg-gray-800 p-6 rounded-lg">
+                <img src={featureSecurity} alt="Secure and transparent shield icon" className="h-12 w-12 mb-4 text-cyan-400" />
+                <h3 className="text-xl font-semibold mb-2">Secure & Transparent</h3>
+                <p className="text-gray-400">Built on decentralized principles for maximum security and transparency.</p>
+              </div>
+              <div className="bg-gray-800 p-6 rounded-lg">
+                <img src={featureUi} alt="User-friendly interface icon" className="h-12 w-12 mb-4 text-cyan-400" />
+                <h3 className="text-xl font-semibold mb-2">User-Friendly Interface</h3>
+                <p className="text-gray-400">An intuitive dashboard designed for both new and experienced traders.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* About Us Section */}
+        <section id="about" className="py-20 bg-gray-800 flex flex-col md:flex-row items-center">
+            <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div className="md:w-1/2">
+                    <img src={aboutImage} alt="Abstract representation of artificial intelligence and finance networks" className="rounded-lg shadow-2xl" />
+                </div>
+                <div className="md:w-1/2">
+                    <h2 className="text-3xl font-bold mb-4">About AI-FI</h2>
+                    <p className="text-gray-400 mb-4">
+                        We are a team of blockchain engineers, data scientists, and financial experts passionate about democratizing access to sophisticated trading tools. Our mission is to bridge the gap between artificial intelligence and decentralized finance, creating a more intelligent and accessible financial ecosystem for everyone.
+                    </p>
+                    <p className="text-gray-400">
+                        AI-FI was born from the belief that the power of AI should not be confined to traditional financial institutions. We are committed to building a transparent, community-driven platform.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        {/* FAQ Section */}
+        <section id="faq" className="py-20">
+          <div className="container mx-auto px-6 max-w-3xl">
+            <h2 className="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+            <div className="space-y-4">
+              {faqItems.map((item, index) => (
+                <div key={index} className="bg-gray-800 rounded-lg">
+                  <details className="p-6 group">
+                    <summary className="flex justify-between items-center font-semibold cursor-pointer">
+                      {item.question}
+                      <FaChevronDown className="group-open:rotate-180 transition-transform" />
+                    </summary>
+                    <p className="text-gray-400 mt-4">
+                      {item.answer}
+                    </p>
+                  </details>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Community Section */}
+        <section id="community" className="py-20 text-center bg-cyan-900/20">
+            <div className="container mx-auto px-6">
+                <h2 className="text-3xl font-bold mb-4">Join Our Community</h2>
+                <p className="text-gray-400 mb-8 max-w-2xl mx-auto">
+                    Stay up to date with the latest developments, participate in discussions, and connect with other members of the AI-FI ecosystem.
+                </p>
+                <div className="flex justify-center space-x-6">
+                    <a href="#" className="hover:opacity-80 transition-opacity">
+                        <img src={twitterIcon} alt="Twitter social media icon" className="h-8 w-8" />
+                    </a>
+                    <a href="#" className="hover:opacity-80 transition-opacity">
+                        <img src={telegramIcon} alt="Telegram social media icon" className="h-8 w-8" />
+                    </a>
+                    <a href="#" className="hover:opacity-80 transition-opacity">
+                        <img src={discordIcon} alt="Discord social media icon" className="h-8 w-8" />
+                    </a>
+                </div>
+            </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gray-800 py-8">
+        <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+          <div className="flex items-center mb-4 md:mb-0">
+            <img src={logo} alt="AI-FI logo" className="h-8 w-auto mr-4" />
+            <span className="text-gray-400">&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</span>
+          </div>
+          <div className="flex space-x-6 text-gray-400">
+            <a href="#" className="hover:text-white">Terms of Service</a>
+            <a href="#" className="hover:text-white">Privacy Policy</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

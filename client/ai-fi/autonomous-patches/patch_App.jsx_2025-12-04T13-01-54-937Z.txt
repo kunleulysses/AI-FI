@@ -1,0 +1,189 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T13:01:54.937Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+// Assume these assets are in the src/assets directory
+import logo from './assets/logo.svg';
+import aiIcon from './assets/ai-icon.svg';
+import faultDetectionIcon from './assets/fault-detection-icon.svg';
+import predictiveAnalysisIcon from './assets/predictive-analysis-icon.svg';
+import selfHealingIcon from './assets/self-healing-icon.svg';
+import enhancedPerformanceIcon from './assets/enhanced-performance-icon.svg';
+import proactiveMaintenanceIcon from './assets/proactive-maintenance-icon.svg';
+import reducedDowntimeIcon from './assets/reduced-downtime-icon.svg';
+import costSavingsIcon from './assets/cost-savings-icon.svg';
+import howItWorksDiagram from './assets/how-it-works-diagram.png';
+import smartHomeIcon from './assets/smart-home-icon.svg';
+import smallBusinessIcon from './assets/small-business-icon.svg';
+import enterpriseIcon from './assets/enterprise-icon.svg';
+import ispIcon from './assets/isp-icon.svg';
+
+function App() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  return (
+    <div className="App">
+      <header className={`main-header ${scrolled ? 'scrolled' : ''}`}>
+        <nav className="container">
+          <a href="#home" className="logo">
+            <img src={logo} alt="AI-Fi Systems logo" />
+            <span>AI-Fi Systems</span>
+          </a>
+          <ul className="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section id="home" className="hero-section">
+          <div className="hero-content">
+            <h1>The Future of Wireless Connectivity</h1>
+            <p>Intelligent, self-optimizing Wi-Fi powered by Artificial Intelligence.</p>
+            <a href="#contact" className="cta-button">Get Started</a>
+          </div>
+        </section>
+
+        <section id="about" className="content-section">
+          <div className="container">
+            <h2>What is AI-Fi?</h2>
+            <p className="section-subtitle">
+              AI-Fi is a revolutionary platform that leverages machine learning to proactively optimize and manage your Wi-Fi networks, ensuring peak performance and reliability.
+            </p>
+            <div className="features-grid">
+              <div className="feature-card">
+                <img src={aiIcon} alt="Brain with network signals, representing AI-powered Wi-Fi" />
+                <h3>AI-Powered Optimization</h3>
+                <p>Dynamically adjusts network parameters for the best possible user experience.</p>
+              </div>
+              <div className="feature-card">
+                <img src={faultDetectionIcon} alt="Magnifying glass over a network symbol, representing automatic fault detection" />
+                <h3>Automatic Fault Detection</h3>
+                <p>Identifies and diagnoses network issues before they impact users.</p>
+              </div>
+              <div className="feature-card">
+                <img src={predictiveAnalysisIcon} alt="Upward trending graph, representing predictive analysis" />
+                <h3>Predictive Analysis</h3>
+                <p>Forecasts potential network problems and capacity needs based on usage patterns.</p>
+              </div>
+              <div className="feature-card">
+                <img src={selfHealingIcon} alt="Network icon with a plus symbol, representing self-healing networks" />
+                <h3>Self-Healing Networks</h3>
+                <p>Automatically resolves detected issues without manual intervention.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" className="content-section-dark">
+          <div className="container">
+            <h2>Why AI-Fi?</h2>
+            <p className="section-subtitle">
+              Move from reactive troubleshooting to proactive network management.
+            </p>
+            <div className="features-grid">
+              <div className="feature-card">
+                <img src={enhancedPerformanceIcon} alt="Rocket launching, symbolizing enhanced performance" />
+                <h3>Enhanced Performance</h3>
+                <p>Enjoy faster speeds, lower latency, and more reliable connections for all users.</p>
+              </div>
+              <div className="feature-card">
+                <img src={proactiveMaintenanceIcon} alt="Wrench and gear, symbolizing proactive maintenance" />
+                <h3>Proactive Maintenance</h3>
+                <p>Our AI alerts you to hardware that is likely to fail, enabling pre-emptive replacement.</p>
+              </div>
+              <div className="feature-card">
+                <img src={reducedDowntimeIcon} alt="Clock with a downward arrow, symbolizing reduced downtime" />
+                <h3>Reduced Downtime</h3>
+                <p>Minimize network outages and service disruptions with a self-healing infrastructure.</p>
+              </div>
+              <div className="feature-card">
+                <img src={costSavingsIcon} alt="Piggy bank, symbolizing cost savings" />
+                <h3>Cost Savings</h3>
+                <p>Lower operational costs by reducing manual support tickets and truck rolls.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="content-section">
+          <div className="container">
+            <h2>How It Works</h2>
+            <p className="section-subtitle">A simple, three-step process to intelligent Wi-Fi.</p>
+            <img src={howItWorksDiagram} className="how-it-works-img" alt="Diagram showing the AI-Fi process flow: 1. Data Collection from network devices. 2. AI Analysis in the cloud. 3. Actionable Insights delivered to the user." />
+          </div>
+        </section>
+
+        <section id="use-cases" className="content-section">
+           <div className="container">
+              <h2>Perfect For Any Environment</h2>
+              <div className="features-grid">
+                <div className="feature-card">
+                   <img src={smartHomeIcon} alt="A house with a Wi-Fi symbol, representing smart homes." />
+                   <h3>Smart Homes</h3>
+                   <p>Ensure seamless connectivity for all your smart devices and streaming needs.</p>
+                </div>
+                <div className="feature-card">
+                   <img src={smallBusinessIcon} alt="A briefcase, representing small businesses." />
+                   <h3>Small Businesses</h3>
+                   <p>Provide reliable Wi-Fi for your employees and customers without a dedicated IT team.</p>
+                </div>
+                <div className="feature-card">
+                   <img src={enterpriseIcon} alt="A skyscraper, representing large enterprises." />
+                   <h3>Enterprises</h3>
+                   <p>Manage complex, high-density wireless environments with ease and efficiency.</p>
+                </div>
+                <div className="feature-card">
+                   <img src={ispIcon} alt="A globe with network lines, representing internet service providers." />
+                   <h3>ISPs</h3>
+                   <p>Reduce support calls and improve customer satisfaction with smarter home Wi-Fi.</p>
+                </div>
+              </div>
+           </div>
+        </section>
+
+        <section id="contact" className="cta-section">
+          <div className="container">
+            <h2>Ready to Upgrade Your Network?</h2>
+            <p>Contact us today for a free consultation and see how AI-Fi can transform your wireless experience.</p>
+            <a href="mailto:sales@aifi.systems" className="cta-button">Request a Demo</a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <div className="container">
+          <div className="footer-content">
+            <a href="#home" className="logo">
+              <img src={logo} alt="AI-Fi Systems logo" />
+              <span>AI-Fi Systems</span>
+            </a>
+            <p>&copy; {new Date().getFullYear()} AI-Fi Systems. All Rights Reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

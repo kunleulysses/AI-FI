@@ -1,0 +1,100 @@
+import React from 'react';
+import './App.css';
+import logo from './assets/logo.svg';
+import heroImage from './assets/hero-graphic.png';
+import whatIsImage from './assets/what-is-ai-fi.png';
+import aiIcon from './assets/ai-icon.svg';
+import securityIcon from './assets/security-icon.svg';
+import optimizationIcon from './assets/optimization-icon.svg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="App-header">
+        <nav className="container">
+          <a href="/">
+            <img src={logo} className="logo" alt="AI-FI logo" />
+          </a>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section id="hero" className="hero-section">
+          <div className="container hero-container">
+            <div className="hero-content">
+              <h1>Intelligent Wireless Connectivity</h1>
+              <p>AI-FI optimizes your network for unparalleled speed and reliability, ensuring seamless connectivity for all your devices.</p>
+              <button className="cta-button">Learn More</button>
+            </div>
+            <div className="hero-image">
+              <img src={heroImage} alt="AI-FI logo surrounded by abstract network and data graphics" />
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="about-section">
+          <div className="container about-container">
+            <div className="about-text">
+              <h2>What is AI-FI?</h2>
+              <p>AI-FI is a revolutionary system that uses artificial intelligence to proactively manage and optimize your Wi-Fi network. It anticipates congestion, mitigates interference, and ensures every device gets the bandwidth it needs, exactly when it needs it.</p>
+            </div>
+            <div className="about-image">
+              <img src={whatIsImage} alt="Smartphone screen displaying the AI-FI network optimization interface" />
+            </div>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="how-it-works-section">
+          <div className="container">
+            <h2>How It Works</h2>
+            <div className="steps-container">
+              <div className="step">
+                <img src={aiIcon} alt="Icon of a brain with circuit patterns, representing AI analysis" />
+                <h3>Analyze</h3>
+                <p>Our AI constantly monitors network traffic, device types, and environmental factors to understand performance patterns.</p>
+              </div>
+              <div className="step">
+                <img src={securityIcon} alt="Icon of a shield, representing enhanced security" />
+                <h3>Secure</h3>
+                <p>Proactively identifies and neutralizes security threats in real-time, protecting your network from unauthorized access.</p>
+              </div>
+              <div className="step">
+                <img src={optimizationIcon} alt="Icon of gears, representing automated optimization" />
+                <h3>Optimize</h3>
+                <p>Dynamically adjusts network settings like channel selection and band steering for peak performance at all times.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <section id="contact" className="contact-section">
+            <div className="container">
+                <h2>Contact Us</h2>
+                <p>Ready to experience the future of wireless? Get in touch with our team.</p>
+                <form className="contact-form">
+                    <input type="text" placeholder="Your Name" aria-label="Your Name" />
+                    <input type="email" placeholder="Your Email" aria-label="Your Email" />
+                    <textarea placeholder="Your Message" aria-label="Your Message"></textarea>
+                    <button type="submit" className="cta-button">Send Message</button>
+                </form>
+            </div>
+        </section>
+      </main>
+
+      <footer className="App-footer">
+        <div className="container footer-content">
+          <img src={logo} className="footer-logo" alt="AI-FI logo" />
+          <p>&copy; 2024 AI-FI Systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

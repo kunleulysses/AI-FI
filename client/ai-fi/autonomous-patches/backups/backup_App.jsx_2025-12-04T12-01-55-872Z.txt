@@ -1,0 +1,172 @@
+import React from 'react';
+import './App.css';
+
+// Placeholder paths for assets
+const logo = '/assets/images/logo.svg';
+const heroVideo = '/assets/videos/hero-video.mp4';
+const autonomousCheckoutImg = '/assets/images/autonomous-checkout.jpg';
+const computerVisionImg = '/assets/images/computer-vision.jpg';
+const actionRecognitionImg = '/assets/images/action-recognition.jpg';
+const cameraFusionImg = '/assets/images/camera-fusion.jpg';
+const behavioralAnalysisImg = '/assets/images/behavioral-analysis.jpg';
+const productRecognitionImg = '/assets/images/product-recognition.jpg';
+const deploymentSupportImg = '/assets/images/deployment-support.jpg';
+const carrefourLogo = '/assets/images/partner-carrefour.png';
+const zabkaLogo = '/assets/images/partner-zabka.png';
+const loopLogo = '/assets/images/partner-loop.png';
+const morrisonsLogo = '/assets/images/partner-morrisons.png';
+const aldiLogo = '/assets/images/partner-aldi.png';
+const compassLogo = '/assets/images/partner-compass.png';
+const michiganLogo = '/assets/images/partner-michigan.png';
+const denverLogo = '/assets/images/partner-denver.png';
+const footerLogo = '/assets/images/footer-logo.svg';
+const linkedinIcon = '/assets/images/linkedin.svg';
+const xIcon = '/assets/images/x.svg';
+
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container">
+          <a href="/">
+            <img src={logo} className="logo" alt="ai-fi systems logo" />
+          </a>
+          <nav>
+            <ul>
+              <li><a href="#technology">Technology</a></li>
+              <li><a href="#solutions">Solutions</a></li>
+              <li><a href="#about">About us</a></li>
+              <li><a href="#careers">Careers</a></li>
+              <li><a href="#contact" className="contact-button">Contact us</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <video autoPlay loop muted playsInline poster="/assets/images/hero-poster.jpg">
+            <source src={heroVideo} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div className="hero-content">
+            <h1>The future of retail is autonomous.</h1>
+            <p>We build frictionless shopping experiences with AI-powered computer vision.</p>
+          </div>
+        </section>
+
+        <section id="solutions" className="what-we-do">
+          <div className="container">
+            <h2>What we do</h2>
+            <div className="cards-grid">
+              <div className="card">
+                <img src={autonomousCheckoutImg} alt="Shopper scanning an item at a self-checkout kiosk in a grocery store." />
+                <h3>Autonomous Checkout</h3>
+                <p>Walk in, grab what you want, and walk out. Our AI-powered stores offer a seamless, checkout-free experience for customers.</p>
+              </div>
+              <div className="card">
+                <img src={computerVisionImg} alt="Computer vision technology identifying and tracking products on a shelf with digital overlays." />
+                <h3>Computer Vision</h3>
+                <p>Our advanced computer vision models accurately detect products, actions, and interactions, providing unparalleled insights into store operations.</p>
+              </div>
+              <div className="card">
+                <img src={actionRecognitionImg} alt="AI action recognition highlighting a shopper picking an item from a shelf with a bounding box." />
+                <h3>Action Recognition</h3>
+                <p>Understand customer behavior like never before. Our system recognizes actions like picking up, putting back, and interacting with products.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="technology" className="our-technology">
+          <div className="container">
+            <h2>Our Technology</h2>
+            <div className="tech-grid">
+              <div className="tech-item">
+                <img src={cameraFusionImg} alt="Diagram illustrating the fusion of data from multiple cameras and sensors." />
+                <h4>Camera & Sensor Fusion</h4>
+                <p>We combine data from various sensors to create a comprehensive, real-time understanding of the store environment.</p>
+              </div>
+              <div className="tech-item">
+                <img src={behavioralAnalysisImg} alt="Analytics overlay showing shopper paths and dwell times in a retail store." />
+                <h4>Behavioral Analysis</h4>
+                <p>Gain deep insights into shopper journeys, product engagement, and store layout effectiveness with our powerful analytics platform.</p>
+              </div>
+              <div className="tech-item">
+                <img src={productRecognitionImg} alt="Close-up of various grocery items on a shelf being identified by AI." />
+                <h4>Product Recognition</h4>
+                <p>Our highly accurate product recognition engine can identify thousands of SKUs in real-time, even in challenging retail environments.</p>
+              </div>
+              <div className="tech-item">
+                <img src={deploymentSupportImg} alt="Technician installing an ai-fi computer vision camera on a store ceiling." />
+                <h4>Deployment & Support</h4>
+                <p>From initial setup to ongoing maintenance, our team ensures a smooth and reliable deployment of our technology in your stores.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="our-partners">
+          <div className="container">
+            <h2>Our Partners</h2>
+            <p>We’re proud to work with leading retailers and organizations around the world.</p>
+            <div className="logos-grid">
+              <img src={carrefourLogo} alt="Carrefour logo" />
+              <img src={zabkaLogo} alt="Żabka logo" />
+              <img src={loopLogo} alt="Loop Neighborhood Market logo" />
+              <img src={morrisonsLogo} alt="Morrisons logo" />
+              <img src={aldiLogo} alt="ALDI SÜD logo" />
+              <img src={compassLogo} alt="Compass Group logo" />
+              <img src={michiganLogo} alt="University of Michigan logo" />
+              <img src={denverLogo} alt="University of Denver logo" />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" className="footer">
+        <div className="container">
+          <div className="footer-top">
+            <div className="footer-info">
+              <img src={footerLogo} className="footer-logo" alt="ai-fi systems logo" />
+              <p>The future of retail is autonomous.</p>
+              <div className="social-links">
+                <a href="https://www.linkedin.com/company/aifisystems/" target="_blank" rel="noopener noreferrer">
+                  <img src={linkedinIcon} alt="Visit ai-fi on LinkedIn" />
+                </a>
+                <a href="https://x.com/aifisystems" target="_blank" rel="noopener noreferrer">
+                  <img src={xIcon} alt="Visit ai-fi on X, formerly Twitter" />
+                </a>
+              </div>
+            </div>
+            <div className="footer-links">
+              <div>
+                <h4>Company</h4>
+                <ul>
+                  <li><a href="#about">About us</a></li>
+                  <li><a href="#careers">Careers</a></li>
+                  <li><a href="#contact">Contact</a></li>
+                </ul>
+              </div>
+              <div>
+                <h4>Solutions</h4>
+                <ul>
+                  <li><a href="#solutions">Autonomous Stores</a></li>
+                  <li><a href="#technology">Computer Vision</a></li>
+                  <li><a href="#technology">Retail Analytics</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+            <a href="/privacy-policy">Privacy Policy</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

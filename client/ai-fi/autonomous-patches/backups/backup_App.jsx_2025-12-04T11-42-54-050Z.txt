@@ -1,0 +1,134 @@
+import React, { Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import './App.css';
+
+// --- Error Boundary Component ---
+// This component catches JavaScript errors anywhere in its child component tree,
+// logs those errors, and displays a fallback UI instead of the component tree that crashed.
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+
+  static getDerivedStateFromError(error) {
+    // Update state so the next render will show the fallback UI.
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error, errorInfo) {
+    // You can also log the error to an error reporting service
+    console.error("Uncaught error:", error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      // You can render any custom fallback UI
+      return (
+        <div className="error-fallback">
+          <h2>Oops! Something went wrong.</h2>
+          <p>We're sorry for the inconvenience. Please try refreshing the page or contact support if the problem persists.</p>
+          <button onClick={() => window.location.reload()}>Refresh Page</button>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
+// --- Placeholder Components for a realistic structure ---
+// Using React.lazy for code-splitting and better performance
+const HomePage = lazy(() => import('./pages/HomePage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+
+const Header = () => (
+  <header className="app-header">
+    <nav>
+      <Link to="/" className="logo">AiFi Systems</Link>
+      <div className="nav-links">
+        <Link to="/">Home</Link>
+        <Link to="/services">Services</Link>
+        <Link to="/about">About Us</Link>
+      </div>
+    </nav>
+  </header>
+);
+
+const Footer = () => (
+  <footer className="app-footer">
+    <p>&copy; {new Date().getFullYear()} AiFi Systems. All rights reserved.</p>
+  </footer>
+);
+
+const LoadingSpinner = () => (
+    <div className="loading-spinner">
+        <div className="spinner"></div>
+        <p>Loading...</p>
+    </div>
+);
+
+
+// --- Main App Component ---
+function App() {
+  return (
+    <Router>
+      <div className="app-container">
+        <Header />
+        <main className="app-main">
+          <ErrorBoundary>
+            <Suspense fallback={<LoadingSpinner />}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/services" element={<ServicesPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
+        </main>
+        <Footer />
+      </div>
+    </Router>
+  );
+}
+
+// In a real application, these would be in separate files (e.g., src/pages/HomePage.jsx)
+// For this self-contained fix, they are defined here as simple placeholders.
+const createPlaceholderPage = (title, content) => () => (
+  <div className="page-content">
+    <h1>{title}</h1>
+    <p>{content}</p>
+  </div>
+);
+
+// We need to define the lazy-loaded components for the example to be complete.
+// In a real project, these files would already exist.
+const pages = {
+    HomePage: createPlaceholderPage(
+        "Welcome to AiFi Systems", 
+        "Pioneering the future of autonomous systems and intelligent solutions."
+    ),
+    ServicesPage: createPlaceholderPage(
+        "Our Services",
+        "We offer state-of-the-art AI integration, data analysis, and automation services."
+    ),
+    AboutPage: createPlaceholderPage(
+        "About AiFi",
+        "Our mission is to empower businesses with cutting-edge artificial intelligence."
+    ),
+    NotFoundPage: createPlaceholderPage(
+        "404 - Page Not Found",
+        "The page you are looking for does not exist."
+    )
+};
+
+// Exporting placeholder pages for lazy loading
+export const HomePage = pages.HomePage;
+export const ServicesPage = pages.ServicesPage;
+export const AboutPage = pages.AboutPage;
+export const NotFoundPage = pages.NotFoundPage;
+
+export default App;

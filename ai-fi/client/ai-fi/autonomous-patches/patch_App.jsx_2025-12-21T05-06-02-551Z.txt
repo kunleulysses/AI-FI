@@ -1,0 +1,152 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-21T05:06:02.551Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import { useState } from 'react';
+import './App.css';
+
+// A simple spinner component for the loading state
+const LoadingSpinner = () => (
+  <div className="loading-container">
+    <div className="spinner"></div>
+    <p>Generating your AI-FI experience... this can take up to a minute.</p>
+  </div>
+);
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+  const [playlist, setPlaylist] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const generateImageAndPlaylist = async () => {
+    if (!prompt.trim() || loading) {
+      if (!prompt.trim()) setError('Please enter a prompt.');
+      return;
+    }
+    
+    // Reset state for new generation
+    setLoading(true);
+    setError(null);
+    setImageUrl('');
+    setPlaylist('');
+
+    try {
+      const response = await fetch('/generate', { // Using relative path for proxy
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({ message: 'An unknown error occurred.' }));
+        throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      setImageUrl(data.imageUrl);
+      setPlaylist(data.playlistUrl);
+    } catch (e) {
+      console.error("Failed to generate:", e);
+      setError(`Sorry, something went wrong: ${e.message}. Please try again.`);
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  const handleKeyPress = (event) => {
+    if (event.key === 'Enter') {
+      generateImageAndPlaylist();
+    }
+  };
+
+  return (
+    <>
+      {/* Global styles for the spinner, added here for a self-contained component fix */}
+      <style>{`
+        .loading-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 2rem;
+          color: #ccc;
+          text-align: center;
+        }
+        .spinner {
+          border: 4px solid rgba(255, 255, 255, 0.3);
+          border-radius: 50%;
+          border-top: 4px solid #61dafb;
+          width: 50px;
+          height: 50px;
+          animation: spin 1s linear infinite;
+          margin-bottom: 1rem;
+        }
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        .error-message {
+          color: #ff6b6b;
+          background-color: rgba(255, 107, 107, 0.1);
+          border: 1px solid rgba(255, 107, 107, 0.5);
+          border-radius: 8px;
+          padding: 1rem;
+          margin-top: 1rem;
+          max-width: 500px;
+          text-align: center;
+        }
+      `}</style>
+      <div className="App">
+        <header className="App-header">
+          <h1>AI-FI</h1>
+          <p>Generate a Spotify playlist and cover art from a single prompt.</p>
+          <div className="input-container">
+            <input
+              type="text"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              onKeyPress={handleKeyPress}
+              placeholder="e.g., a synthwave sunset drive"
+              disabled={loading}
+              aria-label="Prompt for AI generation"
+            />
+            <button onClick={generateImageAndPlaylist} disabled={loading || !prompt.trim()}>
+              {loading ? 'Generating...' : 'Generate'}
+            </button>
+          </div>
+          
+          {error && <p className="error-message">{error}</p>}
+
+          <div className="output-container">
+            {loading ? (
+              <LoadingSpinner />
+            ) : (
+              <>
+                {imageUrl && <img src={imageUrl} alt={`Generated cover art for: ${prompt}`} className="cover-art" />}
+                {playlist && (
+                  <iframe
+                    title="Spotify Playlist"
+                    style={{ borderRadius: '12px', border: 'none', marginTop: '1rem' }}
+                    src={playlist}
+                    width="100%"
+                    height="352"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"
+                  ></iframe>
+                )}
+              </>
+            )}
+          </div>
+        </header>
+      </div>
+    </>
+  );
+}
+
+export default App;

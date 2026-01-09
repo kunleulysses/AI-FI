@@ -1,0 +1,153 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T05:01:36.941Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect, useMemo } from 'react';
+import './App.css';
+import SystemCard from './components/SystemCard';
+
+// Self-contained loading spinner component to be shown during data fetching.
+const LoadingSpinner = () => (
+  <>
+    <style>
+      {`
+        .loading-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+          min-height: 60vh;
+          padding: 2rem;
+        }
+        .spinner {
+          width: 50px;
+          height: 50px;
+          border: 5px solid rgba(255, 255, 255, 0.2);
+          border-top-color: #fff;
+          border-radius: 50%;
+          animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+      `}
+    </style>
+    <div className="loading-container">
+      <div className="spinner"></div>
+    </div>
+  </>
+);
+
+function App() {
+  const [systems, setSystems] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filter, setFilter] = useState('All');
+  const [error, setError] = useState(null);
+  // --- Start of Fix: Add loading state ---
+  const [isLoading, setIsLoading] = useState(true);
+  // --- End of Fix ---
+
+  useEffect(() => {
+    const fetchSystems = async () => {
+      // Set loading to true before starting the fetch
+      setIsLoading(true);
+      setError(null);
+      try {
+        // Using the public API endpoint
+        const response = await fetch('https://aifi.systems/api/systems');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        setSystems(data);
+      } catch (e) {
+        console.error("Failed to fetch systems:", e);
+        setError('Failed to load systems. Please try again later.');
+      } finally {
+        // Set loading to false once the fetch is complete (on success or error)
+        setIsLoading(false);
+      }
+    };
+
+    fetchSystems();
+  }, []);
+
+  const filteredSystems = useMemo(() => {
+    return systems
+      .filter(system => {
+        if (filter === 'All') return true;
+        return system.tags && system.tags.includes(filter);
+      })
+      .filter(system =>
+        system.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        system.description.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+  }, [systems, searchTerm, filter]);
+
+  const renderMainContent = () => {
+    // --- Start of Fix: Conditional rendering based on loading state ---
+    if (isLoading) {
+      return <LoadingSpinner />;
+    }
+    // --- End of Fix ---
+
+    if (error) {
+      return <p className="error-message">{error}</p>;
+    }
+
+    if (filteredSystems.length === 0 && !isLoading) {
+      return <p className="no-results-message">No systems found matching your criteria.</p>;
+    }
+
+    return (
+      <div className="systems-grid">
+        {filteredSystems.map(system => (
+          <SystemCard key={system.name} system={system} />
+        ))}
+      </div>
+    );
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>ai·fi</h1>
+        <p>A curated list of foundational AI systems</p>
+      </header>
+      <div className="controls">
+        <input
+          type="text"
+          placeholder="Search systems..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="search-input"
+        />
+        <div className="filter-buttons">
+          {['All', 'Image', 'Text', 'Audio', 'Video', 'Code'].map(cat => (
+            <button
+              key={cat}
+              className={`filter-btn ${filter === cat ? 'active' : ''}`}
+              onClick={() => setFilter(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+      <main>
+        {renderMainContent()}
+      </main>
+      <footer>
+        <p>Built by <a href="https://twitter.com/jason_l_wei" target="_blank" rel="noopener noreferrer">@jason_l_wei</a>. Open source on <a href="https://github.com/jasonwei20/ai-fi" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

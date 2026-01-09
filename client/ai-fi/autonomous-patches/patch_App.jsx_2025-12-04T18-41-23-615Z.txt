@@ -1,0 +1,183 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T18:41:23.615Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+// Main App component representing the landing page
+function App() {
+  // Styles are defined as objects for clarity and encapsulation
+  const styles = {
+    app: {
+      fontFamily: "'Inter', 'Helvetica Neue', 'Arial', sans-serif",
+      color: '#ffffff',
+      backgroundColor: '#0a0a1a',
+      minHeight: '100vh',
+      textAlign: 'center',
+    },
+    header: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      padding: '20px 50px',
+      position: 'absolute',
+      width: 'calc(100% - 100px)',
+      top: 0,
+      left: 0,
+      zIndex: 100,
+    },
+    logo: {
+      fontSize: '24px',
+      fontWeight: 'bold',
+      textDecoration: 'none',
+      color: '#ffffff',
+    },
+    nav: {
+      display: 'flex',
+      gap: '30px',
+    },
+    navLink: {
+      textDecoration: 'none',
+      color: '#e0e0e0',
+      fontSize: '16px',
+      transition: 'color 0.3s ease',
+    },
+    hero: {
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
+      minHeight: '100vh',
+      padding: '0 20px',
+      background: 'linear-gradient(rgba(10, 10, 26, 0.8), rgba(10, 10, 26, 1)), url("https://images.unsplash.com/photo-1554435493-93422e8220c8?q=80&w=2070&auto=format&fit=crop") no-repeat center center/cover',
+    },
+    heroTitle: {
+      fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
+      fontWeight: 700,
+      marginBottom: '1rem',
+      lineHeight: 1.2,
+      maxWidth: '800px',
+    },
+    heroSubtitle: {
+      fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+      fontWeight: 400,
+      color: '#c0c0d0',
+      marginBottom: '2.5rem',
+      maxWidth: '650px',
+      lineHeight: 1.6,
+    },
+    ctaContainer: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      gap: '20px',
+    },
+    ctaPrimary: {
+      display: 'inline-block',
+      padding: '16px 32px',
+      backgroundColor: '#007bff',
+      color: '#ffffff',
+      fontSize: '18px',
+      fontWeight: '600',
+      borderRadius: '8px',
+      textDecoration: 'none',
+      border: '2px solid transparent',
+      transition: 'background-color 0.3s ease, transform 0.2s ease',
+      cursor: 'pointer',
+    },
+    ctaSecondary: {
+      display: 'inline-block',
+      padding: '16px 32px',
+      backgroundColor: 'transparent',
+      color: '#ffffff',
+      fontSize: '18px',
+      fontWeight: '600',
+      borderRadius: '8px',
+      textDecoration: 'none',
+      border: '2px solid #ffffff',
+      transition: 'background-color 0.3s ease, color 0.3s ease, transform 0.2s ease',
+      cursor: 'pointer',
+    },
+  };
+
+  // Hover effect styles (could be handled with CSS classes or a library like Radium/Styled-components in a real app)
+  const handleMouseOver = (e, type) => {
+    if (type === 'primary') {
+      e.target.style.backgroundColor = '#0056b3';
+      e.target.style.transform = 'translateY(-2px)';
+    } else if (type === 'secondary') {
+      e.target.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+      e.target.style.transform = 'translateY(-2px)';
+    } else if (type === 'nav') {
+       e.target.style.color = '#ffffff';
+    }
+  };
+
+  const handleMouseOut = (e, type) => {
+    if (type === 'primary') {
+      e.target.style.backgroundColor = styles.ctaPrimary.backgroundColor;
+      e.target.style.transform = 'none';
+    } else if (type === 'secondary') {
+      e.target.style.backgroundColor = styles.ctaSecondary.backgroundColor;
+      e.target.style.transform = 'none';
+    } else if (type === 'nav') {
+      e.target.style.color = styles.navLink.color;
+    }
+  };
+
+  return (
+    <div style={styles.app}>
+      <header style={styles.header}>
+        <a href="/" style={styles.logo}>Ai-Fi Systems</a>
+        <nav style={styles.nav}>
+          <a href="/about" style={styles.navLink} onMouseOver={(e) => handleMouseOver(e, 'nav')} onMouseOut={(e) => handleMouseOut(e, 'nav')}>About</a>
+          <a href="/services" style={styles.navLink} onMouseOver={(e) => handleMouseOver(e, 'nav')} onMouseOut={(e) => handleMouseOut(e, 'nav')}>Services</a>
+          <a href="/contact" style={styles.navLink} onMouseOver={(e) => handleMouseOver(e, 'nav')} onMouseOut={(e) => handleMouseOut(e, 'nav')}>Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section style={styles.hero}>
+          <h1 style={styles.heroTitle}>Welcome to Ai-Fi Systems</h1>
+          <p style={styles.heroSubtitle}>
+            Harnessing the power of AI to revolutionize your wireless experience.
+          </p>
+          {/* 
+            FIX: Added a clear and prominent primary call-to-action section.
+            This gives users a clear next step, improving user experience and guiding them through the site.
+            The primary CTA encourages exploration, while the secondary offers a direct path for qualified leads.
+          */}
+          <div style={styles.ctaContainer}>
+            <a 
+              href="/solutions" 
+              style={styles.ctaPrimary}
+              onMouseOver={(e) => handleMouseOver(e, 'primary')}
+              onMouseOut={(e) => handleMouseOut(e, 'primary')}
+            >
+              Explore Our Solutions
+            </a>
+            <a 
+              href="/demo" 
+              style={styles.ctaSecondary}
+              onMouseOver={(e) => handleMouseOver(e, 'secondary')}
+              onMouseOut={(e) => handleMouseOut(e, 'secondary')}
+            >
+              Request a Demo
+            </a>
+          </div>
+        </section>
+        
+        {/* Placeholder for other page sections */}
+        <div style={{ height: '100vh', padding: '50px', background: '#0a0a1a' }}>
+          <h2>More content about services, features, etc. would follow here.</h2>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;

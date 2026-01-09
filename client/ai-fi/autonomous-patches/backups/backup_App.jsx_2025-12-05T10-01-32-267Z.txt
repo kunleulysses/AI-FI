@@ -1,0 +1,255 @@
+import React, { useRef, useEffect } from 'react';
+
+const App = () => {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    let animationFrameId;
+
+    const handleResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+    window.addEventListener('resize', handleResize);
+
+    const gridSize = 40;
+    const dotRadius = 1.5;
+    const glowRadius = 250;
+    const mouse = { x: width / 2, y: height / 2 };
+
+    const handleMouseMove = (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+
+    const draw = () => {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      
+      for (let x = 0; x < width + gridSize; x += gridSize) {
+        for (let y = 0; y < height + gridSize; y += gridSize) {
+          const dx = x - mouse.x;
+          const dy = y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          
+          const opacity = Math.max(0, 1 - dist / glowRadius);
+          
+          if (opacity > 0) {
+            ctx.beginPath();
+            ctx.arc(x, y, dotRadius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${opacity * 0.7})`;
+            ctx.fill();
+          }
+        }
+      }
+      
+      animationFrameId = requestAnimationFrame(draw);
+    };
+
+    draw();
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, []);
+
+  // Using a style component to inject global styles for a single-file solution
+  const GlobalStyles = () => (
+    <style jsx="true" global="true">{`
+      :root {
+        --background-color: #000000;
+        --text-color: #e0e0e0;
+        --primary-color: #ffffff;
+        --secondary-color: #a0a0a0;
+        --border-color: rgba(255, 255, 255, 0.1);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: var(--background-color);
+        color: var(--text-color);
+      }
+      #grid-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        opacity: 0.5;
+      }
+      .app-container {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        padding: 0 5%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .app-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2rem 0;
+      }
+      .logo-text {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+      .app-header nav a {
+        color: var(--secondary-color);
+        text-decoration: none;
+        margin-left: 2rem;
+        transition: color 0.3s ease;
+        font-size: 1rem;
+      }
+      .app-header nav a:hover {
+        color: var(--primary-color);
+      }
+      main {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .hero {
+        text-align: center;
+        padding: 4rem 0;
+      }
+      .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 3.5rem);
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+      .hero .subtitle {
+        font-size: clamp(1rem, 3vw, 1.25rem);
+        color: var(--secondary-color);
+        max-width: 600px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.6;
+      }
+
+      /* --- FIX: Added Primary Call-to-Action --- */
+      .cta-button {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #000;
+        background-color: #fff;
+        border: none;
+        border-radius: 8px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.2), 0 0 5px rgba(255, 255, 255, 0.1) inset;
+      }
+      .cta-button:hover, .cta-button:focus {
+        transform: translateY(-3px);
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.4), 0 0 10px rgba(255, 255, 255, 0.2) inset;
+        outline: none;
+      }
+      /* --- END FIX --- */
+      
+      .content-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        padding: 4rem 0;
+        width: 100%;
+      }
+      .content-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-color);
+        padding: 2rem;
+        border-radius: 12px;
+      }
+      .content-card h2 {
+        font-size: 1.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+      .content-card p {
+        color: var(--secondary-color);
+        line-height: 1.6;
+      }
+      .app-footer {
+        padding: 2rem 0;
+        text-align: center;
+        color: var(--secondary-color);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--border-color);
+        margin-top: 2rem;
+        width: 100%;
+      }
+    `}</style>
+  );
+
+  return (
+    <>
+      <GlobalStyles />
+      <canvas id="grid-canvas" ref={canvasRef} />
+      <div className="app-container">
+        <header className="app-header">
+          <a href="/" className="logo-text">AI-FI Systems</a>
+          <nav>
+            <a href="#mission">Mission</a>
+            <a href="#technology">Technology</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
+
+        <main>
+          <section className="hero">
+            <h1>AI-FI Systems</h1>
+            <p className="subtitle">The easiest way to design, train, and deploy custom AI agents.</p>
+            {/* FIX: Added a clear, specific CTA above the fold */}
+            <a href="#contact" className="cta-button">
+              Request a Demo
+            </a>
+          </section>
+
+          <section id="mission" className="content-grid">
+            <div className="content-card">
+              <h2>Our Mission</h2>
+              <p>To democratize artificial intelligence by providing intuitive, powerful tools that enable anyone to build and deploy custom AI agents, regardless of their technical expertise.</p>
+            </div>
+            <div id="technology" className="content-card">
+              <h2>Our Technology</h2>
+              <p>Our platform leverages state-of-the-art neural architectures and a proprietary training framework to deliver highly efficient and scalable AI solutions tailored to your specific needs.</p>
+            </div>
+          </section>
+        </main>
+        
+        <footer id="contact" className="app-footer">
+          <p>© {new Date().getFullYear()} AI-FI Systems, Inc. All rights reserved.</p>
+        </footer>
+      </div>
+    </>
+  );
+};
+
+export default App;

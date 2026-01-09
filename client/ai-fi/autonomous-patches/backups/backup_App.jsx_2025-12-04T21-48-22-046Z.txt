@@ -1,0 +1,216 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import './App.css';
+
+// --- Mock API Service ---
+// This simulates fetching data from a backend with a delay.
+const mockApi = {
+  fetchStakeInfo: async () => {
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    return { totalStaked: 1250000, yourStake: 5000, apy: '12.5%' };
+  },
+  fetchModels: async () => {
+    await new Promise(resolve => setTimeout(resolve, 1800));
+    return [
+      { id: 'm1', name: 'Llama-3-8B-AiFi', provider: 'Meta', access: 'Public' },
+      { id: 'm2', name: 'GPT-4o-Mini-AiFi', provider: 'OpenAI', access: 'Private' },
+      { id: 'm3', name: 'Gemini-1.5-Pro-AiFi', provider: 'Google', access: 'Public' },
+    ];
+  },
+  fetchDatasets: async () => {
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    return [
+      { id: 'd1', name: 'Common Crawl (Filtered)', size: '500TB', records: '1.2B' },
+      { id: 'd2', name: 'CIFAR-100-AiFi', size: '160MB', records: '60K' },
+    ];
+  },
+  fetchGpus: async () => {
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    return [
+      { id: 'g1', type: 'NVIDIA H100', available: 16, price: '$1.80/hr' },
+      { id: 'g2', type: 'NVIDIA A100', available: 32, price: '$1.10/hr' },
+      { id: 'g3', type: 'NVIDIA RTX 4090', available: 128, price: '$0.75/hr' },
+    ];
+  },
+};
+
+// --- UI Components (Placeholders for demonstration) ---
+
+const Header = ({ activePage, setActivePage }) => {
+  const navItems = ['Stake', 'Models', 'Datasets', 'GPU Marketplace'];
+  return (
+    <header className="app-header">
+      <div className="logo">AiFi.Systems</div>
+      <nav>
+        {navItems.map(item => (
+          <button
+            key={item}
+            className={`nav-button ${activePage === item.toLowerCase().replace(' ', '-') ? 'active' : ''}`}
+            onClick={() => setActivePage(item.toLowerCase().replace(' ', '-'))}
+          >
+            {item}
+          </button>
+        ))}
+      </nav>
+      <button className="connect-wallet-btn">Connect Wallet</button>
+    </header>
+  );
+};
+
+const StakePage = ({ data }) => (
+  <div className="page-content">
+    <h1>Staking Dashboard</h1>
+    <div className="card">Total Staked: {data?.totalStaked?.toLocaleString()} AIFI</div>
+    <div className="card">Your Stake: {data?.yourStake?.toLocaleString()} AIFI</div>
+    <div className="card">Current APY: {data?.apy}</div>
+  </div>
+);
+
+const ModelsPage = ({ data }) => (
+  <div className="page-content">
+    <h1>Available Models</h1>
+    {data?.map(model => (
+      <div key={model.id} className="card list-item">
+        <span>{model.name}</span>
+        <span>Provider: {model.provider}</span>
+        <span>Access: {model.access}</span>
+      </div>
+    ))}
+  </div>
+);
+
+const DatasetsPage = ({ data }) => (
+  <div className="page-content">
+    <h1>Public Datasets</h1>
+    {data?.map(dataset => (
+      <div key={dataset.id} className="card list-item">
+        <span>{dataset.name}</span>
+        <span>Size: {dataset.size}</span>
+        <span>Records: {dataset.records}</span>
+      </div>
+    ))}
+  </div>
+);
+
+const GpuMarketplacePage = ({ data }) => (
+  <div className="page-content">
+    <h1>GPU Marketplace</h1>
+    {data?.map(gpu => (
+      <div key={gpu.id} className="card list-item">
+        <span>{gpu.type}</span>
+        <span>Available: {gpu.available}</span>
+        <span>Price: {gpu.price}</span>
+      </div>
+    ))}
+  </div>
+);
+
+// --- Loading Indicator Component ---
+// This new component provides visual feedback during data fetching.
+
+const LoadingIndicator = () => (
+  <div className="loading-container">
+    <div className="spinner"></div>
+    <style jsx="true">{`
+      .loading-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-grow: 1;
+        min-height: 400px;
+      }
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid rgba(255, 255, 255, 0.2);
+        border-top-color: #00aaff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    `}</style>
+  </div>
+);
+
+
+// --- Main App Component ---
+
+function App() {
+  const [activePage, setActivePage] = useState('stake');
+  const [pageData, setPageData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true); // Start with loading true
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setIsLoading(true); // Set loading state before fetching
+      setError(null);
+      setPageData(null); // Clear previous data
+      
+      try {
+        let data;
+        switch (activePage) {
+          case 'stake':
+            data = await mockApi.fetchStakeInfo();
+            break;
+          case 'models':
+            data = await mockApi.fetchModels();
+            break;
+          case 'datasets':
+            data = await mockApi.fetchDatasets();
+            break;
+          case 'gpu-marketplace':
+            data = await mockApi.fetchGpus();
+            break;
+          default:
+            throw new Error('Page not found');
+        }
+        setPageData(data);
+      } catch (err) {
+        console.error("Failed to fetch page data:", err);
+        setError("Could not load data. Please try again later.");
+      } finally {
+        setIsLoading(false); // Turn off loading state after fetch completes or fails
+      }
+    };
+
+    fetchData();
+  }, [activePage]); // Re-run effect when activePage changes
+
+  const renderContent = useCallback(() => {
+    if (isLoading) {
+      return <LoadingIndicator />;
+    }
+    
+    if (error) {
+        return <div className="page-content error-message">{error}</div>;
+    }
+
+    switch (activePage) {
+      case 'stake':
+        return <StakePage data={pageData} />;
+      case 'models':
+        return <ModelsPage data={pageData} />;
+      case 'datasets':
+        return <DatasetsPage data={pageData} />;
+      case 'gpu-marketplace':
+        return <GpuMarketplacePage data={pageData} />;
+      default:
+        return <div className="page-content">Select a page from the navigation.</div>;
+    }
+  }, [isLoading, error, activePage, pageData]);
+
+  return (
+    <div className="App">
+      <Header activePage={activePage} setActivePage={setActivePage} />
+      <main className="app-main">
+        {renderContent()}
+      </main>
+    </div>
+  );
+}
+
+export default App;

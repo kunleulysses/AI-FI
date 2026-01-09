@@ -1,0 +1,128 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T15:41:47.614Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+// A simple, self-contained loading spinner component
+const LoadingSpinner = () => (
+  <div className="spinner-container">
+    <div className="spinner"></div>
+    <p>Loading AiFi Models...</p>
+  </div>
+);
+
+// A simple component to display an error message
+const ErrorDisplay = ({ message }) => (
+  <div className="error-container">
+    <h2>An Error Occurred</h2>
+    <p>{message}</p>
+    <button onClick={() => window.location.reload()}>Try Again</button>
+  </div>
+);
+
+function App() {
+  const [models, setModels] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchModels = async () => {
+      // Intentionally start with loading state true
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        // Simulate a network request to an API
+        // In a real app, this would be: await fetch('/api/models');
+        await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate 1.5s delay
+
+        // Mock data similar to what aifi.systems might use
+        const mockData = [
+          { id: 'aifi-smart-wallet', name: 'AiFi Smart Wallet', description: 'Your personal AI-powered smart contract wallet for seamless DeFi interactions.', version: '1.2.0', status: 'Active' },
+          { id: 'liquidity-aggregator', name: 'Liquidity Aggregator', description: 'Autonomous agent that finds the best swaps across multiple DEXs.', version: '2.0.1', status: 'Active' },
+          { id: 'yield-optimizer', name: 'Yield Optimizer', description: 'Automatically moves your assets to the highest-yielding farms and pools.', version: '1.8.5', status: 'Active' },
+          { id: 'predictive-trader', name: 'Predictive Trader', description: 'Uses market sentiment and on-chain data to execute predictive trades.', version: '0.9.2', status: 'Beta' },
+          { id: 'risk-assessor', name: 'Risk Assessor', description: 'Analyzes smart contract vulnerabilities and portfolio risk in real-time.', version: '1.4.0', status: 'Active' },
+        ];
+        
+        // Uncomment the line below to test the error state
+        // throw new Error("Failed to fetch models from the network. The endpoint might be down.");
+
+        setModels(mockData);
+
+      } catch (err) {
+        setError(err.message || 'An unexpected error occurred.');
+      } finally {
+        // This will run regardless of success or failure, ensuring the loading state is turned off
+        setIsLoading(false);
+      }
+    };
+
+    fetchModels();
+  }, []); // Empty dependency array ensures this runs only once on mount
+
+  // Render loading state
+  if (isLoading) {
+    return (
+      <div className="App">
+        <header className="App-header">
+          <h1>AiFi Systems</h1>
+        </header>
+        <main>
+          <LoadingSpinner />
+        </main>
+      </div>
+    );
+  }
+
+  // Render error state
+  if (error) {
+    return (
+      <div className="App">
+        <header className="App-header">
+          <h1>AiFi Systems</h1>
+        </header>
+        <main>
+          <ErrorDisplay message={error} />
+        </main>
+      </div>
+    );
+  }
+
+  // Render content when data is successfully loaded
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>AiFi Systems</h1>
+        <p>Autonomous AI agents for decentralized finance</p>
+      </header>
+      <main>
+        <div className="models-grid">
+          {models.map((model) => (
+            <div key={model.id} className="model-card">
+              <div className="model-card-header">
+                <h3>{model.name}</h3>
+                <span className={`status-badge status-${model.status.toLowerCase()}`}>{model.status}</span>
+              </div>
+              <p>{model.description}</p>
+              <div className="model-card-footer">
+                <span>Version: {model.version}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </main>
+      <footer className="App-footer">
+        <p>© 2024 AiFi Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

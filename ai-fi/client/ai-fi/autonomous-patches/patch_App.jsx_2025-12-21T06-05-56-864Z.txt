@@ -1,0 +1,190 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-21T06:05:56.864Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+function App() {
+  const handleCTAClick = () => {
+    // This function would typically navigate to a sign-up page or open an onboarding modal.
+    // For this example, we'll just log to the console and show an alert.
+    console.log('Primary CTA clicked: Redirecting to get-started flow.');
+    alert('Navigating to the sign-up page!');
+  };
+
+  return (
+    <div className="App">
+      <style>{`
+        :root {
+          --primary-blue: #007aff;
+          --primary-green: #34c759;
+          --primary-green-dark: #2ca54b;
+          --light-gray: #f2f2f7;
+          --dark-text: #1c1c1e;
+          --light-text: #fff;
+        }
+
+        body {
+          margin: 0;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+            sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          background-color: var(--light-gray);
+        }
+
+        .App {
+          display: flex;
+          flex-direction: column;
+          min-height: 100vh;
+        }
+
+        .main-nav {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1rem 2rem;
+          background-color: #ffffff;
+          border-bottom: 1px solid #e5e5ea;
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+        }
+
+        .nav-logo {
+          font-weight: bold;
+          font-size: 1.5rem;
+          color: var(--dark-text);
+        }
+
+        .nav-links a {
+          margin-left: 2rem;
+          text-decoration: none;
+          color: var(--primary-blue);
+          font-weight: 500;
+        }
+        
+        .nav-login-btn {
+          background-color: transparent;
+          color: var(--primary-blue);
+          border: 1px solid var(--primary-blue);
+          padding: 0.5rem 1rem;
+          border-radius: 8px;
+          cursor: pointer;
+          font-weight: 500;
+          transition: all 0.2s ease-in-out;
+        }
+
+        .nav-login-btn:hover {
+            background-color: var(--primary-blue);
+            color: var(--light-text);
+        }
+
+        /* --- Hero Section & Primary CTA --- */
+        .hero-section {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 100px 20px;
+          text-align: center;
+          background: linear-gradient(135deg, #6e8efb, #a777e3);
+          color: var(--light-text);
+        }
+
+        .hero-headline {
+          font-size: 3.5rem;
+          font-weight: 700;
+          margin: 0 0 1rem 0;
+          max-width: 800px;
+          line-height: 1.2;
+        }
+
+        .hero-subheadline {
+          font-size: 1.25rem;
+          font-weight: 300;
+          margin: 0 0 2.5rem 0;
+          max-width: 650px;
+          opacity: 0.9;
+        }
+
+        .hero-cta-button {
+          padding: 1rem 2.5rem;
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: var(--light-text);
+          background-color: var(--primary-green);
+          border: none;
+          border-radius: 50px;
+          cursor: pointer;
+          transition: background-color 0.3s ease, transform 0.2s ease;
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-cta-button:hover {
+          background-color: var(--primary-green-dark);
+          transform: translateY(-3px);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+          .hero-headline {
+            font-size: 2.5rem;
+          }
+          .hero-subheadline {
+            font-size: 1.1rem;
+          }
+          .main-nav {
+            padding: 1rem;
+          }
+          .nav-links a {
+            margin-left: 1rem;
+          }
+        }
+
+        /* Placeholder content for the rest of the page */
+        .content-placeholder {
+          padding: 3rem 2rem;
+          text-align: center;
+        }
+        .content-placeholder h2 {
+          color: var(--dark-text);
+        }
+      `}</style>
+      
+      <header className="main-nav">
+        <div className="nav-logo">AI-Fi</div>
+        <div className="nav-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <button className="nav-login-btn">Log In</button>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero-section">
+          <h1 className="hero-headline">Take Control of Your Finances with AI</h1>
+          <p className="hero-subheadline">
+            Stop guessing, start knowing. AI-Fi analyzes your financial data to provide clear, actionable insights for a brighter financial future.
+          </p>
+          <button className="hero-cta-button" onClick={handleCTAClick}>
+            Get Your Free Analysis
+          </button>
+        </section>
+
+        <section className="content-placeholder">
+          <h2>More Features and Content Below the Fold</h2>
+          <p>This is where the rest of your application's content, like feature descriptions, testimonials, and dashboards, would be displayed.</p>
+        </section>
+      </main>
+
+    </div>
+  );
+}
+
+export default App;

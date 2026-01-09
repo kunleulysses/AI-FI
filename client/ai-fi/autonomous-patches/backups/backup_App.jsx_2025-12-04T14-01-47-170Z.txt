@@ -1,0 +1,172 @@
+import { useState } from 'react';
+import './App.css';
+
+// Import assets
+import logo from './assets/logo-aifi.png';
+import heroBg from './assets/hero-bg.png';
+import hiw1 from './assets/hiw-1.png';
+import hiw2 from './assets/hiw-2.png';
+import hiw3 from './assets/hiw-3.png';
+import team1 from './assets/team-1.png';
+import team2 from './assets/team-2.png';
+import team3 from './assets/team-3.png';
+import team4 from './assets/team-4.png';
+import linkedinIcon from './assets/linkedin.svg';
+import twitterIcon from './assets/twitter.svg';
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen);
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  }
+
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container">
+          <a href="#home" className="logo">
+            <img src={logo} alt="Ai-Fi Systems logo" />
+          </a>
+          <nav className={`main-nav ${menuOpen ? 'open' : ''}`}>
+            <ul>
+              <li><a href="#about" onClick={closeMenu}>What is Ai-Fi?</a></li>
+              <li><a href="#how-it-works" onClick={closeMenu}>How it works?</a></li>
+              <li><a href="#use-cases" onClick={closeMenu}>Use Cases</a></li>
+              <li><a href="#team" onClick={closeMenu}>Our team</a></li>
+              <li><a href="#contact" onClick={closeMenu}>Contact us</a></li>
+            </ul>
+          </nav>
+          <button className={`hamburger ${menuOpen ? 'open' : ''}`} onClick={toggleMenu} aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section id="home" className="hero-section">
+          <div className="container">
+            <div className="hero-content">
+              <h1>Connecting Intelligence with Ai-Fi</h1>
+              <p>We leverage cutting-edge AI and wireless to build the next-gen sensing technology</p>
+              <a href="#contact" className="cta-button">Get in Touch</a>
+            </div>
+            <div className="hero-image">
+              <img src={heroBg} alt="Abstract graphic representing artificial intelligence and wireless connectivity" />
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="about-section">
+          <div className="container">
+            <h2>What is Ai-Fi?</h2>
+            <p>
+              Ai-Fi is a novel patent-pending technology that leverages the existing Wi-Fi infrastructure to sense the environment. With our proprietary AI models, we can sense humans, their movements, gestures, and even health vitals, all without the need for cameras or wearable devices. This breakthrough ensures privacy and convenience, making it ideal for a wide range of applications from smart homes to healthcare.
+            </p>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="hiw-section">
+          <div className="container">
+            <h2>How it works?</h2>
+            <div className="hiw-steps">
+              <div className="step">
+                <img src={hiw1} alt="Icon representing data collection from Wi-Fi signals" />
+                <h3>1. Data Collection</h3>
+                <p>We use standard Wi-Fi devices to collect signals that are affected by movements and presence in the environment.</p>
+              </div>
+              <div className="step">
+                <img src={hiw2} alt="Icon of a cloud with an AI brain, representing AI processing" />
+                <h3>2. AI-Powered Analysis</h3>
+                <p>Our advanced AI algorithms process this raw signal data to identify patterns and extract meaningful information.</p>
+              </div>
+              <div className="step">
+                <img src={hiw3} alt="Icon of a hand pointing, representing actionable insights" />
+                <h3>3. Actionable Insights</h3>
+                <p>The processed data provides real-time insights, enabling applications like activity recognition, fall detection, and more.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="use-cases" className="use-cases-section">
+          <div className="container">
+            <h2>Use Cases</h2>
+            <ul>
+              <li>Smart Homes & Offices</li>
+              <li>Security & Surveillance</li>
+              <li>Healthcare & Elder Care</li>
+              <li>Retail Analytics</li>
+              <li>Gesture Recognition for IoT</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="team" className="team-section">
+          <div className="container">
+            <h2>Our team</h2>
+            <div className="team-grid">
+              <div className="team-member">
+                <img src={team1} alt="Photo of Dr. Sumit Darak, Founder & CEO" />
+                <h3>Dr. Sumit Darak</h3>
+                <p>Founder & CEO</p>
+              </div>
+              <div className="team-member">
+                <img src={team2} alt="Photo of Mr. Sachin Sadare, Co-Founder & COO" />
+                <h3>Mr. Sachin Sadare</h3>
+                <p>Co-Founder & COO</p>
+              </div>
+              <div className="team-member">
+                <img src={team3} alt="Photo of Dr. Jithin Jagannath, Co-Founder & Advisor" />
+                <h3>Dr. Jithin Jagannath</h3>
+                <p>Co-Founder & Advisor</p>
+              </div>
+              <div className="team-member">
+                <img src={team4} alt="Photo of Dr. Ankit Dubey, Co-Founder & Advisor" />
+                <h3>Dr. Ankit Dubey</h3>
+                <p>Co-Founder & Advisor</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section">
+          <div className="container">
+            <h2>Contact Us</h2>
+            <p>Have a question or want to work with us? Drop us a line.</p>
+            <form>
+              <input type="text" name="name" placeholder="Your Name" required />
+              <input type="email" name="email" placeholder="Your Email" required />
+              <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+              <button type="submit" className="cta-button">Send Message</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container">
+          <div className="footer-content">
+            <p>&copy; 2024 Ai-Fi Systems. All rights reserved.</p>
+            <div className="social-links">
+              <a href="https://www.linkedin.com/company/ai-fi-systems/" target="_blank" rel="noopener noreferrer">
+                <img src={linkedinIcon} alt="Ai-Fi Systems on LinkedIn" />
+              </a>
+              <a href="https://twitter.com/aifisystems" target="_blank" rel="noopener noreferrer">
+                <img src={twitterIcon} alt="Ai-Fi Systems on X (formerly Twitter)" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,27 @@
+{
+  "date": "Sat Jul 26 2025",
+  "totalCalls": 2,
+  "callsByPriority": {
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 0
+  },
+  "callHistory": [
+    {
+      "timestamp": 1753513643811,
+      "priority": "high",
+      "description": "Consciousness code enhancement analysis",
+      "tokensUsed": 12776,
+      "date": "2025-07-26T07:07:23.811Z"
+    },
+    {
+      "timestamp": 1753513649078,
+      "priority": "medium",
+      "description": "Phi calculation optimization",
+      "tokensUsed": 16945,
+      "date": "2025-07-26T07:07:29.078Z"
+    }
+  ],
+  "lastReset": 1753513619754
+}

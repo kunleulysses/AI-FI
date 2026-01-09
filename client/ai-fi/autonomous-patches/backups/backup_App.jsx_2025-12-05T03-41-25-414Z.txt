@@ -1,0 +1,151 @@
+import React, { useState } from 'react';
+import './App.css';
+
+// Self-contained spinner component to indicate loading state
+const Spinner = () => {
+  const keyframes = `
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  `;
+
+  const containerStyle = {
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: '1.5rem',
+    padding: '2rem',
+    color: 'rgba(255, 255, 255, 0.7)',
+    minHeight: '300px',
+  };
+
+  const spinnerStyle = {
+    border: '5px solid rgba(255, 255, 255, 0.2)',
+    borderTop: '5px solid #ffffff',
+    borderRadius: '50%',
+    width: '50px',
+    height: '50px',
+    animation: 'spin 1s linear infinite',
+  };
+
+  return (
+    <>
+      <style>{keyframes}</style>
+      <div style={containerStyle}>
+        <div style={spinnerStyle}></div>
+        <p>Generating Fi, please wait...</p>
+      </div>
+    </>
+  );
+};
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [negativePrompt, setNegativePrompt] = useState('');
+  const [generatedFi, setGeneratedFi] = useState(null);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const handleGenerate = async () => {
+    if (!prompt.trim()) {
+      setError('Prompt cannot be empty.');
+      return;
+    }
+
+    // Set loading state and clear previous results/errors
+    setLoading(true);
+    setError(null);
+    setGeneratedFi(null);
+
+    try {
+      // Mock API call to simulate the generation process.
+      // In a real application, replace this with your actual API endpoint.
+      await new Promise(resolve => setTimeout(resolve, 3500)); // Simulate network delay
+
+      // Mock a successful response
+      const response = {
+        ok: true,
+        json: () => Promise.resolve({
+          imageUrl: `https://picsum.photos/seed/${encodeURIComponent(prompt)}/512/512`,
+          name: prompt.split(',')[0].trim(),
+          description: `An artistic interpretation of: "${prompt}".`,
+        }),
+      };
+
+      if (!response.ok) {
+        throw new Error('Failed to connect to the generation service.');
+      }
+
+      const data = await response.json();
+      setGeneratedFi(data);
+
+    } catch (e) {
+      console.error("Failed to generate Fi:", e);
+      setError('An error occurred while generating your Fi. Please try again.');
+    } finally {
+      // Reset loading state regardless of success or failure
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>AI-Fi Systems</h1>
+        <p>Generate your unique Fi by describing what you want to see.</p>
+      </header>
+      <main>
+        <div className="input-container">
+          <textarea
+            className="prompt-input"
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="What do you want to see? (e.g., a cybernetic owl in a neon-lit forest)"
+            rows="3"
+            disabled={loading}
+          />
+          <textarea
+            className="prompt-input negative-prompt"
+            value={negativePrompt}
+            onChange={(e) => setNegativePrompt(e.target.value)}
+            placeholder="What do you want to avoid? (optional, e.g., blurry, low quality, text)"
+            rows="2"
+            disabled={loading}
+          />
+          <button 
+            onClick={handleGenerate} 
+            className="generate-button" 
+            disabled={loading || !prompt.trim()}
+          >
+            {loading ? 'Generating...' : 'Generate'}
+          </button>
+        </div>
+        <div className="output-container">
+          {loading && <Spinner />}
+          {error && <div className="error-message">{error}</div>}
+          {!loading && generatedFi && (
+            <div className="fi-card animate-fade-in">
+              <img src={generatedFi.imageUrl} alt={generatedFi.name} className="fi-image" />
+              <div className="fi-details">
+                <h2>{generatedFi.name}</h2>
+                <p>{generatedFi.description}</p>
+              </div>
+            </div>
+          )}
+           {!loading && !generatedFi && !error && (
+             <div className="placeholder">
+                <p>Your generated Fi will appear here.</p>
+             </div>
+           )}
+        </div>
+      </main>
+      <footer>
+        <p>&copy; 2024 aifi.systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

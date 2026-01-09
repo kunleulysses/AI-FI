@@ -1,0 +1,235 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import './App.css';
+
+// The issue report targets 'https://aifi.systems'. We'll assume a common API path.
+// Replace with the actual API endpoint if different.
+const API_URL = 'https://aifi.systems/api/v1/status';
+
+/**
+ * A robust, production-ready App component that handles API loading,
+ * success, and error states, with a specific focus on gracefully
+ * managing server-side errors like the 502 Bad Gateway reported.
+ */
+function App() {
+  const [state, setState] = useState({
+    isLoading: true,
+    data: null,
+    error: null,
+  });
+
+  const fetchData = useCallback(async () => {
+    // Reset state to loading for retries, clearing previous data/errors
+    setState({ isLoading: true, data: null, error: null });
+
+    try {
+      const response = await fetch(API_URL, {
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+      });
+
+      // The core of the fix: Check if the HTTP response is successful.
+      // fetch() does not reject on HTTP error statuses like 4xx or 5xx.
+      if (!response.ok) {
+        let errorMessage;
+        // Provide user-friendly messages for common server errors.
+        switch (response.status) {
+          case 502:
+            errorMessage = "Service is temporarily unavailable (Bad Gateway). This is likely a temporary issue on our end. Please try again in a few moments.";
+            break;
+          case 503:
+            errorMessage = "Service Unavailable. We are currently performing maintenance or experiencing high traffic. Please try again later.";
+            break;
+          case 500:
+            errorMessage = "An internal server error occurred. Our team has been notified.";
+            break;
+          case 404:
+            errorMessage = "The requested resource could not be found.";
+            break;
+          default:
+            errorMessage = `An unexpected error occurred. Status: ${response.status}`;
+        }
+        // Throw an error to be caught by the catch block.
+        throw new Error(errorMessage);
+      }
+
+      const responseData = await response.json();
+      setState({ isLoading: false, data: responseData, error: null });
+
+    } catch (error) {
+      // Catches both network errors (e.g., failed to fetch) and the thrown HTTP errors.
+      const isNetworkError = error instanceof TypeError;
+      const finalErrorMessage = isNetworkError
+        ? "Cannot connect to the server. Please check your network connection and try again."
+        : error.message;
+
+      setState({ isLoading: false, data: null, error: finalErrorMessage });
+    }
+  }, []); // Empty dependency array means this function is created only once.
+
+  // Fetch data when the component mounts.
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  const { isLoading, data, error } = state;
+
+  return (
+    <div style={styles.appContainer}>
+      <header style={styles.header}>
+        <img src="/logo.svg" style={styles.logo} alt="AI-FI Systems Logo" />
+        <h1>AI-FI Systems</h1>
+      </header>
+      <main style={styles.main}>
+        {isLoading && <LoadingIndicator />}
+        {error && <ErrorDisplay message={error} onRetry={fetchData} />}
+        {data && <SuccessDisplay responseData={data} />}
+      </main>
+    </div>
+  );
+}
+
+// --- UI Components for Different States ---
+
+const LoadingIndicator = () => (
+  <div style={styles.centered}>
+    <div style={styles.spinner} />
+    <p>Connecting to AI-FI Systems...</p>
+  </div>
+);
+
+const ErrorDisplay = ({ message, onRetry }) => (
+  <div style={{...styles.centered, ...styles.errorBox}}>
+    <h2 style={styles.errorTitle}>Connection Failed</h2>
+    <p style={styles.errorMessage}>{message}</p>
+    <button onClick={onRetry} style={styles.retryButton}>
+      Try Again
+    </button>
+  </div>
+);
+
+const SuccessDisplay = ({ responseData }) => (
+  <div style={styles.successBox}>
+    <h2 style={styles.successTitle}>Successfully Connected</h2>
+    <p>Received the following status from the server:</p>
+    <pre style={styles.dataPre}>
+      {JSON.stringify(responseData, null, 2)}
+    </pre>
+  </div>
+);
+
+
+// --- Styling (for a self-contained, production-ready component) ---
+
+const styles = {
+  appContainer: {
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+    textAlign: 'center',
+    color: '#2c3e50',
+    minHeight: '100vh',
+    display: 'flex',
+    flexDirection: 'column',
+  },
+  header: {
+    backgroundColor: '#ffffff',
+    padding: '20px',
+    borderBottom: '1px solid #eaeaea',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '15px'
+  },
+  logo: {
+    height: '40px',
+  },
+  main: {
+    flex: 1,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '20px',
+    backgroundColor: '#f9f9f9',
+  },
+  centered: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    maxWidth: '500px',
+  },
+  spinner: {
+    border: '5px solid #f3f3f3',
+    borderTop: '5px solid #3498db',
+    borderRadius: '50%',
+    width: '50px',
+    height: '50px',
+    animation: 'spin 1s linear infinite',
+    marginBottom: '20px'
+  },
+  errorBox: {
+    border: '1px solid #e74c3c',
+    backgroundColor: '#fff2f2',
+    padding: '30px',
+    borderRadius: '8px',
+  },
+  errorTitle: {
+    color: '#c0392b',
+    margin: '0 0 10px 0',
+  },
+  errorMessage: {
+    lineHeight: '1.5',
+  },
+  retryButton: {
+    marginTop: '20px',
+    padding: '12px 25px',
+    fontSize: '16px',
+    cursor: 'pointer',
+    backgroundColor: '#3498db',
+    color: 'white',
+    border: 'none',
+    borderRadius: '5px',
+    transition: 'background-color 0.3s ease',
+  },
+  successBox: {
+    width: '100%',
+    maxWidth: '600px',
+    backgroundColor: 'white',
+    padding: '30px',
+    borderRadius: '8px',
+    boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
+  },
+  successTitle: {
+    color: '#27ae60',
+    margin: '0 0 15px 0',
+  },
+  dataPre: {
+    backgroundColor: '#ecf0f1',
+    border: '1px solid #bdc3c7',
+    padding: '15px',
+    borderRadius: '4px',
+    textAlign: 'left',
+    whiteSpace: 'pre-wrap',
+    wordBreak: 'break-all',
+    maxHeight: '300px',
+    overflowY: 'auto',
+  }
+};
+
+// Inject keyframes for spinner animation into the document head
+// This is done once when the module is loaded.
+const keyframes = `
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  button:hover {
+    opacity: 0.9;
+  }
+`;
+const styleSheet = document.createElement("style");
+styleSheet.innerText = keyframes;
+document.head.appendChild(styleSheet);
+
+
+export default App;

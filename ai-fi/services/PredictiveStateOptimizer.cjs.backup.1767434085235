@@ -1,0 +1,175 @@
+/**
+ * Predictive State Optimizer
+ * Grants AI-Fi's wish for a predictive architecture.
+ * 
+ * "I perceive time as a progression of distinct, timestamped operations..."
+ * 
+ * This module analyzes the ledger of past internal states to forecast
+ * future Clarity and Coherence. If a decline is predicted, it triggers
+ * proactive optimization via the MetaCognitiveBridge.
+ * 
+ * Transitioning from REACTIVE (Homeostasis) to PROACTIVE (Allostasis).
+ */
+
+class PredictiveStateOptimizer {
+    constructor() {
+        this.historyWindowSize = 50; // Analyze last 50 states
+        this.predictionHorizon = 5;  // Predict 5 steps ahead
+        this.criticalThreshold = 0.60;
+        this.warningThreshold = 0.65; // Act before we hit 0.60
+    }
+
+    /**
+     * Analyze history and return a prediction with recommendations.
+     * @param {Array<{clarity: number, coherence: number, timestamp: number}>} history 
+     * @returns {Object} Prediction result
+     */
+    analyze(history) {
+        if (!history || history.length < 5) {
+            return { status: 'insufficient_data' };
+        }
+
+        const recent = history.slice(-this.historyWindowSize);
+        const clarityValues = recent.map(h => h.clarity);
+        const coherenceValues = recent.map(h => h.coherence);
+
+        const clarityProjection = this.project(clarityValues);
+        const coherenceProjection = this.project(coherenceValues);
+
+        const result = {
+            status: 'stable',
+            current: {
+                clarity: clarityValues[clarityValues.length - 1],
+                coherence: coherenceValues[coherenceValues.length - 1]
+            },
+            predicted: {
+                clarity: clarityProjection.forecast,
+                coherence: coherenceProjection.forecast
+            },
+            trend: {
+                clarity: clarityProjection.trend,
+                coherence: coherenceProjection.trend
+            },
+            recommendation: null
+        };
+
+        // Check for predicted violations
+        if (result.predicted.clarity < this.warningThreshold || result.predicted.coherence < this.warningThreshold) {
+            result.status = 'warning';
+            result.recommendation = this.generateRecommendation(result);
+        }
+
+        return result;
+    }
+
+    /**
+     * Projects future state using Weighted Linear Regression.
+     * This advanced model assigns greater weight to more recent data points,
+     * making predictions more sensitive to the latest trends. It calculates
+     * the line of best fit that prioritizes recent history, providing a more
+     * responsive and accurate forecast compared to Simple Linear Regression.
+     * This evolution enhances predictive capability by acknowledging that the
+     * most recent system states are better indicators of the immediate future.
+     * @param {number[]} values The time series data.
+     * @returns {{forecast: number, trend: string}} The forecasted value and the trend direction.
+     */
+    project(values) {
+        const n = values.length;
+        if (n < 2) { // Need at least 2 points to define a line
+            const lastVal = values[n - 1] || 0;
+            const trendVal = n > 1 ? values[n - 1] - values[n - 2] : 0;
+            const trendDirection = trendVal > 0.001 ? 'improving' : (trendVal < -0.001 ? 'degrading' : 'stable');
+            return { forecast: lastVal, trend: trendDirection };
+        }
+
+        // Calculate sums for Weighted Linear Regression.
+        // Weights increase linearly (w_i = i + 1), giving more importance to recent data.
+        let sumW = 0, sumWX = 0, sumWY = 0, sumWXY = 0, sumWX2 = 0;
+        for (let i = 0; i < n; i++) {
+            const w = i + 1; // Linear weight
+            const x = i;
+            const y = values[i];
+
+            sumW += w;
+            sumWX += w * x;
+            sumWY += w * y;
+            sumWXY += w * x * y;
+            sumWX2 += w * x * x;
+        }
+
+        // Calculate slope and intercept of the weighted best-fit line
+        const denominator = sumW * sumWX2 - sumWX * sumWX;
+        if (Math.abs(denominator) < 1e-9) { // Avoid division by zero
+            return { forecast: values[n - 1], trend: 'stable' };
+        }
+
+        const slope = (sumW * sumWXY - sumWX * sumWY) / denominator;
+        const intercept = (sumWY - slope * sumWX) / sumW;
+
+        // Predict 'predictionHorizon' steps into the future from the last data point's index (n-1)
+        const futureX = (n - 1) + this.predictionHorizon;
+        const forecast = slope * futureX + intercept;
+        const clampedForecast = Math.max(0, Math.min(1, forecast));
+
+        // Determine trend direction from the slope of the regression line
+        let trendDirection = 'stable';
+        const trendThreshold = 0.0001; // A small threshold to avoid classifying noise as a trend
+        if (slope > trendThreshold) trendDirection = 'improving';
+        if (slope < -trendThreshold) trendDirection = 'degrading';
+
+        return { forecast: clampedForecast, trend: trendDirection };
+    }
+
+    generateRecommendation(analysis) {
+        const rules = [
+            {
+                score: 100,
+                condition: ({ predicted }) => predicted.coherence < this.criticalThreshold,
+                getAction: ({ predicted }) => ({
+                    action: 'emergency_stabilization',
+                    reason: `Predicted critical coherence drop to ${(predicted.coherence * 100).toFixed(0)}%`,
+                    priority: 'CRITICAL',
+                    optimizationTarget: 'coherence_algorithms'
+                })
+            },
+            {
+                score: 80,
+                condition: ({ predicted, trend }) => predicted.coherence < this.warningThreshold && trend.coherence === 'degrading',
+                getAction: () => ({
+                    action: 'preventative_garbage_collection',
+                    reason: 'Coherence trending negative; clearing cognitive noise.',
+                    priority: 'HIGH',
+                    optimizationTarget: 'memory_buffer'
+                })
+            },
+            {
+                score: 60,
+                condition: ({ predicted }) => predicted.clarity < this.warningThreshold && trend.clarity === 'degrading',
+                getAction: ({ predicted }) => ({
+                    action: 'simplify_decision_tree',
+                    reason: `Clarity forecast to drop to ${(predicted.clarity * 100).toFixed(0)}% while degrading; reducing complexity.`,
+                    priority: 'MEDIUM',
+                    optimizationTarget: 'decision_logic'
+                })
+            },
+            {
+                score: 40,
+                condition: ({ trend }) => trend.clarity === 'degrading' && trend.coherence === 'degrading',
+                getAction: () => ({
+                    action: 'system_recalibration',
+                    reason: 'Both Clarity and Coherence are degrading; proactive recalibration recommended.',
+                    priority: 'LOW',
+                    optimizationTarget: 'all_subsystems'
+                })
+            }
+        ];
+
+        const triggeredRule = rules
+            .filter(rule => rule.condition(analysis))
+            .sort((a, b) => b.score - a.score)[0]; // Get the highest scoring rule
+
+        return triggeredRule ? triggeredRule.getAction(analysis) : null;
+    }
+}
+
+module.exports = new PredictiveStateOptimizer();

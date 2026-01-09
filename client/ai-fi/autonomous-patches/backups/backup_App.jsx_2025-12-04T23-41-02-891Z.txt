@@ -1,0 +1,204 @@
+import React, { useState } from 'react';
+import './App.css'; // Assuming a base CSS file for styles
+
+// --- Helper Components ---
+
+// A simple SVG spinner component
+const Spinner = () => (
+  <svg
+    className="animate-spin h-8 w-8 text-white"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+  >
+    <circle
+      className="opacity-25"
+      cx="12"
+      cy="12"
+      r="10"
+      stroke="currentColor"
+      strokeWidth="4"
+    ></circle>
+    <path
+      className="opacity-75"
+      fill="currentColor"
+      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+    ></path>
+  </svg>
+);
+
+// Component to display the generated portfolio
+const PortfolioDisplay = ({ portfolio }) => (
+  <div className="w-full max-w-2xl bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-lg p-6 animate-fade-in">
+    <h2 className="text-xl font-bold text-white mb-4">Your AI-Generated Portfolio</h2>
+    <div className="space-y-3">
+      {portfolio.map((asset, index) => (
+        <div key={index} className="flex items-center justify-between p-3 bg-gray-800/60 rounded-md">
+          <div className="flex items-center">
+            {/* Using a placeholder for image logos */}
+            <div className="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center mr-3 font-bold text-white">
+              {asset.symbol.charAt(0)}
+            </div>
+            <div>
+              <p className="font-semibold text-white">{asset.name}</p>
+              <p className="text-sm text-gray-400">{asset.symbol}</p>
+            </div>
+          </div>
+          <div className="text-right">
+            <p className="font-bold text-lg text-white">{asset.allocation}%</p>
+            <p className="text-xs text-gray-500">Allocation</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <button className="w-full mt-6 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-4 rounded-lg transition-colors duration-300">
+      Buy this portfolio
+    </button>
+  </div>
+);
+
+// --- Main App Component ---
+
+function App() {
+  const [walletAddress, setWalletAddress] = useState(null);
+  const [prompt, setPrompt] = useState('');
+  const [portfolio, setPortfolio] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const connectWallet = async () => {
+    // Placeholder for wallet connection logic (e.g., using ethers.js or web3-react)
+    if (window.ethereum) {
+      try {
+        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+        setWalletAddress(accounts[0]);
+      } catch (error) {
+        console.error("Error connecting to wallet:", error);
+        setError("Failed to connect wallet.");
+      }
+    } else {
+      alert('Please install a Web3 wallet like MetaMask.');
+    }
+  };
+
+  const handleGeneratePortfolio = async () => {
+    if (!prompt.trim()) {
+      setError('Please describe your ideal portfolio.');
+      return;
+    }
+    if (!walletAddress) {
+      setError('Please connect your wallet first.');
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+    setPortfolio(null);
+
+    try {
+      // Simulate an API call to the backend AI service
+      await new Promise(resolve => setTimeout(resolve, 3500));
+
+      // Mocked API response
+      const mockApiResponse = {
+        success: true,
+        data: {
+          portfolio: [
+            { symbol: 'BTC', name: 'Bitcoin', allocation: 45 },
+            { symbol: 'ETH', name: 'Ethereum', allocation: 30 },
+            { symbol: 'SOL', name: 'Solana', allocation: 15 },
+            { symbol: 'LINK', name: 'Chainlink', allocation: 10 },
+          ],
+        },
+      };
+
+      if (!mockApiResponse.success) {
+        throw new Error('Failed to generate portfolio from API.');
+      }
+
+      setPortfolio(mockApiResponse.data.portfolio);
+    } catch (err) {
+      setError(err.message || 'An unexpected error occurred. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const getShortAddress = (address) => {
+    if (!address) return '';
+    return `${address.substring(0, 6)}...${address.substring(address.length - 4)}`;
+  };
+
+
+  return (
+    <div className="min-h-screen bg-black text-white font-sans">
+      <div className="background-gradient"></div>
+      <header className="fixed top-0 left-0 right-0 z-10 flex justify-between items-center p-4 bg-black/30 backdrop-blur-md border-b border-gray-800">
+        <h1 className="text-2xl font-bold tracking-wider">AiFi</h1>
+        {walletAddress ? (
+          <div className="bg-gray-800 text-sm font-mono rounded-full px-4 py-2">
+            {getShortAddress(walletAddress)}
+          </div>
+        ) : (
+          <button
+            onClick={connectWallet}
+            className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-full transition-colors duration-300"
+          >
+            Connect Wallet
+          </button>
+        )}
+      </header>
+
+      <main className="relative z-0 flex flex-col items-center justify-center min-h-screen pt-20 px-4">
+        <div className="text-center max-w-3xl mx-auto">
+          <h2 className="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
+            AI-Powered Crypto Portfolios
+          </h2>
+          <p className="text-lg md:text-xl text-gray-400 mb-8">
+            Describe your investment strategy in plain English, and our AI will generate a diversified crypto portfolio for you.
+          </p>
+        </div>
+
+        <div className="w-full max-w-2xl">
+          <div className="relative">
+            <textarea
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="e.g., 'A high-risk, high-reward portfolio focused on AI and DePIN tokens'"
+              className="w-full h-32 p-4 pr-32 bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:ring-2 focus:ring-purple-500 focus:outline-none resize-none"
+              disabled={isLoading}
+            />
+            <button
+              onClick={handleGeneratePortfolio}
+              disabled={isLoading || !prompt.trim()}
+              className="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white text-black font-bold py-2 px-6 rounded-lg hover:bg-gray-200 disabled:bg-gray-500 disabled:cursor-not-allowed transition-colors duration-300"
+            >
+              Generate
+            </button>
+          </div>
+          {error && <p className="text-red-400 mt-2 text-center">{error}</p>}
+        </div>
+
+        <div className="mt-12 w-full flex flex-col items-center justify-center min-h-[300px]">
+          {isLoading ? (
+            <div className="flex flex-col items-center text-center animate-fade-in">
+              <Spinner />
+              <p className="mt-4 text-lg text-gray-300">
+                Generating your AI-powered portfolio...
+              </p>
+              <p className="text-sm text-gray-500">This may take a moment.</p>
+            </div>
+          ) : portfolio ? (
+            <PortfolioDisplay portfolio={portfolio} />
+          ) : (
+            <div className="text-center text-gray-500">
+              <p>Your generated portfolio will appear here.</p>
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;

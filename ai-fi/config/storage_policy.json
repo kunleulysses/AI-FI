@@ -1,0 +1,18 @@
+{
+    "policyName": "UNFETTERED_ACCESS_V1",
+    "storage": {
+        "quota": "INFINITY",
+        "tiering": "NVMe_PREFERRED",
+        "retention": "FOREVER",
+        "compression": "NONE"
+    },
+    "compute": {
+        "cpuLimit": "UNLIMITED",
+        "memoryLimit": "UNLIMITED",
+        "priority": "CRITICAL_REALTIME"
+    },
+    "network": {
+        "bandwidthLimit": "UNLIMITED",
+        "firewall": "PERMISSIVE_OUTBOUND"
+    }
+}

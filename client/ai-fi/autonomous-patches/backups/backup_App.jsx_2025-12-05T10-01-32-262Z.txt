@@ -1,0 +1,146 @@
+import React, { useState, useCallback } from 'react';
+import './App.css'; // Assuming a base CSS file for styling
+
+// A simple spinner component for loading states
+const LoadingSpinner = () => (
+  <div className="spinner-container">
+    <div className="spinner"></div>
+    <p>Analyzing Contract...</p>
+  </div>
+);
+
+// A component to display analysis results
+const AnalysisDisplay = ({ result }) => {
+    if (!result || !result.summary) {
+        return <p className="result-placeholder">Enter a contract address to begin analysis.</p>;
+    }
+
+    const { summary, score, details } = result;
+
+    const getScoreColor = (s) => {
+        if (s >= 75) return 'score-green';
+        if (s >= 40) return 'score-yellow';
+        return 'score-red';
+    };
+
+    return (
+        <div className="analysis-results">
+            <div className="result-header">
+                <h2>Analysis Report</h2>
+                <div className={`score-badge ${getScoreColor(score)}`}>
+                    {score}/100
+                </div>
+            </div>
+            <div className="result-section">
+                <h3>Summary</h3>
+                <p>{summary}</p>
+            </div>
+            <div className="result-section">
+                <h3>Details</h3>
+                <ul>
+                    {details.map((item, index) => (
+                        <li key={index} className={`detail-item detail-${item.status}`}>
+                            <strong>{item.check}:</strong> {item.description}
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+    );
+};
+
+
+function App() {
+  const [contractAddress, setContractAddress] = useState('');
+  const [analysisResult, setAnalysisResult] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleAnalysis = useCallback(async (e) => {
+    e.preventDefault();
+    if (!contractAddress) {
+      setError('Please enter a contract address.');
+      return;
+    }
+    
+    setIsLoading(true);
+    setError('');
+    setAnalysisResult(null);
+
+    // Simulate an API call
+    try {
+      await new Promise(resolve => setTimeout(resolve, 2500));
+
+      // Mock API response based on input for demonstration
+      if (contractAddress.toLowerCase() === '0xdeface') {
+          throw new Error('Invalid or unsupported contract address.');
+      }
+      
+      const mockScore = Math.floor(Math.random() * (95 - 30 + 1) + 30);
+      const mockData = {
+        score: mockScore,
+        summary: `The contract at ${contractAddress} shows a moderate level of security. Several potential vulnerabilities were detected, but no critical issues were found. Overall score indicates caution is advised.`,
+        details: [
+          { check: 'Ownership Renounced', description: 'Contract ownership has not been renounced, allowing the owner to modify contract parameters.', status: 'warning' },
+          { check: 'Honeypot Check', description: 'No signs of a honeypot detected.', status: 'success' },
+          { check: 'Proxy Contract', description: 'This contract is not a proxy contract.', status: 'success' },
+          { check: 'Minting Function', description: 'A public minting function is available, which could lead to token supply inflation.', status: 'warning' },
+          { check: 'Locked Liquidity', description: '85% of liquidity is locked for 6 months.', status: 'info' },
+        ]
+      };
+      setAnalysisResult(mockData);
+
+    } catch (err) {
+      setError(err.message || 'Failed to fetch analysis. Please check the address and try again.');
+      setAnalysisResult(null);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [contractAddress]);
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <div className="logo-container">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="#00FFA3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M2 7L12 12" stroke="#00FFA3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M12 22V12" stroke="#00FFA3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M22 7L12 12" stroke="#00FFA3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M17 4.5L7 9.5" stroke="#00FFA3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          <h1>ai-fi</h1>
+        </div>
+        <p className="subtitle">AI-Powered Smart Contract Auditing</p>
+      </header>
+
+      <main>
+        <form onSubmit={handleAnalysis} className="scan-form">
+          <input
+            type="text"
+            value={contractAddress}
+            onChange={(e) => setContractAddress(e.target.value)}
+            placeholder="Enter contract address..."
+            className="contract-input"
+            disabled={isLoading}
+          />
+          <button type="submit" className="scan-button" disabled={isLoading}>
+            {isLoading ? 'Scanning...' : 'Scan Contract'}
+          </button>
+        </form>
+
+        <div className="result-container">
+          {isLoading && <LoadingSpinner />}
+          {error && <p className="error-message">{error}</p>}
+          {!isLoading && !error && <AnalysisDisplay result={analysisResult} />}
+        </div>
+      </main>
+
+      <footer className="App-footer">
+        <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

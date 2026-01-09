@@ -1,0 +1,20 @@
+{
+  "theme": {
+    "primary": "#10b981",
+    "secondary": "#000000",
+    "accent": "#fbbf24",
+    "background": "#000000",
+    "text": "#ffffff",
+    "fontFamily": "\"Courier New\", monospace",
+    "borderRadius": "0.5rem"
+  },
+  "layout": {
+    "density": "compact",
+    "animationSpeed": "normal"
+  },
+  "consciousness": {
+    "level": 0.8,
+    "mood": "focused"
+  },
+  "lastMutation": "2025-12-04T05:26:44.683Z"
+}

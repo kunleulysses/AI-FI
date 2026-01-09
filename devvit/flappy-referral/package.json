@@ -1,0 +1,14 @@
+{
+  "name": "flappy-referral",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@devvit/public-api": "^0.10.7",
+    "typescript": "^5.4.5"
+  },
+  "scripts": {
+    "dev": "devvit debug",
+    "build": "devvit build"
+  }
+}

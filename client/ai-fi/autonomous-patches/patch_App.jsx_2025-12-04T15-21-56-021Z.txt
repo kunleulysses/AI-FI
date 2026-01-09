@@ -1,0 +1,131 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T15:21:56.022Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Mock imports for image assets
+import logo from './assets/logo.svg';
+import heroImage from './assets/hero-background.jpg';
+import sensingIcon from './assets/sensing-icon.svg';
+import reasoningIcon from './assets/reasoning-icon.svg';
+import actingIcon from './assets/acting-icon.svg';
+import auraProjectImage from './assets/aura-project.jpg';
+import sentinelProjectImage from './assets/sentinel-project.jpg';
+import joinTeamBg from './assets/join-team-bg.jpg';
+import linkedinIcon from './assets/linkedin-icon.svg';
+import twitterIcon from './assets/twitter-icon.svg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container">
+          <a href="/">
+            <img src={logo} className="logo" alt="aifi systems logo" />
+          </a>
+          <nav>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#work">Work</a></li>
+              <li><a href="#careers">Careers</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <img src={heroImage} className="hero-background" alt="Abstract visualization of an interconnected AI network" />
+          <div className="hero-content">
+            <h1>AI for intelligent infrastructure</h1>
+            <p>We are a team of scientists and engineers dedicated to solving the world's most critical challenges.</p>
+          </div>
+        </section>
+
+        <section id="about" className="what-we-do">
+          <div className="container">
+            <h2>What we do</h2>
+            <div className="features">
+              <div className="feature">
+                <img src={sensingIcon} alt="Sensing systems icon" />
+                <h3>Sensing</h3>
+                <p>We build and deploy novel sensing systems to collect and process data from the physical world.</p>
+              </div>
+              <div className="feature">
+                <img src={reasoningIcon} alt="AI reasoning icon" />
+                <h3>Reasoning</h3>
+                <p>We develop and train state-of-the-art AI models to understand and predict complex phenomena.</p>
+              </div>
+              <div className="feature">
+                <img src={actingIcon} alt="Autonomous systems icon" />
+                <h3>Acting</h3>
+                <p>We design and operate autonomous systems that can intelligently interact with their environment.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="our-work">
+          <div className="container">
+            <h2>Our Work</h2>
+            <div className="projects">
+              <div className="project-card">
+                <img src={auraProjectImage} alt="AURA project: Automated Urban Reconnaissance & Assessment showing a city grid with data overlays" />
+                <div className="project-info">
+                  <h3>AURA</h3>
+                  <p>Automated Urban Reconnaissance & Assessment</p>
+                </div>
+              </div>
+              <div className="project-card">
+                <img src={sentinelProjectImage} alt="SENTINEL project: Sensor-Enabled Targeting & Identification in Networked Electronic Warfare showing a signal detection interface" />
+                <div className="project-info">
+                  <h3>SENTINEL</h3>
+                  <p>Sensor-Enabled Targeting & Identification in Networked Electronic Warfare</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="careers" className="join-team">
+          <img src={joinTeamBg} className="join-team-background" alt="Abstract blue and purple network visualization" />
+          <div className="join-team-content">
+            <h2>Join our team</h2>
+            <p>We are always looking for talented individuals to join us in our mission. If you are passionate about solving hard problems and making a positive impact on the world, we would love to hear from you.</p>
+            <a href="#" className="cta-button">View Open Positions</a>
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" className="footer">
+        <div className="container">
+          <div className="footer-content">
+            <a href="/">
+              <img src={logo} className="logo" alt="aifi systems logo" />
+            </a>
+            <div className="social-links">
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Twitter">
+                <img src={twitterIcon} alt="Twitter" />
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="Follow us on LinkedIn">
+                <img src={linkedinIcon} alt="LinkedIn" />
+              </a>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} aifi systems. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

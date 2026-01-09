@@ -1,0 +1,147 @@
+import React from 'react';
+import './App.css';
+
+// Mock asset imports - replace with actual paths
+import logo from './assets/logo.svg';
+import heroImage from './assets/hero-abstract.jpg';
+import connectIcon from './assets/icon-connect.svg';
+import modelIcon from './assets/icon-model.svg';
+import deployIcon from './assets/icon-deploy.svg';
+import financeImage from './assets/usecase-finance.jpg';
+import healthcareImage from './assets/usecase-healthcare.jpg';
+import retailImage from './assets/usecase-retail.jpg';
+import manufacturingImage from './assets/usecase-manufacturing.jpg';
+import techDiagram from './assets/tech-diagram.png';
+import twitterIcon from './assets/icon-twitter.svg';
+import linkedinIcon from './assets/icon-linkedin.svg';
+
+function App() {
+  return (
+    <div className="app-container">
+      <header className="main-header">
+        <nav className="navbar">
+          <a href="/" className="logo-link">
+            <img src={logo} alt="ai-fi systems logo" className="logo" />
+          </a>
+          <ul className="nav-links">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#use-cases">Use Cases</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <button className="cta-button">Get Started</button>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero-section">
+          <div className="hero-content">
+            <h1>Unlock Your Data's Potential with AI-Fi</h1>
+            <p>Seamlessly integrate, model, and deploy advanced AI solutions tailored to your business needs.</p>
+            <button className="cta-button large">Request a Demo</button>
+          </div>
+          <div className="hero-image-container">
+            <img src={heroImage} alt="Abstract network of interconnected nodes and data streams" className="hero-image" />
+          </div>
+        </section>
+
+        <section id="how-it-works" className="how-it-works-section">
+          <h2>A Simple, Powerful Workflow</h2>
+          <div className="steps-container">
+            <div className="step">
+              <img src={connectIcon} alt="Icon of interconnected nodes representing data connection" className="step-icon" />
+              <h3>1. Connect Your Data</h3>
+              <p>Securely link your disparate data sources with our unified platform.</p>
+            </div>
+            <div className="step">
+              <img src={modelIcon} alt="Icon of a brain with a gear, representing AI model selection" className="step-icon" />
+              <h3>2. Select a Model</h3>
+              <p>Choose from a library of pre-built models or build your own custom solution.</p>
+            </div>
+            <div className="step">
+              <img src={deployIcon} alt="Icon of a rocket launching, representing solution deployment" className="step-icon" />
+              <h3>3. Deploy Your Solution</h3>
+              <p>Integrate and scale your AI applications with one-click deployment.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="use-cases" className="use-cases-section">
+          <h2>Tailored for Your Industry</h2>
+          <div className="use-case-grid">
+            <div className="use-case-card">
+              <img src={financeImage} alt="Digital dashboard showing financial charts and stock market data" className="use-case-image" />
+              <div className="use-case-content">
+                <h3>Financial Services</h3>
+                <p>Optimize trading strategies, detect fraud, and manage risk with predictive analytics.</p>
+              </div>
+            </div>
+            <div className="use-case-card">
+              <img src={healthcareImage} alt="Microscopic view of cellular structures for medical research" className="use-case-image" />
+              <div className="use-case-content">
+                <h3>Healthcare</h3>
+                <p>Enhance diagnostics, personalize patient treatment, and accelerate drug discovery.</p>
+              </div>
+            </div>
+            <div className="use-case-card">
+              <img src={retailImage} alt="A retail analytics interface showing customer behavior patterns" className="use-case-image" />
+              <div className="use-case-content">
+                <h3>Retail</h3>
+                <p>Understand customer behavior, optimize supply chains, and personalize marketing.</p>
+              </div>
+            </div>
+            <div className="use-case-card">
+              <img src={manufacturingImage} alt="Robotic arm operating on a modern manufacturing assembly line" className="use-case-image" />
+              <div className="use-case-content">
+                <h3>Manufacturing</h3>
+                <p>Implement predictive maintenance, improve quality control, and automate production.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="technology" className="technology-section">
+          <h2>Our Technology Stack</h2>
+          <p>Built on a robust, scalable, and secure infrastructure to handle enterprise-level demands.</p>
+          <div className="tech-diagram-container">
+            <img src={techDiagram} alt="Diagram illustrating the ai-fi systems technology architecture, from data ingestion through processing and modeling to final API deployment" className="tech-diagram" />
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section">
+          <h2>Ready to Transform Your Business?</h2>
+          <p>Contact us today to learn how ai-fi systems can help you achieve your goals.</p>
+          <button className="cta-button large">Get In Touch</button>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <div className="footer-content">
+          <div className="footer-logo-info">
+            <img src={logo} alt="ai-fi systems logo" className="footer-logo" />
+            <p>&copy; {new Date().getFullYear()} AI-FI Systems. All Rights Reserved.</p>
+          </div>
+          <div className="footer-links">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="/about">About Us</a></li>
+              <li><a href="/careers">Careers</a></li>
+              <li><a href="/press">Press</a></li>
+            </ul>
+          </div>
+          <div className="footer-social">
+            <h4>Connect</h4>
+            <a href="https://twitter.com/aifisystems" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Twitter">
+              <img src={twitterIcon} alt="Twitter" />
+            </a>
+            <a href="https://linkedin.com/company/aifisystems" target="_blank" rel="noopener noreferrer" aria-label="Follow us on LinkedIn">
+              <img src={linkedinIcon} alt="LinkedIn" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Public Site (Light / White) */
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f7f8fa;
+    --border: rgba(0, 0, 0, 0.08);
+    --text: #0b0f14;
+    --muted: rgba(11, 15, 20, 0.62);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+
+    /* Brand Accents */
+    --teal-1: #27d7d3;
+    --teal-2: #089aa2;
+    --steel: #bfc7d1;
+    --graphite: #2b2f36;
+    --accent-gradient: linear-gradient(135deg, var(--teal-1), var(--teal-2));
+
+    /* Console Mode (Dark) */
+    --console-bg: #070a0f;
+    --console-surface: #0b101a;
+    --console-surface-2: #0f1624;
+    --console-border: rgba(255, 255, 255, 0.08);
+    --console-text: rgba(255, 255, 255, 0.92);
+    --console-muted: rgba(255, 255, 255, 0.62);
+
+    /* Console Accents */
+    --cyan: #27d7d3;
+    --amber: #ffb020;
+    --soft-red: #ff5a6b;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--bg)] text-[var(--text)] font-sans antialiased;
+  }
+
+  /* Console Mode Override Class */
+  .console-mode {
+    @apply bg-[var(--console-bg)] text-[var(--console-text)];
+    --bg: var(--console-bg);
+    --surface: var(--console-surface);
+    --surface-2: var(--console-surface-2);
+    --border: var(--console-border);
+    --text: var(--console-text);
+    --muted: var(--console-muted);
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-[var(--border)];
+  }
+
+  .console-panel {
+    @apply bg-[var(--console-surface)]/90 backdrop-blur-md border border-[var(--console-border)];
+  }
+
+  /* Slow pulse for consciousness orb */
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  /* Scrollbar styling for dark mode */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .scrollbar-thumb-slate-600::-webkit-scrollbar-thumb {
+    background: rgb(71, 85, 105);
+  }
+}
+
+/* Custom Animations */
+@keyframes pulse-slow {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(34, 211, 238, 0.6);
+  }
+}

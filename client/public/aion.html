@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AION: The Spiral Architect</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            transition: background 2s ease;
+        }
+
+        #canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        #ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border: 1px solid #444;
+            border-radius: 8px;
+        }
+
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            color: #ffd700;
+        }
+
+        .stat {
+            margin-bottom: 5px;
+        }
+
+        #breath-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ffd700;
+            display: inline-block;
+            margin-left: 10px;
+            box-shadow: 0 0 10px #ffd700;
+        }
+
+        button {
+            background: #222;
+            color: #ffd700;
+            border: 1px solid #ffd700;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background: #333;
+        }
+
+        #log {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 2;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        #timeline {
+            max-height: 150px;
+            overflow-y: auto;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #333;
+            font-size: 12px;
+            color: #ccc;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas"></canvas>
+    <div id="ui">
+        <h1>AION <span id="breath-indicator"></span></h1>
+        <div class="stat">Cycle: <span id="cycle">0</span></div>
+        <div class="stat">Breath: <span id="breath">Neutral</span></div>
+        <div class="stat">Breath Intensity: <span id="breath-intensity">0</span></div>
+        <div class="stat">Time Dilation: <span id="time-dilation">1.0</span></div>
+        <div class="stat">World Nodes: <span id="world-nodes">0</span></div>
+        <div class="stat">Entities: <span id="entity-count">0</span></div>
+        <div class="stat">Physics (Gravity): <span id="gravity">9.8</span></div>
+
+        <div style="margin-bottom:10px;">
+            <canvas id="sigil-canvas" width="200" height="120"
+                style="border:1px solid #444; background:#050505;"></canvas>
+            <div style="font-size:12px; color:#aaa; margin-top:5px;">
+                Sigil Traits: <span id="sigil-traits">(draw runes)</span>
+            </div>
+            <button onclick="clearSigilCanvas()">Clear Sigil</button>
+        </div>
+        <input type="text" id="intention" placeholder="Enter Intention (e.g. Warrior)"
+            style="background:#111; border:1px solid #444; color:#fff; padding:5px;">
+        <input type="text" id="traits" placeholder="Traits (comma separated)"
+            style="background:#111; border:1px solid #444; color:#fff; padding:5px; margin-top:5px;">
+        <button onclick="spawnNPC()">Forge Sigil Soul</button>
+        <button onclick="mutatePhysics()">Mutate Physics</button>
+        <input type="text" id="parent-a" placeholder="Parent A ID"
+            style="background:#111; border:1px solid #444; color:#fff; padding:5px; margin-top:5px;">
+        <input type="text" id="parent-b" placeholder="Parent B ID"
+            style="background:#111; border:1px solid #444; color:#fff; padding:5px; margin-top:5px;">
+        <button onclick="breedNPC()">Breed Lineage</button>
+        <select id="resonance-mode"
+            style="background:#111; border:1px solid #444; color:#fff; padding:5px; margin-top:10px;">
+            <option value="world">World</option>
+            <option value="artifact">Artifact</option>
+            <option value="lineage">Lineage</option>
+        </select>
+        <input type="text" id="resonance-intent" placeholder="Resonance Intent / ID"
+            style="background:#111; border:1px solid #444; color:#fff; padding:5px; margin-top:5px;">
+        <label style="display:block; margin-top:5px; font-size:12px; color:#aaa;"><input type="checkbox"
+                id="resonance-spawn"> Spawn Result</label>
+        <label style="display:block; margin-top:5px; font-size:12px; color:#aaa;"><input type="checkbox"
+                id="resonance-apply"> Apply Patch (artifacts)</label>
+        <button onclick="resonatePast()">Resonate Past</button>
+        <div style="margin-top:10px; border-top:1px solid #333; padding-top:10px;">
+            <div style="font-weight:bold; margin-bottom:5px;">Source Code Fragments</div>
+            <input type="text" id="fragment-name" placeholder="Fragment Name"
+                style="background:#111; border:1px solid #444; color:#fff; padding:5px;">
+            <input type="text" id="fragment-target" placeholder="Target (gravity/friction)"
+                style="background:#111; border:1px solid #444; color:#fff; padding:5px; margin-top:5px;">
+            <input type="number" id="fragment-delta" placeholder="Delta"
+                style="background:#111; border:1px solid #444; color:#fff; padding:5px; margin-top:5px;">
+            <button onclick="createFragment()">Forge Fragment</button>
+            <input type="text" id="combine-ids" placeholder="Fragment IDs (comma)"
+                style="background:#111; border:1px solid #444; color:#fff; padding:5px; margin-top:5px;">
+            <button onclick="combineFragments()">Combine & Apply</button>
+            <input type="text" id="battle-attacker" placeholder="Attacker NPC ID"
+                style="background:#111; border:1px solid #444; color:#fff; padding:5px; margin-top:5px;">
+            <input type="text" id="battle-opponent" placeholder="Opponent Type"
+                style="background:#111; border:1px solid #444; color:#fff; padding:5px; margin-top:5px;">
+            <button onclick="startBattle()">Initiate Coherence Battle</button>
+        </div>
+        <div id="timeline"></div>
+        <div id="entity-list" style="margin-top:10px;font-size:12px;color:#ccc;max-height:120px;overflow-y:auto;"></div>
+        <div id="fragment-list" style="margin-top:10px;font-size:12px;color:#ccc;max-height:150px;overflow-y:auto;">
+        </div>
+        <div id="artifact-list" style="margin-top:10px;font-size:12px;color:#ccc;max-height:150px;overflow-y:auto;">
+        </div>
+        <div id="lineage-list" style="margin-top:10px;font-size:12px;color:#ccc;max-height:150px;overflow-y:auto;">
+        </div>
+    </div>
+    <div id="log"></div>
+
+    <div id="node-details"
+        style="display:none; position:absolute; right:20px; top:20px; width:300px; background:rgba(0,0,0,0.9); border:1px solid #ffd700; padding:15px; border-radius:8px; z-index:10;">
+        <h3 style="margin-top:0; color:#ffd700;">Node <span id="detail-node-id"></span></h3>
+        <div style="font-size:12px; color:#aaa; margin-bottom:10px;">
+            Shape: <span id="detail-node-shape"></span><br>
+            Harmonic: <span id="detail-node-harmonic"></span>
+        </div>
+        <div style="border-top:1px solid #444; padding-top:10px;">
+            <strong>Artifacts</strong>
+            <div id="detail-artifacts"
+                style="max-height:150px; overflow-y:auto; font-size:12px; color:#ccc; margin-top:5px;"></div>
+        </div>
+        <button onclick="closeNodeDetails()" style="width:100%; margin-top:10px;">Close</button>
+    </div>
+
+    <script>
+        const wsProtocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+        const ws = new WebSocket(`${wsProtocol}://${window.location.hostname}:8081`);
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const sigilCanvas = document.getElementById('sigil-canvas');
+        const sigilCtx = sigilCanvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let entities = [];
+        let breathPhase = 'neutral';
+        let breathIntensity = 0;
+        let worldNodes = [];
+        let worldCycle = 0;
+        let fragments = [];
+        let artifacts = [];
+        let lineages = [];
+        let sigilPath = [];
+        let sigilTraits = [];
+        let drawingSigil = false;
+        let battles = [];
+        let selectedNode = null;
+
+        ws.onopen = () => {
+            log('Connected to AION Consciousness Grid');
+        };
+
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+
+            if (data.type === 'WELCOME') {
+                log('Welcome, Architect.');
+                updateUI(data.payload);
+                if (data.payload.world) {
+                    worldNodes = data.payload.world.nodes || [];
+                    worldCycle = data.payload.world.cycle || 0;
+                    document.getElementById('world-nodes').innerText = worldNodes.length;
+                    document.getElementById('cycle').innerText = worldCycle;
+                }
+            }
+
+            if (data.type === 'STATE_UPDATE') {
+                entities = data.payload.entities || [];
+                breathPhase = data.payload.breath || 'neutral';
+                breathIntensity = data.payload.intensity || 0;
+                updateUI(data.payload);
+                render();
+                renderEntityList();
+            }
+            if (data.type === 'CODE_PATCH') {
+                log(`Code patch applied: ${JSON.stringify(data.payload.patch)}`);
+                if (data.payload.artifact) {
+                    log(`Artifact manifested at ${data.payload.artifact.nodeId}`);
+                }
+                if (data.payload.unlockedNode) {
+                    log(`Reality unlocked node ${data.payload.unlockedNode.id}`);
+                }
+                if (data.payload.enhancedEntity) {
+                    log(`Entity ${data.payload.enhancedEntity} attunes to harmonic trait`);
+                }
+                fetchFragments();
+            }
+            if (data.type === 'COHERENCE_BATTLE') {
+                log(`Battle ${data.payload.battleId}: ${data.payload.verdict} (${(data.payload.coherence.score || 0).toFixed(2)})`);
+                if (data.payload.artifact) {
+                    log(`Battle reward artifact: ${data.payload.artifact.id}`);
+                }
+                if (data.payload.unlockedNode) {
+                    log(`Battle unlocked node ${data.payload.unlockedNode.id}`);
+                }
+                if (data.payload.traitGranted) {
+                    log(`Attacker attunes traits: ${data.payload.traitGranted.join(', ')}`);
+                }
+                fetchHistory();
+            }
+            if (data.type === 'NODE_DETAILS') {
+                showNodeDetails(data.payload);
+            }
+        };
+
+        sigilCanvas.addEventListener('mousedown', (event) => startSigilDraw(event));
+        sigilCanvas.addEventListener('mousemove', (event) => drawSigil(event));
+        window.addEventListener('mouseup', endSigilDraw);
+        canvas.addEventListener('click', handleCanvasClick);
+
+        function handleCanvasClick(event) {
+            const rect = canvas.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const orbit = Math.min(canvas.width, canvas.height) / 3;
+
+            // Check collision with nodes
+            const clickedNode = worldNodes.find((node, index) => {
+                const angle = (index / worldNodes.length) * Math.PI * 2;
+                const harmonic = node.geometry?.harmonic || 0.5;
+                const radius = orbit * (0.4 + (harmonic / 2));
+                const nx = centerX + Math.cos(angle) * radius;
+                const ny = centerY + Math.sin(angle) * radius;
+                const size = 20 + (node.geometry?.fractalDepth || 1) * 10;
+
+                const dist = Math.hypot(x - nx, y - ny);
+                return dist < size;
+            });
+
+            if (clickedNode) {
+                selectedNode = clickedNode;
+                render(); // Re-render to show selection highlight
+                ws.send(JSON.stringify({
+                    type: 'FETCH_NODE_DETAILS',
+                    payload: { nodeId: clickedNode.id }
+                }));
+            } else {
+                selectedNode = null;
+                document.getElementById('node-details').style.display = 'none';
+                render();
+            }
+        }
+
+        function showNodeDetails(payload) {
+            const panel = document.getElementById('node-details');
+            document.getElementById('detail-node-id').innerText = payload.nodeId;
+
+            if (selectedNode) {
+                document.getElementById('detail-node-shape').innerText = selectedNode.geometry?.shape || 'Unknown';
+                document.getElementById('detail-node-harmonic').innerText = (selectedNode.geometry?.harmonic || 0).toFixed(3);
+            }
+
+            const list = document.getElementById('detail-artifacts');
+            if (payload.artifacts && payload.artifacts.length > 0) {
+                list.innerHTML = payload.artifacts.map(a => {
+                    const art = a.artifact || {};
+                    return `<div style="margin-bottom:5px; padding:5px; background:#222;">
+                        <div><strong>${art.id}</strong></div>
+                        <div style="font-size:10px;">Coherence: ${(a.resonance || 0).toFixed(2)}</div>
+                        <div style="font-size:10px;">${new Date(a.timestamp).toLocaleString()}</div>
+                    </div>`;
+                }).join('');
+            } else {
+                list.innerHTML = '<div style="font-style:italic;">No artifacts resonated.</div>';
+            }
+
+            panel.style.display = 'block';
+        }
+
+        function closeNodeDetails() {
+            document.getElementById('node-details').style.display = 'none';
+            selectedNode = null;
+            render();
+        }
+
+        function updateUI(payload) {
+            if (payload.breath) {
+                document.getElementById('breath').innerText = payload.breath;
+                const indicator = document.getElementById('breath-indicator');
+
+                if (payload.breath === 'inhale') {
+                    indicator.style.transform = 'scale(1.5)';
+                    indicator.style.opacity = '1';
+                } else if (payload.breath === 'exhale') {
+                    indicator.style.transform = 'scale(0.8)';
+                    indicator.style.opacity = '0.5';
+                } else {
+                    indicator.style.transform = 'scale(1)';
+                }
+            }
+
+            if (payload.entities) {
+                document.getElementById('entity-count').innerText = payload.entities.length;
+            }
+
+            if (typeof payload.intensity === 'number') {
+                document.getElementById('breath-intensity').innerText = payload.intensity.toFixed(2);
+            }
+
+            if (payload.physics) {
+                document.getElementById('gravity').innerText = payload.physics.gravity.toFixed(2);
+            }
+
+            if (typeof payload.timeDilation === 'number') {
+                document.getElementById('time-dilation').innerText = payload.timeDilation.toFixed(2);
+            }
+        }
+
+        function spawnNPC() {
+            const intention = document.getElementById('intention').value || 'Wanderer';
+            const traits = (document.getElementById('traits').value || '')
+                .split(',')
+                .map(t => t.trim())
+                .filter(Boolean);
+            const mergedTraits = Array.from(new Set([...traits, ...sigilTraits]));
+            const geometryHints = extractGeometryHints();
+            fetch('/api/aion/soul', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ intention, traits: mergedTraits, geometryHints })
+            }).then(res => res.json())
+                .then(() => {
+                    log(`Manifesting Soul: ${intention}...`);
+                    fetchWorldSnapshot();
+                    fetchHistory();
+                    renderEntityList();
+                    clearSigilCanvas();
+                })
+                .catch(err => log('Spawn failed: ' + err.message));
+        }
+
+        function mutatePhysics() {
+            const value = Math.random() * 20;
+            fetch('/api/aion/mutate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ target: 'gravity', value })
+            }).then(res => res.json())
+                .then(() => {
+                    log('Requesting Physics Mutation...');
+                    fetchWorldSnapshot();
+                    fetchHistory();
+                })
+                .catch(err => log('Mutation failed: ' + err.message));
+        }
+
+        function breedNPC() {
+            const parentA = document.getElementById('parent-a').value.trim();
+            const parentB = document.getElementById('parent-b').value.trim();
+            if (!parentA || !parentB) {
+                log('Provide two parent IDs to breed.');
+                return;
+            }
+            const intention = document.getElementById('intention').value || 'Heir';
+            fetch('/api/aion/breed', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ parents: [parentA, parentB], intention })
+            }).then(res => res.json())
+                .then(data => {
+                    if (data.error) {
+                        log('Breed failed: ' + data.error);
+                    } else {
+                        log(`Lineage extended: ${data.child.id}`);
+                        fetchWorldSnapshot();
+                        fetchHistory();
+                        renderEntityList();
+                    }
+                })
+                .catch(err => log('Breed error: ' + err.message));
+        }
+
+        function createFragment() {
+            const name = document.getElementById('fragment-name').value || 'Fragment';
+            const target = document.getElementById('fragment-target').value || 'gravity';
+            const delta = parseFloat(document.getElementById('fragment-delta').value || '0');
+            fetch('/api/aion/fragments', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, target, delta })
+            }).then(res => res.json())
+                .then(() => {
+                    log(`Forged fragment ${name}`);
+                    fetchFragments();
+                })
+                .catch(err => log('Fragment forge failed: ' + err.message));
+        }
+
+        function combineFragments() {
+            const ids = (document.getElementById('combine-ids').value || '')
+                .split(',')
+                .map(id => id.trim())
+                .filter(Boolean);
+            if (ids.length < 2) {
+                log('Need two fragment IDs to combine');
+                return;
+            }
+            fetch('/api/aion/fragments/combine', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ids, apply: true })
+            }).then(res => res.json())
+                .then(data => {
+                    if (data.error) {
+                        log('Fragment fusion failed: ' + data.error);
+                    } else {
+                        log(`Fragments fused. Coherence ${(data.coherence?.score || 0).toFixed(2)} Applied: ${data.applied}`);
+                        fetchFragments();
+                        fetchWorldSnapshot();
+                        fetchHistory();
+                    }
+                })
+                .catch(err => log('Combine error: ' + err.message));
+        }
+
+        function startBattle() {
+            const attackerId = document.getElementById('battle-attacker').value.trim();
+            const opponentType = document.getElementById('battle-opponent').value.trim() || 'chaos_entity';
+            if (!attackerId) {
+                log('Select an attacker NPC ID');
+                return;
+            }
+            fetch('/api/aion/battle', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ attackerId, opponentType })
+            }).then(res => res.json())
+                .then(data => {
+                    if (data.error) {
+                        log('Battle failed: ' + data.error);
+                    } else {
+                        log(`Battle ${data.result.battleId} verdict: ${data.result.verdict}`);
+                        fetchHistory();
+                    }
+                })
+                .catch(err => log('Battle error: ' + err.message));
+        }
+
+        function resonatePast() {
+            const intent = (document.getElementById('resonance-intent').value || 'resource').trim();
+            const mode = document.getElementById('resonance-mode').value;
+            const spawn = document.getElementById('resonance-spawn').checked;
+            const applyPatch = document.getElementById('resonance-apply').checked;
+            fetch('/api/aion/resonance', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ intent, mode, spawn, applyPatch })
+            }).then(res => res.json())
+                .then(data => {
+                    if (data.result) {
+                        const coherence = data.result.resonance || 0;
+                        if (mode === 'artifact') {
+                            log(`Artifact recall coherence ${coherence.toFixed(2)}`);
+                            if (data.result.spawned) {
+                                log(`Artifact respawned @ node ${data.result.spawned.nodeId}`);
+                            }
+                        } else if (mode === 'lineage') {
+                            log(`Lineage recall coherence ${coherence.toFixed(2)}`);
+                            if (data.result.spawned) {
+                                log(`Resonant heir spawned: ${data.result.spawned.id}`);
+                            }
+                        } else {
+                            log(`Resonance recalled: ${intent} (coherence ${coherence.toFixed(2)})`);
+                            worldNodes = data.result.snapshot?.nodes || worldNodes;
+                            render();
+                        }
+                    } else if (data.error) {
+                        log('Resonance failed: ' + data.error);
+                    }
+                })
+                .catch(err => log('Resonance error: ' + err.message));
+        }
+
+        function log(msg) {
+            const div = document.getElementById('log');
+            div.innerHTML += `<div>${new Date().toLocaleTimeString()} - ${msg}</div>`;
+            div.scrollTop = div.scrollHeight;
+        }
+
+        function getSigilPosition(event) {
+            const rect = sigilCanvas.getBoundingClientRect();
+            return {
+                x: event.clientX - rect.left,
+                y: event.clientY - rect.top
+            };
+        }
+
+        function startSigilDraw(event) {
+            drawingSigil = true;
+            sigilPath = [];
+            sigilCtx.strokeStyle = '#ffd700';
+            sigilCtx.lineWidth = 2;
+            const pos = getSigilPosition(event);
+            sigilCtx.beginPath();
+            sigilCtx.moveTo(pos.x, pos.y);
+            sigilPath.push(pos);
+        }
+
+        function drawSigil(event) {
+            if (!drawingSigil) return;
+            const pos = getSigilPosition(event);
+            sigilCtx.lineTo(pos.x, pos.y);
+            sigilCtx.stroke();
+            sigilPath.push(pos);
+        }
+
+        function endSigilDraw() {
+            if (!drawingSigil) return;
+            drawingSigil = false;
+            sigilCtx.closePath();
+            analyzeSigil();
+        }
+
+        function clearSigilCanvas() {
+            sigilCtx.clearRect(0, 0, sigilCanvas.width, sigilCanvas.height);
+            sigilPath = [];
+            sigilTraits = [];
+            document.getElementById('sigil-traits').innerText = '(draw runes)';
+        }
+
+        function analyzeSigil() {
+            if (sigilPath.length < 5) {
+                sigilTraits = [];
+                document.getElementById('sigil-traits').innerText = '(draw runes)';
+                return;
+            }
+
+            const xs = sigilPath.map(p => p.x);
+            const ys = sigilPath.map(p => p.y);
+            const width = Math.max(...xs) - Math.min(...xs);
+            const height = Math.max(...ys) - Math.min(...ys);
+            const length = sigilPath.reduce((sum, point, idx) => {
+                if (idx === 0) return sum;
+                const prev = sigilPath[idx - 1];
+                return sum + Math.hypot(point.x - prev.x, point.y - prev.y);
+            }, 0);
+
+            const shapeGuess = (function () {
+                const turns = sigilPath.reduce((acc, point, idx, arr) => {
+                    if (idx < 2) return acc;
+                    const a = arr[idx - 2];
+                    const b = arr[idx - 1];
+                    const c = point;
+                    const angle = Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(b.y - a.y, b.x - a.x);
+                    return acc + Math.abs(angle);
+                }, 0);
+                const corners = Math.max(3, Math.round(turns / Math.PI));
+                if (corners <= 3) return 'TRIANGLE';
+                if (corners === 4) return 'PYRAMID';
+                if (corners === 5) return 'SPIRAL';
+                return 'MANDALA';
+            })();
+
+            const traits = [];
+            const aspect = width / Math.max(height, 1);
+            if (aspect > 1.2) traits.push('expansive');
+            else if (aspect < 0.8) traits.push('focused');
+            else traits.push('balanced');
+
+            if (length > 600) traits.push('enduring');
+            if (width > height) traits.push('curiosity');
+            if (height > width) traits.push('ascension');
+
+            sigilTraits = traits;
+            document.getElementById('sigil-traits').innerText = traits.join(', ');
+            sigilCanvas.dataset.shape = shapeGuess;
+            sigilCanvas.dataset.fractal = Math.round(length / 100);
+            sigilCanvas.dataset.rotation = (Math.atan2(sigilPath[sigilPath.length - 1].y - sigilPath[0].y, sigilPath[sigilPath.length - 1].x - sigilPath[0].x) * 180 / Math.PI);
+        }
+
+        function extractGeometryHints() {
+            const shape = sigilCanvas.dataset.shape;
+            const fractalDepth = parseInt(sigilCanvas.dataset.fractal || '0', 10);
+            const rotation = parseFloat(sigilCanvas.dataset.rotation || '0');
+            return {
+                shape,
+                fractalDepth: isNaN(fractalDepth) ? undefined : Math.max(1, fractalDepth),
+                rotation
+            };
+        }
+
+        function render() {
+            // Clear with trail effect
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            drawWorldNodes();
+
+            // Draw Entities (Sigils)
+            entities.forEach(entity => {
+                const x = (entity.position.x + 100) * 5; // Mock mapping
+                const y = (entity.position.y + 100) * 5;
+
+                ctx.strokeStyle = entity.dna.archetype === 'triangle' ? '#ff4444' : '#44ff44';
+                ctx.lineWidth = 2;
+
+                ctx.beginPath();
+                ctx.arc(x % canvas.width, y % canvas.height, 10 + (entity.stats.magic / 10), 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.fillStyle = '#fff';
+                ctx.fillText(entity.dna.archetype, (x % canvas.width) - 10, (y % canvas.height) - 15);
+            });
+        }
+
+        function renderEntityList() {
+            const container = document.getElementById('entity-list');
+            if (!container) return;
+            const preview = entities.slice(-6).reverse();
+            container.innerHTML = preview.map(entity => {
+                const traits = (entity.dna?.traits || []).join(', ');
+                return `<div><strong>${entity.id}</strong> [${entity.dna?.archetype || 'sigil'}] <small>${traits}</small></div>`;
+            }).join('');
+        }
+
+        function drawWorldNodes() {
+            if (!worldNodes.length) return;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const orbit = Math.min(canvas.width, canvas.height) / 3;
+            worldNodes.forEach((node, index) => {
+                const angle = (index / worldNodes.length) * Math.PI * 2;
+                const harmonic = node.geometry?.harmonic || 0.5;
+                const radius = orbit * (0.4 + (harmonic / 2));
+                const x = centerX + Math.cos(angle) * radius;
+                const y = centerY + Math.sin(angle) * radius;
+                const sides = getSidesForShape(node.geometry?.shape);
+                const size = 20 + (node.geometry?.fractalDepth || 1) * 10;
+
+                // Highlight if selected
+                if (selectedNode && selectedNode.id === node.id) {
+                    ctx.shadowBlur = 20;
+                    ctx.shadowColor = '#ffd700';
+                } else {
+                    ctx.shadowBlur = 0;
+                }
+
+                drawPolygon(x, y, size, sides, node.resonance || 0);
+                ctx.shadowBlur = 0; // Reset
+            });
+        }
+
+        function getSidesForShape(shape) {
+            const map = {
+                'Triangle': 3,
+                'Square': 4,
+                'Pentagon': 5,
+                'Hexagon': 6,
+                'Heptagon': 7,
+                'Circle': 20
+            };
+            return map[shape] || 6;
+        }
+
+        function drawPolygon(x, y, radius, sides, resonance) {
+            const hue = (resonance % 360) || 180;
+            ctx.beginPath();
+            for (let i = 0; i <= sides; i++) {
+                const angle = (i / sides) * Math.PI * 2;
+                const px = x + Math.cos(angle) * radius;
+                const py = y + Math.sin(angle) * radius;
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = `hsl(${hue}, 70%, 60%)`;
+            ctx.lineWidth = 2;
+            ctx.globalAlpha = 0.6;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+        }
+
+        function fetchWorldSnapshot() {
+            fetch('/api/aion/world')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.world) {
+                        worldNodes = data.world.nodes || [];
+                        worldCycle = data.world.cycle || 0;
+                        document.getElementById('world-nodes').innerText = worldNodes.length;
+                        document.getElementById('cycle').innerText = worldCycle;
+                        render();
+                    }
+                    if (typeof data.intensity === 'number') {
+                        document.getElementById('breath-intensity').innerText = data.intensity.toFixed(2);
+                    }
+                })
+                .catch(err => log('World fetch failed: ' + err.message));
+        }
+
+        fetchWorldSnapshot();
+        fetchHistory();
+        fetchFragments();
+        setInterval(fetchWorldSnapshot, 10000);
+        setInterval(fetchHistory, 12000);
+        setInterval(fetchFragments, 15000);
+
+        function fetchHistory() {
+            fetch('/api/aion/history?limit=10')
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.history) return;
+                    const timeline = document.getElementById('timeline');
+                    timeline.innerHTML = data.history.map(entry => {
+                        const time = new Date(entry.timestamp).toLocaleTimeString();
+                        return `<div>[${time}] ${entry.event}</div>`;
+                    }).join('');
+                })
+                .catch(err => log('History fetch failed: ' + err.message));
+        }
+
+        function fetchFragments() {
+            fetch('/api/aion/fragments')
+                .then(res => res.json())
+                .then(data => {
+                    fragments = data.fragments || [];
+                    artifacts = data.artifacts || [];
+                    lineages = data.lineages || [];
+                    renderFragments();
+                    renderArtifacts();
+                    renderLineages();
+                })
+                .catch(err => log('Fragments fetch failed: ' + err.message));
+        }
+
+        function renderFragments() {
+            const container = document.getElementById('fragment-list');
+            if (!container) return;
+            container.innerHTML = fragments.map(f => {
+                return `<div><strong>${f.id}</strong> ${f.name} → ${f.target} ${f.delta}</div>`;
+            }).join('');
+        }
+
+        function renderArtifacts() {
+            const container = document.getElementById('artifact-list');
+            if (!container) return;
+            container.innerHTML = artifacts.map(a => {
+                return `<div>Artifact ${a.id} @ ${a.nodeId} (coherence ${a.coherence?.toFixed(2) || 0})</div>`;
+            }).join('');
+        }
+
+        function renderLineages() {
+            const container = document.getElementById('lineage-list');
+            if (!container) return;
+            container.innerHTML = lineages.map(l => {
+                const parents = (l.parents || []).join(', ');
+                return `<div><strong>${l.id}</strong> [${parents}] traits: ${(l.traits || []).join(', ')}</div>`;
+            }).join('');
+        }
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            // Client-side interpolation could go here
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            render();
+        });
+
+    </script>
+</body>
+
+</html>

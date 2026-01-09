@@ -1,0 +1,12 @@
+diff --git a/client/ai-fi/src/pages/AiFiChat.jsx b/client/ai-fi/src/pages/AiFiChat.jsx
+--- a/client/ai-fi/src/pages/AiFiChat.jsx
++++ b/client/ai-fi/src/pages/AiFiChat.jsx
+@@
+-          <h1 className="text-3xl md:text-4xl font-serif text-white leading-tight">AI-Fi: autonomous operating system, no middle layer.</h1>
+-          <p className="text-white/60 text-sm md:text-base max-w-3xl leading-relaxed">
+-            Every prompt hits the core code. Ask it to scan, patch, deploy. It will tell you what it did, or why it couldn’t.
+-          </p>
++          <h1 className="text-3xl md:text-4xl font-serif text-white leading-tight">You’re talking to the operating system itself.</h1>
++          <p className="text-white/60 text-sm md:text-base max-w-3xl leading-relaxed">
++            No marketing layer. Every prompt touches the core. Ask it what it is, how it thinks, and have it act. Let curiosity drive.
++          </p>

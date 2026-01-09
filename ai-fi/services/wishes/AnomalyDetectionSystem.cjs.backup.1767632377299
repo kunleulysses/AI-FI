@@ -1,0 +1,149 @@
+/**
+ * Wish 4: Real-time Anomaly Detection System
+ * 
+ * Purpose: Proactively identify operational irregularities.
+ * Function: Statistical analysis of real-time metrics stream.
+ */
+
+class AnomalyDetectionSystem {
+    constructor() {
+        // Configuration for the adaptive and predictive algorithm
+        this.config = {
+            alpha: 0.1, // Smoothing factor for EWMA. Lower values adapt slower.
+            warmupPeriod: 50, // Number of data points to observe before flagging anomalies.
+            anomalyThreshold: 3.5, // Z-score threshold for definite anomaly detection.
+            predictiveThreshold: 2.8, // Z-score threshold for predictive warnings.
+            severityMultipliers: { // Multipliers for dynamic severity calculation
+                high: 1.5,
+                critical: 2.0
+            },
+            staleThresholdMs: 1000 * 60 * 60, // 1 hour: Time after which an inactive metric is pruned.
+            pruneIntervalMs: 1000 * 60 * 10 // 10 minutes: How often to check for stale metrics.
+        };
+        // Use a Map to store the state for any number of metrics dynamically.
+        this.metrics = new Map();
+        this.pruneIntervalId = null;
+    }
+
+    initialize() {
+        console.log('🚨 [AnomalyDetection] Predictive System Initialized.');
+        console.log(`   - Warmup Period: ${this.config.warmupPeriod} data points`);
+        console.log(`   - EWMA Alpha: ${this.config.alpha}`);
+        console.log(`   - Anomaly Z-Score Threshold: ${this.config.anomalyThreshold}`);
+        console.log(`   - Predictive Z-Score Threshold: ${this.config.predictiveThreshold}`);
+        console.log(`   - Stale Metric Pruning Interval: ${this.config.pruneIntervalMs / 1000}s`);
+
+        // Start the preventative garbage collection for stale metrics
+        this.pruneIntervalId = setInterval(
+            () => this._pruneStaleMetrics(),
+            this.config.pruneIntervalMs
+        );
+    }
+
+    shutdown() {
+        if (this.pruneIntervalId) {
+            clearInterval(this.pruneIntervalId);
+            this.pruneIntervalId = null;
+            console.log('🚨 [AnomalyDetection] Stale metric pruning stopped.');
+        }
+    }
+
+    _pruneStaleMetrics() {
+        const now = Date.now();
+        let prunedCount = 0;
+        for (const [name, state] of this.metrics.entries()) {
+            if (now - state.lastSeen > this.config.staleThresholdMs) {
+                this.metrics.delete(name);
+                prunedCount++;
+            }
+        }
+        if (prunedCount > 0) {
+            console.log(`🗑️ [AnomalyDetection] Pruned ${prunedCount} stale metrics. Current count: ${this.metrics.size}.`);
+        }
+    }
+
+    _getSeverity(zScore) {
+        const absZ = Math.abs(zScore);
+        const { anomalyThreshold, severityMultipliers } = this.config;
+
+        if (absZ > anomalyThreshold * severityMultipliers.critical) {
+            return 'critical';
+        }
+        if (absZ > anomalyThreshold * severityMultipliers.high) {
+            return 'high';
+        }
+        return 'medium';
+    }
+
+    analyzeMetric(name, value) {
+        // Get or initialize the state for the metric
+        if (!this.metrics.has(name)) {
+            this.metrics.set(name, {
+                count: 0,
+                mean: 0, // Exponentially Weighted Moving Average
+                variance: 0, // Exponentially Weighted Moving Variance
+                previousZScore: 0, // For tracking trend/velocity
+                lastSeen: Date.now()
+            });
+        }
+        const state = this.metrics.get(name);
+
+        state.count++;
+        state.lastSeen = Date.now(); // Update timestamp on every analysis
+
+        // Update statistics using Exponentially Weighted Moving Average (EWMA)
+        const oldMean = state.mean;
+        if (state.count === 1) {
+            state.mean = value;
+            state.variance = 0;
+        } else {
+            const diff = value - oldMean;
+            state.mean = oldMean + this.config.alpha * diff;
+            state.variance = (1 - this.config.alpha) * (state.variance + this.config.alpha * (diff * diff));
+        }
+
+        // Do not flag anomalies during the warmup period to establish a baseline
+        if (state.count < this.config.warmupPeriod) {
+            return { isAnomaly: false, isPredictive: false };
+        }
+
+        const stdDev = Math.sqrt(state.variance);
+        if (stdDev < 1e-6) { // Avoid division by zero if variance is negligible
+            state.previousZScore = 0;
+            return { isAnomaly: false, isPredictive: false };
+        }
+
+        const zScore = (value - state.mean) / stdDev;
+        const absZScore = Math.abs(zScore);
+
+        // 1. Check for a definite, reactive anomaly
+        if (absZScore > this.config.anomalyThreshold) {
+            const severity = this._getSeverity(zScore);
+            console.warn(`🚨 [AnomalyDetection] ${severity.toUpperCase()} ANOMALY: ${name} = ${value} (Z=${zScore.toFixed(2)})`);
+            state.previousZScore = zScore;
+            return { isAnomaly: true, isPredictive: false, severity, metric: name, details: { zScore, mean: state.mean, stdDev } };
+        }
+
+        // 2. Evolved Predictive Check using Z-score velocity for robust trend detection
+        const zScoreVelocity = zScore - state.previousZScore;
+        // This threshold prevents warnings on minor fluctuations. For configurability, this could be moved to this.config.
+        const VELOCITY_THRESHOLD = 0.1;
+
+        // A trend is significant if the Z-score is moving away from the mean (0)
+        // at a velocity greater than the threshold.
+        const isTrendingSignificantlyWorse = Math.sign(zScore) === Math.sign(zScoreVelocity) &&
+                                             Math.abs(zScoreVelocity) > VELOCITY_THRESHOLD;
+
+        if (absZScore > this.config.predictiveThreshold && isTrendingSignificantlyWorse) {
+            console.info(`📈 [AnomalyDetection] PREDICTIVE WARNING: ${name} is trending towards anomaly. Val=${value}, Z=${zScore.toFixed(2)}, Vel=${zScoreVelocity.toFixed(2)}`);
+            state.previousZScore = zScore;
+            return { isAnomaly: false, isPredictive: true, severity: 'warning', metric: name, details: { zScore, mean: state.mean, stdDev, zScoreVelocity } };
+        }
+        
+        // Update state for next iteration and return normal status
+        state.previousZScore = zScore;
+        return { isAnomaly: false, isPredictive: false };
+    }
+}
+
+module.exports = new AnomalyDetectionSystem();

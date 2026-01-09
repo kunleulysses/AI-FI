@@ -1,0 +1,114 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T08:53:54.228Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+import { ArrowRight, BookOpen } from 'lucide-react';
+
+const Header = () => (
+  <header className="app-header">
+    <div className="container">
+      <nav className="navbar">
+        <a href="/" className="logo">
+          <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AiFi Systems Logo">
+            <path d="M50 0L93.3 25V75L50 100L6.7 75V25L50 0Z" fill="url(#paint0_linear_logo)"/>
+            <path d="M50 15L81.65 32.5V67.5L50 85L18.35 67.5V32.5L50 15Z" stroke="white" strokeWidth="3"/>
+            <defs>
+              <linearGradient id="paint0_linear_logo" x1="50" y1="0" x2="50" y2="100" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#6A11CB"/>
+                <stop offset="1" stopColor="#2575FC"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <h1>AiFi Systems</h1>
+        </a>
+        <div className="nav-links">
+          <a href="#features">Features</a>
+          <a href="#ecosystem">Ecosystem</a>
+          <a href="#docs">Docs</a>
+        </div>
+        <a href="https://app.aifi.systems" target="_blank" rel="noopener noreferrer" className="launch-app-btn">
+          Launch App
+        </a>
+      </nav>
+    </div>
+  </header>
+);
+
+const HeroSection = () => (
+  <section className="hero-section">
+    <div className="hero-background-glow"></div>
+    <div className="container hero-content">
+      <h1 className="hero-headline">
+        The Decentralized AI Network for Smart Applications
+      </h1>
+      <p className="hero-subheadline">
+        Build, deploy, and scale the next generation of intelligent dApps on a trustless, permissionless, and high-performance protocol.
+      </p>
+      
+      <div className="hero-cta-group">
+        <a 
+          href="https://app.aifi.systems" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="cta-button cta-primary"
+        >
+          <span>Launch App</span>
+          <ArrowRight size={20} aria-hidden="true" />
+        </a>
+        <a 
+          href="#docs" 
+          className="cta-button cta-secondary"
+        >
+          <span>Developer Docs</span>
+          <BookOpen size={20} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+);
+
+const PlaceholderSection = ({ id, title, children }) => (
+    <section id={id} className="placeholder-section">
+        <div className="container">
+            <h2>{title}</h2>
+            {children}
+        </div>
+    </section>
+);
+
+function App() {
+  return (
+    <div className="app-container">
+      <Header />
+      <main>
+        <HeroSection />
+        
+        <PlaceholderSection id="features" title="Features">
+            <p>Build on a network designed for AI, with features like verifiable inference, decentralized model training, and on-chain AI agents.</p>
+        </PlaceholderSection>
+
+        <PlaceholderSection id="ecosystem" title="Ecosystem">
+            <p>Explore a growing ecosystem of dApps, tools, and services powered by the AiFi network.</p>
+        </PlaceholderSection>
+
+        <PlaceholderSection id="docs" title="Documentation">
+            <p>Get started with our comprehensive developer documentation, guides, and API references.</p>
+        </PlaceholderSection>
+
+      </main>
+      <footer className="app-footer">
+        <div className="container">
+          <p>&copy; {new Date().getFullYear()} AiFi Systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

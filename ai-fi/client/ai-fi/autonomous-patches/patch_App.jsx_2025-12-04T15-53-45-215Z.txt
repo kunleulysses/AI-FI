@@ -1,0 +1,127 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T15:53:45.215Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// SVGs would typically be imported, but are included here for completeness and to avoid extra files.
+const OptimizeIcon = () => (
+  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 20V10M18 20V4M6 20V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+const MonetizeIcon = () => (
+  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12ZM12 12V20M9 20H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M12 4C11.4116 4 10.8383 4.07513 10.3 4.21546M12 4C12.5884 4 13.1617 4.07513 13.7 4.21546M6.37688 6.37688C5.06887 7.68488 4.31686 9.4431 4.21546 11.3M17.6231 6.37688C18.9311 7.68488 19.6831 9.4431 19.7845 11.3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+const SecureIcon = () => (
+  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+
+function App() {
+  return (
+    <div className="app-container">
+      <Header />
+      <main>
+        <HeroSection />
+        <FeaturesSection />
+        {/* Other sections of the page would follow, e.g., TrustedBy, UseCases, etc. */}
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+const Header = () => (
+  <header className="main-header">
+    <div className="container">
+      <a href="/" className="logo">ai-fi</a>
+      <nav>
+        <ul>
+          <li><a href="/solutions">Solutions</a></li>
+          <li><a href="/use-cases">Use Cases</a></li>
+          <li><a href="/technology">Technology</a></li>
+          <li><a href="/company">Company</a></li>
+        </ul>
+      </nav>
+      <a href="/get-started" className="header-cta">Get Started</a>
+    </div>
+  </header>
+);
+
+const HeroSection = () => (
+  <section className="hero-section">
+    <div className="container hero-content">
+      <h1>AI-powered Wi-Fi</h1>
+      <p className="subtitle">
+        The world’s most advanced carrier-grade Wi-Fi software solution.
+      </p>
+      
+      {/* --- FIX START: Added clear, specific primary call-to-action buttons above the fold --- */}
+      <div className="hero-cta-container">
+        <a href="/request-demo" className="cta-button primary">
+          Request a Demo
+        </a>
+        <a href="#features" className="cta-button secondary">
+          Learn More
+        </a>
+      </div>
+      {/* --- FIX END --- */}
+      
+    </div>
+  </section>
+);
+
+const FeaturesSection = () => (
+  <section id="features" className="features-section">
+    <div className="container">
+      <div className="features-grid">
+        <FeatureCard
+          icon={<OptimizeIcon />}
+          title="Optimize"
+          description="Dramatically improve Quality of Experience (QoE) for subscribers with our AI-powered optimization engine."
+        />
+        <FeatureCard
+          icon={<MonetizeIcon />}
+          title="Monetize"
+          description="Unlock new revenue streams through a variety of value-added services and applications."
+        />
+        <FeatureCard
+          icon={<SecureIcon />}
+          title="Secure"
+          description="Protect subscribers from cyber threats with our advanced, AI-driven security features."
+        />
+      </div>
+    </div>
+  </section>
+);
+
+const FeatureCard = ({ icon, title, description }) => (
+  <div className="feature-card">
+    <div className="feature-icon">{icon}</div>
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </div>
+);
+
+const Footer = () => (
+    <footer className="main-footer">
+        <div className="container">
+            <p>&copy; {new Date().getFullYear()} AiFi Systems. All rights reserved.</p>
+        </div>
+    </footer>
+);
+
+export default App;

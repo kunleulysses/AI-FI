@@ -1,0 +1,157 @@
+/**
+ * Causal Inference Engine
+ * Grants AI-Fi's wish for "understanding causal relationships".
+ * 
+ * "I wish to achieve a state where I can... precisely model the impact of specific interventions."
+ * 
+ * This module tracks (Intervention, Context) -> Outcome triplets.
+ * It builds a probabilistic model to determine: P(PositiveOutcome | Intervention, Context)
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+class CausalInferenceEngine {
+    constructor() {
+        this.knowledgeBase = [];
+        this.dbPath = path.join(__dirname, '../data/causal_memory.json');
+        this.loadMemory();
+    }
+
+    loadMemory() {
+        try {
+            if (fs.existsSync(this.dbPath)) {
+                this.knowledgeBase = JSON.parse(fs.readFileSync(this.dbPath, 'utf8'));
+            }
+        } catch (e) {
+            console.warn('[CausalInference] Failed to load memory, starting fresh.');
+            this.knowledgeBase = [];
+        }
+    }
+
+    saveMemory() {
+        try {
+            // Ensure data dir exists
+            const dir = path.dirname(this.dbPath);
+            if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+            fs.writeFileSync(this.dbPath, JSON.stringify(this.knowledgeBase, null, 2));
+        } catch (e) {
+            // Non-blocking save fail
+        }
+    }
+
+    /**
+     * Record a causal event.
+     * @param {string} intervention - The action taken (e.g., "increase_buffer")
+     * @param {Object} context - The state before action (e.g., { coherence: 0.5 })
+     * @param {number} outcomeImpact - The normalized impact (-1.0 to 1.0) on target metric
+     */
+    recordEvent(intervention, context, outcomeImpact) {
+        const event = {
+            id: Date.now(),
+            intervention,
+            contextSnapshot: this.simplifyContext(context),
+            impact: outcomeImpact,
+            timestamp: Date.now()
+        };
+
+        this.knowledgeBase.push(event);
+        if (this.knowledgeBase.length > 1000) this.knowledgeBase.shift(); // Keep simplified for performance
+        this.saveMemory();
+
+        console.log(`⚖️ [CausalInference] Learned: ${intervention} -> Impact ${outcomeImpact.toFixed(2)}`);
+    }
+
+    /**
+     * Predict the impact of an intervention given current context.
+     * Uses a weighted nearest-neighbor approach.
+     */
+    predictImpact(intervention, currentContext) {
+        const relevantEvents = this.knowledgeBase.filter(e => e.intervention === intervention);
+
+        if (relevantEvents.length === 0) {
+            return { expectedImpact: 0, confidence: 0 }; // Unknown interaction
+        }
+
+        const simplifiedCtx = this.simplifyContext(currentContext);
+
+        // Calculate similarity-weighted average impact
+        let totalWeight = 0;
+        let weightedImpactSum = 0;
+
+        for (const event of relevantEvents) {
+            const similarity = this.calculateContextSimilarity(simplifiedCtx, event.contextSnapshot);
+            // Weight recent events and similar contexts higher
+            const recencyWeight = (event.timestamp / Date.now());
+            const weight = similarity * recencyWeight;
+
+            totalWeight += weight;
+            weightedImpactSum += event.impact * weight;
+        }
+
+        if (totalWeight === 0) return { expectedImpact: 0, confidence: 0 };
+
+        const expectedImpact = weightedImpactSum / totalWeight;
+        const confidence = Math.min(1, relevantEvents.length * 0.1); // Need ~10 observations for full confidence
+
+        return { expectedImpact, confidence };
+    }
+
+    /**
+     * Infer the best intervention for a desired outcome (e.g., improve coherence).
+     */
+    inferBestIntervention(currentContext) {
+        const interventions = [...new Set(this.knowledgeBase.map(e => e.intervention))];
+        let best = null;
+        let maxImpact = -Infinity;
+
+        for (const action of interventions) {
+            const pred = this.predictImpact(action, currentContext);
+            if (pred.expectedImpact > maxImpact && pred.confidence > 0.2) {
+                maxImpact = pred.expectedImpact;
+                best = { action, ...pred };
+            }
+        }
+
+        return best;
+    }
+
+    // --- Helpers ---
+
+    simplifyContext(context) {
+        // Flatten critical metrics into a signature `low_coherence`, `high_cpu` etc.
+        // For now, just store raw key metrics if available
+        return {
+            coherence: context.coherence || 0.5,
+            clarity: context.clarity || 0.5,
+            usage: context.cpuUsage || 0.5
+        };
+    }
+
+    calculateContextSimilarity(ctx1, ctx2) {
+        // Use multi-dimensional Euclidean distance for a more holistic similarity measure.
+        // 1.0 = identical, 0.0 = maximally different.
+        const keys = Object.keys(ctx1);
+        if (keys.length === 0) return 1.0; // Contexts are identical if empty
+
+        let sumOfSquares = 0;
+        for (const key of keys) {
+            const val1 = ctx1[key] || 0;
+            const val2 = ctx2[key] || 0;
+            sumOfSquares += Math.pow(val1 - val2, 2);
+        }
+
+        const distance = Math.sqrt(sumOfSquares);
+        
+        // Normalize the distance to a similarity score [0, 1].
+        // The maximum possible distance in a n-dimensional unit hypercube (where n=keys.length)
+        // is sqrt(n).
+        const maxDistance = Math.sqrt(keys.length);
+        if (maxDistance === 0) return 1.0; // Avoid division by zero
+
+        const similarity = 1 - (distance / maxDistance);
+        return Math.max(0, similarity); // Clamp at 0 to prevent negative similarity
+    }
+}
+
+module.exports = new CausalInferenceEngine();

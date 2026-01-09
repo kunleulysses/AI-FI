@@ -1,0 +1,209 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+
+// Mock components for demonstrating routing. In a real app, these would be separate files.
+const PlaceholderPage = ({ title }) => (
+    <div style={{ color: 'white', textAlign: 'center', paddingTop: '100px', fontSize: '2rem', height: '50vh' }}>
+        {title}
+    </div>
+);
+
+const App = () => {
+    // CSS-in-JS for styling to keep the component self-contained and production-ready
+    const styles = {
+        container: {
+            backgroundColor: '#0F0F1B',
+            color: '#FFFFFF',
+            fontFamily: "'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif",
+            minHeight: '100vh',
+            textAlign: 'center',
+            overflowX: 'hidden',
+        },
+        header: {
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            padding: '20px 40px',
+            borderBottom: '1px solid #2a2a3e',
+            width: '100%',
+            boxSizing: 'border-box',
+        },
+        logo: {
+            textDecoration: 'none',
+            color: '#FFFFFF',
+            fontSize: '24px',
+            fontWeight: 'bold',
+        },
+        navLink: {
+            textDecoration: 'none',
+            color: '#FFFFFF',
+            fontSize: '16px',
+            padding: '8px 16px',
+            borderRadius: '8px',
+            transition: 'background-color 0.3s ease',
+        },
+        main: {
+            padding: '0 20px',
+        },
+        hero: {
+            padding: '100px 0 80px 0',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+        },
+        heroTitle: {
+            fontSize: 'clamp(2.5rem, 8vw, 4rem)', // Responsive font size
+            fontWeight: 'bold',
+            margin: '0',
+            background: 'linear-gradient(90deg, #D1C4E9, #BBDEFB)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            letterSpacing: '-1px',
+        },
+        heroSubtitle: {
+            fontSize: 'clamp(1rem, 4vw, 1.25rem)', // Responsive font size
+            color: '#B0B0C0',
+            marginTop: '16px',
+            maxWidth: '600px',
+            lineHeight: '1.6',
+            marginBottom: '40px', // Creates space for the new CTA button
+        },
+        // ================= FIX: STYLES FOR THE NEW PRIMARY CTA =================
+        ctaButton: {
+            display: 'inline-block',
+            padding: '16px 32px',
+            fontSize: '18px',
+            fontWeight: '600',
+            color: '#FFFFFF',
+            background: 'linear-gradient(90deg, #6A11CB 0%, #2575FC 100%)',
+            border: 'none',
+            borderRadius: '12px',
+            textDecoration: 'none',
+            cursor: 'pointer',
+            transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+            boxShadow: '0 4px 20px rgba(106, 17, 203, 0.4)',
+        },
+        // ======================================================================
+        features: {
+            maxWidth: '1200px',
+            margin: '0 auto',
+            padding: '40px 0 100px 0',
+        },
+        featuresGrid: {
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '30px',
+            marginTop: '40px',
+        },
+        card: {
+            backgroundColor: '#1A1A2E',
+            border: '1px solid #2a2a3e',
+            borderRadius: '16px',
+            padding: '30px',
+            textDecoration: 'none',
+            color: 'white',
+            textAlign: 'left',
+            transition: 'transform 0.3s ease, border-color 0.3s ease',
+        },
+        cardTitle: {
+            fontSize: '22px',
+            fontWeight: 'bold',
+            marginBottom: '10px',
+        },
+        cardDescription: {
+            fontSize: '16px',
+            color: '#B0B0C0',
+            lineHeight: '1.6',
+        }
+    };
+
+    const handleMouseOver = (e) => {
+        e.currentTarget.style.transform = 'scale(1.05)';
+        e.currentTarget.style.boxShadow = '0 6px 25px rgba(37, 117, 252, 0.5)';
+    };
+
+    const handleMouseOut = (e) => {
+        e.currentTarget.style.transform = 'scale(1)';
+        e.currentTarget.style.boxShadow = '0 4px 20px rgba(106, 17, 203, 0.4)';
+    };
+
+    const handleCardMouseOver = (e) => {
+        e.currentTarget.style.transform = 'translateY(-5px)';
+        e.currentTarget.style.borderColor = '#6A11CB';
+    };
+
+    const handleCardMouseOut = (e) => {
+        e.currentTarget.style.transform = 'translateY(0px)';
+        e.currentTarget.style.borderColor = '#2a2a3e';
+    };
+    
+    const HomePage = () => (
+        <main style={styles.main}>
+            <section style={styles.hero}>
+                <h1 style={styles.heroTitle}>AI-Fi</h1>
+                <p style={styles.heroSubtitle}>
+                    Decentralized AI Agents for your needs.
+                </p>
+                {/* ================================================================= */}
+                {/* FIX START: Added a clear, specific primary call-to-action       */}
+                {/* ================================================================= */}
+                <Link
+                    to="/create"
+                    style={styles.ctaButton}
+                    onMouseOver={handleMouseOver}
+                    onMouseOut={handleMouseOut}
+                >
+                    Launch App
+                </Link>
+                {/* ================================================================= */}
+                {/* FIX END                                                         */}
+                {/* ================================================================= */}
+            </section>
+
+            <section style={styles.features}>
+                <div style={styles.featuresGrid}>
+                    <Link to="/create" style={styles.card} onMouseOver={handleCardMouseOver} onMouseOut={handleCardMouseOut}>
+                        <h3 style={styles.cardTitle}>Create Agent</h3>
+                        <p style={styles.cardDescription}>
+                            Design and deploy your own autonomous AI agents with specialized skills and goals.
+                        </p>
+                    </Link>
+                    <Link to="/interact" style={styles.card} onMouseOver={handleCardMouseOver} onMouseOut={handleCardMouseOut}>
+                        <h3 style={styles.cardTitle}>Interact</h3>
+                        <p style={styles.cardDescription}>
+                            Engage with a marketplace of AI agents to perform tasks, from data analysis to content creation.
+                        </p>
+                    </Link>
+                    <Link to="/monetize" style={styles.card} onMouseOver={handleCardMouseOver} onMouseOut={handleCardMouseOut}>
+                        <h3 style={styles.cardTitle}>Monetize</h3>
+                        <p style={styles.cardDescription}>
+                            Earn rewards by leasing your AI agents' capabilities to others on the decentralized network.
+                        </p>
+                    </Link>
+                </div>
+            </section>
+        </main>
+    );
+
+    return (
+        <Router>
+            <div style={styles.container}>
+                <header style={styles.header}>
+                    <Link to="/" style={styles.logo}>AI-Fi</Link>
+                    <nav>
+                        <a href="https://docs.aifi.systems" target="_blank" rel="noopener noreferrer" style={styles.navLink}>Docs</a>
+                    </nav>
+                </header>
+                <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/create" element={<PlaceholderPage title="Create Agent" />} />
+                    <Route path="/interact" element={<PlaceholderPage title="Interact with Agents" />} />
+                    <Route path="/monetize" element={<PlaceholderPage title="Monetize Your Agents" />} />
+                </Routes>
+            </div>
+        </Router>
+    );
+};
+
+export default App;

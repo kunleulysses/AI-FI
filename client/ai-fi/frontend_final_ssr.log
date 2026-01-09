@@ -1,0 +1,37 @@
+
+> ai-fi@0.1.0 start
+> next start
+
+   ▲ Next.js 16.0.7
+   - Local:         http://localhost:3001
+   - Network:       http://10.128.0.2:3001
+
+ ✓ Starting...
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /opt/featherweight/package-lock.json as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * /opt/featherweight/FlappyJournal/client/ai-fi/package-lock.json
+   * /opt/featherweight/FlappyJournal/package-lock.json
+
+ ✓ Ready in 888ms
+ ⨯ SyntaxError: Bad escaped character in JSON at position 184
+    at JSON.parse (<anonymous>) {
+  digest: '3797142661'
+}
+ ⨯ SyntaxError: Bad escaped character in JSON at position 184
+    at JSON.parse (<anonymous>) {
+  digest: '3797142661'
+}
+Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+    at async m (.next/server/chunks/ssr/FlappyJournal_client_ai-fi_e70447e1._.js:1:6963)
+    at async p (.next/server/chunks/ssr/FlappyJournal_client_ai-fi_e70447e1._.js:2:2713)
+    at async L (.next/server/chunks/ssr/FlappyJournal_client_ai-fi_e70447e1._.js:2:7928)
+Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
+Read more: https://nextjs.org/docs/messages/failed-to-find-server-action
+    at async m (.next/server/chunks/ssr/FlappyJournal_client_ai-fi_e70447e1._.js:1:6963)
+    at async p (.next/server/chunks/ssr/FlappyJournal_client_ai-fi_e70447e1._.js:2:2713)
+    at async L (.next/server/chunks/ssr/FlappyJournal_client_ai-fi_e70447e1._.js:2:7928)
+Killed

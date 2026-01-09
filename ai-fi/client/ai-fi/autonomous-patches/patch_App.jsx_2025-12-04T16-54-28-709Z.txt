@@ -1,0 +1,151 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T16:54:28.710Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Assuming assets are imported from a local directory
+import logo from './assets/logo.svg';
+import heroImage from './assets/hero-image.jpg';
+import aboutImage1 from './assets/about-image-1.jpg';
+import aboutImage2 from './assets/about-image-2.jpg';
+import serviceAiIcon from './assets/service-ai-icon.svg';
+import serviceWeb3Icon from './assets/service-web3-icon.svg';
+import serviceBlockchainIcon from './assets/service-blockchain-icon.svg';
+import teamMember1 from './assets/team-sudo.jpg';
+import teamMember2 from './assets/team-cypher.jpg';
+import teamMember3 from './assets/team-glitch.jpg';
+
+function App() {
+  return (
+    <div className="app-container">
+      <header className="main-header">
+        <nav className="navbar">
+          <div className="navbar-brand">
+            <a href="#home">
+              <img src={logo} alt="AIFI Systems Logo" className="logo" />
+            </a>
+          </div>
+          <ul className="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section id="home" className="hero-section">
+          <div className="hero-text-content">
+            <h1>Merging Intelligence with Decentralization</h1>
+            <p>We build cutting-edge AI and Web3 solutions for the next generation of the internet.</p>
+            <button className="cta-button">Learn More</button>
+          </div>
+          <div className="hero-image-container">
+            <img src={heroImage} alt="Abstract digital art of a futuristic city skyline with interconnected data streams" className="hero-image" />
+          </div>
+        </section>
+
+        <section id="about" className="content-section about-section">
+          <h2>What is AIFI?</h2>
+          <div className="about-content-wrapper">
+            <div className="about-text">
+              <p>AIFI Systems is at the forefront of technological innovation, specializing in the convergence of Artificial Intelligence and Decentralized Finance. Our mission is to create intelligent, autonomous systems that are transparent, secure, and accessible to everyone.</p>
+              <p>We leverage machine learning, neural networks, and blockchain technology to build robust platforms that redefine digital interaction and ownership.</p>
+            </div>
+            <div className="about-images">
+              <img src={aboutImage1} alt="A colorful, intricate network diagram representing artificial intelligence" className="about-image" />
+              <img src={aboutImage2} alt="Vibrant abstract digital painting with swirling blues, purples, and golds" className="about-image" />
+            </div>
+          </div>
+        </section>
+
+        <section id="services" className="content-section services-section">
+          <h2>Our Services</h2>
+          <div className="services-grid">
+            <div className="service-card">
+              <img src={serviceAiIcon} alt="Icon of a brain with integrated circuits, representing AI Development" className="service-icon" />
+              <h3>AI Development</h3>
+              <p>Custom AI models, machine learning algorithms, and intelligent automation to solve complex business problems.</p>
+            </div>
+            <div className="service-card">
+              <img src={serviceWeb3Icon} alt="Icon of interconnected blocks representing Web3 Integration" className="service-icon" />
+              <h3>Web3 Integration</h3>
+              <p>Seamlessly integrate decentralized technologies into your existing infrastructure for enhanced security and transparency.</p>
+            </div>
+            <div className="service-card">
+              <img src={serviceBlockchainIcon} alt="Icon of a chain link, representing Blockchain Solutions" className="service-icon" />
+              <h3>Blockchain Solutions</h3>
+              <p>From smart contracts to full-scale decentralized applications (dApps), we build robust blockchain solutions.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="content-section team-section">
+          <h2>Our Team</h2>
+          <div className="team-grid">
+            <div className="team-member-card">
+              <img src={teamMember1} alt="Portrait of Sudo, Founder and CEO of AIFI Systems" className="team-member-photo" />
+              <h3 className="team-member-name">Sudo</h3>
+              <p className="team-member-title">Founder & CEO</p>
+            </div>
+            <div className="team-member-card">
+              <img src={teamMember2} alt="Portrait of Cypher, Lead Developer at AIFI Systems" className="team-member-photo" />
+              <h3 className="team-member-name">Cypher</h3>
+              <p className="team-member-title">Lead Developer</p>
+            </div>
+            <div className="team-member-card">
+              <img src={teamMember3} alt="Portrait of Glitch, UI/UX Designer at AIFI Systems" className="team-member-photo" />
+              <h3 className="team-member-name">Glitch</h3>
+              <p className="team-member-title">UI/UX Designer</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="content-section contact-section">
+          <h2>Get In Touch</h2>
+          <form className="contact-form">
+            <div className="form-group">
+              <input type="text" id="name" name="name" placeholder="Your Name" required />
+            </div>
+            <div className="form-group">
+              <input type="email" id="email" name="email" placeholder="Your Email" required />
+            </div>
+            <div className="form-group">
+              <textarea id="message" name="message" rows="6" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" className="submit-button">Send Message</button>
+          </form>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <div className="footer-content">
+          <div className="footer-brand">
+             <img src={logo} alt="AIFI Systems Logo" className="footer-logo" />
+          </div>
+          <div className="footer-nav">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#team">Team</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div className="footer-social-media">
+            {/* Placeholder for social media icons */}
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>&copy; {new Date().getFullYear()} AIFI Systems. All Rights Reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

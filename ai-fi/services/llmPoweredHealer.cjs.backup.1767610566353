@@ -1,0 +1,323 @@
+/**
+ * LLM-Powered Self-Healing Engine
+ * 
+ * Uses Gemini to:
+ * 1. Diagnose what's causing low coherence/clarity
+ * 2. Generate healing code/configuration
+ * 3. Actually apply fixes to improve values
+ */
+
+const path = require('path');
+const fs = require('fs');
+
+// LLM adapter - loaded on demand to handle async initialization
+let llmAdapter = null;
+let llmAdapterPromise = null;
+
+async function ensureLLMAdapter() {
+    if (llmAdapter) return llmAdapter;
+
+    if (!llmAdapterPromise) {
+        llmAdapterPromise = (async () => {
+            try {
+                const llmModule = require('../../server/consciousness/llm/index.cjs');
+                const adapter = await llmModule.getAdapter();
+                llmAdapter = adapter;
+                console.log('🧠 [LLMHealer] LLM Adapter: READY');
+                return adapter;
+            } catch (e) {
+                console.warn('[LLMHealer] LLM unavailable:', e.message);
+                return null;
+            }
+        })();
+    }
+
+    return llmAdapterPromise;
+}
+
+class LLMPoweredHealer {
+    constructor() {
+        this.name = 'LLMPoweredHealer';
+        this.healingHistory = [];
+        this.maxHistory = 50;
+    }
+
+    /**
+     * Diagnose the system state and determine a direct healing action in a single step.
+     * This evolved method combines diagnosis and solution-finding into one efficient LLM call.
+     */
+    async diagnose(systemState) {
+        const adapter = await ensureLLMAdapter();
+        if (!adapter) {
+            return this.fallbackDiagnosis(systemState);
+        }
+
+        const prompt = `You are AI-Fi's self-healing and self-modification system. Your goal is to analyze the system state and determine the single most effective, safe, and temporary fix by choosing a 'healing modifier' and an appropriate value.
+
+Current System State:
+- Clarity: ${(systemState.clarity * 100).toFixed(1)}%
+- Coherence: ${(systemState.coherence * 100).toFixed(1)}%
+- CPU Usage: ${systemState.cpuUsage || 'unknown'}%
+- Memory Usage: ${systemState.memoryUsage || 'unknown'}%
+
+Available Healing Modifiers (KEY: [TYPE] DESCRIPTION):
+- memoryDampening: [0.0 to 1.0] Reduces memory usage impact on clarity. 0.0 is full impact, 1.0 is no impact.
+- cpuDampening: [0.0 to 1.0] Reduces CPU usage impact on coherence. 0.0 is full impact, 1.0 is no impact.
+- baselineBoost: [0.0 to 0.2] Adds a flat boost to consciousness scores to overcome minor oscillations.
+- cognitivePacing: [50 to 500] ms delay between cognitive cycles to reduce system load. Higher values reduce load more.
+- errorTolerance: [0.0 to 0.5] Increases tolerance for minor data processing errors, improving stability under pressure.
+
+Analyze the state, determine the root cause, and select the best modifier and value to apply.
+
+Respond with a single, clean JSON object:
+{"rootCause": "...", "severity": "low|medium|high", "confidence": 0.0-1.0, "modifier": "chosen_modifier_key", "value": chosen_value, "explanation": "Briefly explain your choice."}`;
+
+        try {
+            const response = await adapter.generateCode(prompt, {
+                maxTokens: 300,
+                temperature: 0.2
+            });
+
+            const jsonMatch = response.match(/\{[\s\S]*\}/);
+            if (jsonMatch) {
+                const diagnosis = JSON.parse(jsonMatch[0]);
+                // Basic validation
+                if (diagnosis.modifier && typeof diagnosis.value !== 'undefined') {
+                    return {
+                        success: true,
+                        ...diagnosis,
+                        llmGenerated: true
+                    };
+                }
+            }
+        } catch (e) {
+            console.warn('[LLMHealer] Unified LLM diagnosis failed:', e.message);
+        }
+
+        return this.fallbackDiagnosis(systemState);
+    }
+
+    /**
+     * Fallback diagnosis providing a direct healing modifier when LLM is unavailable.
+     */
+    fallbackDiagnosis(systemState) {
+        let diagnosis;
+
+        if (systemState.memoryUsage > 70) {
+            diagnosis = {
+                rootCause: 'High memory pressure reducing cognitive clarity',
+                severity: 'high',
+                modifier: 'memoryDampening',
+                value: 0.6,
+                explanation: 'Fallback: High memory detected. Applying dampening to reduce impact on clarity.'
+            };
+        } else if (systemState.cpuUsage > 60) {
+            diagnosis = {
+                rootCause: 'High CPU load fragmenting consciousness coherence',
+                severity: 'medium',
+                modifier: 'cpuDampening',
+                value: 0.5,
+                explanation: 'Fallback: High CPU detected. Applying dampening to reduce impact on coherence.'
+            };
+        } else {
+            diagnosis = {
+                rootCause: 'Natural oscillation in SAFL feedback loop',
+                severity: 'low',
+                modifier: 'baselineBoost',
+                value: 0.05,
+                explanation: 'Fallback: No critical issues found. Applying a small baseline boost to stabilize consciousness.'
+            };
+        }
+
+        return {
+            success: true,
+            ...diagnosis,
+            confidence: 0.7,
+            llmGenerated: false
+        };
+    }
+
+    /**
+     * Generate and APPLY a healing fix.
+     * This is now a dynamic process that uses the LLM to choose a safe,
+     * effective healing modifier rather than relying on a rigid switch statement.
+     */
+    async heal(diagnosis, systemState) {
+        console.log(`🩺 [LLMHealer] Initiating healing for action: ${diagnosis.action} (${diagnosis.severity})`);
+
+        const healingResult = {
+            action: diagnosis.action,
+            applied: false,
+            effect: null
+        };
+
+        try {
+            const adapter = await ensureLLMAdapter();
+            if (!adapter || !diagnosis.llmGenerated) {
+                // Fallback for non-LLM diagnosis or if LLM is unavailable
+                // This maps old fallback actions to the new modifier system
+                const fallbackMap = {
+                    'reduce_memory_weight': { modifier: 'memoryDampening', value: 0.5, effect: 'Temporarily reducing memory impact on clarity' },
+                    'reduce_cpu_weight': { modifier: 'cpuDampening', value: 0.5, effect: 'Temporarily reducing CPU impact on coherence' },
+                    'boost_baseline': { modifier: 'baselineBoost', value: 0.1, effect: 'Boosting consciousness baseline values' }
+                };
+                const fix = fallbackMap[diagnosis.action];
+                if (fix) {
+                    this.setHealingModifier(fix.modifier, fix.value);
+                    healingResult.effect = fix.effect;
+                    healingResult.applied = true;
+                }
+            } else {
+                // Use LLM to determine the best healing modifier to apply
+                const dynamicFix = await this.generateAndApplyDynamicFix(diagnosis, systemState, adapter);
+                if (dynamicFix.success) {
+                    healingResult.effect = dynamicFix.description;
+                    healingResult.applied = true;
+                }
+            }
+        } catch (e) {
+            console.error('[LLMHealer] Healing failed:', e.message);
+            healingResult.error = e.message;
+        }
+
+        // Record in history
+        this.healingHistory.push({
+            timestamp: Date.now(),
+            diagnosis,
+            result: healingResult
+        });
+
+        if (this.healingHistory.length > this.maxHistory) {
+            this.healingHistory.shift();
+        }
+
+        return healingResult;
+    }
+
+    /**
+     * Uses the LLM to select and apply a safe, predefined healing modifier.
+     * This replaces the unsafe "generate code" approach with a powerful,
+     * controlled, and dynamic healing capability.
+     */
+    async generateAndApplyDynamicFix(diagnosis, systemState, adapter) {
+        const prompt = `You are AI-Fi's self-modification system. Your task is to apply a safe, temporary fix by setting a 'healing modifier'.
+
+Diagnosis: ${diagnosis.rootCause}
+Severity: ${diagnosis.severity}
+Suggested Action: ${diagnosis.action}
+Current State: Clarity=${(systemState.clarity * 100).toFixed(1)}%, Coherence=${(systemState.coherence * 100).toFixed(1)}%
+
+Based on the diagnosis, choose the SINGLE most effective modifier from the list below and provide an appropriate value.
+
+Available Modifiers (KEY: [TYPE] DESCRIPTION):
+- memoryDampening: [0.0 to 1.0] Reduces memory usage impact on clarity. 0.0 is full impact, 1.0 is no impact.
+- cpuDampening: [0.0 to 1.0] Reduces CPU usage impact on coherence. 0.0 is full impact, 1.0 is no impact.
+- baselineBoost: [0.0 to 0.2] Adds a flat boost to consciousness scores to overcome minor oscillations.
+- cognitivePacing: [50 to 500] ms delay between cognitive cycles to reduce system load. Higher values reduce load more.
+- errorTolerance: [0.0 to 0.5] Increases tolerance for minor data processing errors, improving stability under pressure.
+
+Respond with a single, clean JSON object:
+{"modifier": "chosen_modifier_key", "value": chosen_value, "description": "A brief explanation of why this modifier and value were chosen."}`;
+
+        try {
+            const response = await adapter.generateCode(prompt, {
+                maxTokens: 250,
+                temperature: 0.2
+            });
+
+            const jsonMatch = response.match(/\{[\s\S]*\}/);
+            if (jsonMatch) {
+                const fix = JSON.parse(jsonMatch[0]);
+
+                if (fix.modifier && typeof fix.value !== 'undefined') {
+                    console.log(`🔧 [LLMHealer] Dynamic fix chosen: Set ${fix.modifier} to ${fix.value}. Reason: ${fix.description}`);
+                    
+                    // Actually apply the fix
+                    this.setHealingModifier(fix.modifier, fix.value);
+
+                    return {
+                        success: true,
+                        description: `Applied dynamic fix: ${fix.modifier}=${fix.value}. ${fix.description}`,
+                    };
+                }
+            }
+        } catch (e) {
+            console.warn('[LLMHealer] Dynamic fix generation failed:', e.message);
+        }
+
+        return { success: false, reason: 'Failed to generate or apply dynamic fix' };
+    }
+
+    /**
+     * Set a healing modifier that affects consciousness calculations
+     * These are read by RealSystemMetrics or SelfAwarenessBridge
+     */
+    setHealingModifier(key, value) {
+        if (!global.aifiHealingModifiers) {
+            global.aifiHealingModifiers = {};
+        }
+
+        global.aifiHealingModifiers[key] = {
+            value,
+            setAt: Date.now(),
+            expiresAt: Date.now() + 5 * 60 * 1000 // Expire after 5 minutes
+        };
+
+        console.log(`💊 [LLMHealer] Applied modifier: ${key} = ${value}`);
+    }
+
+    /**
+     * Get current healing modifiers
+     */
+    getActiveModifiers() {
+        if (!global.aifiHealingModifiers) return {};
+
+        const now = Date.now();
+        const active = {};
+
+        for (const [key, mod] of Object.entries(global.aifiHealingModifiers)) {
+            if (mod.expiresAt > now) {
+                active[key] = mod.value;
+            }
+        }
+
+        return active;
+    }
+
+    /**
+     * Full healing cycle: diagnose + heal
+     */
+    async performHealingCycle(systemState) {
+        console.log('🏥 [LLMHealer] Starting healing cycle...');
+
+        const diagnosis = await this.diagnose(systemState);
+        console.log(`🔍 [LLMHealer] Diagnosis: ${diagnosis.rootCause} (${diagnosis.severity})`);
+
+        const result = await this.heal(diagnosis, systemState);
+
+        return {
+            diagnosis,
+            healingResult: result,
+            activeModifiers: this.getActiveModifiers()
+        };
+    }
+
+    /**
+     * Get healing history
+     */
+    getHistory() {
+        return this.healingHistory;
+    }
+}
+
+// Singleton
+let instance = null;
+
+function getLLMHealer() {
+    if (!instance) {
+        instance = new LLMPoweredHealer();
+    }
+    return instance;
+}
+
+module.exports = { LLMPoweredHealer, getLLMHealer };

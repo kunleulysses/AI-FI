@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigil - AI-Fi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .scanner-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin: 4rem auto;
+            perspective: 800px;
+        }
+
+        .finger-plate {
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            backface-visibility: hidden;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .id-card {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fff 0%, #f1f5f9 100%);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: var(--shadow-hover);
+            position: absolute;
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+            padding: 2rem;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow: hidden;
+        }
+
+        .flipped .finger-plate {
+            transform: rotateY(180deg);
+        }
+
+        .flipped .id-card {
+            transform: rotateY(0deg);
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            box-shadow: 0 0 20px var(--accent);
+            opacity: 0;
+        }
+
+        .scanning .scan-line {
+            opacity: 1;
+            animation: scanMove 1.5s ease-in-out infinite;
+        }
+
+        @keyframes scanMove {
+            0% {
+                top: 20%;
+            }
+
+            100% {
+                top: 80%;
+            }
+        }
+
+        .finger-glyph {
+            font-size: 6rem;
+            color: #94a3b8;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .finger-glyph:hover {
+            color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .holo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.8) 50%, transparent 60%);
+            background-size: 200% 200%;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container text-center animate-entry">
+        <a href="../index.html" class="nav-back">&larr; Portal</a>
+        <h2>Secure Digital Passport</h2>
+        <p class="text-muted">Login instantly with your unique user signature.</p>
+
+        <div class="scanner-container" id="scanner">
+
+            <!-- Front: Scanner -->
+            <div class="finger-plate">
+                <div class="scan-line"></div>
+                <div class="finger-glyph" onclick="activateScan()">☝</div>
+                <p class="mt-8 text-sm font-bold text-subtle" id="status-text">WAITING FOR INPUT</p>
+            </div>
+
+            <!-- Back: ID Card -->
+            <div class="id-card">
+                <div class="holo-overlay"></div>
+                <div class="flex justify-between items-start mb-6">
+                    <div class="logo-mark">A</div>
+                    <div class="badge badge-green">VERIFIED</div>
+                </div>
+
+                <div class="text-left mb-6">
+                    <div class="text-xs text-muted uppercase">Identity</div>
+                    <div class="font-bold text-2xl">MacPro Admin</div>
+                </div>
+
+                <div class="p-3 bg-blue-50 rounded-lg text-left mb-4">
+                    <div class="text-xs text-subtle uppercase">Sigil Hash</div>
+                    <div class="mono text-accent text-sm break-all">0x8f2...9a1</div>
+                </div>
+
+                <div class="grid grid-2 text-left">
+                    <div>
+                        <div class="text-xs text-muted">Clearance</div>
+                        <div class="font-bold">Level 5</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-muted">Reputation</div>
+                        <div class="font-bold text-success">99.9</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary w-full mt-6 text-sm" onclick="reset()">Reset Signature</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('scanner');
+        const status = document.getElementById('status-text');
+
+        function activateScan() {
+            container.classList.add('scanning');
+            status.innerText = "ANALYZING RESONANCE PATTERN...";
+            status.style.color = "var(--accent)";
+
+            setTimeout(() => {
+                container.classList.remove('scanning');
+                container.classList.add('flipped');
+            }, 1500);
+        }
+
+        function reset() {
+            container.classList.remove('flipped');
+            status.innerText = "WAITING FOR INPUT";
+            status.style.color = "";
+        }
+    </script>
+</body>
+
+</html>

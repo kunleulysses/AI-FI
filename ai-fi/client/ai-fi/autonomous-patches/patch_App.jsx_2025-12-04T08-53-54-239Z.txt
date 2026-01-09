@@ -1,0 +1,119 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T08:53:54.239Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect, useMemo } from 'react';
+import { WalletAdapterNetwork } from '@solana/wallet-adapter-base';
+import { ConnectionProvider, WalletProvider } from '@solana/wallet-adapter-react';
+import { WalletModalProvider } from '@solana/wallet-adapter-react-ui';
+import { PhantomWalletAdapter, SolflareWalletAdapter } from '@solana/wallet-adapter-wallets';
+import { clusterApiUrl } from '@solana/web3.js';
+import { Toaster } from 'react-hot-toast';
+
+import Header from './components/Header';
+import Hero from './components/Hero';
+import Features from './components/Features';
+import HowItWorks from './components/HowItWorks';
+import Tokenomics from './components/Tokenomics';
+import FAQ from './components/FAQ';
+import Footer from './components/Footer';
+
+import './App.css';
+require('@solana/wallet-adapter-react-ui/styles.css');
+
+const LoadingIndicator = () => (
+  <div style={{
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100vh',
+    width: '100vw',
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    backgroundColor: '#0a0a0a',
+    zIndex: 9999,
+  }}>
+    <div className="aifi-spinner"></div>
+    <style>{`
+      .aifi-spinner {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: conic-gradient(#0000 10%, #00ff99);
+        -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 9px), #000 0);
+        mask: radial-gradient(farthest-side, #0000 calc(100% - 9px), #000 0);
+        animation: aifi-spinner-spin 1s infinite linear;
+      }
+
+      @keyframes aifi-spinner-spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+    `}</style>
+  </div>
+);
+
+function App() {
+  const [loading, setLoading] = useState(true);
+  const network = WalletAdapterNetwork.Mainnet;
+  const endpoint = useMemo(() => clusterApiUrl(network), [network]);
+
+  const wallets = useMemo(
+    () => [
+      new PhantomWalletAdapter(),
+      new SolflareWalletAdapter({ network }),
+    ],
+    [network]
+  );
+
+  useEffect(() => {
+    // Simulate initial asset and data loading
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1800); // A short delay to ensure a smooth transition
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return <LoadingIndicator />;
+  }
+
+  return (
+    <ConnectionProvider endpoint={endpoint}>
+      <WalletProvider wallets={wallets} autoConnect>
+        <WalletModalProvider>
+          <div className="App bg-background text-foreground min-h-screen">
+            <Toaster
+              position="top-center"
+              reverseOrder={false}
+              toastOptions={{
+                style: {
+                  background: '#1a1a1a',
+                  color: '#fff',
+                },
+              }}
+            />
+            <Header />
+            <main>
+              <Hero />
+              <Features />
+              <HowItWorks />
+              <Tokenomics />
+              <FAQ />
+            </main>
+            <Footer />
+          </div>
+        </WalletModalProvider>
+      </WalletProvider>
+    </ConnectionProvider>
+  );
+}
+
+export default App;

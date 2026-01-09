@@ -1,0 +1,188 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T09:21:49.322Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+// A simple spinner component to indicate loading
+const LoadingSpinner = () => (
+  <div className="spinner-container">
+    <div className="spinner"></div>
+    <p>Generating smart contract...</p>
+  </div>
+);
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [response, setResponse] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
+
+  // Inject spinner and copy button styles dynamically.
+  // In a larger app, this would be in a dedicated CSS file.
+  useEffect(() => {
+    const styleSheet = document.createElement("style");
+    styleSheet.type = "text/css";
+    styleSheet.innerText = `
+      .spinner-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 4rem 1rem;
+        gap: 1rem;
+        color: #ccc;
+      }
+      .spinner {
+        border: 5px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        border-top-color: #fff;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .result-container pre {
+        position: relative;
+      }
+      .copy-button {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        background: #3a3a3a;
+        color: #e0e0e0;
+        border: 1px solid #555;
+        padding: 0.5rem 0.8rem;
+        cursor: pointer;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 0.9em;
+        opacity: 0.8;
+        transition: background-color 0.2s, opacity 0.2s;
+      }
+      .copy-button:hover {
+        background-color: #4a4a4a;
+        opacity: 1;
+      }
+    `;
+    document.head.appendChild(styleSheet);
+    return () => {
+      document.head.removeChild(styleSheet);
+    };
+  }, []);
+
+  const examples = [
+    "an ERC20 token with a fixed supply of 1,000,000",
+    "a simple voting contract with three proposals",
+    "a crowdfunding contract that allows contributors to get a refund if the goal is not met",
+    "a multisig wallet that requires 2 out of 3 owners to approve a transaction"
+  ];
+
+  const handleExampleClick = (example) => {
+    setPrompt(example);
+    document.getElementById('prompt-textarea')?.focus();
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (isLoading || !prompt.trim()) return;
+
+    setIsLoading(true);
+    setResponse('');
+    setError('');
+    setIsCopied(false);
+
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!res.ok) {
+        const errData = await res.json();
+        throw new Error(errData.error || 'An unexpected error occurred. Please try again.');
+      }
+
+      const data = await res.json();
+      setResponse(data.code);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleCopy = () => {
+    if (!response) return;
+    navigator.clipboard.writeText(response);
+    setIsCopied(true);
+    setTimeout(() => setIsCopied(false), 2500);
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>ai-fi</h1>
+        <p>AI-Powered Smart Contract Generator</p>
+      </header>
+      <main>
+        <div className="form-container">
+          <form onSubmit={handleSubmit}>
+            <textarea
+              id="prompt-textarea"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="Describe the smart contract you want to generate..."
+              rows="4"
+              disabled={isLoading}
+            />
+            <button type="submit" disabled={isLoading || !prompt.trim()}>
+              {isLoading ? 'Generating...' : 'Generate'}
+            </button>
+          </form>
+          <div className="examples">
+            <p>Or try an example:</p>
+            <ul>
+              {examples.map((ex, index) => (
+                <li key={index} onClick={() => !isLoading && handleExampleClick(ex)}>
+                  {ex}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="result-container">
+          {isLoading && <LoadingSpinner />}
+          {error && <div className="error-message"><p>{error}</p></div>}
+          {response && (
+            <pre>
+              <button onClick={handleCopy} className="copy-button" title="Copy to clipboard">
+                {isCopied ? 'Copied!' : 'Copy'}
+              </button>
+              <code>{response}</code>
+            </pre>
+          )}
+        </div>
+      </main>
+      <footer>
+        <p>&copy; {new Date().getFullYear()} AI-Fi Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

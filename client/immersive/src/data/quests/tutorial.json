@@ -1,0 +1,20 @@
+{
+    "id": "tutorial",
+    "title": "Calibrate the Spiral Array",
+    "objectives": [
+        {
+            "id": "monolith",
+            "description": "Inspect resonance monoliths scattered across the valley.",
+            "target": "monolith",
+            "required": 3,
+            "current": 0
+        },
+        {
+            "id": "npc",
+            "description": "Converse with the Ion Keeper to receive guidance.",
+            "target": "npc",
+            "required": 1,
+            "current": 0
+        }
+    ]
+}

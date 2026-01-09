@@ -1,0 +1,242 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T12:01:55.870Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import aifiLogo from './assets/aifi-logo.svg'; // Assuming logo is in assets
+
+const Spinner = () => (
+  <div className="spinner-container">
+    <div className="spinner"></div>
+  </div>
+);
+
+const App = () => {
+  const [insights, setInsights] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchInsights = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await fetch('https://aifi.systems/api/feed');
+        if (!response.ok) {
+          throw new Error(`Failed to fetch: ${response.status} ${response.statusText}`);
+        }
+        const data = await response.json();
+        setInsights(data);
+      } catch (err) {
+        console.error("Error fetching insights:", err);
+        setError("Could not load insights. Please try refreshing the page.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchInsights();
+  }, []);
+  
+  const formatDate = (dateString) => {
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    return new Date(dateString).toLocaleDateString(undefined, options);
+  };
+
+  return (
+    <>
+      <style>{`
+        :root {
+          --background-color: #0A0A0A;
+          --card-background: #1A1A1A;
+          --text-primary: #FFFFFF;
+          --text-secondary: #A0A0A0;
+          --border-color: #2A2A2A;
+        }
+
+        body {
+          background-color: var(--background-color);
+          color: var(--text-primary);
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+          margin: 0;
+        }
+
+        .App {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 2rem;
+        }
+
+        .App-header {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 4rem 0;
+          text-align: center;
+        }
+
+        .App-logo {
+          height: 40px;
+          margin-bottom: 1rem;
+        }
+        
+        .App-header h1 {
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .App-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .content {
+          min-height: 60vh;
+        }
+
+        .insights-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          gap: 1.5rem;
+        }
+
+        .card {
+          background-color: var(--card-background);
+          border: 1px solid var(--border-color);
+          border-radius: 8px;
+          overflow: hidden;
+          text-decoration: none;
+          color: inherit;
+          transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        
+        .card-image-container {
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            position: relative;
+            background-color: #333;
+        }
+
+        .card-image {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-content {
+          padding: 1rem;
+          display: flex;
+          flex-direction: column;
+          flex-grow: 1;
+        }
+
+        .card-content h3 {
+          font-size: 1.1rem;
+          margin: 0 0 0.5rem 0;
+          color: var(--text-primary);
+        }
+
+        .card-content p {
+          font-size: 0.9rem;
+          color: var(--text-secondary);
+          line-height: 1.5;
+          margin: 0 0 1rem 0;
+          flex-grow: 1;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: auto;
+        }
+
+        .error-message, .spinner-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 50vh;
+          font-size: 1.2rem;
+          color: var(--text-secondary);
+        }
+
+        .spinner {
+          border: 4px solid rgba(255, 255, 255, 0.2);
+          border-radius: 50%;
+          border-top: 4px solid var(--text-primary);
+          width: 40px;
+          height: 40px;
+          animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        
+        .App-footer {
+            text-align: center;
+            padding: 4rem 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+      `}</style>
+      <div className="App">
+        <header className="App-header">
+          <img src={aifiLogo} className="App-logo" alt="AI-Fi Logo" />
+          <h1>AI-Fi</h1>
+          <p>Discover what's new in AI.</p>
+        </header>
+        <main className="content">
+          {loading ? (
+            <Spinner />
+          ) : error ? (
+            <div className="error-message">{error}</div>
+          ) : (
+            <div className="insights-grid">
+              {insights.map((insight) => (
+                <a key={insight.id} href={insight.url} target="_blank" rel="noopener noreferrer" className="card">
+                  <div className="card-image-container">
+                    {insight.main_image_url && (
+                       <img src={insight.main_image_url} alt={insight.title} className="card-image" loading="lazy" />
+                    )}
+                  </div>
+                  <div className="card-content">
+                    <h3>{insight.title}</h3>
+                    <p>{insight.description}</p>
+                    <div className="card-footer">
+                        <span>{insight.domain_name}</span>
+                        <span>{formatDate(insight.published_at)}</span>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )}
+        </main>
+        <footer className="App-footer">
+            <p>&copy; {new Date().getFullYear()} AI-Fi Systems</p>
+        </footer>
+      </div>
+    </>
+  );
+};
+
+export default App;

@@ -1,0 +1,187 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T14:41:51.194Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useRef, useEffect } from 'react';
+import { FiUploadCloud, FiSend, FiPlus, FiLoader } from 'react-icons/fi';
+import './App.css';
+
+const LoadingSpinner = () => (
+  <FiLoader className="animate-spin" size={24} />
+);
+
+const TypingIndicator = () => (
+  <div className="flex items-center space-x-2">
+    <span className="typing-dot"></span>
+    <span className="typing-dot" style={{ animationDelay: '0.2s' }}></span>
+    <span className="typing-dot" style={{ animationDelay: '0.4s' }}></span>
+  </div>
+);
+
+function App() {
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState('');
+  const [fileName, setFileName] = useState(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [isReplying, setIsReplying] = useState(false);
+  const fileInputRef = useRef(null);
+  const chatEndRef = useRef(null);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isReplying]);
+
+  const handleFileChange = async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    setFileName(file.name);
+    setIsProcessing(true);
+    setMessages([]); // Clear previous chat
+
+    // Simulate file processing API call
+    try {
+      await new Promise(resolve => setTimeout(resolve, 2500)); // Simulating processing time
+      setMessages([
+        { sender: 'ai', text: `Ready to answer questions about ${file.name}. Ask me anything!` }
+      ]);
+    } catch (error) {
+      console.error("File processing error:", error);
+      setMessages([{ sender: 'ai', text: 'Sorry, there was an error processing your document. Please try again.' }]);
+      setFileName(null);
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleSendMessage = async (e) => {
+    e.preventDefault();
+    if (!input.trim() || isReplying || isProcessing) return;
+
+    const userMessage = { sender: 'user', text: input };
+    setMessages(prev => [...prev, userMessage]);
+    setInput('');
+    setIsReplying(true);
+
+    // Simulate AI response API call
+    try {
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      const aiResponse = { sender: 'ai', text: "This is a simulated response based on your question. In a real application, this would be a generative AI answer." };
+      setMessages(prev => [...prev, aiResponse]);
+    } catch (error) {
+      console.error("AI reply error:", error);
+      const errorResponse = { sender: 'ai', text: 'I encountered an error trying to respond. Please try again.' };
+      setMessages(prev => [...prev, errorResponse]);
+    } finally {
+      setIsReplying(false);
+    }
+  };
+
+  const triggerFileSelect = () => {
+    fileInputRef.current.click();
+  };
+  
+  const handleNewChat = () => {
+    setMessages([]);
+    setFileName(null);
+    setInput('');
+  }
+
+  return (
+    <div className="bg-gray-900 text-white min-h-screen flex flex-col font-sans">
+      <header className="flex items-center justify-between p-4 border-b border-gray-700">
+        <h1 className="text-xl font-bold">ai-fi</h1>
+        <button onClick={handleNewChat} className="p-2 rounded-md hover:bg-gray-700 transition-colors">
+            <FiPlus size={20} />
+        </button>
+      </header>
+      
+      <main className="flex-1 flex flex-col p-4 overflow-y-auto relative">
+        {isProcessing && (
+          <div className="absolute inset-0 bg-gray-900 bg-opacity-75 flex flex-col items-center justify-center z-10">
+            <LoadingSpinner />
+            <p className="mt-4 text-lg">Processing your document...</p>
+          </div>
+        )}
+        
+        {messages.length === 0 && !isProcessing && (
+          <div className="m-auto text-center">
+            <h2 className="text-3xl font-bold mb-4">Chat with any document</h2>
+            <p className="text-gray-400 mb-8">Upload a PDF, ask questions, and get insights.</p>
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleFileChange}
+              className="hidden"
+              accept=".pdf"
+            />
+            <button
+              onClick={triggerFileSelect}
+              className="bg-blue-600 hover:bg-blue-700 transition-colors px-6 py-3 rounded-lg font-semibold flex items-center mx-auto"
+            >
+              <FiUploadCloud className="mr-2" />
+              Upload Document
+            </button>
+          </div>
+        )}
+
+        <div className="space-y-6 w-full max-w-3xl mx-auto">
+          {messages.map((msg, index) => (
+            <div key={index} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+              <div
+                className={`max-w-xl px-4 py-3 rounded-2xl ${
+                  msg.sender === 'user'
+                    ? 'bg-blue-600 rounded-br-none'
+                    : 'bg-gray-700 rounded-bl-none'
+                }`}
+              >
+                <p className="whitespace-pre-wrap">{msg.text}</p>
+              </div>
+            </div>
+          ))}
+          {isReplying && (
+             <div className="flex justify-start">
+               <div className="max-w-xl px-4 py-3 rounded-2xl bg-gray-700 rounded-bl-none">
+                 <TypingIndicator />
+               </div>
+             </div>
+          )}
+          <div ref={chatEndRef} />
+        </div>
+      </main>
+
+      <footer className="p-4 border-t border-gray-700">
+        <div className="w-full max-w-3xl mx-auto">
+          {fileName && (
+            <div className="text-sm text-gray-400 mb-2">
+              Chatting with: <span className="font-medium text-gray-300">{fileName}</span>
+            </div>
+          )}
+          <form onSubmit={handleSendMessage} className="flex items-center bg-gray-800 rounded-lg p-2">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={fileName ? "Ask a question..." : "Upload a document to begin"}
+              className="flex-1 bg-transparent focus:outline-none px-2"
+              disabled={!fileName || isReplying || isProcessing}
+            />
+            <button
+              type="submit"
+              className="bg-blue-600 p-2 rounded-md hover:bg-blue-700 disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors"
+              disabled={!input.trim() || isReplying || isProcessing}
+            >
+              {isReplying ? <LoadingSpinner/> : <FiSend />}
+            </button>
+          </form>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

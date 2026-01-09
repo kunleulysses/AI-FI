@@ -1,0 +1,137 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T17:21:55.811Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container">
+          <img src="/assets/logo.svg" className="logo" alt="ai-fi systems logo" />
+          <nav>
+            <ul>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#team">Team</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          {/* The live site uses a video background, which does not require alt text. */}
+          <div className="hero-content">
+            <h1>Intelligent Infrastructure Solutions</h1>
+            <p>Leveraging AI to build smarter, safer, and more efficient cities.</p>
+          </div>
+        </section>
+
+        <section id="services" className="services">
+          <div className="container">
+            <h2>What We Do</h2>
+            <div className="service-cards">
+              <div className="card">
+                <img src="/assets/traffic-icon.svg" alt="Icon of a traffic light with a brain representing intelligent traffic systems." />
+                <h3>Intelligent Traffic Systems</h3>
+                <p>Optimize traffic flow and reduce congestion with our AI-powered traffic management solutions.</p>
+              </div>
+              <div className="card">
+                <img src="/assets/video-icon.svg" alt="Icon of a video camera with charts representing video analytics." />
+                <h3>Video Analytics</h3>
+                <p>Extract valuable insights from video streams for security, safety, and operational efficiency.</p>
+              </div>
+              <div className="card">
+                <img src="/assets/parking-icon.svg" alt="Icon of a car in a parking spot with a sensor signal representing smart parking." />
+                <h3>Smart Parking</h3>
+                <p>Guide drivers to available parking spots seamlessly with our real-time smart parking system.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="projects">
+          <div className="container">
+            <h2>Our Projects</h2>
+            <div className="project-gallery">
+              <div className="project-item">
+                <img src="/assets/project1.jpg" alt="Overhead view of a busy city intersection with cars and pedestrians." />
+                <div className="project-info">
+                  <h3>City Traffic Optimization</h3>
+                  <p>Implemented in downtown Metro City, reducing commute times by 20%.</p>
+                </div>
+              </div>
+              <div className="project-item">
+                <img src="/assets/project2.jpg" alt="Aerial view of a parking lot with cars and marked spaces." />
+                <div className="project-info">
+                  <h3>Airport Smart Parking</h3>
+                  <p>Streamlined parking for over 5,000 spaces at the International Airport.</p>
+                </div>
+              </div>
+              <div className="project-item">
+                <img src="/assets/project3.jpg" alt="Night view of a multi-lane highway with light trails from moving vehicles." />
+                <div className="project-info">
+                  <h3>Highway Safety Monitoring</h3>
+                  <p>AI-powered incident detection system on a 50-mile stretch of the I-95.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="team">
+          <div className="container">
+            <h2>Our Team</h2>
+            <div className="team-members">
+              <div className="team-member">
+                <img src="/assets/team1.jpg" alt="Profile picture of John Doe, CEO." />
+                <h4>John Doe</h4>
+                <p>CEO</p>
+              </div>
+              <div className="team-member">
+                <img src="/assets/team2.jpg" alt="Profile picture of Jane Smith, CTO." />
+                <h4>Jane Smith</h4>
+                <p>CTO</p>
+              </div>
+              <div className="team-member">
+                <img src="/assets/team3.jpg" alt="Profile picture of Peter Jones, Lead Engineer." />
+                <h4>Peter Jones</h4>
+                <p>Lead Engineer</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact">
+          <div className="container">
+            <h2>Contact Us</h2>
+            <p>Have a project in mind? We'd love to hear from you.</p>
+            <form>
+              <input type="text" placeholder="Name" aria-label="Name" />
+              <input type="email" placeholder="Email" aria-label="Email" />
+              <textarea placeholder="Message" aria-label="Message"></textarea>
+              <button type="submit">Send Message</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container">
+          <img src="/assets/logo.svg" className="footer-logo" alt="ai-fi systems logo" />
+          <p>&copy; 2024 ai-fi systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

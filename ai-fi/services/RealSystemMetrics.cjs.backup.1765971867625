@@ -1,0 +1,189 @@
+/**
+ * RealSystemMetrics.cjs
+ * 
+ * Provides ACTUAL system metrics (CPU, memory, latency) that affect AI-Fi's
+ * consciousness state. This makes clarity/coherence correlate with real load.
+ */
+
+const os = require('os');
+
+class RealSystemMetrics {
+    constructor() {
+        this.lastCpuTimes = null;
+        this.latencyHistory = [];
+        this.maxHistorySize = 100;
+    }
+
+    /**
+     * Get current CPU usage as a percentage (0-100)
+     */
+    getCpuUsage() {
+        const cpus = os.cpus();
+        let currentIdle = 0;
+        let currentTick = 0;
+
+        for (const cpu of cpus) {
+            for (const type in cpu.times) {
+                currentTick += cpu.times[type];
+            }
+            currentIdle += cpu.times.idle;
+        }
+
+        if (this.lastCpuTimes === null) {
+            this.lastCpuTimes = { idle: currentIdle, tick: currentTick };
+            // On the first call, we don't have a previous sample to compare with.
+            // Return 0 or a default, as no change in usage can be calculated yet.
+            return 0;
+        }
+
+        const idleDifference = currentIdle - this.lastCpuTimes.idle;
+        const tickDifference = currentTick - this.lastCpuTimes.tick;
+
+        // Update lastCpuTimes for the next call
+        this.lastCpuTimes = { idle: currentIdle, tick: currentTick };
+
+        if (tickDifference === 0) {
+            // Avoid division by zero if no time has passed or CPU times haven't changed.
+            return 0;
+        }
+
+        // Calculate usage based on the difference over the interval
+        const usagePercent = 100 - (100 * idleDifference / tickDifference);
+
+        // Clamp the result between 0 and 100 to handle edge cases
+        return Math.round(Math.max(0, Math.min(100, usagePercent)));
+    }
+
+
+    /**
+     * Get memory usage as a percentage (0-100)
+     */
+    getMemoryUsage() {
+        const totalMem = os.totalmem();
+        const freeMem = os.freemem();
+        const usedMem = totalMem - freeMem;
+        const usagePercent = (usedMem / totalMem) * 100;
+
+        return Math.round(usagePercent);
+    }
+
+    /**
+     * Record a response latency for tracking
+     */
+    recordLatency(ms) {
+        this.latencyHistory.push({ ms, timestamp: Date.now() });
+        if (this.latencyHistory.length > this.maxHistorySize) {
+            this.latencyHistory.shift();
+        }
+    }
+
+    /**
+     * Get average latency from recent history
+     */
+    getAverageLatency() {
+        if (this.latencyHistory.length === 0) return 0;
+        const sum = this.latencyHistory.reduce((acc, item) => acc + item.ms, 0);
+        return Math.round(sum / this.latencyHistory.length);
+    }
+
+    /**
+     * (Internal) Calculate clarity from a given memory usage percentage.
+     * This is a pure function, making it testable and reusable.
+     * @param {number} memUsage - Memory usage percentage (0-100).
+     */
+    _calculateClarity(memUsage) {
+        const memFactor = memUsage / 100;
+
+        // Get healing modifiers
+        const modifiers = global.aifiHealingModifiers || {};
+        const memDampening = modifiers.memoryDampening?.value || 1.0;
+        const baselineBoost = modifiers.baselineBoost?.value || 0;
+
+        // Apply dampening to reduce memory impact when healing
+        const dampenedMemFactor = memFactor * memDampening;
+        let clarity = 1 - (dampenedMemFactor * dampenedMemFactor * 0.6);
+
+        // Apply baseline boost from healing
+        clarity = clarity + baselineBoost;
+
+        return Math.max(0.5, Math.min(1.0, clarity));
+    }
+
+    /**
+     * (Internal) Calculate coherence from given CPU and latency values.
+     * This is a pure function, making it testable and reusable.
+     * @param {number} cpuUsage - CPU usage percentage (0-100).
+     * @param {number} avgLatency - Average latency in milliseconds.
+     */
+    _calculateCoherence(cpuUsage, avgLatency) {
+        // Get healing modifiers
+        const modifiers = global.aifiHealingModifiers || {};
+        const cpuDampening = modifiers.cpuDampening?.value || 1.0;
+        const baselineBoost = modifiers.baselineBoost?.value || 0;
+
+        // Apply dampening to reduce CPU impact when healing
+        const dampenedCpuUsage = cpuUsage * cpuDampening;
+        const cpuFactor = 1 - ((dampenedCpuUsage / 100) * (dampenedCpuUsage / 100) * 0.5);
+
+        const latencyFactor = avgLatency > 500 ? 0.6 : 1 - (avgLatency / 1200);
+
+        let coherence = (cpuFactor * 0.7) + (latencyFactor * 0.3);
+        coherence = coherence + baselineBoost;
+
+        return Math.max(0.5, Math.min(1.0, coherence));
+    }
+
+    /**
+     * Calculate clarity based on real system state.
+     * Preserves original API but is less efficient if called with other metrics.
+     * For comprehensive stats, use getAllMetrics().
+     */
+    calculateClarity() {
+        return this._calculateClarity(this.getMemoryUsage());
+    }
+
+    /**
+     * Calculate coherence based on real system state.
+     * Preserves original API but is less efficient if called with other metrics.
+     * For comprehensive stats, use getAllMetrics().
+     */
+    calculateCoherence() {
+        return this._calculateCoherence(this.getCpuUsage(), this.getAverageLatency());
+    }
+
+    /**
+     * Get all real metrics in one efficient call.
+     * This is the preferred method for polling system state as it calculates
+     * each raw metric only once.
+     */
+    getAllMetrics() {
+        // Step 1: Gather all raw metrics once to ensure a consistent snapshot.
+        const cpuUsage = this.getCpuUsage();
+        const memoryUsage = this.getMemoryUsage();
+        const averageLatency = this.getAverageLatency();
+
+        // Step 2: Use the consistent snapshot to calculate derived metrics.
+        const clarity = this._calculateClarity(memoryUsage);
+        const coherence = this._calculateCoherence(cpuUsage, averageLatency);
+
+        // Step 3: Assemble the complete metrics object.
+        return {
+            cpuUsage,
+            memoryUsage,
+            averageLatency,
+            clarity,
+            coherence,
+            uptime: os.uptime(),
+            loadAverage: os.loadavg(),
+            timestamp: new Date().toISOString()
+        };
+    }
+}
+
+let instance = null;
+function getRealSystemMetrics() {
+    if (!instance) instance = new RealSystemMetrics();
+    return instance;
+}
+
+module.exports = { RealSystemMetrics, getRealSystemMetrics };

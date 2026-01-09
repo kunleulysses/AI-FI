@@ -1,0 +1,98 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-13T02:40:54.452Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import logo from './logo.svg';
+import './App.css';
+
+function App() {
+  return (
+    <>
+      {/* 
+        This style block is added to provide a clear, visible style 
+        for the new call-to-action button without modifying other files.
+      */}
+      <style>{`
+        .cta-container {
+          margin-top: 24px;
+          margin-bottom: 16px;
+        }
+
+        .primary-cta-button {
+          background-color: #61dafb; /* A prominent, inviting color */
+          color: #20232a; /* High contrast text color */
+          font-size: calc(12px + 1.5vmin);
+          font-weight: bold;
+          padding: 14px 32px;
+          border: none;
+          border-radius: 50px; /* Modern pill shape */
+          cursor: pointer;
+          transition: transform 0.2s ease-in-out, background-color 0.2s ease;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+          text-decoration: none;
+        }
+
+        .primary-cta-button:hover, .primary-cta-button:focus {
+          background-color: #88eaff;
+          transform: translateY(-3px);
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+          outline: none;
+        }
+
+        .primary-cta-button:active {
+          transform: translateY(-1px);
+        }
+
+        .App-header .subtitle {
+          font-size: calc(10px + 2vmin);
+          max-width: 650px;
+          line-height: 1.5;
+          margin: 16px auto;
+        }
+      `}</style>
+      <div className="App">
+        <header className="App-header">
+          <img src={logo} className="App-logo" alt="logo" />
+          <h1>
+            AI-FI: Your Personal Finance Co-Pilot
+          </h1>
+          <p className="subtitle">
+            Leverage cutting-edge AI to analyze your portfolio, track spending, and receive personalized financial insights.
+          </p>
+
+          {/* --- FIX START --- */}
+          {/*
+            Issue: Missing primary call-to-action (CTA).
+            Fix: Added a clear, specific, and visually prominent CTA button 
+            above the fold to guide users to the application's core value.
+          */}
+          <div className="cta-container">
+            <button 
+              className="primary-cta-button"
+              onClick={() => alert('Redirecting to the app...')}
+            >
+              Launch App Free
+            </button>
+          </div>
+          {/* --- FIX END --- */}
+
+          <a
+            className="App-link"
+            href="https://reactjs.org"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Learn How It Works
+          </a>
+        </header>
+      </div>
+    </>
+  );
+}
+
+export default App;

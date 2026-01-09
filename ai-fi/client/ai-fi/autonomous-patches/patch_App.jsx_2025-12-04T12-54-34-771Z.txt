@@ -1,0 +1,263 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T12:54:34.771Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+// Self-contained SVG icons for demonstration purposes
+const DecentralizedIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+const AutonomousIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 20V10M18 20V4M6 20v-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="12" cy="5" r="3" stroke="currentColor" strokeWidth="2"/>
+    <circle cx="18" cy="2" r="2" stroke="currentColor" strokeWidth="2"/>
+    <circle cx="6" cy="14" r="2" stroke="currentColor" strokeWidth="2"/>
+  </svg>
+);
+
+const ScalableIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+function App() {
+  const styles = `
+    :root {
+      --background-color: #0c0b1e;
+      --text-color: #ffffff;
+      --primary-color: #8a2be2;
+      --secondary-color: #4a00e0;
+      --card-bg-color: rgba(255, 255, 255, 0.05);
+      --border-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      margin: 0;
+      text-align: center;
+    }
+
+    .app-container {
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .background-particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(135deg, var(--background-color) 0%, #1e1a3e 100%);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .nav-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      margin: 0 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .launch-app-btn {
+      background-color: transparent;
+      color: var(--text-color);
+      border: 1px solid var(--text-color);
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .launch-app-btn:hover {
+      background-color: var(--text-color);
+      color: var(--background-color);
+    }
+    
+    .hero-section {
+      padding: 8rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 70vh;
+    }
+
+    .hero-section h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      margin: 0;
+      background: linear-gradient(90deg, #e0c3fc, #8ec5fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-section .subtitle {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 1rem 0 0 0;
+      color: #b0b0d0;
+      line-height: 1.6;
+    }
+
+    .primary-cta {
+      display: inline-block;
+      margin-top: 2.5rem;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      border: none;
+      border-radius: 50px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      box-shadow: 0 5px 20px rgba(74, 0, 224, 0.4);
+    }
+    
+    .primary-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(74, 0, 224, 0.6);
+    }
+
+    .features-section {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 0 5% 6rem 5%;
+      flex-wrap: wrap;
+    }
+
+    .feature-card {
+      background: var(--card-bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 300px;
+      text-align: left;
+      backdrop-filter: blur(10px);
+    }
+    
+    .feature-card .icon {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .feature-card p {
+      color: #b0b0d0;
+      line-height: 1.6;
+    }
+    
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2.5rem;
+      }
+      .hero-section {
+        padding: 6rem 1rem;
+      }
+      .features-section {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  `;
+
+  return (
+    <>
+      <style>{styles}</style>
+      <div className="app-container">
+        <div className="background-particles"></div>
+        <header className="header">
+          <div className="logo">ai•fi</div>
+          <nav className="nav-links">
+            <a href="#protocol">Protocol</a>
+            <a href="#developers">Developers</a>
+            <a href="#community">Community</a>
+          </nav>
+          <a href="#launch" className="launch-app-btn">Launch App</a>
+        </header>
+
+        <main>
+          <section className="hero-section">
+            <h1>Decentralized AI</h1>
+            <p className="subtitle">
+              The new financial primitive for AI systems, agents and their training data.
+            </p>
+            
+            <a href="#get-started" className="primary-cta">
+              Explore Protocol
+            </a>
+
+          </section>
+
+          <section className="features-section">
+            <div className="feature-card">
+              <div className="icon"><DecentralizedIcon /></div>
+              <h3>Decentralized</h3>
+              <p>A distributed network for AI computation, ensuring no single point of failure and censorship resistance.</p>
+            </div>
+            <div className="feature-card">
+              <div className="icon"><AutonomousIcon /></div>
+              <h3>Autonomous</h3>
+              <p>Smart contracts govern the network, enabling autonomous AI agents to transact and interact without intermediaries.</p>
+            </div>
+            <div className="feature-card">
+              <div className="icon"><ScalableIcon /></div>
+              <h3>Scalable</h3>
+              <p>Designed for high-throughput and low-latency, ready to support the next generation of AI applications.</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </>
+  );
+}
+
+export default App;

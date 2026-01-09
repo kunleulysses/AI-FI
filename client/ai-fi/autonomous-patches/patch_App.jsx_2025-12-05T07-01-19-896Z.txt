@@ -1,0 +1,329 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T07:01:19.896Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect, useRef } from 'react';
+
+// Self-contained CSS for styling and animations
+const AppStyles = () => (
+  <style>{`
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    :root {
+      --background-color: #0a0a0a;
+      --text-color: #e0e0e0;
+      --primary-color: #00ff99;
+      --input-bg-color: #1a1a1a;
+      --border-color: #333;
+      --error-color: #ff4d4d;
+    }
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-family: 'Roboto Mono', monospace;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .app-wrapper {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .centered-screen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100vh;
+      animation: fadeIn 0.5s ease-out;
+    }
+    .centered-screen h1 {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+    .centered-screen p {
+        color: #888;
+    }
+    .centered-screen button {
+        margin-top: 1rem;
+    }
+    h1, h2 {
+      color: var(--primary-color);
+      text-shadow: 0 0 5px var(--primary-color);
+      margin: 0 0 0.5rem 0;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: fadeIn 0.5s ease-out;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      min-height: 0;
+      animation: fadeIn 0.5s ease-out;
+    }
+    .system-selector {
+      margin-bottom: 1rem;
+    }
+    select {
+      background-color: var(--input-bg-color);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem;
+      border-radius: 4px;
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    select:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+    .chat-window {
+      flex-grow: 1;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background-color: var(--input-bg-color);
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+    .prompt-form {
+      display: flex;
+      gap: 10px;
+    }
+    .prompt-input {
+      flex-grow: 1;
+      background-color: var(--input-bg-color);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 0.75rem;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .prompt-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+    .prompt-input:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .submit-button {
+      background-color: var(--primary-color);
+      color: #000;
+      border: none;
+      border-radius: 4px;
+      padding: 0.75rem 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 120px;
+      font-size: 1rem;
+    }
+    .submit-button:hover:not(:disabled) {
+      background-color: #00e68a;
+      box-shadow: 0 0 10px #00ff9955;
+    }
+    .submit-button:disabled {
+      background-color: #555;
+      color: #999;
+      cursor: not-allowed;
+    }
+    .generating-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .error-message {
+      color: var(--error-color);
+      text-align: center;
+      margin-bottom: 1rem;
+      animation: fadeIn 0.3s;
+    }
+  `}</style>
+);
+
+// A reusable, self-contained spinner component
+const LoadingSpinner = ({ size = '40px', color = '#fff', thickness = '4px' }) => (
+  <div style={{
+    border: `${thickness} solid rgba(255, 255, 255, 0.1)`,
+    borderLeftColor: color,
+    borderRadius: '50%',
+    width: size,
+    height: size,
+    animation: 'spin 1s linear infinite'
+  }} />
+);
+
+function App() {
+  const [systems, setSystems] = useState([]);
+  const [selectedSystem, setSelectedSystem] = useState('');
+  const [prompt, setPrompt] = useState('');
+  const [response, setResponse] = useState('');
+  
+  // Loading state for initial app data
+  const [isInitializing, setIsInitializing] = useState(true);
+  
+  // Loading state for AI response generation
+  const [isGenerating, setIsGenerating] = useState(false);
+  
+  const [error, setError] = useState(null);
+  
+  const responseEndRef = useRef(null);
+
+  useEffect(() => {
+    const fetchInitialData = async () => {
+      try {
+        // Simulate API call to fetch available AI systems
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        const mockSystems = [
+          { id: 'general', name: 'General AI' },
+          { id: 'creative', name: 'Creative Writer' },
+          { id: 'code', name: 'Code Assistant' }
+        ];
+        setSystems(mockSystems);
+        setSelectedSystem(mockSystems[0]?.id || '');
+        setError(null);
+      } catch (err) {
+        console.error("Failed to fetch initial data:", err);
+        setError("Could not load system data. Please refresh the page.");
+      } finally {
+        setIsInitializing(false);
+      }
+    };
+
+    fetchInitialData();
+  }, []);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || isGenerating) return;
+
+    setIsGenerating(true);
+    setError(null);
+
+    try {
+      // Simulate API call to the AI model
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      const mockResponse = `This is a simulated response for the prompt: "${prompt}" using the "${systems.find(s => s.id === selectedSystem)?.name}" system.\n\nAI-Fi Systems are designed to generate tailored content based on the selected model, providing a robust and flexible solution for various tasks.`;
+      setResponse(mockResponse);
+    } catch (err) {
+      console.error("Failed to generate response:", err);
+      setError("An error occurred while generating the response. Please try again.");
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+  
+  // Scroll to the bottom of the chat window when a new response is added
+  useEffect(() => {
+    responseEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [response]);
+
+  // Render a full-screen loading state during initialization
+  if (isInitializing) {
+    return (
+      <>
+        <AppStyles />
+        <div className="centered-screen">
+          <LoadingSpinner size="50px" color="#00ff99" thickness="5px" />
+          <h1>Initializing AI-Fi Systems...</h1>
+        </div>
+      </>
+    );
+  }
+
+  // Render a full-screen error state if initialization fails
+  if (error && !systems.length) {
+    return (
+      <>
+        <AppStyles />
+        <div className="centered-screen">
+          <h2>Initialization Failed</h2>
+          <p className="error-message">{error}</p>
+          <button className="submit-button" onClick={() => window.location.reload()}>Retry</button>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <AppStyles />
+      <div className="app-wrapper">
+        <header>
+          <h1>AI-Fi Systems</h1>
+        </header>
+        <main>
+          <div className="system-selector">
+            <select
+              id="system-select"
+              value={selectedSystem}
+              onChange={(e) => setSelectedSystem(e.target.value)}
+              disabled={isGenerating}
+            >
+              {systems.map(sys => (
+                <option key={sys.id} value={sys.id}>{sys.name}</option>
+              ))}
+            </select>
+          </div>
+          <div className="chat-window">
+            {response ? response : <div style={{ color: '#888' }}>Your AI-generated response will appear here.</div>}
+            <div ref={responseEndRef} />
+          </div>
+          {error && <p className="error-message">{error}</p>}
+          <form onSubmit={handleSubmit} className="prompt-form">
+            <input
+              type="text"
+              className="prompt-input"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="Enter your prompt here..."
+              disabled={isGenerating}
+              aria-label="Prompt Input"
+            />
+            <button type="submit" className="submit-button" disabled={isGenerating || !prompt.trim()}>
+              {isGenerating ? (
+                <div className="generating-indicator">
+                  <LoadingSpinner size="20px" color="#000" thickness="2px" />
+                  <span>Generating...</span>
+                </div>
+              ) : (
+                'Send'
+              )}
+            </button>
+          </form>
+        </main>
+      </div>
+    </>
+  );
+}
+
+export default App;

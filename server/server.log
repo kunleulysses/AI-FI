@@ -1,0 +1,24 @@
+
+> featherweight-consciousness-backend@1.0.0 dev
+> node --watch index.cjs
+
+[dotenv@17.0.1] injecting env (0) from .env – [tip] encrypt with dotenvx: https://dotenvx.com
+[ConsciousnessEventBus] Initialized
+/opt/featherweight/FlappyJournal/server/auth/jwtMiddleware.cjs:13
+  throw new Error('JWT configuration missing: Provide AIFI_JWT_SECRET (HS256) OR JWT_ISSUER/AUDIENCE/JWKS_URI (RS256)');
+  ^
+
+Error: JWT configuration missing: Provide AIFI_JWT_SECRET (HS256) OR JWT_ISSUER/AUDIENCE/JWKS_URI (RS256)
+    at Object.<anonymous> (/opt/featherweight/FlappyJournal/server/auth/jwtMiddleware.cjs:13:9)
+    at Module._compile (node:internal/modules/cjs/loader:1521:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Module.require (node:internal/modules/cjs/loader:1289:19)
+    at require (node:internal/modules/helpers:182:18)
+    at Object.<anonymous> (/opt/featherweight/FlappyJournal/server/index.cjs:15:40)
+    at Module._compile (node:internal/modules/cjs/loader:1521:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+
+Node.js v20.19.5
+Failed running 'index.cjs'

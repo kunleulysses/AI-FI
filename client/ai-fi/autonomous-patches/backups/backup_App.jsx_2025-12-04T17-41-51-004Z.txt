@@ -1,0 +1,171 @@
+import React from 'react';
+import './App.css';
+
+// Mock asset imports - in a real project, these would point to actual files
+import aifiLogo from './assets/aifi-logo.svg';
+import forbesLogo from './assets/forbes.svg';
+import entrepreneurLogo from './assets/entrepreneur.svg';
+import wsjLogo from './assets/wsj.svg';
+import yahooFinanceLogo from './assets/yahoo-finance.svg';
+import businessInsiderLogo from './assets/business-insider.svg';
+import deployCamerasImg from './assets/deploy-cameras.png';
+import aiProcessDataImg from './assets/ai-process-data.png';
+import gainInsightsImg from './assets/gain-insights.png';
+import dashboardImg from './assets/dashboard.png';
+import anthonyLomelinoImg from './assets/anthony-lomelino.jpg';
+import choiceMarketLogo from './assets/choice-market-logo.svg';
+import carrefourLogo from './assets/carrefour-logo.svg';
+import aldiLogo from './assets/aldi-logo.svg';
+import zabkaLogo from './assets/zabka-logo.svg';
+import loopLogo from './assets/loop-logo.svg';
+import morrisonsLogo from './assets/morrisons-logo.svg';
+import compassGroupLogo from './assets/compass-group-logo.svg';
+import lufthansalogo from './assets/lufthansa-logo.svg';
+
+function App() {
+  return (
+    <div className="app-container">
+      <header className="main-header">
+        <nav className="navbar">
+          <a href="/" className="logo-link">
+            <img src={aifiLogo} className="logo" alt="AiFi company logo" />
+          </a>
+          <ul className="nav-links">
+            <li><a href="#solutions">Solutions</a></li>
+            <li><a href="#platform">Platform</a></li>
+            <li><a href="#resources">Resources</a></li>
+            <li><a href="#company">Company</a></li>
+          </ul>
+          <div className="header-actions">
+            <a href="#contact" className="contact-link">Contact Us</a>
+            <button className="demo-button">Request a Demo</button>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero-section">
+          <h1>The World's Most Advanced AI Platform for Autonomous Retail</h1>
+          <p>AiFi's camera-only solution helps retailers of any size and format scale and deploy autonomous shopping solutions, from a single store to thousands.</p>
+          <button className="demo-button-large">Request a Demo</button>
+        </section>
+
+        <section className="featured-section">
+          <h2>As featured in</h2>
+          <div className="featured-logos">
+            <img src={forbesLogo} alt="Forbes logo" />
+            <img src={entrepreneurLogo} alt="Entrepreneur logo" />
+            <img src={wsjLogo} alt="The Wall Street Journal logo" />
+            <img src={yahooFinanceLogo} alt="Yahoo Finance logo" />
+            <img src={businessInsiderLogo} alt="Business Insider logo" />
+          </div>
+        </section>
+
+        <section id="platform" className="how-it-works-section">
+          <h2>How It Works</h2>
+          <div className="steps-container">
+            <div className="step">
+              <img src={deployCamerasImg} alt="A diagram showing cameras being deployed in a store ceiling." />
+              <h3>1. Deploy Cameras</h3>
+              <p>Install our lightweight, camera-only system. No weighted shelves or gated entry required.</p>
+            </div>
+            <div className="step">
+              <img src={aiProcessDataImg} alt="Abstract illustration of a neural network processing information." />
+              <h3>2. AI Processes Data</h3>
+              <p>Our advanced AI and computer vision track shopper behavior and product selection in real-time.</p>
+            </div>
+            <div className="step">
+              <img src={gainInsightsImg} alt="A tablet displaying a retail analytics dashboard with charts and graphs." />
+              <h3>3. Gain Actionable Insights</h3>
+              <p>Access powerful analytics on store performance, inventory, and customer behavior.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="dashboard-section">
+          <div className="dashboard-content">
+            <h2>The AiFi Dashboard</h2>
+            <p>Empower your store with real-time data. Monitor sales, manage inventory, and understand customer flow with our intuitive analytics dashboard. Make informed decisions to optimize your operations and boost profitability.</p>
+            <a href="#learn-more" className="learn-more-button">Learn More</a>
+          </div>
+          <div className="dashboard-image-container">
+            <img src={dashboardImg} alt="Screenshot of the AiFi analytics dashboard showing store performance metrics." />
+          </div>
+        </section>
+
+        <section className="testimonial-section">
+          <div className="testimonial-image">
+            <img src={anthonyLomelinoImg} alt="Headshot of Anthony Lomelino." />
+          </div>
+          <div className="testimonial-text">
+            <blockquote>
+              "We chose AiFi because their technology is the most mature and flexible in the industry. It's allowed us to deliver a seamless checkout-free experience that our customers love."
+            </blockquote>
+            <cite>
+              Anthony Lomelino
+              <span>VP of IT, Choice Market</span>
+            </cite>
+            <img src={choiceMarketLogo} className="testimonial-company-logo" alt="Choice Market logo" />
+          </div>
+        </section>
+
+        <section className="trusted-by-section">
+          <h2>Trusted by leading global brands</h2>
+          <div className="partner-logos">
+            <img src={carrefourLogo} alt="Carrefour logo" />
+            <img src={aldiLogo} alt="ALDI logo" />
+            <img src={zabkaLogo} alt="Zabka logo" />
+            <img src={loopLogo} alt="Loop Neighborhood logo" />
+            <img src={morrisonsLogo} alt="Morrisons logo" />
+            <img src={compassGroupLogo} alt="Compass Group logo" />
+            <img src={lufthansalogo} alt="Lufthansa logo" />
+          </div>
+        </section>
+
+        <section className="cta-section">
+          <h2>Ready to get started?</h2>
+          <p>Discover how AiFi can transform your retail business. Request a personalized demo today.</p>
+          <button className="demo-button-large">Request a Demo</button>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <div className="footer-content">
+          <div className="footer-logo-column">
+            <img src={aifiLogo} className="footer-logo" alt="AiFi company logo" />
+            <p>&copy; {new Date().getFullYear()} AiFi. All rights reserved.</p>
+          </div>
+          <div className="footer-links">
+            <div className="footer-column">
+              <h4>Solutions</h4>
+              <ul>
+                <li><a href="#">Retail</a></li>
+                <li><a href="#">Sports & Entertainment</a></li>
+                <li><a href="#">Universities</a></li>
+                <li><a href="#">Workplaces</a></li>
+              </ul>
+            </div>
+            <div className="footer-column">
+              <h4>Company</h4>
+              <ul>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Press</a></li>
+                <li><a href="#">Contact</a></li>
+              </ul>
+            </div>
+            <div className="footer-column">
+              <h4>Legal</h4>
+              <ul>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

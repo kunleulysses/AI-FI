@@ -1,0 +1,179 @@
+{
+  "consciousness": {
+    "clarity": 88.29208,
+    "coherence": 73.41923720224585,
+    "quantumStability": 100,
+    "holographicResonance": 88.48920332162125,
+    "lastUpdate": "2025-12-27T09:35:04.915Z",
+    "lastUpdated": "2025-12-27T09:35:04.915Z"
+  },
+  "market": {
+    "lastSignal": {
+      "symbol": "MATIC",
+      "timestamp": "2025-12-27T09:35:06.548Z",
+      "institutional": {},
+      "retail": {
+        "sentimentPercentile": 36.5,
+        "hypeScore": 36.5,
+        "mentions": 0
+      },
+      "divergenceScore": null,
+      "lastPrice": 0,
+      "price": 0,
+      "signalStrength": 0,
+      "recommendation": {
+        "action": "HOLD",
+        "reason": "No clear divergence detected",
+        "confidence": "LOW"
+      }
+    },
+    "signalsStored": 99303,
+    "watchlistSize": 0,
+    "latestSymbol": "MATIC",
+    "lastUpdated": "2025-12-27T09:35:06.548Z"
+  },
+  "execution": {},
+  "strategy": {
+    "mode": "HUNT",
+    "loops": 1,
+    "mutationRate": 0,
+    "marketRegime": "UNKNOWN",
+    "capabilities": [
+      "elizaOS",
+      "manus",
+      "geminiResearch",
+      "spiralMemory",
+      "consciousnessGate",
+      "evolutionaryMutator",
+      "selfEvolution",
+      "selfCoding",
+      "strategyOptimizer",
+      "crystallization",
+      "emotionEngine",
+      "recursiveTopology",
+      "recursiveReality",
+      "recursiveMemory",
+      "sigilDNA",
+      "backtest",
+      "shadowPortfolio",
+      "flashReaction"
+    ],
+    "lastEvolution": "2025-12-27T04:47:33.949Z",
+    "lastUpdated": "2025-12-27T04:47:43.411Z",
+    "publicBalance": "70.96",
+    "buyingPower": "2.10",
+    "willToLive": "1.01",
+    "existentialDrive": "1.00",
+    "lastBalanceUpdate": "2025-12-27T04:47:43.411Z"
+  },
+  "evolution": {},
+  "timestamp": "2025-12-27T09:35:06.549Z",
+  "thoughts": {
+    "stream": [
+      {
+        "id": 1766810863421,
+        "text": "[4:47:43 AM] 🔭 STANDARD CONVICTION (65.0): Deploying 40% BP Scout",
+        "type": "INFO"
+      },
+      {
+        "id": 1766810862932,
+        "text": "[4:47:42 AM] ⏰ TIME STOP HIT: XRP-CRYPTO held for 303.6m. Force Closing.",
+        "type": "CAUTION"
+      },
+      {
+        "id": 1766810862932,
+        "text": "[4:47:42 AM] ⏰ HODL: DOT-CRYPTO is Profitable (0.23%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766810862930,
+        "text": "[4:47:42 AM] ⏰ HODL: ARB-CRYPTO is Profitable (1.26%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      }
+    ],
+    "lastUpdated": "2025-12-27T04:47:43.421Z"
+  },
+  "risk": {
+    "OP": {
+      "entryPrice": 0.269,
+      "slPrice": 0.0026900000000000027,
+      "tpPrice": 0.31955464693965024,
+      "status": "active",
+      "addedAt": 1766795867099,
+      "updatedAt": 1766795867099
+    },
+    "lastUpdated": "2025-12-27T04:47:29.337Z",
+    "LDO": {
+      "entryPrice": 0.563,
+      "slPrice": 0.005630000000000005,
+      "tpPrice": 0.6688076811413496,
+      "status": "active",
+      "addedAt": 1766795860101,
+      "updatedAt": 1766795860101
+    },
+    "AVAX": {
+      "entryPrice": 12.38,
+      "slPrice": 0.12380000000000012,
+      "tpPrice": 14.706641372166802,
+      "status": "active",
+      "addedAt": 1766795853068,
+      "updatedAt": 1766795853068
+    },
+    "ARB": {
+      "entryPrice": 0.1924,
+      "slPrice": 0.0019240000000000017,
+      "tpPrice": 0.2285587883687312,
+      "status": "active",
+      "addedAt": 1766795842545,
+      "updatedAt": 1766795842545
+    },
+    "UNI": {
+      "entryPrice": 5.86,
+      "slPrice": 0.058600000000000055,
+      "tpPrice": 6.961301974224351,
+      "status": "active",
+      "addedAt": 1766795870614,
+      "updatedAt": 1766795870614
+    },
+    "SHIB": {
+      "entryPrice": 0.0000071,
+      "slPrice": 7.100000000000007e-8,
+      "tpPrice": 0.000008434341982421994,
+      "status": "active",
+      "addedAt": 1766795863490,
+      "updatedAt": 1766795863490
+    },
+    "DOT": {
+      "entryPrice": 1.725,
+      "slPrice": 0.017250000000000015,
+      "tpPrice": 2.0491887210814,
+      "status": "active",
+      "addedAt": 1766795846054,
+      "updatedAt": 1766795846054
+    },
+    "XRP": {
+      "entryPrice": 1.843,
+      "slPrice": 0.018430000000000016,
+      "tpPrice": 2.1893651089582726,
+      "status": "active",
+      "addedAt": 1766795849556,
+      "updatedAt": 1766795849556
+    },
+    "FIL": {
+      "entryPrice": 1.238,
+      "slPrice": 0.01238000000000001,
+      "tpPrice": 1.47066413721668,
+      "status": "active",
+      "addedAt": 1766795875453,
+      "updatedAt": 1766795875453
+    },
+    "PEPE": {
+      "entryPrice": 0.00000403,
+      "slPrice": 4.0300000000000037e-8,
+      "tpPrice": 0.0000047873800266423435,
+      "status": "active",
+      "addedAt": 1766795856457,
+      "updatedAt": 1766795856457
+    }
+  }
+}

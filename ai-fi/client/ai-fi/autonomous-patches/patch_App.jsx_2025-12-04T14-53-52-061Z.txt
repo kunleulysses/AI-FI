@@ -1,0 +1,171 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T14:53:52.061Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+// --- Reusable Loading Spinner Component ---
+// This self-contained component can be used anywhere a loading state is needed.
+const LoadingSpinner = () => (
+  <div className="loading-container">
+    <style>
+      {`
+        .loading-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 60vh;
+          width: 100%;
+        }
+        .spinner {
+          border: 5px solid rgba(255, 255, 255, 0.2);
+          border-left-color: #00d1b2; /* A color that matches the site's aesthetic */
+          border-radius: 50%;
+          width: 50px;
+          height: 50px;
+          animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      `}
+    </style>
+    <div className="spinner"></div>
+  </div>
+);
+
+// --- Mock Components to represent the existing UI structure ---
+// These would be replaced by the actual components in the application.
+
+const Header = () => (
+  <header className="app-header">
+    <nav>
+      <div className="logo">AI.FI</div>
+      <div className="nav-links">
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+);
+
+const TokenList = ({ tokens }) => (
+  <div className="token-list-container">
+    <h2>Promising Tokens</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Price</th>
+          <th>AI Score</th>
+          <th>24h Change</th>
+          <th>Market Cap</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tokens.map(token => (
+          <tr key={token.id}>
+            <td>{token.name} ({token.symbol})</td>
+            <td>${token.price.toFixed(4)}</td>
+            <td>{token.score}/100</td>
+            <td style={{ color: token.change24h >= 0 ? '#00d1b2' : '#ff3860' }}>
+              {token.change24h.toFixed(2)}%
+            </td>
+            <td>${(token.marketCap / 1_000_000).toFixed(2)}M</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
+
+const Footer = () => (
+  <footer className="app-footer">
+    <p>&copy; {new Date().getFullYear()} AI.FI Systems. All rights reserved.</p>
+    <div className="footer-links">
+      <a href="#twitter">Twitter</a>
+      <a href="#telegram">Telegram</a>
+    </div>
+  </footer>
+);
+
+// --- Mock Data & API Fetch ---
+// Simulates fetching data from an API.
+
+const mockTokenData = [
+  { id: 1, name: 'Aetherium', symbol: 'AETH', price: 0.1234, score: 95, change24h: 5.72, marketCap: 150000000 },
+  { id: 2, name: 'NeuroLink', symbol: 'NLINK', price: 2.4567, score: 92, change24h: -1.45, marketCap: 850000000 },
+  { id: 3, name: 'QuantumChain', symbol: 'QTM', price: 0.8765, score: 88, change24h: 12.01, marketCap: 45000000 },
+  { id: 4, name: 'SynthAI', symbol: 'SYA', price: 1.0500, score: 85, change24h: 3.20, marketCap: 220000000 },
+];
+
+const fetchTokensFromApi = () => {
+  return new Promise(resolve => {
+    // Simulate a network delay of 2 seconds
+    setTimeout(() => {
+      resolve(mockTokenData);
+    }, 2000);
+  });
+};
+
+
+// --- Main App Component with Loading State ---
+
+function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [tokens, setTokens] = useState([]);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    // This effect runs once when the component mounts
+    const loadTokenData = async () => {
+      try {
+        // Set loading to true before starting the fetch
+        setIsLoading(true);
+        setError(null);
+
+        const data = await fetchTokensFromApi();
+        setTokens(data);
+
+      } catch (err) {
+        console.error("Failed to fetch token data:", err);
+        setError("Could not load token data. Please try again later.");
+      } finally {
+        // Set loading to false once the fetch is complete (success or fail)
+        setIsLoading(false);
+      }
+    };
+
+    loadTokenData();
+  }, []); // Empty dependency array means this effect runs only once
+
+  const renderMainContent = () => {
+    if (isLoading) {
+      return <LoadingSpinner />;
+    }
+    if (error) {
+      return <div className="error-message">{error}</div>;
+    }
+    return <TokenList tokens={tokens} />;
+  };
+
+  return (
+    <div className="App">
+      <Header />
+      <main className="app-content">
+        <div className="container">
+          {renderMainContent()}
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

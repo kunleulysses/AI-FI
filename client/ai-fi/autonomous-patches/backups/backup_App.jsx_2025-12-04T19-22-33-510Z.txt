@@ -1,0 +1,173 @@
+import React, { useState } from 'react';
+import './App.css';
+
+const Spinner = () => (
+  <svg className="spinner" viewBox="0 0 50 50">
+    <circle className="path" cx="25" cy="25" r="20" fill="none" strokeWidth="5"></circle>
+  </svg>
+);
+
+const LoadingPlaceholder = () => (
+  <div className="loading-placeholder">
+    <p>Generating response, this may take a moment...</p>
+  </div>
+);
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [response, setResponse] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || isLoading) {
+      return;
+    }
+
+    setIsLoading(true);
+    setError('');
+    setResponse('');
+
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({ message: 'An unknown server error occurred.' }));
+        throw new Error(errorData.message || `HTTP error! status: ${res.status}`);
+      }
+
+      const data = await res.json();
+      setResponse(data.response);
+    } catch (err) {
+      setError(err.message || 'Failed to generate response. Please try again.');
+      console.error(err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="App">
+      <style>{`
+        .spinner {
+          animation: rotate 2s linear infinite;
+          width: 20px;
+          height: 20px;
+          margin-right: 10px;
+        }
+
+        .spinner .path {
+          stroke: #ffffff;
+          stroke-linecap: round;
+          animation: dash 1.5s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+
+        @keyframes dash {
+          0% {
+            stroke-dasharray: 1, 150;
+            stroke-dashoffset: 0;
+          }
+          50% {
+            stroke-dasharray: 90, 150;
+            stroke-dashoffset: -35;
+          }
+          100% {
+            stroke-dasharray: 90, 150;
+            stroke-dashoffset: -124;
+          }
+        }
+
+        button.submit-button {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 150px; /* To prevent size change */
+        }
+
+        button.submit-button:disabled {
+          cursor: not-allowed;
+          opacity: 0.7;
+        }
+
+        .loading-placeholder {
+          background-color: rgba(255, 255, 255, 0.05);
+          border-radius: 8px;
+          padding: 24px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          width: 100%;
+          text-align: center;
+        }
+
+        .loading-placeholder p {
+          color: #cccccc;
+          margin: 0;
+          font-family: inherit;
+          animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+          0%, 100% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0.6;
+          }
+        }
+      `}</style>
+      <header className="App-header">
+        <h1>AI.FI</h1>
+        <p>The World's First Decentralized AI Inference Network</p>
+      </header>
+      <main>
+        <form onSubmit={handleSubmit} className="prompt-form">
+          <textarea
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="Enter your prompt here..."
+            rows="5"
+            disabled={isLoading}
+          />
+          <button type="submit" className="submit-button" disabled={isLoading || !prompt.trim()}>
+            {isLoading ? (
+              <>
+                <Spinner />
+                <span>Generating...</span>
+              </>
+            ) : (
+              'Generate'
+            )}
+          </button>
+        </form>
+
+        <div className="response-area">
+          {isLoading && <LoadingPlaceholder />}
+          {!isLoading && response && (
+            <div className="response-content">
+              <pre>{response}</pre>
+            </div>
+          )}
+          {!isLoading && error && (
+            <div className="error-message">
+              <p><strong>Error:</strong> {error}</p>
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;

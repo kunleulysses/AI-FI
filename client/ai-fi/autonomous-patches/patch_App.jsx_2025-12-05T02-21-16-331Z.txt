@@ -1,0 +1,271 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T02:21:16.331Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+const GlobalStyles = () => (
+  <style>{`
+    :root {
+      --primary-color: #007bff;
+      --primary-hover-color: #0056b3;
+      --secondary-color: #f8f9fa;
+      --text-color: #ffffff;
+      --text-dark-color: #343a40;
+      --background-dark: #121212;
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--background-dark);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main {
+      flex-grow: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+    }
+
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: var(--text-color);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover-color);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-color);
+      border-color: var(--text-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--text-color);
+      color: var(--background-dark);
+      transform: translateY(-2px);
+    }
+  `}</style>
+);
+
+const Header = () => (
+  <header style={styles.header}>
+    <div className="container" style={styles.navContainer}>
+      <div style={styles.logo}>AI-Fi Systems</div>
+      <nav>
+        <ul style={styles.navList}>
+          <li><a href="#solutions" style={styles.navLink}>Solutions</a></li>
+          <li><a href="#technology" style={styles.navLink}>Technology</a></li>
+          <li><a href="#company" style={styles.navLink}>Company</a></li>
+          <li><a href="#contact" style={styles.navLink}>Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#demo" className="btn btn-primary" style={{fontSize: '0.9rem', padding: '10px 20px'}}>
+        Request a Demo
+      </a>
+    </div>
+  </header>
+);
+
+const HeroSection = () => (
+  <section style={styles.hero}>
+    <div style={styles.heroOverlay}></div>
+    <div className="container" style={styles.heroContent}>
+      <h1 style={styles.heroTitle}>The Future of Wireless is Self-Optimizing</h1>
+      <p style={styles.heroSubtitle}>
+        AI-Fi leverages cutting-edge artificial intelligence to create ultra-reliable, high-performance wireless networks for mission-critical applications.
+      </p>
+      <div style={styles.ctaContainer}>
+        <a href="#demo" className="btn btn-primary" style={{ ...styles.ctaButton, ...styles.ctaPrimary }}>
+          Experience the Future Now
+        </a>
+        <a href="#technology" className="btn btn-secondary" style={{ ...styles.ctaButton, ...styles.ctaSecondary }}>
+          Explore Our Tech
+        </a>
+      </div>
+    </div>
+  </section>
+);
+
+const PlaceholderSection = ({ title }) => (
+  <section style={styles.placeholderSection}>
+    <div className="container">
+      <h2 style={{color: 'var(--text-dark-color)', textAlign: 'center'}}>{title}</h2>
+    </div>
+  </section>
+);
+
+
+const Footer = () => (
+  <footer style={styles.footer}>
+    <div className="container">
+      <p>&copy; {new Date().getFullYear()} AI-Fi Systems, Inc. All rights reserved.</p>
+    </div>
+  </footer>
+);
+
+function App() {
+  return (
+    <>
+      <GlobalStyles />
+      <div className="app-container">
+        <Header />
+        <main>
+          <HeroSection />
+          <PlaceholderSection title="Solutions" />
+          <PlaceholderSection title="Technology" />
+          <PlaceholderSection title="Company" />
+        </main>
+        <Footer />
+      </div>
+    </>
+  );
+}
+
+const styles = {
+  header: {
+    backgroundColor: 'rgba(18, 18, 18, 0.8)',
+    padding: '20px 0',
+    position: 'fixed',
+    width: '100%',
+    top: 0,
+    zIndex: 1000,
+    backdropFilter: 'blur(10px)',
+    borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+  },
+  navContainer: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  logo: {
+    fontSize: '1.8rem',
+    fontWeight: 'bold',
+    color: 'var(--text-color)',
+  },
+  navList: {
+    listStyle: 'none',
+    display: 'flex',
+    gap: '30px',
+  },
+  navLink: {
+    color: 'var(--text-color)',
+    textDecoration: 'none',
+    fontSize: '1rem',
+    fontWeight: 500,
+    transition: 'color 0.3s ease',
+  },
+  hero: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    textAlign: 'center',
+    minHeight: '100vh',
+    position: 'relative',
+    padding: '100px 20px 20px',
+    background: 'url(https://images.unsplash.com/photo-1554435493-93422e8220c8?q=80&w=2670&auto=format&fit=crop) no-repeat center center/cover',
+    color: 'var(--text-color)',
+  },
+  heroOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    zIndex: 1,
+  },
+  heroContent: {
+    position: 'relative',
+    zIndex: 2,
+    maxWidth: '800px',
+  },
+  heroTitle: {
+    fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+    fontWeight: 700,
+    marginBottom: '20px',
+    textShadow: '0 2px 4px rgba(0,0,0,0.5)',
+  },
+  heroSubtitle: {
+    fontSize: 'clamp(1.1rem, 2vw, 1.25rem)',
+    marginBottom: '40px',
+    opacity: 0.9,
+  },
+  ctaContainer: {
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '20px',
+    flexWrap: 'wrap',
+  },
+  ctaButton: {
+    padding: '15px 35px',
+    fontSize: '1.1rem',
+    fontWeight: 'bold',
+    borderRadius: '50px',
+  },
+  placeholderSection: {
+    padding: '80px 0',
+    backgroundColor: 'var(--secondary-color)',
+  },
+  footer: {
+    backgroundColor: '#1a1a1a',
+    color: '#aaa',
+    padding: '30px 0',
+    textAlign: 'center',
+  },
+};
+
+export default App;

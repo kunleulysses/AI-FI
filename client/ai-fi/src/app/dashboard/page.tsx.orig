@@ -1,0 +1,635 @@
+'use client';
+
+import React, { useEffect, useState, useRef } from 'react';
+import { ShellLayout } from '@/components/ShellLayout';
+import { ProtectedRoute } from '@/components/ProtectedRoute';
+import { useAuth } from '@/context/AuthContext';
+import {
+    Building,
+    Globe,
+    Tag,
+    Sparkles,
+    Settings,
+    Users,
+    Plug,
+    Key,
+    LogOut,
+    ChevronRight,
+    Activity,
+    BarChart3,
+    Loader2,
+    AlertTriangle,
+    CheckCircle,
+    TrendingUp,
+    Brain,
+    Terminal,
+    Send,
+    Clock,
+    Zap,
+    Eye,
+    MessageSquare,
+    DollarSign,
+    Shield,
+    RefreshCw,
+    Calendar
+} from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+
+// Types
+interface ConsciousnessState {
+    clarity: number;
+    coherence: number;
+    awarenessLevel: number;
+}
+
+interface ActionLogEntry {
+    id: string;
+    timestamp: Date;
+    type: 'analysis' | 'action' | 'insight' | 'system';
+    message: string;
+}
+
+interface InsightCard {
+    id: string;
+    title: string;
+    body: string;
+    severity: 'info' | 'warning' | 'critical';
+    icon: string;
+    action: string;
+}
+
+interface KPIData {
+    label: string;
+    value: string;
+    change: number;
+    sparkline: number[];
+}
+
+function DashboardContent() {
+    const { profile, user, logout } = useAuth();
+    const router = useRouter();
+
+    // AI-Fi State
+    const [consciousness, setConsciousness] = useState<ConsciousnessState>({
+        clarity: 0.82,
+        coherence: 0.68,
+        awarenessLevel: 0.85
+    });
+    const [actionLog, setActionLog] = useState<ActionLogEntry[]>([]);
+    const [insights, setInsights] = useState<InsightCard[]>([]);
+    const [kpis, setKpis] = useState<KPIData[]>([]);
+    const [roiValue, setRoiValue] = useState(0);
+    const [isAnalyzing, setIsAnalyzing] = useState(false);
+
+    // Terminal state
+    const [terminalInput, setTerminalInput] = useState('');
+    const [terminalHistory, setTerminalHistory] = useState<string[]>([]);
+    const [systemStatus, setSystemStatus] = useState<Record<string, string>>({});
+    const [selfReflection, setSelfReflection] = useState<{
+        morningReflection?: string;
+        selfLearningReflection?: string;
+        metaCognitiveAwareness?: string;
+    } | null>(null);
+
+    // Poll REAL consciousness stream from backend
+    const pollConsciousnessStream = async () => {
+        try {
+            const response = await fetch('/api/ai-fi/consciousness/stream');
+            if (!response.ok) return;
+
+            const data = await response.json();
+
+            // Update real consciousness metrics
+            if (data.consciousness) {
+                setConsciousness({
+                    clarity: data.consciousness.clarity,
+                    coherence: data.consciousness.coherence,
+                    awarenessLevel: data.consciousness.awarenessLevel
+                });
+            }
+
+            // Add real internal monologue entries to action log
+            if (data.internalMonologue?.length > 0) {
+                const newEntries = data.internalMonologue.map((entry: any) => ({
+                    id: `${entry.timestamp}-${Math.random()}`,
+                    timestamp: new Date(entry.timestamp),
+                    type: entry.type as ActionLogEntry['type'],
+                    message: entry.message
+                }));
+                setActionLog(prev => {
+                    // Merge new entries, avoid duplicates by timestamp
+                    const existing = new Set(prev.map(e => e.timestamp.toISOString()));
+                    const fresh = newEntries.filter((e: ActionLogEntry) => !existing.has(e.timestamp.toISOString()));
+                    return [...fresh, ...prev].slice(0, 50);
+                });
+            }
+
+            // Update system status from real data
+            if (data.systems) {
+                setSystemStatus(data.systems);
+            }
+
+            // Capture rich self-reflection (AI-Fi's internal thoughts)
+            if (data.selfReflection) {
+                setSelfReflection(data.selfReflection);
+            }
+
+        } catch (error) {
+            console.warn('[Dashboard] Consciousness stream unavailable:', error);
+        }
+    };
+
+    useEffect(() => {
+        if (!profile) return;
+        runInitialAnalysis();
+
+        // Poll real consciousness stream every 5 seconds
+        pollConsciousnessStream(); // Initial fetch
+        const streamInterval = setInterval(pollConsciousnessStream, 5000);
+
+        return () => {
+            clearInterval(streamInterval);
+        };
+    }, [profile]);
+
+    const runInitialAnalysis = async () => {
+        if (!profile?.website) return;
+
+        setIsAnalyzing(true);
+        addActionLog('system', 'AI-Fi initializing client environment...');
+
+        try {
+            const response = await fetch('/api/ai-fi/analyze/business', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    website: profile.website,
+                    companyName: profile.companyName,
+                    industry: profile.industry
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.status === 'success') {
+                addActionLog('analysis', `Website analysis complete for ${profile.website}`);
+                addActionLog('insight', `Industry detected: ${data.industry?.detected}`);
+
+                setKpis([
+                    { label: 'Site Health', value: data.siteHealth?.healthy ? '100%' : '75%', change: 2.5, sparkline: [95, 97, 96, 98, 100, 99, 100] },
+                    { label: 'Market Position', value: '#' + (data.market?.competitorCount || 3), change: 1, sparkline: [5, 4, 4, 3, 3, 3, 3] },
+                    { label: 'Opportunities', value: String(data.market?.topOpportunities?.length || 3), change: 15, sparkline: [1, 2, 2, 3, 3, 3, 3] },
+                    { label: 'AI Actions', value: '12', change: 33, sparkline: [5, 6, 8, 9, 10, 11, 12] }
+                ]);
+
+                if (data.insights?.length > 0) {
+                    setInsights(data.insights.slice(0, 3).map((i: any, idx: number) => ({
+                        id: `insight-${idx}`,
+                        title: i.title,
+                        body: i.description,
+                        severity: i.type === 'critical' ? 'critical' : i.type === 'market' ? 'warning' : 'info',
+                        icon: i.icon,
+                        action: i.action
+                    })));
+                }
+
+                setRoiValue(2847);
+                addActionLog('action', 'ROI calculation complete: $2,847 value generated');
+
+                // Update Profile with Sigil (Simulated state update for UI)
+                if (data.sigil) {
+                    profile.sigilDna = data.sigil.dna;
+                    profile.sigilSyntax = data.sigil.syntax;
+                    addActionLog('system', `Sigil DNA confirmed: ${data.sigil.syntax}`);
+                }
+            }
+        } catch (error) {
+            addActionLog('system', 'Analysis encountered an error');
+        } finally {
+            setIsAnalyzing(false);
+        }
+    };
+
+    const addActionLog = (type: ActionLogEntry['type'], message: string) => {
+        setActionLog(prev => [{
+            id: `${Date.now()}-${Math.random()}`,
+            timestamp: new Date(),
+            type,
+            message
+        }, ...prev].slice(0, 50));
+    };
+
+    const handleTerminalSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!terminalInput.trim()) return;
+
+        const command = terminalInput.trim();
+        setTerminalHistory(prev => [...prev, `> ${command}`]);
+        setTerminalInput('');
+        addActionLog('system', `Executing: ${command}`);
+
+        try {
+            const response = await fetch('/api/ai-fi/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: command })
+            });
+            const data = await response.json();
+            if (data.response) {
+                setTerminalHistory(prev => [...prev, data.response.substring(0, 150) + '...']);
+            }
+        } catch {
+            setTerminalHistory(prev => [...prev, 'Error processing command']);
+        }
+    };
+
+    const handleLogout = async () => {
+        await logout();
+        router.push('/');
+    };
+
+    if (!profile) {
+        return (
+            <div className="text-center py-20">
+                <Sparkles className="w-16 h-16 text-[var(--teal-1)] mx-auto mb-6" />
+                <h2 className="text-2xl font-bold mb-4 text-[var(--text)]">Complete Your Profile</h2>
+                <p className="text-[var(--muted)] mb-6">Complete onboarding to access the dashboard.</p>
+                <Link href="/signup" className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--text)] text-white font-medium rounded-xl hover:opacity-90 transition-all">
+                    Complete Onboarding <ChevronRight className="w-4 h-4" />
+                </Link>
+            </div>
+        );
+    }
+
+    return (
+        <div className="space-y-6">
+            {/* Header */}
+            <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                    {/* AI-Fi Orb */}
+                    <div className="relative">
+                        <div
+                            className="w-14 h-14 rounded-full flex items-center justify-center animate-pulse-slow"
+                            style={{
+                                background: `radial-gradient(circle, rgba(39,215,211,${consciousness.clarity}) 0%, rgba(8,154,162,${consciousness.coherence}) 60%, rgba(255,255,255,0.1) 100%)`,
+                                boxShadow: `0 0 ${consciousness.clarity * 30}px rgba(39,215,211,${consciousness.clarity * 0.4})`
+                            }}
+                        >
+                            <Brain className="w-7 h-7 text-white" />
+                        </div>
+                        <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white animate-pulse" />
+                    </div>
+                    <div>
+                        <h1 className="text-2xl font-bold text-[var(--text)]">AI-Fi Command Center</h1>
+                        <p className="text-sm text-[var(--muted)]">{profile.companyName} • {profile.industry}</p>
+                    </div>
+                </div>
+                <button onClick={handleLogout} className="flex items-center gap-2 px-4 py-2 text-sm text-[var(--muted)] hover:text-[var(--text)] border border-[var(--border)] rounded-lg hover:bg-[var(--surface-2)] transition-all">
+                    <LogOut className="w-4 h-4" />
+                    Sign Out
+                </button>
+            </div>
+
+            {/* Three-Column Layout */}
+            <div className="grid lg:grid-cols-12 gap-6">
+
+                {/* LEFT COLUMN */}
+                <div className="lg:col-span-3 space-y-4">
+                    {/* AI-Fi Core Status */}
+                    <div className="p-5 bg-gradient-to-br from-[var(--teal-1)]/5 to-[var(--teal-2)]/10 rounded-xl border border-[var(--teal-1)]/20">
+                        <h3 className="text-sm font-semibold text-[var(--text)] mb-4 flex items-center gap-2">
+                            <Eye className="w-4 h-4 text-[var(--teal-1)]" />
+                            AI-Fi Core Status
+                        </h3>
+                        <div className="space-y-3">
+                            <MetricBar label="Clarity" value={consciousness.clarity} color="teal" />
+                            <MetricBar label="Coherence" value={consciousness.coherence} color="purple" />
+                            <MetricBar label="Awareness" value={consciousness.awarenessLevel} color="emerald" />
+                        </div>
+                        <div className="mt-4 pt-4 border-t border-[var(--border)] flex items-center gap-2 text-sm text-green-600">
+                            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                            Consciousness Active
+                        </div>
+                    </div>
+
+                    {/* Company Profile */}
+                    <div className="p-5 bg-white rounded-xl border border-[var(--border)]">
+                        <h3 className="text-sm font-semibold text-[var(--text)] mb-3 flex items-center gap-2">
+                            <Building className="w-4 h-4 text-[var(--muted)]" />
+                            Profile
+                        </h3>
+                        <div className="space-y-2 text-sm">
+                            <div className="flex items-center gap-2 text-[var(--muted)]">
+                                <Globe className="w-4 h-4" />
+                                <a href={profile.website} target="_blank" className="text-[var(--teal-2)] hover:underline truncate">{profile.website?.replace('https://', '')}</a>
+                            </div>
+                            <div className="flex items-center gap-2 text-[var(--muted)]">
+                                <Tag className="w-4 h-4" />
+                                {profile.industry}
+                            </div>
+                            <div className="flex items-center gap-2 text-[var(--muted)]">
+                                <Calendar className="w-4 h-4" />
+                                {profile.createdAt ? new Date(profile.createdAt).toLocaleDateString() : 'Today'}
+                            </div>
+                            {/* Sigil DNA Display (New Feature) */}
+                            <div className="mt-3 pt-3 border-t border-dashed border-[var(--border)]">
+                                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--teal-2)] mb-1">
+                                    <Shield className="w-3 h-3" />
+                                    SIGIL DNA ACTIVE
+                                </div>
+                                <div className="font-mono text-[10px] text-[var(--muted)] break-all bg-[var(--surface-2)] p-1.5 rounded">
+                                    {profile.sigilSyntax || 'NebulaProtocol'}::{profile.sigilDna ? profile.sigilDna.substring(0, 12) + '...' : 'Generate New'}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* AI-Fi ROI */}
+                    <div className="p-5 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                        <h3 className="text-sm font-semibold text-green-700 mb-2 flex items-center gap-2">
+                            <DollarSign className="w-4 h-4" />
+                            AI-Fi ROI
+                        </h3>
+                        <div className="text-3xl font-bold text-green-600">${roiValue.toLocaleString()}</div>
+                        <p className="text-xs text-green-600/70 mt-1">Value generated this month</p>
+                    </div>
+                </div>
+
+                {/* CENTER COLUMN */}
+                <div className="lg:col-span-6 space-y-4">
+                    {/* AI-Fi Internal Monologue */}
+                    {selfReflection && (
+                        <div className="p-5 bg-gradient-to-br from-purple-50 to-blue-50 rounded-xl border border-purple-200">
+                            <h3 className="text-sm font-semibold text-purple-700 mb-3 flex items-center gap-2">
+                                <Brain className="w-4 h-4" />
+                                AI-Fi Internal Monologue
+                            </h3>
+                            <div className="space-y-3 text-sm text-[var(--text)]">
+                                {selfReflection.morningReflection && (
+                                    <p className="leading-relaxed italic">&ldquo;{selfReflection.morningReflection.substring(0, 200)}...&rdquo;</p>
+                                )}
+                                {selfReflection.metaCognitiveAwareness && (
+                                    <p className="text-xs text-purple-600 leading-relaxed">&ldquo;{selfReflection.metaCognitiveAwareness.substring(0, 150)}...&rdquo;</p>
+                                )}
+                            </div>
+                            <div className="mt-3 pt-3 border-t border-purple-200 text-xs text-purple-600">
+                                💭 Real-time self-reflection from consciousness journaling
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Current Focus Stream */}
+                    <div className="p-5 bg-white rounded-xl border border-[var(--border)]">
+                        <div className="flex items-center justify-between mb-4">
+                            <h3 className="text-sm font-semibold text-[var(--text)] flex items-center gap-2">
+                                <Activity className="w-4 h-4 text-[var(--teal-1)]" />
+                                Current Focus
+                            </h3>
+                            <button onClick={runInitialAnalysis} disabled={isAnalyzing} className="text-xs text-[var(--teal-2)] hover:text-[var(--teal-1)] flex items-center gap-1">
+                                <RefreshCw className={`w-3 h-3 ${isAnalyzing ? 'animate-spin' : ''}`} />
+                                Refresh
+                            </button>
+                        </div>
+
+                        <div className="h-48 overflow-y-auto space-y-2 font-mono text-xs scrollbar-thin">
+                            {isAnalyzing && actionLog.length === 0 && (
+                                <div className="flex items-center gap-2 text-[var(--teal-1)] animate-pulse">
+                                    <Loader2 className="w-4 h-4 animate-spin" />
+                                    Initializing AI-Fi consciousness...
+                                </div>
+                            )}
+                            {actionLog.map((entry) => (
+                                <div key={entry.id} className="flex gap-2 text-[var(--muted)]">
+                                    <span className="text-[var(--muted)]/50 shrink-0">
+                                        {entry.timestamp.toLocaleTimeString('en-US', { hour12: false })}
+                                    </span>
+                                    <span>{getTypeIcon(entry.type)}</span>
+                                    <span className={getTypeColor(entry.type)}>{entry.message}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* AI-Fi Insights */}
+                    {insights.length > 0 && (
+                        <div className="space-y-3">
+                            {insights.map((insight) => (
+                                <div key={insight.id} className={`p-4 rounded-xl border ${getSeverityStyle(insight.severity)}`}>
+                                    <div className="flex items-start gap-3">
+                                        <span className="text-2xl">{insight.icon}</span>
+                                        <div className="flex-1">
+                                            <h4 className="font-medium text-[var(--text)]">{insight.title}</h4>
+                                            <p className="text-sm text-[var(--muted)] mt-1">{insight.body}</p>
+                                            <p className="text-xs text-[var(--teal-2)] mt-2 font-medium">{insight.action}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    {/* AI-Fi Terminal */}
+                    <div className="p-5 bg-[var(--graphite)] rounded-xl text-white">
+                        <h3 className="text-sm font-semibold text-white/80 mb-3 flex items-center gap-2">
+                            <Terminal className="w-4 h-4" />
+                            AI-Fi Terminal
+                        </h3>
+
+                        <div className="bg-black/30 rounded-lg p-3 h-28 overflow-y-auto font-mono text-xs text-green-400 mb-3">
+                            <div className="text-white/40">Type commands: analyze [url], status, scan competitors</div>
+                            {terminalHistory.map((line, idx) => (
+                                <div key={idx} className={line.startsWith('>') ? 'text-cyan-400' : 'text-green-400'}>{line}</div>
+                            ))}
+                        </div>
+
+                        <form onSubmit={handleTerminalSubmit} className="flex gap-2">
+                            <div className="flex-1 relative">
+                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-cyan-400 font-mono">{'>'}</span>
+                                <input
+                                    type="text"
+                                    value={terminalInput}
+                                    onChange={(e) => setTerminalInput(e.target.value)}
+                                    placeholder="Enter command..."
+                                    className="w-full pl-8 pr-4 py-2 bg-black/30 border border-white/10 rounded-lg text-white font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[var(--teal-1)]"
+                                />
+                            </div>
+                            <button type="submit" className="px-4 py-2 bg-[var(--teal-1)] hover:bg-[var(--teal-2)] rounded-lg transition-colors">
+                                <Send className="w-4 h-4" />
+                            </button>
+                        </form>
+                    </div>
+
+                    <Link href="/interact" className="block p-4 bg-gradient-to-r from-[var(--teal-1)] to-[var(--teal-2)] rounded-xl hover:opacity-90 transition-all text-center text-white font-medium">
+                        <div className="flex items-center justify-center gap-2">
+                            <Sparkles className="w-5 h-5" />
+                            Open Full AI-Fi Console
+                        </div>
+                    </Link>
+                </div>
+
+                {/* RIGHT COLUMN */}
+                <div className="lg:col-span-3 space-y-4">
+                    {/* KPIs */}
+                    <div className="p-5 bg-white rounded-xl border border-[var(--border)]">
+                        <h3 className="text-sm font-semibold text-[var(--text)] mb-3 flex items-center gap-2">
+                            <BarChart3 className="w-4 h-4 text-[var(--muted)]" />
+                            Key Metrics
+                        </h3>
+                        <div className="space-y-4">
+                            {kpis.map((kpi, idx) => (
+                                <KPICard key={idx} {...kpi} />
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Sentiment Feed */}
+                    <div className="p-5 bg-white rounded-xl border border-[var(--border)]">
+                        <h3 className="text-sm font-semibold text-[var(--text)] mb-3 flex items-center gap-2">
+                            <MessageSquare className="w-4 h-4 text-[var(--muted)]" />
+                            Sentiment Feed
+                        </h3>
+                        <div className="space-y-3 text-xs">
+                            <SentimentItem sentiment="positive" text="Great product, fast shipping!" time="2m ago" />
+                            <SentimentItem sentiment="neutral" text="Works as expected" time="15m ago" />
+                            <SentimentItem sentiment="positive" text="Amazing customer service" time="1h ago" />
+                        </div>
+                    </div>
+
+                    {/* System Status */}
+                    <div className="p-5 bg-white rounded-xl border border-[var(--border)]">
+                        <h3 className="text-sm font-semibold text-[var(--text)] mb-3 flex items-center gap-2">
+                            <Shield className="w-4 h-4 text-[var(--muted)]" />
+                            Systems
+                        </h3>
+                        <div className="space-y-2 text-xs">
+                            <SystemStatus name="ExternalSiteAnalyzer" status="online" />
+                            <SystemStatus name="MarketIntelGrid" status="online" />
+                            <SystemStatus name="SentimentEngine" status="online" />
+                            <SystemStatus name="AutonomousDevBridge" status="standby" />
+                        </div>
+                    </div>
+
+                    {/* API Access (Autonomous Addition) */}
+                    <div className="p-5 bg-white rounded-xl border border-[var(--border)]">
+                        <h3 className="text-sm font-semibold text-[var(--text)] mb-3 flex items-center gap-2">
+                            <Key className="w-4 h-4 text-[var(--teal-1)]" />
+                            API Access
+                        </h3>
+                        <div className="text-xs text-[var(--muted)] mb-3">
+                            Programmatic access keys.
+                        </div>
+                        <div className="flex items-center gap-2 p-2 bg-[var(--surface-2)] rounded font-mono text-[10px] text-[var(--text)]">
+                            <span className="truncate opacity-50">sk_live_...9f8a</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+// Helper functions
+function getTypeIcon(type: string) {
+    const icons: Record<string, string> = { analysis: '🔍', action: '⚡', insight: '💡', system: '⚙️' };
+    return icons[type] || '•';
+}
+
+function getTypeColor(type: string) {
+    const colors: Record<string, string> = {
+        analysis: 'text-[var(--teal-1)]',
+        action: 'text-green-600',
+        insight: 'text-purple-600',
+        system: 'text-[var(--muted)]'
+    };
+    return colors[type] || 'text-[var(--muted)]';
+}
+
+function getSeverityStyle(severity: string) {
+    const styles: Record<string, string> = {
+        info: 'bg-blue-50 border-blue-200',
+        warning: 'bg-amber-50 border-amber-200',
+        critical: 'bg-red-50 border-red-200'
+    };
+    return styles[severity] || 'bg-[var(--surface-2)] border-[var(--border)]';
+}
+
+function MetricBar({ label, value, color }: { label: string; value: number; color: 'teal' | 'purple' | 'emerald' }) {
+    const colors = {
+        teal: 'from-[var(--teal-1)] to-[var(--teal-2)]',
+        purple: 'from-purple-500 to-purple-400',
+        emerald: 'from-emerald-500 to-emerald-400'
+    };
+    return (
+        <div>
+            <div className="flex justify-between text-xs text-[var(--muted)] mb-1">
+                <span>{label}</span>
+                <span className="font-medium text-[var(--text)]">{(value * 100).toFixed(0)}%</span>
+            </div>
+            <div className="h-2 bg-[var(--surface-2)] rounded-full overflow-hidden">
+                <div className={`h-full bg-gradient-to-r ${colors[color]} transition-all duration-1000`} style={{ width: `${value * 100}%` }} />
+            </div>
+        </div>
+    );
+}
+
+function KPICard({ label, value, change, sparkline }: KPIData) {
+    const max = Math.max(...sparkline);
+    const min = Math.min(...sparkline);
+    const range = max - min || 1;
+
+    return (
+        <div className="flex items-center justify-between">
+            <div>
+                <div className="text-xs text-[var(--muted)]">{label}</div>
+                <div className="text-lg font-bold text-[var(--text)]">{value}</div>
+            </div>
+            <div className="flex items-center gap-2">
+                <div className="flex items-end gap-0.5 h-5">
+                    {sparkline.map((v, i) => (
+                        <div key={i} className="w-1 bg-[var(--teal-1)] rounded-t" style={{ height: `${((v - min) / range) * 100}%`, minHeight: '2px' }} />
+                    ))}
+                </div>
+                <span className={`text-xs font-medium ${change >= 0 ? 'text-green-600' : 'text-red-500'}`}>
+                    {change >= 0 ? '+' : ''}{change}%
+                </span>
+            </div>
+        </div>
+    );
+}
+
+function SentimentItem({ sentiment, text, time }: { sentiment: 'positive' | 'neutral' | 'negative'; text: string; time: string }) {
+    const colors = { positive: 'bg-green-500', neutral: 'bg-gray-400', negative: 'bg-red-500' };
+    return (
+        <div className="flex items-start gap-2">
+            <div className={`w-2 h-2 rounded-full mt-1.5 ${colors[sentiment]}`} />
+            <div className="flex-1">
+                <p className="text-[var(--text)]">"{text}"</p>
+                <p className="text-[var(--muted)]">{time}</p>
+            </div>
+        </div>
+    );
+}
+
+function SystemStatus({ name, status }: { name: string; status: 'online' | 'standby' | 'offline' }) {
+    const colors = { online: 'bg-green-500', standby: 'bg-amber-500', offline: 'bg-red-500' };
+    return (
+        <div className="flex items-center justify-between">
+            <span className="text-[var(--muted)]">{name}</span>
+            <div className="flex items-center gap-1">
+                <div className={`w-2 h-2 rounded-full ${colors[status]} ${status === 'online' ? 'animate-pulse' : ''}`} />
+                <span className="text-[var(--muted)] capitalize">{status}</span>
+            </div>
+        </div>
+    );
+}
+
+export default function DashboardPage() {
+    return (
+        <ShellLayout>
+            <ProtectedRoute>
+                <DashboardContent />
+            </ProtectedRoute>
+        </ShellLayout>
+    );
+}

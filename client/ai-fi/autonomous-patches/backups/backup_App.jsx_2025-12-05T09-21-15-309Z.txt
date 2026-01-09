@@ -1,0 +1,111 @@
+import React from 'react';
+import './App.css'; // Assuming a base CSS file for global styles
+
+// Helper component for section
+const Section = ({ id, title, children, className = '' }) => (
+  <section id={id} className={`py-20 px-4 md:px-8 ${className}`}>
+    <div className="container mx-auto text-center">
+      <h2 className="text-3xl md:text-4xl font-bold mb-12">{title}</h2>
+      {children}
+    </div>
+  </section>
+);
+
+// Main App Component
+function App() {
+  return (
+    <div className="bg-gray-900 text-white font-sans">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-80 backdrop-blur-md">
+        <nav className="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+          <div className="text-2xl font-bold">
+            <a href="#">AI-Fi Systems</a>
+          </div>
+          <div className="hidden md:flex space-x-6 items-center">
+            <a href="#about" className="hover:text-blue-400 transition-colors">About</a>
+            <a href="#features" className="hover:text-blue-400 transition-colors">Features</a>
+            <a href="#roadmap" className="hover:text-blue-400 transition-colors">Roadmap</a>
+            <a href="#contact" className="hover:text-blue-400 transition-colors">Contact</a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        {/* Hero Section */}
+        <section className="h-screen flex items-center justify-center text-center bg-grid-pattern">
+          <div className="container mx-auto px-4">
+            <h1 className="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+              AI-Fi
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
+              A Decentralized Network for AI Models
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+              <a 
+                href="https://app.aifi.systems" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg shadow-blue-500/30"
+              >
+                Launch App
+              </a>
+              <a 
+                href="/whitepaper.pdf" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto bg-transparent hover:bg-gray-800 text-blue-400 font-semibold hover:text-white py-3 px-8 border border-blue-500 hover:border-transparent rounded-lg text-lg transition-all duration-300 ease-in-out"
+              >
+                Read Whitepaper
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* About Section */}
+        <Section id="about" title="What is AI-Fi?">
+          <p className="max-w-3xl mx-auto text-gray-300 text-lg">
+            AI-Fi is a pioneering decentralized network designed to host, share, and run artificial intelligence models. We leverage blockchain technology to create a secure, transparent, and community-driven ecosystem for AI development and deployment.
+          </p>
+        </Section>
+
+        {/* Features Section */}
+        <Section id="features" title="Key Features" className="bg-gray-800">
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="p-6 bg-gray-900 rounded-lg">
+              <h3 className="text-xl font-bold mb-2">Decentralized Execution</h3>
+              <p className="text-gray-400">Run AI models on a distributed network of nodes, ensuring censorship resistance and high availability.</p>
+            </div>
+            <div className="p-6 bg-gray-900 rounded-lg">
+              <h3 className="text-xl font-bold mb-2">Tokenized Incentives</h3>
+              <p className="text-gray-400">Node operators and model creators are rewarded with native tokens, fostering a vibrant and collaborative ecosystem.</p>
+            </div>
+            <div className="p-6 bg-gray-900 rounded-lg">
+              <h3 className="text-xl font-bold mb-2">Verifiable Computations</h3>
+              <p className="text-gray-400">Utilize cutting-edge cryptographic techniques to verify the integrity and correctness of AI model outputs on-chain.</p>
+            </div>
+          </div>
+        </Section>
+
+        {/* Roadmap Section */}
+        <Section id="roadmap" title="Our Roadmap">
+          <div className="max-w-4xl mx-auto">
+              <p className="text-gray-300 text-lg">Our journey is just beginning. We have a clear vision for the future of decentralized AI, with planned milestones for network expansion, protocol enhancements, and developer toolkits.</p>
+              {/* A more detailed roadmap component could be placed here */}
+          </div>
+        </Section>
+      </main>
+
+      <footer id="contact" className="bg-gray-800 border-t border-gray-700">
+        <div className="container mx-auto py-8 px-4 md:px-8 text-center text-gray-400">
+          <p>&copy; {new Date().getFullYear()} AI-Fi Systems. All rights reserved.</p>
+          <div className="flex justify-center space-x-4 mt-4">
+            <a href="#" className="hover:text-white">Twitter</a>
+            <a href="#" className="hover:text-white">Discord</a>
+            <a href="#" className="hover:text-white">GitHub</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

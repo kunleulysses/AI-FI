@@ -1,0 +1,22 @@
+[
+  {
+    "email": "test-waitlist@example.com",
+    "timestamp": "2025-12-30T08:38:28.563Z",
+    "source": "web"
+  },
+  {
+    "email": "verify_waitlist@aifi.systems",
+    "timestamp": "2026-01-03T09:20:58.722Z",
+    "source": "web"
+  },
+  {
+    "email": "live_final_waitlist@aifi.systems",
+    "timestamp": "2026-01-03T09:34:29.163Z",
+    "source": "web"
+  },
+  {
+    "email": "tailored_waitlist_test_3@aifi.systems",
+    "timestamp": "2026-01-03T10:01:09.644Z",
+    "source": "web"
+  }
+]

@@ -1,0 +1,104 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-21T05:05:47.272Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+function App() {
+  // Inline styles for the new CTA section to ensure it's visually prominent
+  // This is a common approach when a separate CSS file modification isn't requested.
+  const styles = {
+    heroSection: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      textAlign: 'center',
+      padding: '80px 20px',
+      backgroundColor: '#f8f9fa',
+      minHeight: 'calc(100vh - 60px)', // Adjust based on header height
+    },
+    heroHeadline: {
+      fontSize: '3rem',
+      fontWeight: 'bold',
+      marginBottom: '1rem',
+      color: '#212529',
+      maxWidth: '800px',
+    },
+    heroSubheadline: {
+      fontSize: '1.25rem',
+      marginBottom: '2rem',
+      color: '#495057',
+      maxWidth: '600px',
+    },
+    ctaButton: {
+      padding: '15px 30px',
+      fontSize: '1.1rem',
+      fontWeight: 'bold',
+      color: '#fff',
+      backgroundColor: '#007bff',
+      border: 'none',
+      borderRadius: '5px',
+      cursor: 'pointer',
+      textDecoration: 'none',
+      transition: 'background-color 0.3s ease',
+    },
+    // Adding a hover effect directly would require more complex state management or a library.
+    // A simple CSS class `cta-button:hover` in App.css is the standard way.
+    // For this patch, the core CTA is added.
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>AI-FI</h1>
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        {/* START: Added Hero Section with Primary Call-to-Action */}
+        <section style={styles.heroSection}>
+          <h1 style={styles.heroHeadline}>
+            Unlock Smarter Financial Decisions with AI
+          </h1>
+          <p style={styles.heroSubheadline}>
+            Leverage our cutting-edge platform to analyze market data, optimize your portfolio, and gain insights like never before.
+          </p>
+          <a href="/get-started" style={styles.ctaButton} className="cta-button-hover">
+            Get Started for Free
+          </a>
+        </section>
+        {/* END: Added Hero Section */}
+
+        <section id="features" className="content-section">
+          <h2>Why AI-FI?</h2>
+          <div className="features-grid">
+            <div className="feature-card">
+              <h3>Intelligent Analysis</h3>
+              <p>Go beyond the numbers with AI-powered trend detection and risk assessment.</p>
+            </div>
+            <div className="feature-card">
+              <h3>Portfolio Optimization</h3>
+              <p>Automatically rebalance and suggest adjustments to meet your financial goals.</p>
+            </div>
+            <div className="feature-card">
+              <h3>Real-Time Alerts</h3>
+              <p>Stay ahead of the market with customizable, intelligent notifications.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export default App;

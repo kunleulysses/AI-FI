@@ -1,0 +1,32 @@
+[
+  {
+    "email": "ali@tabs.com",
+    "name": "Ali Hussain",
+    "company": "Tabs",
+    "notes": "CEO and Co-Founder of Tabs, which uses AI to automate accounts receivable and B2B revenue collections."
+  },
+  {
+    "email": "mdesjadon@findanomaly.com",
+    "name": "Mike Desjadon",
+    "company": "Anomaly",
+    "notes": "CEO of Anomaly, an AI-powered platform focused on streamlining healthcare billing and payment precision."
+  },
+  {
+    "email": "mitch@ofbasis.com",
+    "name": "Mitchell Troyanovsky",
+    "company": "Basis",
+    "notes": "Co-Founder of Basis, which provides AI agents to automate accounting workflows for professional firms."
+  },
+  {
+    "email": "josh@wiselayer.com",
+    "name": "Josh Stein",
+    "company": "WiseLayer",
+    "notes": "CEO and Co-Founder of WiseLayer, a startup building AI-powered digital workers for finance and accounting teams."
+  },
+  {
+    "email": "matthew@antimetal.com",
+    "name": "Matthew Parkhurst",
+    "company": "Antimetal",
+    "notes": "CEO and Co-Founder of Antimetal, an AI-driven platform for automating cloud expense management and infrastructure optimization."
+  }
+]

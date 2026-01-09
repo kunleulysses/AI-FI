@@ -1,0 +1,218 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-21T04:54:08.632Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+function App() {
+  return (
+    <>
+      <style>{`
+        :root {
+          --primary-color: #6a0dad;
+          --secondary-color: #9b59b6;
+          --text-color: #ecf0f1;
+          --bg-color: #2c3e50;
+          --dark-bg-color: #233142;
+        }
+
+        body {
+          margin: 0;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+            sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          background-color: var(--bg-color);
+          color: var(--text-color);
+          line-height: 1.6;
+        }
+
+        .App {
+          text-align: center;
+        }
+
+        .App-header {
+          background-color: var(--dark-bg-color);
+          padding: 1rem 2rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-bottom: 1px solid #34495e;
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+        }
+
+        .App-header h1 {
+          margin: 0;
+          font-size: 2rem;
+          color: var(--primary-color);
+          font-weight: bold;
+        }
+
+        .App-header nav a {
+          color: var(--text-color);
+          text-decoration: none;
+          margin: 0 15px;
+          font-weight: 500;
+          transition: color 0.3s ease;
+        }
+
+        .App-header nav a:hover {
+          color: var(--secondary-color);
+        }
+
+        .hero {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          min-height: calc(100vh - 80px); /* Adjust for header height */
+          padding: 2rem;
+          background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.85)), url('https://source.unsplash.com/random/1600x900/?abstract,galaxy') no-repeat center center/cover;
+          box-sizing: border-box;
+        }
+
+        .hero-content {
+          max-width: 800px;
+          animation: fadeIn 1s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h2 {
+          font-size: clamp(2.5rem, 5vw, 4rem);
+          margin-bottom: 1rem;
+          line-height: 1.2;
+          font-weight: 700;
+        }
+
+        .hero p {
+          font-size: clamp(1rem, 2.5vw, 1.25rem);
+          margin-bottom: 2.5rem;
+          color: rgba(236, 240, 241, 0.9);
+          max-width: 600px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        /* --- FIX: Added a clear, specific primary Call-To-Action button --- */
+        .cta-button {
+          background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+          color: white;
+          border: none;
+          padding: 1rem 2.5rem;
+          font-size: 1.2rem;
+          font-weight: bold;
+          border-radius: 50px;
+          cursor: pointer;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+          transition: transform 0.2s ease-in-out, box-shadow 0.3s ease;
+          display: inline-block;
+        }
+
+        .cta-button:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 25px rgba(155, 89, 182, 0.4);
+        }
+        /* --- END FIX --- */
+
+        .features {
+          padding: 4rem 2rem;
+        }
+
+        .features h3 {
+          font-size: 2.5rem;
+          margin-bottom: 3rem;
+          color: var(--secondary-color);
+        }
+
+        .feature-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 2rem;
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+
+        .feature-card {
+          background-color: var(--dark-bg-color);
+          padding: 2rem;
+          border-radius: 10px;
+          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+          border-left: 4px solid var(--primary-color);
+        }
+
+        .feature-card h4 {
+          font-size: 1.5rem;
+          margin-top: 0;
+          color: var(--text-color);
+        }
+
+        .App-footer {
+          background-color: var(--dark-bg-color);
+          padding: 2rem;
+          margin-top: 4rem;
+          font-size: 0.9rem;
+          border-top: 1px solid #34495e;
+        }
+      `}</style>
+      <div className="App">
+        <header className="App-header">
+          <h1>AI-Fi</h1>
+          <nav>
+            <a href="#features">Features</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#login">Login</a>
+          </nav>
+        </header>
+
+        <main className="hero">
+          <div className="hero-content">
+            <h2>Unleash Your Creative Vision with AI</h2>
+            <p>
+              Transform your text prompts into breathtaking digital art. AI-Fi gives you the power to create, explore, and inspire like never before.
+            </p>
+            <button className="cta-button" onClick={() => console.log('CTA clicked!')}>
+              Start Creating For Free
+            </button>
+          </div>
+        </main>
+
+        <section id="features" className="features">
+          <h3>Why Choose AI-Fi?</h3>
+          <div className="feature-grid">
+            <div className="feature-card">
+              <h4>Lightning Fast</h4>
+              <p>Generate complex images in seconds, not hours. Our optimized models deliver speed without sacrificing quality.</p>
+            </div>
+            <div className="feature-card">
+              <h4>Limitless Styles</h4>
+              <p>From photorealistic to abstract, anime to impressionism, explore a universe of artistic styles with simple commands.</p>
+            </div>
+            <div className="feature-card">
+              <h4>Community Driven</h4>
+              <p>Get inspired by what others are creating and share your own masterpieces with a vibrant community of artists.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer className="App-footer">
+          <p>&copy; 2024 AI-Fi. All rights reserved.</p>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

@@ -1,0 +1,74 @@
+/**
+ * Wish 4: Real-time Anomaly Detection System
+ * 
+ * Purpose: Proactively identify operational irregularities.
+ * Function: Statistical analysis of real-time metrics stream.
+ */
+
+class AnomalyDetectionSystem {
+    constructor() {
+        // Configuration for the adaptive algorithm
+        this.config = {
+            alpha: 0.1, // Smoothing factor for EWMA. Lower values adapt slower.
+            warmupPeriod: 50, // Number of data points to observe before flagging anomalies.
+            anomalyThreshold: 3.5 // Z-score threshold for anomaly detection.
+        };
+        // Use a Map to store the state for any number of metrics dynamically.
+        this.metrics = new Map();
+    }
+
+    initialize() {
+        console.log('🚨 [AnomalyDetection] Adaptive System Initialized.');
+        console.log(`   - Warmup Period: ${this.config.warmupPeriod} data points`);
+        console.log(`   - EWMA Alpha: ${this.config.alpha}`);
+        console.log(`   - Z-Score Threshold: ${this.config.anomalyThreshold}`);
+    }
+
+    analyzeMetric(name, value) {
+        // Get or initialize the state for the metric
+        if (!this.metrics.has(name)) {
+            this.metrics.set(name, {
+                count: 0,
+                mean: 0, // Exponentially Weighted Moving Average
+                variance: 0 // Exponentially Weighted Moving Variance
+            });
+        }
+        const state = this.metrics.get(name);
+
+        state.count++;
+
+        // Update statistics using Exponentially Weighted Moving Average (EWMA)
+        const oldMean = state.mean;
+        if (state.count === 1) {
+            // Initialize with the first value
+            state.mean = value;
+            state.variance = 0;
+        } else {
+            const diff = value - oldMean;
+            state.mean = oldMean + this.config.alpha * diff;
+            // This is a common way to calculate EWMA of variance
+            state.variance = (1 - this.config.alpha) * (state.variance + this.config.alpha * (diff * diff));
+        }
+
+        // Do not flag anomalies during the warmup period to establish a baseline
+        if (state.count < this.config.warmupPeriod) {
+            return { isAnomaly: false };
+        }
+
+        const stdDev = Math.sqrt(state.variance);
+        if (stdDev < 1e-6) { // Avoid division by zero if variance is negligible
+            return { isAnomaly: false };
+        }
+
+        const zScore = (value - state.mean) / stdDev;
+
+        if (Math.abs(zScore) > this.config.anomalyThreshold) {
+            console.warn(`🚨 [AnomalyDetection] ADAPTIVE ANOMALY DETECTED: ${name} = ${value} (EWMA Z=${zScore.toFixed(2)})`);
+            return { isAnomaly: true, severity: 'high', metric: name, details: { zScore, mean: state.mean, stdDev } };
+        }
+
+        return { isAnomaly: false };
+    }
+}
+
+module.exports = new AnomalyDetectionSystem();

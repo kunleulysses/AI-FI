@@ -1,0 +1,268 @@
+import React, { useState, useRef, useEffect } from 'react';
+
+// Self-contained CSS for styling and the loading indicator
+const Style = () => (
+  <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap');
+
+    :root {
+      --background-color: #0d0d0d;
+      --text-color: #e0e0e0;
+      --primary-color: #00bfff;
+      --input-bg-color: #1a1a1a;
+      --border-color: #333;
+      --error-color: #ff4d4d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-family: 'Roboto Mono', monospace;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 800px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--primary-color);
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    .content-area {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 1.5rem 0;
+      position: relative;
+    }
+
+    .placeholder {
+      color: #666;
+      font-size: 1rem;
+      text-align: center;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .response-output {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    
+    .error-message {
+        color: var(--error-color);
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .loader-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+
+    .loader {
+      border: 4px solid #f3f3f330;
+      border-top: 4px solid var(--primary-color);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .input-form {
+      display: flex;
+      gap: 0.5rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .prompt-input {
+      flex-grow: 1;
+      background-color: var(--input-bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 1rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .prompt-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+    }
+
+    .submit-button {
+      background-color: var(--primary-color);
+      color: var(--background-color);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-family: 'Roboto Mono', monospace;
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .submit-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  `}</style>
+);
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [response, setResponse] = useState('');
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const contentAreaRef = useRef(null);
+
+  useEffect(() => {
+    if (contentAreaRef.current) {
+      contentAreaRef.current.scrollTop = contentAreaRef.current.scrollHeight;
+    }
+  }, [response]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || loading) return;
+
+    setLoading(true);
+    setResponse('');
+    setError(null);
+
+    try {
+      // This is a mock API call that simulates a streaming response.
+      // Replace with your actual API endpoint.
+      const res = await mockApiFetch(prompt);
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({ message: 'An unknown error occurred' }));
+        throw new Error(errorData.message || `HTTP error! status: ${res.status}`);
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        
+        const chunk = decoder.decode(value, { stream: true });
+        setResponse((prev) => prev + chunk);
+      }
+
+    } catch (err) {
+      console.error("API Error:", err);
+      setError(err.message || 'Sorry, something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <Style />
+      <div className="app-container">
+        <header>
+          <h1>ai.fi</h1>
+        </header>
+
+        <main className="content-area" ref={contentAreaRef}>
+          {loading && !response && (
+            <div className="loader-container">
+              <div className="loader"></div>
+            </div>
+          )}
+          {error && <div className="error-message">{error}</div>}
+          
+          {response && <pre className="response-output">{response}</pre>}
+
+          {!loading && !response && !error && (
+            <div className="placeholder">Ask me anything...</div>
+          )}
+        </main>
+
+        <form onSubmit={handleSubmit} className="input-form">
+          <input
+            type="text"
+            className="prompt-input"
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="Enter your prompt here..."
+            disabled={loading}
+          />
+          <button type="submit" className="submit-button" disabled={loading}>
+            {loading ? '...' : 'Go'}
+          </button>
+        </form>
+      </div>
+    </>
+  );
+}
+
+// Mock API function to demonstrate streaming and loading states.
+// In a real application, you would replace this with a `fetch` call to your backend.
+async function mockApiFetch(prompt) {
+  // 1. Simulate initial network latency (Time To First Byte)
+  await new Promise(resolve => setTimeout(resolve, 800));
+
+  const fullResponse = `Response for: "${prompt}"\n\nThis is a simulated streaming response to demonstrate how a loading indicator can improve user experience.\n\n- The loader shows up immediately after you click 'Go'.\n- It disappears as soon as the first piece of text arrives.\n- The text then streams in, token by token, providing continuous feedback to the user.\n\nThis creates a much smoother and more responsive feel for the application.`;
+  
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    async start(controller) {
+      for (let i = 0; i < fullResponse.length; i++) {
+        // 2. Simulate token-by-token streaming delay
+        await new Promise(resolve => setTimeout(resolve, 15));
+        controller.enqueue(encoder.encode(fullResponse[i]));
+      }
+      controller.close();
+    }
+  });
+
+  return new Response(stream, {
+    headers: { 'Content-Type': 'text/plain' },
+    status: 200
+  });
+}
+
+export default App;

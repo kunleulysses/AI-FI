@@ -1,0 +1,173 @@
+import React, { useState } from 'react';
+
+// --- Main App Component ---
+
+function App() {
+  return (
+    <div style={styles.app}>
+      <Header />
+      <HeroSection />
+      {/* Placeholder for the rest of the page content */}
+    </div>
+  );
+}
+
+// --- Sub-components ---
+
+const Header = () => {
+  return (
+    <header style={styles.header}>
+      <div style={styles.navContainer}>
+        <a href="/" style={styles.logo}>AI-FI</a>
+        <nav>
+          <a href="/solutions" style={styles.navLink}>Solutions</a>
+          <a href="/about" style={styles.navLink}>About</a>
+          <a href="/partners" style={styles.navLink}>Partners</a>
+          <a href="/contact" style={styles.navLink}>Contact</a>
+        </nav>
+      </div>
+    </header>
+  );
+};
+
+const HeroSection = () => {
+  const [isCtaHovered, setCtaHovered] = useState(false);
+
+  const ctaStyle = {
+    ...styles.ctaButton,
+    ...(isCtaHovered ? styles.ctaButtonHover : {}),
+  };
+
+  return (
+    <section style={styles.hero.container}>
+      <video autoPlay loop muted playsInline style={styles.hero.video}>
+        {/* In a real app, this source would point to the video file in the public folder or a CDN */}
+        <source src="https://aifi.systems/wp-content/uploads/2023/10/hero_1-1.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div style={styles.hero.overlay}></div>
+      <div style={styles.hero.content}>
+        <h1 style={styles.hero.title}>AI-FI Systems</h1>
+        <p style={styles.hero.subtitle}>The next-generation autonomous store platform</p>
+        <a
+          href="/contact"
+          style={ctaStyle}
+          onMouseEnter={() => setCtaHovered(true)}
+          onMouseLeave={() => setCtaHovered(false)}
+        >
+          Request a Demo
+        </a>
+      </div>
+    </section>
+  );
+};
+
+// --- Styles ---
+
+const styles = {
+  app: {
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"',
+    color: '#333',
+    margin: 0,
+    padding: 0,
+  },
+  header: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    padding: '20px 50px',
+    zIndex: 100,
+    boxSizing: 'border-box',
+  },
+  navContainer: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    maxWidth: '1200px',
+    margin: '0 auto',
+  },
+  logo: {
+    color: 'white',
+    fontSize: '24px',
+    fontWeight: 'bold',
+    textDecoration: 'none',
+  },
+  navLink: {
+    color: 'white',
+    textDecoration: 'none',
+    marginLeft: '30px',
+    fontSize: '16px',
+    fontWeight: '500',
+  },
+  hero: {
+    container: {
+      height: '100vh',
+      width: '100%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      position: 'relative',
+      textAlign: 'center',
+      color: 'white',
+      overflow: 'hidden',
+    },
+    video: {
+      position: 'absolute',
+      top: '50%',
+      left: '50%',
+      minWidth: '100%',
+      minHeight: '100%',
+      width: 'auto',
+      height: 'auto',
+      zIndex: -1,
+      transform: 'translate(-50%, -50%)',
+      objectFit: 'cover',
+    },
+    overlay: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: '100%',
+      height: '100%',
+      backgroundColor: 'rgba(0, 0, 0, 0.5)',
+      zIndex: 0,
+    },
+    content: {
+      zIndex: 1,
+      padding: '20px',
+    },
+    title: {
+      fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
+      fontWeight: 700,
+      margin: '0 0 10px 0',
+      letterSpacing: '1px',
+    },
+    subtitle: {
+      fontSize: 'clamp(1rem, 2vw, 1.5rem)',
+      fontWeight: 300,
+      margin: '0',
+    },
+  },
+  ctaButton: {
+    display: 'inline-block',
+    marginTop: '40px',
+    padding: '15px 35px',
+    backgroundColor: '#007bff',
+    color: 'white',
+    fontSize: '18px',
+    fontWeight: 'bold',
+    textDecoration: 'none',
+    borderRadius: '5px',
+    border: '2px solid #007bff',
+    transition: 'background-color 0.3s ease, color 0.3s ease',
+    cursor: 'pointer',
+  },
+  ctaButtonHover: {
+    backgroundColor: 'transparent',
+    borderColor: 'white',
+    border: '2px solid white',
+  },
+};
+
+export default App;

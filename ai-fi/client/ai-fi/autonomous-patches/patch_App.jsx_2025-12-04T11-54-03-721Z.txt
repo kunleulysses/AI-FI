@@ -1,0 +1,270 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T11:54:03.721Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+function App() {
+  const styles = `
+    /* Basic Reset & Body Styles */
+    :root {
+      --primary-color: #00aaff;
+      --background-color: #0a0a0a;
+      --text-color: #ffffff;
+      --text-muted-color: #cccccc;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* Header/Nav Styles */
+    .app-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      background-color: rgba(10, 10, 10, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-color);
+    }
+
+    .nav-links a {
+      margin: 0 1rem;
+      font-weight: 500;
+      color: var(--text-color);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    /* Hero Section Styles */
+    .hero-section {
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+      background: #000; /* Fallback */
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-section video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+    }
+    
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.6);
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+    
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      margin-bottom: 0.5rem;
+      letter-spacing: 4px;
+      font-weight: 800;
+    }
+
+    .hero-content h2 {
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      margin-bottom: 1rem;
+      color: var(--text-muted-color);
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* --- START: UX FIX FOR CALL-TO-ACTION --- */
+    .cta-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .cta-button {
+        padding: 0.9rem 2rem;
+        border: 2px solid var(--primary-color);
+        border-radius: 5px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-block;
+        text-decoration: none;
+    }
+
+    .cta-button.primary {
+        background-color: var(--primary-color);
+        color: #000;
+    }
+    
+    .cta-button.primary:hover {
+        background-color: #fff;
+        border-color: #fff;
+        transform: translateY(-3px);
+    }
+
+    .cta-button.secondary {
+        background-color: transparent;
+        color: #fff;
+    }
+
+    .cta-button.secondary:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: #fff;
+        transform: translateY(-3px);
+    }
+    /* --- END: UX FIX FOR CALL-TO-ACTION --- */
+
+    /* Generic Section Styles */
+    .content-section {
+      padding: 5rem 2rem;
+      min-height: 400px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .content-section:not(:last-of-type) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .content-section h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    /* Footer */
+    .app-footer {
+        text-align: center;
+        padding: 2rem;
+        background-color: #050505;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  `;
+
+  return (
+    <>
+      <style>{styles}</style>
+      <div className="App">
+        <header className="app-header">
+          <a href="#home" className="logo">AI-FI</a>
+          <nav className="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
+
+        <main>
+          <section id="home" className="hero-section">
+            {/* Using a placeholder video to mimic the live site's dynamic background */}
+            <video autoPlay loop muted playsInline>
+              <source src="https://aifi.systems/hero-background.mp4" type="video/mp4" />
+            </video>
+            <div className="hero-overlay"></div>
+            <div className="hero-content">
+              <h1>AI-FI SYSTEMS</h1>
+              <h2>INTELLIGENT WIRELESS NETWORKING</h2>
+              <p>Pioneering the Future of Connectivity through advanced AI-driven network solutions.</p>
+              
+              {/* 
+                ISSUE: Weak or missing primary call-to-action.
+                FIX: Replaced the original generic button with a clear, specific primary CTA ('Explore Our Solutions') 
+                     and a secondary CTA ('Get in Touch') to provide clear user pathways above the fold.
+              */}
+              <div className="cta-container">
+                <a href="#services" className="cta-button primary">Explore Our Solutions</a>
+                <a href="#contact" className="cta-button secondary">Get in Touch</a>
+              </div>
+            </div>
+          </section>
+
+          <section id="about" className="content-section">
+            <h2>About Us</h2>
+            <p>AI-FI Systems is at the forefront of the wireless networking revolution. We leverage cutting-edge artificial intelligence and machine learning to create self-optimizing, secure, and highly efficient wireless networks for enterprises of all sizes. Our mission is to provide seamless connectivity that adapts to your needs, ensuring peak performance and reliability.</p>
+          </section>
+
+          <section id="services" className="content-section">
+            <h2>Our Solutions</h2>
+            <p>We offer a comprehensive suite of services designed to transform your wireless infrastructure. From initial consultation and network design to AI-powered monitoring and predictive maintenance, our solutions are tailored to meet the unique challenges of your environment. Discover how our intelligent systems can enhance your network's performance, security, and scalability.</p>
+          </section>
+
+          <section id="contact" className="content-section">
+            <h2>Contact Us</h2>
+            <p>Ready to upgrade your network? Contact our team of experts today for a free consultation. Let's discuss how AI-FI Systems can pioneer the future of connectivity for your business. Reach out via email, phone, or our online form to get started.</p>
+          </section>
+        </main>
+        
+        <footer className="app-footer">
+            <p>&copy; {new Date().getFullYear()} AI-FI Systems. All Rights Reserved.</p>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

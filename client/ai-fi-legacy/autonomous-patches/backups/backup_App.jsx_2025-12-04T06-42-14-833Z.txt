@@ -1,0 +1,180 @@
+import React from 'react';
+import './App.css';
+
+// --- Asset Imports ---
+// Logos
+import logo from './assets/images/logo.svg';
+import logoFooter from './assets/images/logo-footer.svg';
+import filecoinLogo from './assets/images/filecoin-logo.svg';
+import protocolLabsLogo from './assets/images/protocol-labs-logo.svg';
+import ffdwLogo from './assets/images/ffdw-logo.svg';
+import techstarsLogo from './assets/images/techstars-logo.svg';
+
+// Icons for 'How it Works' section
+import decentralizedIcon from './assets/images/decentralized-icon.svg';
+import selfOrganizingIcon from './assets/images/self-organizing-icon.svg';
+import selfHealingIcon from './assets/images/self-healing-icon.svg';
+import efficientIcon from './assets/images/efficient-icon.svg';
+
+// Icons for 'Use Cases' section
+import smartCitiesIcon from './assets/images/smart-cities-icon.svg';
+import industrialIotIcon from './assets/images/industrial-iot-icon.svg';
+import v2xIcon from './assets/images/v2x-icon.svg';
+import dronesIcon from './assets/images/drones-icon.svg';
+
+// Team Photos
+import christosPhoto from './assets/images/team-christos.jpg';
+import ioannisPhoto from './assets/images/team-ioannis.jpg';
+import vasileiosPhoto from './assets/images/team-vasileios.jpg';
+
+// Social Media Icons
+import twitterIcon from './assets/images/twitter-icon.svg';
+import linkedinIcon from './assets/images/linkedin-icon.svg';
+import discordIcon from './assets/images/discord-icon.svg';
+
+// Other Graphics
+import whatIsAifiGraphic from './assets/images/what-is-aifi-graphic.png';
+
+
+function App() {
+  return (
+    <div className="App">
+      <header className="main-header">
+        <nav className="main-nav">
+          <a href="#home">
+            <img src={logo} className="logo" alt="Ai-Fi Systems logo" />
+          </a>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#use-cases">Use Cases</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section id="home" className="hero-section">
+          <h1>The Future of Wireless is Decentralized</h1>
+          <p>Ai-Fi is a novel decentralized wireless networking protocol that enables devices to connect to the internet without the need for centralized infrastructure like cell towers or Wi-Fi routers.</p>
+          <a href="#contact" className="cta-button">Get in Touch</a>
+        </section>
+
+        <section id="about" className="about-section">
+          <h2>What is Ai-Fi?</h2>
+          <div className="about-content">
+            <div className="about-text">
+              <p>Ai-Fi is a revolutionary technology that creates spontaneous, self-organizing, and self-healing networks. By leveraging the power of Artificial Intelligence and Decentralization, Ai-Fi provides resilient, efficient, and secure connectivity for everyone and everything, everywhere.</p>
+            </div>
+            <div className="about-graphic">
+              <img src={whatIsAifiGraphic} alt="Animated graphic illustrating interconnected nodes in a decentralized Ai-Fi network." />
+            </div>
+          </div>
+        </section>
+
+        <section id="technology" className="technology-section">
+          <h2>How Ai-Fi Works</h2>
+          <div className="features-grid">
+            <div className="feature-card">
+              <img src={decentralizedIcon} alt="Icon representing a decentralized network." />
+              <h3>Decentralized</h3>
+              <p>Creates ad-hoc networks without relying on central coordination, increasing resilience and reducing single points of failure.</p>
+            </div>
+            <div className="feature-card">
+              <img src={selfOrganizingIcon} alt="Icon of interconnected nodes organizing themselves." />
+              <h3>Self-Organizing</h3>
+              <p>Devices automatically discover each other and form optimal network topologies for efficient data routing.</p>
+            </div>
+            <div className="feature-card">
+              <img src={selfHealingIcon} alt="Icon showing a broken link in a network being repaired." />
+              <h3>Self-Healing</h3>
+              <p>The network dynamically adapts to node failures or changes in the environment, ensuring uninterrupted connectivity.</p>
+            </div>
+            <div className="feature-card">
+              <img src={efficientIcon} alt="Icon with a leaf and power symbol, representing energy efficiency." />
+              <h3>Efficient</h3>
+              <p>Optimized for low power consumption, making it ideal for IoT devices and extending battery life.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="use-cases" className="use-cases-section">
+          <h2>Use Cases</h2>
+          <div className="use-cases-grid">
+            <div className="use-case-card">
+              <img src={smartCitiesIcon} alt="Icon of a modern city skyline." />
+              <h4>Smart Cities</h4>
+            </div>
+            <div className="use-case-card">
+              <img src={industrialIotIcon} alt="Icon of a factory with connectivity symbols." />
+              <h4>Industrial IoT</h4>
+            </div>
+            <div className="use-case-card">
+              <img src={v2xIcon} alt="Icon showing cars communicating with each other." />
+              <h4>V2X</h4>
+            </div>
+            <div className="use-case-card">
+              <img src={dronesIcon} alt="Icon of a drone in flight." />
+              <h4>Drones</h4>
+            </div>
+          </div>
+        </section>
+
+        <section id="partners" className="partners-section">
+          <h2>Our Partners & Backers</h2>
+          <div className="partner-logos">
+            <img src={filecoinLogo} alt="Filecoin logo" />
+            <img src={protocolLabsLogo} alt="Protocol Labs logo" />
+            <img src={ffdwLogo} alt="Filecoin Foundation for the Decentralized Web logo" />
+            <img src={techstarsLogo} alt="Techstars logo" />
+          </div>
+        </section>
+
+        <section id="team" className="team-section">
+          <h2>The Team</h2>
+          <div className="team-grid">
+            <div className="team-member">
+              <img src={christosPhoto} alt="Photo of Dr. Christos Tsilopoulos" />
+              <h3>Dr. Christos Tsilopoulos</h3>
+              <p>Founder & CEO</p>
+            </div>
+            <div className="team-member">
+              <img src={ioannisPhoto} alt="Photo of Dr. Ioannis Tsilopoulos" />
+              <h3>Dr. Ioannis Tsilopoulos</h3>
+              <p>Research Scientist</p>
+            </div>
+            <div className="team-member">
+              <img src={vasileiosPhoto} alt="Photo of Vasileios Tsilopoulos" />
+              <h3>Vasileios Tsilopoulos</h3>
+              <p>Lead Software Engineer</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section">
+          <h2>Get in Touch</h2>
+          <p>Follow our journey and join our community.</p>
+          <div className="social-links">
+            <a href="https://twitter.com/aifiorg" target="_blank" rel="noopener noreferrer">
+              <img src={twitterIcon} alt="Follow Ai-Fi on Twitter" />
+            </a>
+            <a href="https://www.linkedin.com/company/aifi-systems" target="_blank" rel="noopener noreferrer">
+              <img src={linkedinIcon} alt="Connect with Ai-Fi on LinkedIn" />
+            </a>
+            <a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer">
+              <img src={discordIcon} alt="Join the Ai-Fi Discord community" />
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <img src={logoFooter} className="footer-logo" alt="Ai-Fi Systems logo" />
+        <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

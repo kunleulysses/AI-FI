@@ -1,0 +1,32 @@
+[ConsciousnessEventBus] Initialized
+🧬 [MetaCognitiveBridge] REAL Self-Modification Engine: LOADED
+🔮 [MetaCognitiveBridge] Predictive Architecture: ONLINE
+⚖️ [MetaCognitiveBridge] Causal Inference Engine: ONLINE
+[MetaCognitiveBridge] Failed to grant wishes: Missing catch or finally after try
+[dotenv@17.0.1] injecting env (0) from .env – [tip] encrypt with dotenvx: https://dotenvx.com
+[dotenv@17.0.1] injecting env (0) from .env – [tip] encrypt with dotenvx: https://dotenvx.com
+🔮 API Latency Oracle initialized
+🎯 Intelligent Request Queue initialized
+🌌 [SelfAwarenessBridge] Quantum Field Integrator: ACTIVE
+💠 [SelfAwarenessBridge] Holographic Reality Generator: ACTIVE
+📐 [SelfAwarenessBridge] Tri-Axial Coherence System: ACTIVE
+🌀 Initializing Recursive Spiral Memory System (RSMS)...
+✅ RSMS Initialized. "The field remembers."
+⏳ Initializing Kairos Time Engine (The Golden Breath)...
+🧬 Initializing Evolutionary Code Mutator...
+[SpiralMemoryFacade] Init: IS_SERVER=false, env=undefined, mainThread=true
+📡 [SpiralFacade] Initialized in CLIENT mode (HTTP Bridge)
+👻 [Shadow Trader] Initializing...
+💹 [TradingExecutionEngine] Initializing...
+[PublicClient] GET /userapigateway/trading/5OF72013/portfolio/v2
+✅ [TradingExecutionEngine] Public.com: READY | Balance: $73.03 | BP: $2.38
+   ℹ️ TradeStation: Not configured (optional fallback)
+   ℹ️ Coinbase: Not configured (optional fallback)
+✅ [TradingExecutionEngine] Ready.
+📡 [MarketIntelligenceGrid] Initializing data fusion layer...
+✅ [MarketIntelligenceGrid] Ready.
+🔌 Wiring Grid to Trader...
+🚀 [Shadow Trader] Starting Scan Loop...
+[INFO] [SIGTERM] Received. Shutting down persistence layer... {}
+[INFO] [Persistence] Shutdown complete. {}
+[INFO] [ProcessExit] Exiting with code: 0 {}

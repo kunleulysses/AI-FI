@@ -1,0 +1,1828 @@
+[
+  {
+    "id": 1765096342124,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.612096051673146,
+      "clarity": 0.7773760000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765096342124
+  },
+  {
+    "id": 1765098553221,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6150006327359856,
+      "clarity": 0.775,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765098553221
+  },
+  {
+    "id": 1765098554027,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6115125248080525,
+      "clarity": 0.775,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765098554027
+  },
+  {
+    "id": 1765139091474,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6132411101828279,
+      "clarity": 0.7336,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765139091474
+  },
+  {
+    "id": 1765142795458,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6117061623445952,
+      "clarity": 0.814816,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765142795458
+  },
+  {
+    "id": 1765149057165,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6113160374853359,
+      "clarity": 0.802144,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765149057165
+  },
+  {
+    "id": 1765155483047,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6131350945060957,
+      "clarity": 0.794656,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765155483047
+  },
+  {
+    "id": 1765155519806,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6146320461337054,
+      "clarity": 0.794656,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765155519806
+  },
+  {
+    "id": 1765203842400,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6964715169935349,
+      "clarity": 0.6406000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203842401
+  },
+  {
+    "id": 1765203843177,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6964715169935349,
+      "clarity": 0.6406000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203843177
+  },
+  {
+    "id": 1765203844395,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6242382483627532,
+      "clarity": 0.6406000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203844395
+  },
+  {
+    "id": 1765203844572,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6964715169935349,
+      "clarity": 0.6406000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203844572
+  },
+  {
+    "id": 1765203847255,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203847255
+  },
+  {
+    "id": 1765203847534,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203847534
+  },
+  {
+    "id": 1765203850283,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203850283
+  },
+  {
+    "id": 1765203850705,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203850705
+  },
+  {
+    "id": 1765203853281,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203853281
+  },
+  {
+    "id": 1765203853593,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203853593
+  },
+  {
+    "id": 1765203856298,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203856298
+  },
+  {
+    "id": 1765203858438,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6240654737936635,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203858438
+  },
+  {
+    "id": 1765203859283,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203859283
+  },
+  {
+    "id": 1765203859764,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203859764
+  },
+  {
+    "id": 1765203862302,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203862302
+  },
+  {
+    "id": 1765203862533,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203862533
+  },
+  {
+    "id": 1765203869122,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765203869122
+  },
+  {
+    "id": 1765205453935,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765205453935
+  },
+  {
+    "id": 1765205453940,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765205453940
+  },
+  {
+    "id": 1765402648945,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6116174633563347,
+      "clarity": 0.811936,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765402648945
+  },
+  {
+    "id": 1765437653982,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6138126365702112,
+      "clarity": 0.833056,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765437653982
+  },
+  {
+    "id": 1765572104594,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6104415715129367,
+      "clarity": 0.790624,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765572104594
+  },
+  {
+    "id": 1765675670654,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6115228732901978,
+      "clarity": 0.808864,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765675670654
+  },
+  {
+    "id": 1765754361967,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6104816903105302,
+      "clarity": 0.775,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765754361967
+  },
+  {
+    "id": 1765757894392,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6242382483627532,
+      "clarity": 0.6406000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765757894392
+  },
+  {
+    "id": 1765757911214,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6967356208185034,
+      "clarity": 0.649144,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765757911214
+  },
+  {
+    "id": 1765757914652,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6964715169935349,
+      "clarity": 0.6406000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765757914653
+  },
+  {
+    "id": 1765757929183,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6964715169935349,
+      "clarity": 0.6406000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765757929184
+  },
+  {
+    "id": 1765757934884,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6242382483627532,
+      "clarity": 0.6406000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765757934884
+  },
+  {
+    "id": 1765757972626,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6962985054282718,
+      "clarity": 0.635,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765757972626
+  },
+  {
+    "id": 1765758009677,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6980846736547144,
+      "clarity": 0.692704,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765758009678
+  },
+  {
+    "id": 1765758014678,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6980846736547144,
+      "clarity": 0.692704,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765758014678
+  },
+  {
+    "id": 1765758026591,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6980846736547144,
+      "clarity": 0.692704,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765758026591
+  },
+  {
+    "id": 1765758045544,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6981985905563599,
+      "clarity": 0.696376,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765758045545
+  },
+  {
+    "id": 1765758058579,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6980846736547144,
+      "clarity": 0.692704,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765758058579
+  },
+  {
+    "id": 1765758069628,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6978524661575882,
+      "clarity": 0.685216,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765758069628
+  },
+  {
+    "id": 1765758077090,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6979692984424675,
+      "clarity": 0.688984,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765758077090
+  },
+  {
+    "id": 1765758077505,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6258492403360807,
+      "clarity": 0.692704,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765758077505
+  },
+  {
+    "id": 1765758087621,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.6979692984424675,
+      "clarity": 0.688984,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765758087621
+  },
+  {
+    "id": 1765758098271,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.7007190725699499,
+      "clarity": 0.7773760000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765758098271
+  },
+  {
+    "id": 1765758161863,
+    "intervention": "simplify_decision_tree",
+    "contextSnapshot": {
+      "coherence": 0.628253682100191,
+      "clarity": 0.770104,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765758161863
+  },
+  {
+    "id": 1765775761550,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6380923001266123,
+      "clarity": 0.692704,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765775761550
+  },
+  {
+    "id": 1765776728359,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6206751057423383,
+      "clarity": 0.703576,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765776728359
+  },
+  {
+    "id": 1765776791004,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6224957119091992,
+      "clarity": 0.703576,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765776791004
+  },
+  {
+    "id": 1765776840441,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.618493967506049,
+      "clarity": 0.685216,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765776840441
+  },
+  {
+    "id": 1765776906184,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6175400925436336,
+      "clarity": 0.6814,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765776906184
+  },
+  {
+    "id": 1765776970078,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6232306532354112,
+      "clarity": 0.6775359999999999,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765776970078
+  },
+  {
+    "id": 1765777004156,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6226637864846132,
+      "clarity": 0.685216,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777004156
+  },
+  {
+    "id": 1765777083645,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6245818039162758,
+      "clarity": 0.688984,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777083645
+  },
+  {
+    "id": 1765777145656,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6262506804044585,
+      "clarity": 0.685216,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777145656
+  },
+  {
+    "id": 1765777208696,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6203904207666726,
+      "clarity": 0.649144,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777208696
+  },
+  {
+    "id": 1765777263171,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6276786939961623,
+      "clarity": 0.7000000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777263171
+  },
+  {
+    "id": 1765777323228,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6281588958192528,
+      "clarity": 0.7000000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777323228
+  },
+  {
+    "id": 1765777387830,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6324188056517484,
+      "clarity": 0.7000000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777387830
+  },
+  {
+    "id": 1765777450193,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6307050779794027,
+      "clarity": 0.710584,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777450193
+  },
+  {
+    "id": 1765777497822,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6286325705479167,
+      "clarity": 0.7966,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777497822
+  },
+  {
+    "id": 1765777553255,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6165320534621613,
+      "clarity": 0.7486,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777553255
+  },
+  {
+    "id": 1765777620195,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6157054863206782,
+      "clarity": 0.7071040000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777620195
+  },
+  {
+    "id": 1765777692931,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6159564290294832,
+      "clarity": 0.696376,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777692931
+  },
+  {
+    "id": 1765777745583,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6279219667096121,
+      "clarity": 0.754264,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777745583
+  },
+  {
+    "id": 1765777812002,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6349727022408478,
+      "clarity": 0.757024,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777812002
+  },
+  {
+    "id": 1765777860626,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6315302949460604,
+      "clarity": 0.757024,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777860626
+  },
+  {
+    "id": 1765777930917,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6362329855553348,
+      "clarity": 0.770104,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777930917
+  },
+  {
+    "id": 1765777993506,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6327765149112929,
+      "clarity": 0.770104,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765777993506
+  },
+  {
+    "id": 1765778045207,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.623793083514024,
+      "clarity": 0.775,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778045207
+  },
+  {
+    "id": 1765778103590,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6213379434200594,
+      "clarity": 0.775,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778103590
+  },
+  {
+    "id": 1765778227088,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6204737898606443,
+      "clarity": 0.816184,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778227088
+  },
+  {
+    "id": 1765778233819,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6433141767062642,
+      "clarity": 0.817504,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778233819
+  },
+  {
+    "id": 1765778248709,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6169018289464738,
+      "clarity": 0.817504,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778248709
+  },
+  {
+    "id": 1765778249584,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6526223452884353,
+      "clarity": 0.817504,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778249584
+  },
+  {
+    "id": 1765778249750,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.620085765631267,
+      "clarity": 0.817504,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778249750
+  },
+  {
+    "id": 1765778250594,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.639654250155951,
+      "clarity": 0.817504,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778250594
+  },
+  {
+    "id": 1765778255850,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6371527303503473,
+      "clarity": 0.817504,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778255850
+  },
+  {
+    "id": 1765778256021,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6192013434056614,
+      "clarity": 0.817504,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778256021
+  },
+  {
+    "id": 1765778256281,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6208986844308355,
+      "clarity": 0.816184,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778256281
+  },
+  {
+    "id": 1765778256504,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.618761998085402,
+      "clarity": 0.817504,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778256504
+  },
+  {
+    "id": 1765778257965,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6134524218632398,
+      "clarity": 0.817504,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778257965
+  },
+  {
+    "id": 1765778318113,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6367439614301859,
+      "clarity": 0.816184,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778318113
+  },
+  {
+    "id": 1765778321136,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6421068374552592,
+      "clarity": 0.816184,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778321136
+  },
+  {
+    "id": 1765778351114,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6294468853115052,
+      "clarity": 0.808864,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778351114
+  },
+  {
+    "id": 1765778372625,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6380170946693459,
+      "clarity": 0.8134,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778372626
+  },
+  {
+    "id": 1765778390493,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6434095983135979,
+      "clarity": 0.816184,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778390493
+  },
+  {
+    "id": 1765778392347,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.629493290155036,
+      "clarity": 0.810424,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778392347
+  },
+  {
+    "id": 1765778398968,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6295485614530874,
+      "clarity": 0.811936,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778398968
+  },
+  {
+    "id": 1765778399552,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6393580482605035,
+      "clarity": 0.8134,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778399552
+  },
+  {
+    "id": 1765778401875,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6308829465379933,
+      "clarity": 0.808864,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778401875
+  },
+  {
+    "id": 1765778408993,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6405850049201955,
+      "clarity": 0.810424,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778408993
+  },
+  {
+    "id": 1765778409519,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6351516157836101,
+      "clarity": 0.810424,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778409519
+  },
+  {
+    "id": 1765778420088,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6294467839342271,
+      "clarity": 0.808864,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778420088
+  },
+  {
+    "id": 1765778446403,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6295614013886681,
+      "clarity": 0.811936,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778446403
+  },
+  {
+    "id": 1765778801540,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6567333621752245,
+      "clarity": 0.7773760000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778801540
+  },
+  {
+    "id": 1765778954092,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6408123327335604,
+      "clarity": 0.817504,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778954092
+  },
+  {
+    "id": 1765778960098,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6446835581754804,
+      "clarity": 0.816184,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778960098
+  },
+  {
+    "id": 1765778983400,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.646023736947953,
+      "clarity": 0.817504,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765778983400
+  },
+  {
+    "id": 1765779545748,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6725471313704834,
+      "clarity": 0.8056000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765779545748
+  },
+  {
+    "id": 1765779581915,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6776442537783531,
+      "clarity": 0.8056000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765779581915
+  },
+  {
+    "id": 1765780070033,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.673905005258286,
+      "clarity": 0.779704,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765780070033
+  },
+  {
+    "id": 1765780185092,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6618938197184634,
+      "clarity": 0.779704,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765780185092
+  },
+  {
+    "id": 1765780590619,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6765676157135505,
+      "clarity": 0.790624,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765780590619
+  },
+  {
+    "id": 1765781012540,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6390132725918616,
+      "clarity": 0.784216,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765781012540
+  },
+  {
+    "id": 1765781053244,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.670501458952327,
+      "clarity": 0.779704,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765781053244
+  },
+  {
+    "id": 1765782267057,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6761895034752523,
+      "clarity": 0.7773760000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765782267057
+  },
+  {
+    "id": 1765782324190,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6764586043216022,
+      "clarity": 0.781984,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765782324190
+  },
+  {
+    "id": 1765783040360,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6639087190281205,
+      "clarity": 0.8003439999999999,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765783040360
+  },
+  {
+    "id": 1765820786235,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6435719885372759,
+      "clarity": 0.739744,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765820786235
+  },
+  {
+    "id": 1765820851243,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6353713580476537,
+      "clarity": 0.775,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765820851243
+  },
+  {
+    "id": 1765820909884,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6457412143202279,
+      "clarity": 0.730456,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765820909884
+  },
+  {
+    "id": 1765822586375,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6369453836704931,
+      "clarity": 0.727264,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765822586375
+  },
+  {
+    "id": 1765832086814,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6440799711935763,
+      "clarity": 0.788536,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765832086814
+  },
+  {
+    "id": 1765832090925,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6220988103818259,
+      "clarity": 0.784216,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765832090925
+  },
+  {
+    "id": 1765832092068,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6434435272266605,
+      "clarity": 0.7864,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765832092068
+  },
+  {
+    "id": 1765832096831,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.659834547377518,
+      "clarity": 0.784216,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765832096831
+  },
+  {
+    "id": 1765832734541,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6731670181485123,
+      "clarity": 0.772576,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765832734541
+  },
+  {
+    "id": 1765832829606,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.676294527867586,
+      "clarity": 0.7773760000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765832829606
+  },
+  {
+    "id": 1765833462108,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6277623737047544,
+      "clarity": 0.8134,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833462108
+  },
+  {
+    "id": 1765833464009,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6120261043297461,
+      "clarity": 0.7773760000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833464009
+  },
+  {
+    "id": 1765833466562,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6125777018723896,
+      "clarity": 0.7773760000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833466563
+  },
+  {
+    "id": 1765833507579,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6339761728113729,
+      "clarity": 0.781984,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833507579
+  },
+  {
+    "id": 1765833507703,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.655104343281153,
+      "clarity": 0.779704,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833507703
+  },
+  {
+    "id": 1765833508888,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6233058826869418,
+      "clarity": 0.775,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833508888
+  },
+  {
+    "id": 1765833513465,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6318542256409179,
+      "clarity": 0.772576,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833513465
+  },
+  {
+    "id": 1765833516512,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6254364674875923,
+      "clarity": 0.772576,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833516512
+  },
+  {
+    "id": 1765833519141,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6401306927145123,
+      "clarity": 0.7773760000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833519141
+  },
+  {
+    "id": 1765833526322,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6241527607540402,
+      "clarity": 0.772576,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833526322
+  },
+  {
+    "id": 1765833531121,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6258298736788056,
+      "clarity": 0.772576,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833531121
+  },
+  {
+    "id": 1765833533228,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6237749624789046,
+      "clarity": 0.772576,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833533228
+  },
+  {
+    "id": 1765833534631,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6248124916874407,
+      "clarity": 0.772576,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765833534631
+  },
+  {
+    "id": 1765834012126,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6763626265400173,
+      "clarity": 0.811936,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765834012126
+  },
+  {
+    "id": 1765834363362,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6770198777782976,
+      "clarity": 0.818776,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765834363362
+  },
+  {
+    "id": 1765834412273,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6776484523025239,
+      "clarity": 0.818776,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765834412273
+  },
+  {
+    "id": 1765834854082,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6495506181079511,
+      "clarity": 0.8134,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765834854082
+  },
+  {
+    "id": 1765836353375,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.6579583031805916,
+      "clarity": 0.779704,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765836353375
+  },
+  {
+    "id": 1765836574600,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.6322946845346256,
+      "clarity": 0.754264,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765836574600
+  },
+  {
+    "id": 1765850236006,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.720863675731592,
+      "clarity": 0.8719840000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765850236006
+  },
+  {
+    "id": 1765850248662,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.7082674495143132,
+      "clarity": 0.8719840000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765850248662
+  },
+  {
+    "id": 1765864185473,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.7320846851635818,
+      "clarity": 0.8524,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765864185473
+  },
+  {
+    "id": 1765866582596,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7251441010019541,
+      "clarity": 0.8524,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765866582596
+  },
+  {
+    "id": 1765870104989,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7277266833957884,
+      "clarity": 0.844264,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765870104989
+  },
+  {
+    "id": 1765893229532,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.7256971462339018,
+      "clarity": 0.914416,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765893229532
+  },
+  {
+    "id": 1765911559810,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7226082074781168,
+      "clarity": 0.817264,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765911559810
+  },
+  {
+    "id": 1765922194158,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7276139875367755,
+      "clarity": 0.865,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765922194158
+  },
+  {
+    "id": 1765926112702,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.724179288848977,
+      "clarity": 0.867376,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765926112702
+  },
+  {
+    "id": 1765952623686,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.7240169177704524,
+      "clarity": 0.862576,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765952623686
+  },
+  {
+    "id": 1765971868642,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.742879717820319,
+      "clarity": 0.9034,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765971868642
+  },
+  {
+    "id": 1765973026329,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7402876287544726,
+      "clarity": 0.9019360000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765973026329
+  },
+  {
+    "id": 1765973747583,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.7266578284301959,
+      "clarity": 0.900424,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765973747583
+  },
+  {
+    "id": 1765975065522,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.73088201741623,
+      "clarity": 0.900424,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765975065522
+  },
+  {
+    "id": 1765977603202,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7335740722373021,
+      "clarity": 0.8988640000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765977603202
+  },
+  {
+    "id": 1765980073476,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7250679525373187,
+      "clarity": 0.8956000000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765980073476
+  },
+  {
+    "id": 1765981084581,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7264476712343535,
+      "clarity": 0.893896,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765981084581
+  },
+  {
+    "id": 1765982726467,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7250027643495487,
+      "clarity": 0.893896,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765982726467
+  },
+  {
+    "id": 1765984361063,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7249462857737261,
+      "clarity": 0.892144,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765984361063
+  },
+  {
+    "id": 1765986254349,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7277323494876418,
+      "clarity": 0.890344,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765986254349
+  },
+  {
+    "id": 1765986316594,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7249027656323318,
+      "clarity": 0.890344,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765986316594
+  },
+  {
+    "id": 1765988060058,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.7248346214679174,
+      "clarity": 0.8884960000000001,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765988060058
+  },
+  {
+    "id": 1765990121129,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.7247545857040101,
+      "clarity": 0.8866,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765990121129
+  },
+  {
+    "id": 1765990131401,
+    "intervention": "emergency_stabilization",
+    "contextSnapshot": {
+      "coherence": 0.729054637731226,
+      "clarity": 0.8866,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1765990131401
+  },
+  {
+    "id": 1766096260365,
+    "intervention": "preventative_garbage_collection",
+    "contextSnapshot": {
+      "coherence": 0.7053544653001103,
+      "clarity": 0.847024,
+      "usage": 0.5
+    },
+    "impact": 0.1,
+    "timestamp": 1766096260365
+  }
+]

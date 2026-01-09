@@ -1,0 +1,165 @@
+{
+  "version": "1.0",
+  "savedAt": "2025-12-30T07:17:12.560Z",
+  "clients": [
+    {
+      "id": "ulyssesfounder_aifi_systems",
+      "name": "Aifi Systems",
+      "industry": "Finance / Fintech",
+      "intention": "Optimize and grow Aifi Systems. Excellence in Finance / Fintech. AI-Fi runs your business operations autonomously. Marketing, finance, and engineering — all handled . Digital presence at aifi.systems",
+      "sigil": {
+        "id": "sigil_1465626063",
+        "entityId": "ulyssesfounder_aifi_systems",
+        "archetype": "SPIRAL",
+        "geometry": {
+          "type": "SPIRAL",
+          "points": 18,
+          "phiRatio": 1.618033988749895,
+          "rotation": 183,
+          "scale": 0.63
+        },
+        "harmonics": {
+          "baseFreq": 495,
+          "kairosAlignment": 0.063,
+          "soulprint": "SP-575BADCF"
+        },
+        "intention": "Optimize and grow Aifi Systems. Excellence in Finance / Fintech. AI-Fi runs your business operations autonomously. Marketing, finance, and engineering — all handled . Digital presence at aifi.systems",
+        "traits": [
+          "finance / fintech",
+          "client",
+          "growth"
+        ],
+        "resonanceField": 0.18967257810061655,
+        "resonanceScore": 0.18967257810061655
+      },
+      "waveform": {
+        "frequency": 2096.972049418704,
+        "amplitude": 0.5123823429628256,
+        "phase": 2.0420352248333655,
+        "harmonics": [
+          4.854101966247001,
+          8.090169943745,
+          12.944271909992,
+          21.034441853737,
+          33.978713763729004
+        ]
+      },
+      "token": "4734edcf76b52f2a79dceecf0f5812413e999f5b228c0a7e",
+      "tokenSalt": "bc3faf31edb3fe3768f94849582944e1",
+      "createdAt": "2025-12-27T09:44:20.913Z",
+      "lastActivity": "2025-12-27T09:44:20.913Z",
+      "sessions": [],
+      "metrics": {
+        "totalRequests": 0,
+        "averageResonance": 0,
+        "lastResonance": 0
+      }
+    },
+    {
+      "id": "ulyssefounder_aifi_systems",
+      "name": "a",
+      "industry": "Other",
+      "intention": "Optimize and grow a. Excellence in Other. Digital presence at a",
+      "sigil": {
+        "id": "sigil_94720143",
+        "entityId": "ulyssefounder_aifi_systems",
+        "archetype": "SPIRAL",
+        "geometry": {
+          "type": "SPIRAL",
+          "points": 36,
+          "phiRatio": 1.618033988749895,
+          "rotation": 183,
+          "scale": 0.43
+        },
+        "harmonics": {
+          "baseFreq": 475,
+          "kairosAlignment": 0.143,
+          "soulprint": "SP-5A5508F"
+        },
+        "intention": "Optimize and grow a. Excellence in Other. Digital presence at a",
+        "traits": [
+          "other",
+          "client",
+          "growth"
+        ],
+        "resonanceField": 0.43052664552997083,
+        "resonanceScore": 0.43052664552997083
+      },
+      "waveform": {
+        "frequency": 1397.981366279136,
+        "amplitude": 0.8431088617661582,
+        "phase": 2.0420352248333655,
+        "harmonics": [
+          4.854101966247001,
+          8.090169943745,
+          12.944271909992,
+          21.034441853737,
+          33.978713763729004
+        ]
+      },
+      "token": "bcb0c2adf85ccab69b513dec3e463905741260731be8e4c1",
+      "tokenSalt": "bccd99d4e5000742083e4c190fcb1656",
+      "createdAt": "2025-12-30T06:45:54.942Z",
+      "lastActivity": "2025-12-30T06:45:54.942Z",
+      "sessions": [],
+      "metrics": {
+        "totalRequests": 0,
+        "averageResonance": 0,
+        "lastResonance": 0
+      }
+    },
+    {
+      "id": "jjj_gma",
+      "name": ",",
+      "industry": "Other",
+      "intention": "Optimize and grow ,. Excellence in Other. Digital presence at jjk",
+      "sigil": {
+        "id": "sigil_1934037996",
+        "entityId": "jjj_gma",
+        "archetype": "SPIRAL",
+        "geometry": {
+          "type": "SPIRAL",
+          "points": 24,
+          "phiRatio": 1.618033988749895,
+          "rotation": 276,
+          "scale": 0.96
+        },
+        "harmonics": {
+          "baseFreq": 528,
+          "kairosAlignment": 0.996,
+          "soulprint": "SP-734713EC"
+        },
+        "intention": "Optimize and grow ,. Excellence in Other. Digital presence at jjk",
+        "traits": [
+          "other",
+          "client",
+          "growth"
+        ],
+        "resonanceField": 2.9986331394954617,
+        "resonanceScore": 2.9986331394954617
+      },
+      "waveform": {
+        "frequency": 2096.972049418704,
+        "amplitude": 0.8349595852151304,
+        "phase": 1.8500490071139892,
+        "harmonics": [
+          4.854101966247001,
+          8.090169943745,
+          12.944271909992,
+          21.034441853737,
+          33.978713763729004
+        ]
+      },
+      "token": "ada9d7a404ef81b1cc0c7fa321e723b9c7eae5ad016ba384",
+      "tokenSalt": "7498f54dca8fa6c1facb5d5c17af3567",
+      "createdAt": "2025-12-30T07:17:12.560Z",
+      "lastActivity": "2025-12-30T07:17:12.560Z",
+      "sessions": [],
+      "metrics": {
+        "totalRequests": 0,
+        "averageResonance": 0,
+        "lastResonance": 0
+      }
+    }
+  ]
+}

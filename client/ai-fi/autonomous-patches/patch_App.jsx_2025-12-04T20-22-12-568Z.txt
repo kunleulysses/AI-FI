@@ -1,0 +1,384 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:22:12.568Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useRef } from 'react';
+
+const GlobalStyles = () => (
+  <style jsx global>{`
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+    
+    :root {
+      --primary-blue: #007bff;
+      --light-blue: #54b2ff;
+      --background-dark: #0a0a0a;
+      --text-primary: #ffffff;
+      --text-secondary: #b0b0b0;
+      --border-color: #333;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--background-dark);
+      color: var(--text-primary);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3 {
+      font-weight: 500;
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  `}</style>
+);
+
+const App = () => {
+  const heroRef = useRef(null);
+  const aboutRef = useRef(null);
+  const techRef = useRef(null);
+  const contactRef = useRef(null);
+
+  const scrollToRef = (ref) => {
+    if (ref && ref.current) {
+      ref.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <>
+      <GlobalStyles />
+      <div className="app-container">
+        <Header scrollToRef={scrollToRef} refs={{ heroRef, aboutRef, techRef, contactRef }} />
+        <main>
+          <Hero ref={heroRef} scrollToRef={scrollToRef} refs={{ contactRef, techRef }} />
+          <About ref={aboutRef} />
+          <Technology ref={techRef} />
+          <Contact ref={contactRef} />
+        </main>
+        <Footer />
+      </div>
+      <style jsx>{`
+        .app-container {
+          display: flex;
+          flex-direction: column;
+          min-height: 100vh;
+        }
+        main {
+          flex: 1;
+        }
+      `}</style>
+    </>
+  );
+};
+
+const Header = ({ scrollToRef, refs }) => (
+  <header>
+    <div className="logo">AI-Fi Systems</div>
+    <nav>
+      <a onClick={() => scrollToRef(refs.aboutRef)}>About</a>
+      <a onClick={() => scrollToRef(refs.techRef)}>Technology</a>
+      <a onClick={() => scrollToRef(refs.contactRef)} className="contact-btn">Contact Us</a>
+    </nav>
+    <style jsx>{`
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: rgba(10, 10, 10, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-color);
+      }
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-blue);
+      }
+      nav {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+      }
+      nav a {
+        cursor: pointer;
+        font-weight: 400;
+        transition: color 0.3s ease;
+      }
+      nav a:hover {
+        color: var(--light-blue);
+      }
+      .contact-btn {
+        padding: 8px 16px;
+        border: 1px solid var(--primary-blue);
+        border-radius: 5px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      .contact-btn:hover {
+        background-color: var(--primary-blue);
+        color: var(--text-primary);
+      }
+    `}</style>
+  </header>
+);
+
+const Hero = React.forwardRef(({ scrollToRef, refs }, ref) => (
+  <section ref={ref} id="home" className="hero-section">
+    <div className="hero-content">
+      <h1>Revolutionizing Wireless Connectivity with AI</h1>
+      <p>Harnessing the power of artificial intelligence to deliver faster, more reliable, and self-optimizing wireless networks.</p>
+      <div className="cta-container">
+        <button onClick={() => scrollToRef(refs.contactRef)} className="primary-cta">Request a Demo</button>
+        <button onClick={() => scrollToRef(refs.techRef)} className="secondary-cta">Explore Technology</button>
+      </div>
+    </div>
+    <style jsx>{`
+      .hero-section {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        text-align: center;
+        padding-top: 80px; /* Header offset */
+        background: radial-gradient(circle, #1a1a1a, var(--background-dark));
+      }
+      .hero-content {
+        max-width: 800px;
+      }
+      h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, var(--primary-blue), var(--light-blue));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 20px;
+      }
+      p {
+        font-size: 1.25rem;
+        color: var(--text-secondary);
+        margin-bottom: 40px;
+        line-height: 1.6;
+      }
+      .cta-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+      button {
+        padding: 15px 30px;
+        font-size: 1rem;
+        font-weight: 500;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+      }
+      .primary-cta {
+        background-color: var(--primary-blue);
+        color: var(--text-primary);
+        border: 2px solid var(--primary-blue);
+      }
+      .primary-cta:hover {
+        background-color: var(--light-blue);
+        border-color: var(--light-blue);
+        transform: translateY(-3px);
+      }
+      .secondary-cta {
+        background-color: transparent;
+        color: var(--text-primary);
+        border: 2px solid var(--border-color);
+      }
+      .secondary-cta:hover {
+        background-color: var(--border-color);
+        color: var(--text-primary);
+        transform: translateY(-3px);
+      }
+    `}</style>
+  </section>
+));
+
+const About = React.forwardRef((props, ref) => (
+  <section ref={ref} id="about">
+    <h2>What is AI-Fi?</h2>
+    <p>AI-Fi Systems is at the forefront of the next wireless revolution. We integrate cutting-edge artificial intelligence and machine learning algorithms directly into wireless networking hardware and software. Our systems don't just transmit data; they learn, adapt, and optimize in real-time to provide unparalleled performance, reliability, and security for the most demanding environments.</p>
+    <style jsx>{`
+      h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: var(--primary-blue);
+      }
+      p {
+        text-align: center;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--text-secondary);
+        max-width: 900px;
+        margin: 0 auto;
+      }
+    `}</style>
+  </section>
+));
+
+const Technology = React.forwardRef((props, ref) => (
+  <section ref={ref} id="technology">
+    <h2>The Technology</h2>
+    <div className="features">
+      <div className="feature">
+        <h3>Dynamic Spectrum Management</h3>
+        <p>Our AI actively scans the RF environment, predicting and avoiding interference before it impacts your network.</p>
+      </div>
+      <div className="feature">
+        <h3>Predictive Beamforming</h3>
+        <p>Machine learning models anticipate user movement and network load to direct signals with surgical precision, maximizing throughput.</p>
+      </div>
+      <div className="feature">
+        <h3>Self-Healing Networks</h3>
+        <p>AI-Fi networks autonomously detect, diagnose, and resolve issues, ensuring maximum uptime and minimal manual intervention.</p>
+      </div>
+    </div>
+    <style jsx>{`
+      h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        color: var(--primary-blue);
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+      .feature {
+        background-color: #1a1a1a;
+        padding: 30px;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        transition: transform 0.3s ease, border-color 0.3s ease;
+      }
+      .feature:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary-blue);
+      }
+      h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+      }
+      p {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+    `}</style>
+  </section>
+));
+
+const Contact = React.forwardRef((props, ref) => (
+  <section ref={ref} id="contact">
+    <h2>Contact Us</h2>
+    <p>Ready to experience the future of wireless? Get in touch with our team to schedule a demo or discuss your project needs.</p>
+    <form>
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <style jsx>{`
+      h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        color: var(--primary-blue);
+      }
+      p {
+        text-align: center;
+        color: var(--text-secondary);
+        margin-bottom: 40px;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        max-width: 600px;
+        margin: 0 auto;
+        gap: 20px;
+      }
+      input, textarea {
+        background-color: #1a1a1a;
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        padding: 15px;
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: 1rem;
+      }
+      input:focus, textarea:focus {
+        outline: none;
+        border-color: var(--primary-blue);
+      }
+      button {
+        padding: 15px;
+        font-size: 1rem;
+        font-weight: 500;
+        background-color: var(--primary-blue);
+        color: var(--text-primary);
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+      button:hover {
+        background-color: var(--light-blue);
+      }
+    `}</style>
+  </section>
+));
+
+const Footer = () => (
+  <footer>
+    <p>&copy; {new Date().getFullYear()} AI-Fi Systems. All Rights Reserved.</p>
+    <style jsx>{`
+      footer {
+        text-align: center;
+        padding: 20px;
+        border-top: 1px solid var(--border-color);
+        background-color: var(--background-dark);
+      }
+      p {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+    `}</style>
+  </footer>
+);
+
+export default App;

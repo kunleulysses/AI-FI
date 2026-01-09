@@ -1,0 +1,2 @@
+:HL["/_next/static/chunks/1ab5515d088f156e.css","style"]
+0:{"buildId":"Nm654_Eukb99Yixx7TT0N","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"activity-log","paramType":null,"paramKey":"activity-log","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}

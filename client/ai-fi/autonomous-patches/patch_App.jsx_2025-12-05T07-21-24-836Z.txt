@@ -1,0 +1,170 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T07:21:24.836Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+
+// --- Placeholder Components ---
+// In a real application, these would be imported from separate files.
+// They are included here to make this file a complete, runnable example.
+
+const Header = () => (
+  <header style={{
+    padding: '1rem 2rem',
+    backgroundColor: 'rgba(0, 0, 0, 0.3)',
+    backdropFilter: 'blur(10px)',
+    borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+    position: 'sticky',
+    top: 0,
+    zIndex: 10,
+  }}>
+    <h1 style={{ margin: 0, fontSize: '1.5rem' }}>AI-FI Systems</h1>
+  </header>
+);
+
+const Footer = () => (
+  <footer style={{
+    padding: '2rem',
+    textAlign: 'center',
+    borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+    marginTop: 'auto',
+  }}>
+    <p>© {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+  </footer>
+);
+
+const MainContent = ({ data }) => (
+  <main style={{ padding: '2rem', flex: '1' }}>
+    <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+      <h2>{data.title}</h2>
+      <p>{data.description}</p>
+      {/* Additional application content would go here */}
+    </div>
+  </main>
+);
+
+// --- Loading State Component ---
+// A dedicated component for the loading indicator.
+
+const LoadingIndicator = () => (
+  <div style={{
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100vh',
+    width: '100vw',
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    backgroundColor: '#111',
+    zIndex: 99,
+  }}>
+    <style>
+      {`
+        .spinner {
+          width: 56px;
+          height: 56px;
+          border: 6px solid rgba(255, 255, 255, 0.2);
+          border-top-color: #ffffff;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+      `}
+    </style>
+    <div className="spinner"></div>
+    <p style={{ marginTop: '20px', color: '#aaa', fontSize: '1rem' }}>Initializing Systems...</p>
+  </div>
+);
+
+// --- Main App Component with Loading State Logic ---
+
+function App() {
+  const [appData, setAppData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchInitialData = async () => {
+      // Start in a loading state
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        // Simulate a network request that takes 2.5 seconds
+        // In a real app, this would be an API call, e.g., `fetch('/api/v1/init')`
+        await new Promise(resolve => setTimeout(resolve, 2500));
+
+        // Simulate a successful response
+        const mockData = {
+          title: 'System Online',
+          description: 'Welcome to the AI-FI Systems dashboard. All services are operational and data has been successfully loaded.',
+        };
+        setAppData(mockData);
+
+      } catch (err) {
+        // Handle potential errors during the fetch
+        console.error("Failed to fetch initial data:", err);
+        setError("Could not connect to AI-FI services. Please check your connection and try again.");
+      } finally {
+        // Ensure loading is always set to false after the operation completes
+        setIsLoading(false);
+      }
+    };
+
+    fetchInitialData();
+  }, []); // The empty dependency array ensures this effect runs only once on mount
+
+  // Render a full-page loading indicator while fetching data
+  if (isLoading) {
+    return <LoadingIndicator />;
+  }
+
+  // Render an error message if the fetch failed
+  if (error) {
+    return (
+      <div style={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        height: '100vh',
+        color: '#ff4d4d',
+        textAlign: 'center',
+        padding: '2rem'
+      }}>
+        <div>
+          <h2>System Error</h2>
+          <p>{error}</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Render the main application content once data is available
+  return (
+    <div className="App" style={{
+      display: 'flex',
+      flexDirection: 'column',
+      minHeight: '100vh',
+      backgroundColor: '#111',
+      color: '#eee',
+      fontFamily: `'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif`
+    }}>
+      <Header />
+      {appData ? <MainContent data={appData} /> : null}
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

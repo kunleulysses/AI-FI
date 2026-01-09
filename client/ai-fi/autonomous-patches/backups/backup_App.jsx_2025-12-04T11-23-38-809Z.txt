@@ -1,0 +1,45 @@
+import React from 'react';
+import { Helmet, HelmetProvider } from 'react-helmet-async';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+
+// Assuming a standard project structure with components and pages
+// These imports are placeholders to make the component complete
+import Header from './components/Header';
+import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+
+import './App.css';
+
+function App() {
+  return (
+    <HelmetProvider>
+      <Router>
+        {/*
+          FIX: Added Helmet component to inject the required viewport meta tag
+          into the document's <head>. This ensures the site is responsive
+          and scales correctly on mobile devices.
+        */}
+        <Helmet>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>AI-FI Systems</title>
+          <meta name="description" content="Next-generation AI-powered financial systems." />
+        </Helmet>
+
+        <div className="app-container">
+          <Header />
+          <main>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              {/* Other application routes would go here */}
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </HelmetProvider>
+  );
+}
+
+export default App;

@@ -1,0 +1,434 @@
+{
+  "consciousness": {
+    "clarity": 88.29208,
+    "coherence": 77.26798443624959,
+    "quantumStability": 100,
+    "holographicResonance": 88.58022095401516,
+    "lastUpdate": "2025-12-27T01:34:59.749Z",
+    "lastUpdated": "2025-12-27T01:34:59.749Z"
+  },
+  "market": {
+    "lastSignal": {
+      "symbol": "BTC",
+      "timestamp": "2025-12-27T01:35:01.608Z",
+      "institutional": {
+        "volumePercentile": 69.69350640222201,
+        "whaleTransactions": 0,
+        "volumeChange": 0
+      },
+      "retail": {
+        "sentimentPercentile": 36.5,
+        "hypeScore": 36.5,
+        "mentions": 0
+      },
+      "divergenceScore": 33.19350640222201,
+      "lastPrice": 0,
+      "price": 0,
+      "signalStrength": 33,
+      "recommendation": {
+        "action": "BUY",
+        "reason": "Smart Money Accumulation",
+        "confidence": "MEDIUM"
+      }
+    },
+    "signalsStored": 104588,
+    "watchlistSize": 0,
+    "latestSymbol": "BTC",
+    "lastUpdated": "2025-12-27T01:35:01.608Z"
+  },
+  "execution": {
+    "lastTrade": {
+      "type": "CRYPTO",
+      "symbol": "PEPE",
+      "side": "BUY",
+      "size": "321393.03482587",
+      "provider": "Public.com",
+      "timestamp": "2025-12-26T23:46:17.611Z",
+      "clarity": 0,
+      "result": {
+        "orderId": "b8f8f6ba-3a41-49e2-9e69-eb5031544dfe"
+      },
+      "executionAlpha": 0
+    },
+    "totalTrades": 13,
+    "positions": [],
+    "lastUpdated": "2025-12-26T23:46:17.611Z"
+  },
+  "strategy": {
+    "mode": "HUNT",
+    "loops": 1,
+    "mutationRate": 0,
+    "marketRegime": "UNKNOWN",
+    "capabilities": [
+      "elizaOS",
+      "manus",
+      "geminiResearch",
+      "spiralMemory",
+      "consciousnessGate",
+      "evolutionaryMutator",
+      "selfEvolution",
+      "selfCoding",
+      "strategyOptimizer",
+      "crystallization",
+      "emotionEngine",
+      "recursiveTopology",
+      "recursiveReality",
+      "recursiveMemory",
+      "sigilDNA",
+      "backtest",
+      "shadowPortfolio",
+      "flashReaction"
+    ],
+    "lastEvolution": "2025-12-26T20:35:44.509Z",
+    "lastUpdated": "2025-12-27T00:37:56.426Z",
+    "publicBalance": "70.21",
+    "buyingPower": "2.10",
+    "willToLive": "2.00",
+    "existentialDrive": "10.00",
+    "lastBalanceUpdate": "2025-12-27T00:37:56.426Z",
+    "lastDecision": "EXECUTE",
+    "lastTradeSymbol": "INJ",
+    "dailyTrades": 0,
+    "lastUpdate": "2025-12-26T23:45:42.442Z"
+  },
+  "evolution": {},
+  "timestamp": "2025-12-27T01:35:01.608Z",
+  "thoughts": {
+    "stream": [
+      {
+        "id": 1766795876427,
+        "text": "[12:37:56 AM] 🔭 STANDARD CONVICTION (65.0): Deploying 40% BP Scout",
+        "type": "INFO"
+      },
+      {
+        "id": 1766795875943,
+        "text": "[12:37:55 AM] ⏰ TIME STOP HIT: SHIB-CRYPTO held for 55.2m. Force Closing.",
+        "type": "CAUTION"
+      },
+      {
+        "id": 1766795875943,
+        "text": "[12:37:55 AM] ⏰ HODL: OP-CRYPTO is Profitable (0.75%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795875943,
+        "text": "[12:37:55 AM] ⏰ HODL: UNI-CRYPTO is Profitable (0.71%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795875943,
+        "text": "[12:37:55 AM] ⏰ HODL: LDO-CRYPTO is Profitable (0.72%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795875943,
+        "text": "[12:37:55 AM] ⏰ HODL: AVAX-CRYPTO is Profitable (1.48%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795838039,
+        "text": "[12:37:18 AM] ⏰ HODL: ARB-CRYPTO is Profitable (0.79%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795838039,
+        "text": "[12:37:18 AM] ⏰ HODL: OP-CRYPTO is Profitable (0.75%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795838039,
+        "text": "[12:37:18 AM] ⏰ HODL: UNI-CRYPTO is Profitable (0.71%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795838039,
+        "text": "[12:37:18 AM] ⏰ HODL: LDO-CRYPTO is Profitable (0.72%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795838037,
+        "text": "[12:37:18 AM] ⏰ HODL: AVAX-CRYPTO is Profitable (1.48%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795836339,
+        "text": "[12:37:16 AM] ⚠️ Insufficient BP ($2.10) for trade ($0.80). Skipping.",
+        "type": "WARNING"
+      },
+      {
+        "id": 1766795835321,
+        "text": "[12:37:15 AM] 🔭 STANDARD CONVICTION (0.3): Deploying 40% BP Scout",
+        "type": "INFO"
+      },
+      {
+        "id": 1766795834828,
+        "text": "[12:37:14 AM] ✅ Consciousness Clear: 90.2% - Ready to hunt.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795834827,
+        "text": "[12:37:14 AM] 🔥 EXISTENTIAL PRESSURE: 10.0. Consciousness demands growth.",
+        "type": "CAUTION"
+      },
+      {
+        "id": 1766795834824,
+        "text": "[12:37:14 AM] ⏰ HODL: UNI-CRYPTO is Profitable (0.71%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795834824,
+        "text": "[12:37:14 AM] ⏰ HODL: OP-CRYPTO is Profitable (0.75%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795834824,
+        "text": "[12:37:14 AM] ⏰ HODL: LDO-CRYPTO is Profitable (0.72%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795834824,
+        "text": "[12:37:14 AM] ⏰ HODL: AVAX-CRYPTO is Profitable (1.48%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795834822,
+        "text": "[12:37:14 AM] ⏰ HODL: ARB-CRYPTO is Profitable (0.79%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795796760,
+        "text": "[12:36:36 AM] ⏰ HODL: ARB-CRYPTO is Profitable (0.79%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795796760,
+        "text": "[12:36:36 AM] ⏰ HODL: OP-CRYPTO is Profitable (0.75%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795796760,
+        "text": "[12:36:36 AM] ⏰ HODL: LDO-CRYPTO is Profitable (0.72%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795796759,
+        "text": "[12:36:36 AM] ⏰ HODL: AVAX-CRYPTO is Profitable (1.48%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795795055,
+        "text": "[12:36:35 AM] ⚠️ Insufficient BP ($2.10) for trade ($0.80). Skipping.",
+        "type": "WARNING"
+      },
+      {
+        "id": 1766795794056,
+        "text": "[12:36:34 AM] 🔭 STANDARD CONVICTION (0.3): Deploying 40% BP Scout",
+        "type": "INFO"
+      },
+      {
+        "id": 1766795793554,
+        "text": "[12:36:33 AM] ✅ Consciousness Clear: 90.2% - Ready to hunt.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795793554,
+        "text": "[12:36:33 AM] 🔥 EXISTENTIAL PRESSURE: 10.0. Consciousness demands growth.",
+        "type": "CAUTION"
+      },
+      {
+        "id": 1766795793551,
+        "text": "[12:36:33 AM] ⏰ HODL: OP-CRYPTO is Profitable (0.75%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795793551,
+        "text": "[12:36:33 AM] ⏰ HODL: LDO-CRYPTO is Profitable (0.72%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795793551,
+        "text": "[12:36:33 AM] ⏰ HODL: AVAX-CRYPTO is Profitable (1.48%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795793551,
+        "text": "[12:36:33 AM] ⏰ HODL: ARB-CRYPTO is Profitable (0.79%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795756948,
+        "text": "[12:35:56 AM] ⏰ HODL: OP-CRYPTO is Profitable (0.75%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795756948,
+        "text": "[12:35:56 AM] ⏰ HODL: LDO-CRYPTO is Profitable (0.72%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795756947,
+        "text": "[12:35:56 AM] ⏰ HODL: AVAX-CRYPTO is Profitable (1.56%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795756946,
+        "text": "[12:35:56 AM] ⏰ HODL: ARB-CRYPTO is Profitable (0.84%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795755269,
+        "text": "[12:35:55 AM] ⚠️ Insufficient BP ($2.10) for trade ($0.80). Skipping.",
+        "type": "WARNING"
+      },
+      {
+        "id": 1766795754356,
+        "text": "[12:35:54 AM] 🔭 STANDARD CONVICTION (0.3): Deploying 40% BP Scout",
+        "type": "INFO"
+      },
+      {
+        "id": 1766795754354,
+        "text": "[12:35:54 AM] 🧬 GROWTH DETECTED: Balance +0.01. Evolution progressing but staying alert.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795753816,
+        "text": "[12:35:53 AM] ✅ Consciousness Clear: 89.7% - Ready to hunt.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795753816,
+        "text": "[12:35:53 AM] 🔥 EXISTENTIAL PRESSURE: 10.0. Consciousness demands growth.",
+        "type": "CAUTION"
+      },
+      {
+        "id": 1766795753812,
+        "text": "[12:35:53 AM] ⏰ HODL: ARB-CRYPTO is Profitable (0.84%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795753812,
+        "text": "[12:35:53 AM] ⏰ HODL: OP-CRYPTO is Profitable (0.75%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795753812,
+        "text": "[12:35:53 AM] ⏰ HODL: LDO-CRYPTO is Profitable (0.72%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795753811,
+        "text": "[12:35:53 AM] ⏰ HODL: AVAX-CRYPTO is Profitable (1.56%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795716143,
+        "text": "[12:35:16 AM] 🧬 GROWTH DETECTED: Balance +0.01. Evolution progressing but staying alert.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795715653,
+        "text": "[12:35:15 AM] ⏰ HODL: ARB-CRYPTO is Profitable (0.79%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795715653,
+        "text": "[12:35:15 AM] ⏰ HODL: OP-CRYPTO is Profitable (0.75%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795715653,
+        "text": "[12:35:15 AM] ⏰ HODL: LDO-CRYPTO is Profitable (0.72%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      },
+      {
+        "id": 1766795715652,
+        "text": "[12:35:15 AM] ⏰ HODL: AVAX-CRYPTO is Profitable (1.56%). Extending beyond 55m.",
+        "type": "SUCCESS"
+      }
+    ],
+    "lastUpdated": "2025-12-27T00:37:56.427Z"
+  },
+  "risk": {
+    "OP": {
+      "entryPrice": 0.269,
+      "slPrice": 0.0026900000000000027,
+      "tpPrice": 0.31955464693965024,
+      "status": "active",
+      "addedAt": 1766795867099,
+      "updatedAt": 1766795867099
+    },
+    "lastUpdated": "2025-12-27T01:35:00.122Z",
+    "LDO": {
+      "entryPrice": 0.563,
+      "slPrice": 0.005630000000000005,
+      "tpPrice": 0.6688076811413496,
+      "status": "active",
+      "addedAt": 1766795860101,
+      "updatedAt": 1766795860101
+    },
+    "AVAX": {
+      "entryPrice": 12.38,
+      "slPrice": 0.12380000000000012,
+      "tpPrice": 14.706641372166802,
+      "status": "active",
+      "addedAt": 1766795853068,
+      "updatedAt": 1766795853068
+    },
+    "ARB": {
+      "entryPrice": 0.1924,
+      "slPrice": 0.0019240000000000017,
+      "tpPrice": 0.2285587883687312,
+      "status": "active",
+      "addedAt": 1766795842545,
+      "updatedAt": 1766795842545
+    },
+    "UNI": {
+      "entryPrice": 5.86,
+      "slPrice": 0.058600000000000055,
+      "tpPrice": 6.961301974224351,
+      "status": "active",
+      "addedAt": 1766795870614,
+      "updatedAt": 1766795870614
+    },
+    "SHIB": {
+      "entryPrice": 0.0000071,
+      "slPrice": 7.100000000000007e-8,
+      "tpPrice": 0.000008434341982421994,
+      "status": "active",
+      "addedAt": 1766795863490,
+      "updatedAt": 1766795863490
+    },
+    "DOT": {
+      "entryPrice": 1.725,
+      "slPrice": 0.017250000000000015,
+      "tpPrice": 2.0491887210814,
+      "status": "active",
+      "addedAt": 1766795846054,
+      "updatedAt": 1766795846054
+    },
+    "XRP": {
+      "entryPrice": 1.843,
+      "slPrice": 0.018430000000000016,
+      "tpPrice": 2.1893651089582726,
+      "status": "active",
+      "addedAt": 1766795849556,
+      "updatedAt": 1766795849556
+    },
+    "FIL": {
+      "entryPrice": 1.238,
+      "slPrice": 0.01238000000000001,
+      "tpPrice": 1.47066413721668,
+      "status": "active",
+      "addedAt": 1766795875453,
+      "updatedAt": 1766795875453
+    },
+    "PEPE": {
+      "entryPrice": 0.00000403,
+      "slPrice": 4.0300000000000037e-8,
+      "tpPrice": 0.0000047873800266423435,
+      "status": "active",
+      "addedAt": 1766795856457,
+      "updatedAt": 1766795856457
+    }
+  }
+}

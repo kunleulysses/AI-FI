@@ -1,0 +1,131 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-08T13:07:20.331Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [result, setResult] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    // Prevent submission if prompt is empty or a request is in progress
+    if (!prompt.trim() || isLoading) {
+      return;
+    }
+
+    // Set loading state and clear previous results/errors
+    setIsLoading(true);
+    setError(null);
+    setResult('');
+
+    try {
+      // This is a placeholder for your actual API call.
+      // In a real application, you would fetch from your backend endpoint.
+      // Example:
+      // const response = await fetch('http://localhost:3001/api/generate', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ prompt }),
+      // });
+      
+      // Simulating a network delay of 2 seconds for demonstration
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      const mockResponse = {
+        ok: true,
+        json: async () => ({
+          data: `This is a mock AI response for the prompt: "${prompt}". Replace this simulated fetch with your actual API endpoint to see real results.`,
+        }),
+      };
+      // End of simulation
+
+      if (!mockResponse.ok) {
+        throw new Error('Network response was not ok. Please try again.');
+      }
+
+      const data = await mockResponse.json();
+      setResult(data.data);
+
+    } catch (err) {
+      setError(err.message || 'An unexpected error occurred. Please try again.');
+    } finally {
+      // Reset loading state regardless of success or failure
+      setIsLoading(false);
+    }
+  };
+
+  const renderResultArea = () => {
+    if (isLoading) {
+      return (
+        <div className="spinner-container">
+          <div className="loading-spinner"></div>
+          <p>Generating response...</p>
+        </div>
+      );
+    }
+
+    if (error) {
+      return <div className="error-message">Error: {error}</div>;
+    }
+
+    if (result) {
+      return (
+        <div className="result-card">
+          <h3>Generated Content</h3>
+          <p>{result}</p>
+        </div>
+      );
+    }
+
+    // Initial state / placeholder
+    return (
+      <div className="placeholder">
+        <p>Your AI-generated content will appear here.</p>
+      </div>
+    );
+  };
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <h1>AI-Fi</h1>
+        <p>Generate Content with AI</p>
+      </header>
+      
+      <main className="app-main">
+        <form onSubmit={handleSubmit} className="prompt-form">
+          <textarea
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="Describe what you want to create..."
+            className="prompt-textarea"
+            rows="5"
+            disabled={isLoading}
+            aria-busy={isLoading}
+          />
+          <button type="submit" className="submit-button" disabled={isLoading}>
+            {isLoading ? 'Generating...' : 'Generate'}
+          </button>
+        </form>
+
+        <section className="result-section" aria-live="polite">
+          {renderResultArea()}
+        </section>
+      </main>
+
+      <footer className="app-footer">
+        <p>&copy; 2024 AI-Fi. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

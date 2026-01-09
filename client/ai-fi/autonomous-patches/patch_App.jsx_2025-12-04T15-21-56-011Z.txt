@@ -1,0 +1,172 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T15:21:56.011Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css'; // Assuming a base CSS file for global styles, fonts, and background
+
+function App() {
+
+  // Styles defined as objects for clarity and reusability
+  const primaryCtaStyle = {
+    background: 'linear-gradient(to right, #4381ef, #784bd1)',
+    color: '#ffffff',
+    padding: '16px 32px',
+    borderRadius: '8px',
+    textDecoration: 'none',
+    fontWeight: '600',
+    fontSize: '1.1rem',
+    border: 'none',
+    cursor: 'pointer',
+    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+    boxShadow: '0 0 25px rgba(120, 75, 209, 0.7)',
+    display: 'inline-block',
+  };
+
+  const secondaryCtaStyle = {
+    background: 'rgba(255, 255, 255, 0.05)',
+    color: '#ebebeb',
+    padding: '16px 32px',
+    borderRadius: '8px',
+    textDecoration: 'none',
+    fontWeight: '600',
+    fontSize: '1.1rem',
+    border: '1px solid rgba(255, 255, 255, 0.2)',
+    cursor: 'pointer',
+    transition: 'background-color 0.2s ease, border-color 0.2s ease',
+    display: 'inline-block',
+  };
+
+  const navStyle = {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    width: '100%',
+    maxWidth: '1200px',
+    padding: '20px 0',
+    margin: '0 auto',
+  };
+
+  const navLinkStyle = {
+    color: '#a0a0a0',
+    textDecoration: 'none',
+    fontSize: '1rem',
+    transition: 'color 0.2s ease',
+  };
+
+  const navAppButtonStyle = {
+    color: '#fff',
+    textDecoration: 'none',
+    fontSize: '1rem',
+    background: 'rgba(255, 255, 255, 0.1)',
+    padding: '10px 20px',
+    borderRadius: '6px',
+    border: '1px solid rgba(255, 255, 255, 0.2)',
+    transition: 'background-color 0.2s ease',
+  };
+
+  const mainStyle = {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: '90vh',
+    padding: '0 20px',
+    textAlign: 'center',
+    backgroundImage: 'radial-gradient(ellipse 80% 80% at 50% -20%,rgba(120,119,198,0.3),hsla(0,0%,100%,0))'
+  };
+
+  const heroContentStyle = {
+    maxWidth: '800px',
+  };
+
+  const heroTitleStyle = {
+    fontSize: 'clamp(2.5rem, 8vw, 4.5rem)',
+    fontWeight: '700',
+    color: '#ffffff',
+    marginBottom: '20px',
+    letterSpacing: '-1.5px',
+    lineHeight: '1.1',
+  };
+
+  const heroSubtitleStyle = {
+    fontSize: 'clamp(1rem, 4vw, 1.25rem)',
+    color: '#b0b0b0',
+    lineHeight: '1.6',
+    maxWidth: '650px',
+    margin: '0 auto',
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header" style={{ padding: '0 24px' }}>
+        <nav style={navStyle}>
+          <div className="logo-container" style={{ display: 'flex', alignItems: 'center' }}>
+            <a href="/" style={{ color: '#fff', textDecoration: 'none', fontWeight: 'bold', fontSize: '1.5rem' }}>
+              ai-fi
+            </a>
+          </div>
+          <div className="nav-links" style={{ display: 'flex', gap: '30px', alignItems: 'center' }}>
+            <a href="#team" style={navLinkStyle}>Team</a>
+            <a href="https://docs.aifi.systems" target="_blank" rel="noopener noreferrer" style={navLinkStyle}>Docs</a>
+            <a href="https://app.aifi.systems" target="_blank" rel="noopener noreferrer" style={navAppButtonStyle}>Launch App</a>
+          </div>
+        </nav>
+      </header>
+
+      <main style={mainStyle}>
+        <div style={heroContentStyle}>
+          <h1 style={heroTitleStyle}>
+            The Decentralized AI Marketplace
+          </h1>
+          <p style={heroSubtitleStyle}>
+            A permissionless and open marketplace for AI services. Monetize your creations and access a universe of powerful AI solutions.
+          </p>
+          <div className="cta-container" style={{ display: 'flex', gap: '20px', marginTop: '48px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <a
+              href="https://app.aifi.systems"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={primaryCtaStyle}
+              onMouseOver={e => {
+                e.currentTarget.style.transform = 'translateY(-3px)';
+                e.currentTarget.style.boxShadow = '0 0 35px rgba(120, 75, 209, 0.9)';
+              }}
+              onMouseOut={e => {
+                e.currentTarget.style.transform = 'translateY(0px)';
+                e.currentTarget.style.boxShadow = '0 0 25px rgba(120, 75, 209, 0.7)';
+              }}
+            >
+              Enter the Marketplace
+            </a>
+            <a
+              href="https://docs.aifi.systems"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={secondaryCtaStyle}
+              onMouseOver={e => {
+                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.4)';
+              }}
+              onMouseOut={e => {
+                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+              }}
+            >
+              Read the Docs
+            </a>
+          </div>
+        </div>
+      </main>
+      
+      {/* Placeholder for the rest of the landing page content */}
+      <div style={{height: '100vh'}}></div>
+    </div>
+  );
+}
+
+export default App;

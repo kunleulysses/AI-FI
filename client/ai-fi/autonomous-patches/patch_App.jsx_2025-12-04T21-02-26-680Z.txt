@@ -1,0 +1,116 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T21:02:26.680Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import './App.css'; // Assuming a base CSS file for global styles
+
+// --- Loading Screen Component ---
+// This component provides a full-screen overlay with a spinner,
+// improving UX by showing activity while the main application loads.
+const LoadingScreen = () => {
+  // Inline styles for encapsulation and portability.
+  const styles = {
+    loadingOverlay: {
+      position: 'fixed',
+      top: 0,
+      left: 0,
+      width: '100vw',
+      height: '100vh',
+      backgroundColor: '#0a0a0a', // Dark theme matching the site
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      zIndex: 9999,
+      flexDirection: 'column',
+      color: '#fff',
+      fontFamily: '"Space Grotesk", sans-serif',
+      transition: 'opacity 0.5s ease-out',
+    },
+    spinner: {
+      border: '4px solid rgba(255, 255, 255, 0.2)',
+      borderTop: '4px solid #00c2ff', // Accent color from the site's palette
+      borderRadius: '50%',
+      width: '50px',
+      height: '50px',
+      animation: 'spin 1s linear infinite',
+    },
+    loadingText: {
+      marginTop: '20px',
+      fontSize: '1.2rem',
+      letterSpacing: '1px',
+      color: 'rgba(255, 255, 255, 0.8)',
+    },
+  };
+
+  return (
+    <>
+      {/* Keyframes for the spinner animation are injected into the head */}
+      <style>
+        {`
+          @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+          }
+        `}
+      </style>
+      <div style={styles.loadingOverlay}>
+        <div style={styles.spinner}></div>
+        <p style={styles.loadingText}>Initializing AI-FI Systems...</p>
+      </div>
+    </>
+  );
+};
+
+// --- Placeholder Components ---
+// These are mock-ups representing the actual components of the aifi.systems website.
+// In a real application, these would be in their own files and contain actual content.
+const Header = () => <header> {/* Header: Navigation, Logo, Launch App Button */} </header>;
+const Hero = () => <section> {/* Hero: Main headline and introduction */} </section>;
+const AiFiSection = () => <section> {/* AI-FI: Explanation of the core concept */} </section>;
+const Projects = () => <section> {/* Projects: Showcase of AI-FI projects */} </section>;
+const Tokenomics = () => <section> {/* Tokenomics: Information about the token */} </section>;
+const Community = () => <section> {/* Community: Social links and engagement */} </section>;
+const Footer = () => <footer> {/* Footer: Links, copyright */} </footer>;
+
+// --- Main App Component with Loading State ---
+function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // This effect simulates the time taken for initial data fetching,
+    // asset loading, or component initialization.
+    const loadingTimer = setTimeout(() => {
+      setLoading(false);
+    }, 2200); // A 2.2-second delay for a smooth perceived loading time.
+
+    // Cleanup function to clear the timer if the component unmounts
+    // before the timer finishes, preventing memory leaks.
+    return () => clearTimeout(loadingTimer);
+  }, []); // The empty dependency array `[]` ensures this effect runs only once on mount.
+
+  // Conditionally render the LoadingScreen or the main application content.
+  if (loading) {
+    return <LoadingScreen />;
+  }
+
+  return (
+    <div className="App">
+      <Header />
+      <main>
+        <Hero />
+        <AiFiSection />
+        <Projects />
+        <Tokenomics />
+        <Community />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

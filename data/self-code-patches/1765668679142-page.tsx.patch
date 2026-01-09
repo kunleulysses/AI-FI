@@ -1,0 +1,23 @@
+--- client/ai-fi/src/app/dashboard/page.tsx
++++ client/ai-fi/src/app/dashboard/page.tsx
+@@ -493,6 +493,20 @@
+                             <SystemStatus name="AutonomousDevBridge" status="standby" />
+                         </div>
+                     </div>
++
++                    {/* API Access (Autonomous Addition) */}
++                    <div className="p-5 bg-white rounded-xl border border-[var(--border)]">
++                        <h3 className="text-sm font-semibold text-[var(--text)] mb-3 flex items-center gap-2">
++                            <Key className="w-4 h-4 text-[var(--teal-1)]" />
++                            API Access
++                        </h3>
++                        <div className="text-xs text-[var(--muted)] mb-3">
++                            Programmatic access keys.
++                        </div>
++                        <div className="flex items-center gap-2 p-2 bg-[var(--surface-2)] rounded font-mono text-[10px] text-[var(--text)]">
++                            <span className="truncate opacity-50">sk_live_...9f8a</span>
++                        </div>
++                    </div>
+                 </div>
+             </div>
+         </div>

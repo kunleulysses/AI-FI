@@ -1,0 +1,157 @@
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+/**
+ * A self-contained, full-screen loading spinner component.
+ * It injects its own CSS to ensure it works without external stylesheets.
+ * This provides immediate visual feedback to the user during asynchronous operations.
+ */
+const GlobalLoadingIndicator = () => {
+  const styles = `
+    @keyframes aifi-spinner-rotation {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .aifi-loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(10, 12, 18, 0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .aifi-spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(0, 209, 178, 0.2);
+      border-top-color: #00d1b2; /* A modern teal color */
+      border-radius: 50%;
+      animation: aifi-spinner-rotation 1s linear infinite;
+    }
+  `;
+
+  return (
+    <>
+      <style>{styles}</style>
+      <div className="aifi-loading-overlay">
+        <div className="aifi-spinner"></div>
+      </div>
+    </>
+  );
+};
+
+/**
+ * The main application component.
+ * It now includes state management for loading and data fetching
+ * to provide a better user experience on initial load.
+ */
+function App() {
+  // State to manage loading status. Initialized to `true` to show indicator on first load.
+  const [isLoading, setIsLoading] = useState(true);
+  
+  // State to hold data fetched from an API.
+  const [appData, setAppData] = useState(null);
+  
+  // State to handle potential errors during data fetching.
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    // This effect runs once when the component mounts to fetch initial data.
+    const fetchInitialData = async () => {
+      try {
+        // Simulate a network request to an API endpoint.
+        // This delay mimics real-world loading times.
+        await new Promise(resolve => setTimeout(resolve, 1800));
+
+        // Mocked successful API response.
+        const data = {
+          user: { name: 'Analyst' },
+          marketStatus: 'Volatile',
+          insights: [
+            'AI-driven analysis suggests a market correction is imminent.',
+            'Diversify into technology and renewable energy sectors.',
+            'Monitor geopolitical events for short-term impact.'
+          ],
+        };
+
+        setAppData(data);
+      } catch (err) {
+        // In case of a network or server error, update the error state.
+        console.error("Failed to fetch initial application data:", err);
+        setError("Could not connect to AI-Fi services. Please check your connection and try again.");
+      } finally {
+        // This `finally` block ensures the loading indicator is hidden
+        // regardless of whether the fetch succeeded or failed.
+        setIsLoading(false);
+      }
+    };
+
+    fetchInitialData();
+  }, []); // The empty dependency array `[]` ensures this effect runs only once.
+
+  // Conditional rendering based on the current state.
+  // This is the core of the UX fix.
+  if (isLoading) {
+    return <GlobalLoadingIndicator />;
+  }
+
+  if (error) {
+    return (
+      <div className="app-error-container">
+        <h1>Initialization Failed</h1>
+        <p>{error}</p>
+      </div>
+    );
+  }
+
+  // Once loading is complete and there are no errors, render the main application.
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>ai-fi.systems</h1>
+        <nav>
+          <span>Dashboard</span>
+          <span>Analytics</span>
+          <span>Reports</span>
+          <span>Welcome, {appData?.user?.name}</span>
+        </nav>
+      </header>
+      
+      <main className="App-main">
+        <h2>Market Status: <span className="status-volatile">{appData?.marketStatus}</span></h2>
+        
+        <div className="insights-container">
+          <h3>AI-Generated Insights</h3>
+          <ul>
+            {appData?.insights?.map((insight, index) => (
+              <li key={index}>{insight}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="content-placeholder">
+          <p>Financial charts, data tables, and predictive models would be rendered in this section.</p>
+        </div>
+      </main>
+
+      <footer className="App-footer">
+        <p>&copy; {new Date().getFullYear()} aifi.systems. All rights reserved. Data is for demonstration purposes only.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

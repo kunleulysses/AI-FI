@@ -1,0 +1,292 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T03:01:34.374Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useCallback } from 'react';
+
+// For a self-contained component, styles are embedded.
+// In a larger application, these would be in a separate CSS file.
+const embeddedStyles = `
+  :root {
+    --background-color: #0a0a0a;
+    --text-color: #f0f0f0;
+    --primary-color: #007bff;
+    --primary-hover-color: #0056b3;
+    --input-bg: #1a1a1a;
+    --card-bg: #161616;
+    --border-color: #333;
+    --placeholder-color: #888;
+    --error-color: #ff4d4d;
+  }
+
+  body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    padding: 2rem 1rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .app-container {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  header {
+    margin-bottom: 3rem;
+  }
+
+  header h1 {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    font-weight: 800;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -1px;
+  }
+
+  header p {
+    font-size: clamp(1rem, 4vw, 1.15rem);
+    color: #b0b0b0;
+    margin: 0;
+  }
+
+  .generate-form {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+  }
+
+  .prompt-input {
+    flex-grow: 1;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-color);
+    outline: none;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  }
+
+  .prompt-input::placeholder {
+    color: var(--placeholder-color);
+  }
+
+  .prompt-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+  }
+
+  .generate-button {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, opacity 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    height: 50px;
+  }
+
+  .generate-button:hover:not(:disabled) {
+    background-color: var(--primary-hover-color);
+  }
+
+  .generate-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .results-container {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .results-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+  }
+
+  .result-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 1.1rem;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  .result-item:last-child {
+    border-bottom: none;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .feedback-text {
+    color: var(--placeholder-color);
+    font-size: 1.1rem;
+  }
+
+  .error-message {
+    color: var(--error-color);
+    font-size: 1.1rem;
+  }
+
+  /* Loading Spinner Styles */
+  .spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .spinner {
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    border-top-color: #fff;
+    width: 36px;
+    height: 36px;
+    animation: spin 1s linear infinite;
+  }
+
+  .generate-button .spinner {
+    width: 20px;
+    height: 20px;
+    border-width: 3px;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+`;
+
+const LoadingSpinner = ({ inButton = false }) => (
+    <div className={!inButton ? "spinner-container" : ""}>
+        <div className="spinner"></div>
+    </div>
+);
+
+function App() {
+    const [prompt, setPrompt] = useState('');
+    const [wifiNames, setWifiNames] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState(null);
+
+    const handleGenerate = useCallback(async (e) => {
+        e.preventDefault();
+        if (!prompt.trim() || isLoading) return;
+
+        setIsLoading(true);
+        setError(null);
+        setWifiNames([]);
+
+        try {
+            // This simulates an API call with a 2-second delay.
+            // Replace with your actual fetch/axios call to the backend API.
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            // Mocked response based on the site's examples
+            const mockResponses = {
+                "cats": ["The LAN of Meow", "Cat-5 Cable", "Pretty Fly for a Wi-Fi"],
+                "space": ["The Final Fron-tier", "NASA Surveillance Van #5", "Beam Me Up, Scotty"],
+                "funny": ["Tell My WiFi I Love Her", "It Hurts When IP", "Searching..."],
+                "default": ["Clever Name Loading...", "Dial-Up To The Future", "Get Off My LAN"]
+            };
+            
+            const generatedNames = mockResponses[prompt.toLowerCase().trim()] || mockResponses["default"];
+            
+            setWifiNames(generatedNames);
+
+        } catch (err) {
+            console.error("API call failed:", err);
+            setError('Failed to generate names. Please check your connection and try again.');
+        } finally {
+            setIsLoading(false);
+        }
+    }, [prompt, isLoading]);
+
+    const renderResults = () => {
+        if (isLoading) {
+            return <LoadingSpinner />;
+        }
+        if (error) {
+            return <p className="error-message">{error}</p>;
+        }
+        if (wifiNames.length > 0) {
+            return (
+                <ul className="results-list">
+                    {wifiNames.map((name, index) => (
+                        <li key={index} className="result-item" style={{ animationDelay: `${index * 100}ms` }}>
+                            {name}
+                        </li>
+                    ))}
+                </ul>
+            );
+        }
+        return <p className="feedback-text">Your generated Wi-Fi names will appear here.</p>;
+    };
+
+    return (
+        <>
+            <style>{embeddedStyles}</style>
+            <div className="app-container">
+                <header>
+                    <h1>AI-FI</h1>
+                    <p>Generate clever Wi-Fi names with AI</p>
+                </header>
+                <main>
+                    <form onSubmit={handleGenerate} className="generate-form">
+                        <input
+                            type="text"
+                            className="prompt-input"
+                            value={prompt}
+                            onChange={(e) => setPrompt(e.target.value)}
+                            placeholder="e.g., cats, space, funny"
+                            aria-label="Wi-Fi name theme"
+                            disabled={isLoading}
+                        />
+                        <button type="submit" className="generate-button" disabled={!prompt.trim() || isLoading}>
+                            {isLoading ? <LoadingSpinner inButton={true} /> : 'Generate'}
+                        </button>
+                    </form>
+
+                    <section className="results-container">
+                        {renderResults()}
+                    </section>
+                </main>
+            </div>
+        </>
+    );
+}
+
+export default App;

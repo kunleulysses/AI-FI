@@ -1,0 +1,98 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:22:12.587Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [response, setResponse] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || isLoading) return;
+
+    setIsLoading(true);
+    setError(null);
+    setResponse('');
+
+    try {
+      // This is a mock API endpoint. Replace with the actual endpoint.
+      const res = await fetch('https://api.aifi.systems/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`);
+      }
+
+      const data = await res.json();
+      setResponse(data.completion);
+
+    } catch (err) {
+      console.error("API call failed:", err);
+      setError('Sorry, something went wrong. Please try again later.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  
+  const LoadingSpinner = () => (
+    <div className="spinner-container">
+      <div className="spinner"></div>
+    </div>
+  );
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <h1>AI-FI</h1>
+        <p>Your Intelligent Financial Assistant</p>
+      </header>
+      <main className="app-main">
+        <form onSubmit={handleSubmit} className="prompt-form">
+          <textarea
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="Ask a financial question..."
+            className="prompt-textarea"
+            disabled={isLoading}
+          />
+          <button type="submit" className="submit-button" disabled={isLoading || !prompt.trim()}>
+            {isLoading ? 'Generating...' : 'Generate'}
+          </button>
+        </form>
+        <div className="response-container">
+          {isLoading && <LoadingSpinner />}
+          {error && <p className="error-message">{error}</p>}
+          {response && !isLoading && (
+            <div className="response-content">
+              <pre>{response}</pre>
+            </div>
+          )}
+          {!isLoading && !response && !error && (
+            <div className="placeholder-text">
+              <p>Your AI-generated response will appear here.</p>
+            </div>
+          )}
+        </div>
+      </main>
+      <footer className="app-footer">
+        <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

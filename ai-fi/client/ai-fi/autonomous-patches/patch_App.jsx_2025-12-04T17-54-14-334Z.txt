@@ -1,0 +1,144 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T17:54:14.334Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+const ArrowRightIcon = (props) => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" {...props}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+  </svg>
+);
+
+const TeamMember = ({ name, role, imageUrl }) => (
+  <div className="text-center text-gray-400">
+    <div className="w-32 h-32 mx-auto rounded-full mb-4 bg-gray-800 flex items-center justify-center">
+        {/* Placeholder for image */}
+        <span className="text-gray-500">Image</span>
+    </div>
+    <h3 className="text-xl font-semibold text-white">{name}</h3>
+    <p>{role}</p>
+  </div>
+);
+
+function App() {
+  return (
+    <div className="bg-[#111111] text-white min-h-screen font-sans antialiased">
+      <Header />
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <TeamSection />
+        <ContactSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+const Header = () => (
+  <header className="fixed top-0 left-0 right-0 z-50 bg-[#111111] bg-opacity-80 backdrop-blur-md border-b border-gray-800">
+    <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#hero" className="text-2xl font-bold text-cyan-400 tracking-wider">
+        aifi.systems
+      </a>
+      <div className="hidden md:flex items-center space-x-8 text-gray-300">
+        <a href="#about" className="hover:text-cyan-400 transition-colors duration-300">About</a>
+        <a href="#team" className="hover:text-cyan-400 transition-colors duration-300">Team</a>
+        <a href="#contact" className="border border-cyan-400 text-cyan-400 px-4 py-2 rounded-md hover:bg-cyan-400 hover:text-black transition-all duration-300 font-medium">
+            Contact
+        </a>
+      </div>
+      <div className="md:hidden">
+        {/* Mobile menu button can be added here */}
+      </div>
+    </nav>
+  </header>
+);
+
+const HeroSection = () => (
+  <section id="hero" className="min-h-screen flex items-center justify-center text-center pt-20">
+    <div className="container mx-auto px-6">
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+          Building the future of finance, with AI.
+        </h1>
+        <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-12">
+          We're a team of researchers, engineers, and quants building the next generation of AI-powered financial infrastructure.
+        </p>
+        {/* --- FIX START: ADDED PRIMARY & SECONDARY CALL-TO-ACTION --- */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="#about"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 text-lg font-semibold text-black bg-cyan-400 rounded-lg shadow-lg shadow-cyan-500/20 hover:bg-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-opacity-75 transition-all duration-300 transform hover:scale-105"
+          >
+            Learn More
+          </a>
+          <a
+            href="#contact"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 text-lg font-semibold text-cyan-400 bg-transparent border-2 border-cyan-400 rounded-lg hover:bg-cyan-400 hover:text-black focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-opacity-75 transition-all duration-300"
+          >
+            Get in Touch
+            <ArrowRightIcon className="w-5 h-5 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+        </div>
+        {/* --- FIX END --- */}
+      </div>
+    </div>
+  </section>
+);
+
+
+const AboutSection = () => (
+    <section id="about" className="py-24 bg-[#181818]">
+      <div className="container mx-auto px-6 text-center">
+        <h2 className="text-4xl font-bold mb-6 text-cyan-400">Our Mission</h2>
+        <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          Our mission is to leverage cutting-edge artificial intelligence and machine learning to create a more efficient, transparent, and accessible global financial system. We are focused on developing foundational models and infrastructure that will power the next wave of financial applications.
+        </p>
+      </div>
+    </section>
+  );
+
+const TeamSection = () => (
+    <section id="team" className="py-24">
+      <div className="container mx-auto px-6 text-center">
+        <h2 className="text-4xl font-bold mb-12 text-cyan-400">Our Team</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
+            <TeamMember name="Alex Chen" role="Founder & CEO" />
+            <TeamMember name="Brenda Li" role="Head of Research" />
+            <TeamMember name="Charles Davis" role="Lead ML Engineer" />
+            <TeamMember name="Diana Evans" role="Quantitative Strategist" />
+        </div>
+      </div>
+    </section>
+  );
+
+const ContactSection = () => (
+  <section id="contact" className="py-24 bg-[#181818]">
+    <div className="container mx-auto px-6 text-center">
+      <h2 className="text-4xl font-bold mb-6 text-cyan-400">Contact Us</h2>
+      <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
+        We're always looking for new partners and talented individuals to join our team. Reach out to us to learn more about our work and potential opportunities.
+      </p>
+      <a href="mailto:contact@aifi.systems" 
+         className="inline-block bg-cyan-500 text-black font-bold text-xl px-10 py-4 rounded-lg hover:bg-cyan-400 transition-all duration-300 transform hover:scale-105">
+        contact@aifi.systems
+      </a>
+    </div>
+  </section>
+);
+
+const Footer = () => (
+    <footer className="border-t border-gray-800 py-8">
+        <div className="container mx-auto px-6 text-center text-gray-500">
+            <p>&copy; {new Date().getFullYear()} AiFi Systems. All rights reserved.</p>
+        </div>
+    </footer>
+);
+
+export default App;

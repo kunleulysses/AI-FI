@@ -1,0 +1,153 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-08T11:07:14.392Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import { useState } from 'react';
+import './App.css';
+import aifiLogo from './assets/aifi-logo.svg';
+
+// A self-contained loader component for displaying during fetch operations.
+const Loader = () => (
+  <div className="loader-container">
+    <div className="spinner"></div>
+    <p>Crafting your perfect vibe...</p>
+  </div>
+);
+
+function App() {
+  const [prompt, setPrompt] = useState("");
+  const [songs, setSongs] = useState([]);
+  const [playlistName, setPlaylistName] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const generatePlaylist = async (e) => {
+    e.preventDefault();
+    // Prevent empty submissions
+    if (!prompt.trim()) return;
+
+    // Reset state and start loading
+    setLoading(true);
+    setError(null);
+    setSongs([]);
+    setPlaylistName("");
+
+    try {
+      const response = await fetch('http://localhost:8000/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!response.ok) {
+        // Handle HTTP errors like 404 or 500
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      // Validate the response from the server
+      if (data.playlist && Array.isArray(data.songs)) {
+        setPlaylistName(data.playlist);
+        setSongs(data.songs);
+      } else {
+        throw new Error("Received invalid data structure from the server.");
+      }
+    } catch (err) {
+      console.error("Error generating playlist:", err);
+      setError("Sorry, we couldn't create your playlist. The AI might be busy, or your prompt is too funky. Please try again!");
+    } finally {
+      // Ensure loading is always set to false after the operation completes
+      setLoading(false);
+    }
+  };
+
+  // Injecting styles for loader and error messages to keep the component self-contained.
+  const dynamicStyles = `
+    .loader-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      margin-top: 20px;
+      color: #ccc;
+      text-align: center;
+    }
+    .spinner {
+      border: 5px solid rgba(255, 255, 255, 0.2);
+      border-left-color: #00c6ff;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1.2s linear infinite;
+      margin-bottom: 20px;
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .error-message {
+      background-color: rgba(255, 82, 82, 0.1);
+      border: 1px solid rgba(255, 82, 82, 0.3);
+      color: #ff8a8a;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: center;
+    }
+  `;
+
+  return (
+    <div className="app">
+      <style>{dynamicStyles}</style>
+      <header className="app-header">
+        <img src={aifiLogo} className="app-logo" alt="logo" />
+        <h1>AI-Fi</h1>
+        <p>Your personal AI-powered DJ for creating the perfect playlist.</p>
+      </header>
+      <main>
+        <form className="prompt-form" onSubmit={generatePlaylist}>
+          <input
+            type="text"
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="e.g., a rainy day in a coffee shop"
+            disabled={loading}
+            aria-busy={loading}
+          />
+          <button type="submit" disabled={loading} aria-disabled={loading}>
+            {loading ? 'Generating...' : 'Generate Playlist'}
+          </button>
+        </form>
+
+        <div className="content-area">
+          {loading && <Loader />}
+          {error && <p className="error-message">{error}</p>}
+          {!loading && songs.length > 0 && (
+            <div className="playlist-container">
+              <h2>{playlistName}</h2>
+              <ul className="song-list">
+                {songs.map((song, index) => (
+                  <li key={index} className="song-item">
+                    <span className="song-title">{song.title}</span>
+                    <span className="song-artist">{song.artist}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;

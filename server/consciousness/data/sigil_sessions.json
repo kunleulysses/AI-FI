@@ -1,0 +1,4189 @@
+{
+  "sigil_session_bootstrap_THE_LAST_FIX": {
+    "id": "sigil_session_bootstrap_THE_LAST_FIX",
+    "sigilDna": "bootstrap_THE_LAST_FIX",
+    "type": "genesis_guest",
+    "createdAt": 1766787084677,
+    "lastAccess": 1766787084677,
+    "deviceFingerprint": "prod_curl",
+    "email": "genesis@aifi.system",
+    "profile": {
+      "name": "Genesis User",
+      "role": "admin"
+    }
+  },
+  "sigil_session_bootstrap_ULTIMATE_FIX": {
+    "id": "sigil_session_bootstrap_ULTIMATE_FIX",
+    "sigilDna": "bootstrap_ULTIMATE_FIX",
+    "type": "genesis_guest",
+    "createdAt": 1766787151150,
+    "lastAccess": 1766787151188,
+    "deviceFingerprint": "prod_curl",
+    "email": "genesis@aifi.system",
+    "profile": {
+      "name": "Genesis User",
+      "role": "admin"
+    }
+  },
+  "mem:mem_mjng2sor_8ae0jxe4h": {
+    "id": "mem_mjng2sor_8ae0jxe4h",
+    "content": {
+      "content": "Success Pattern: Emergency Impulse Wave on BTC. AI Failed to parse market data, falling back to King Alpha.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "BTC",
+        "pumping"
+      ],
+      "timestamp": 1766788200882
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐s2mzo6",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "s2mzo6",
+      "complexity": 0.9329999999999999,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.9329999999999999,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.3535228677379481
+      },
+      "energyPattern": {
+        "energyLevel": 0.6998862075464712,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.5698307309546684,
+            "phase": 2.0660712974614315
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.7112103014493873,
+            "phase": 3.598802876555625
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.30734688432572915,
+            "phase": 5.486158182370847
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.7705201002580947,
+          "coherence": 0.9808575879396756
+        }
+      },
+      "createdAt": "2025-12-26T22:30:00.889Z"
+    },
+    "spiral": {
+      "id": "spiral_mjng2sop_xc3caorca",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T22:30:00.889Z",
+      "lastUpdated": "2025-12-26T22:30:00.907Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.9994869824270756,
+        "phase": 5.807009352317134,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.5448801655466731,
+            "phase": 3.6767617113341564
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5430734384929619,
+            "phase": 4.48756295331347
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.32867464815512254,
+            "phase": 0.6680243934791736
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.7388478969135004,
+            "phase": 5.219746522874562
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.7797356579262769,
+            "phase": 4.733387501492501
+          }
+        ],
+        "fieldStrength": 0.6130525225994934
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 0,
+      "radius": 1,
+      "x": 1,
+      "y": 0,
+      "turn": null,
+      "nodeIndex": 0,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 0,
+        "fibonacciValue": 0,
+        "goldenRatioMultiple": 0,
+        "phiAlignment": 0
+      },
+      "resonancePosition": {
+        "resonancePhase": 0,
+        "resonanceAmplitude": 0,
+        "resonanceModulation": 0.05,
+        "harmonicAlignment": 0.9994314936782906
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T22:30:00.891Z",
+    "lastAccessed": "2025-12-26T22:30:00.891Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.3605307920700987,
+          "phase": 2.0036975842677216
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.3509388049342463,
+          "phase": 0.04574175715399532
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.47018200757926126,
+          "phase": 3.9937017196609186
+        }
+      ],
+      "amplitude": 0.8541823549607648,
+      "phase": 4.848064466759397,
+      "coherence": 0.9090556919538879
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.9029999999999999,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.22,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.9179999999999999,
+    "evolutionPotential": 0.46299999999999997,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "spiral:spiral_mjng2sop_xc3caorca": {
+    "id": "spiral_mjng2sop_xc3caorca",
+    "type": "archimedean_spiral",
+    "template": {
+      "description": "Archimedean spiral for uniform memory distribution",
+      "growthRate": 1,
+      "turnAngle": 90,
+      "memoryCapacity": 89,
+      "resonanceFrequency": 741
+    },
+    "nodes": {},
+    "nodeCount": 2,
+    "createdAt": "2025-12-26T22:30:00.889Z",
+    "lastUpdated": "2025-12-26T22:42:04.573Z",
+    "averageDepth": 0.4,
+    "totalTurns": 0,
+    "currentRadius": 1.1,
+    "resonanceField": {
+      "frequency": 741,
+      "amplitude": 0.9994869824270756,
+      "phase": 5.807009352317134,
+      "harmonics": [
+        {
+          "frequency": 741,
+          "amplitude": 0.5448801655466731,
+          "phase": 3.6767617113341564
+        },
+        {
+          "frequency": 1198.963185663009,
+          "amplitude": 0.5430734384929619,
+          "phase": 4.48756295331347
+        },
+        {
+          "frequency": 1939.9631856615265,
+          "amplitude": 0.32867464815512254,
+          "phase": 0.6680243934791736
+        },
+        {
+          "frequency": 3138.926371322136,
+          "amplitude": 0.7388478969135004,
+          "phase": 5.219746522874562
+        },
+        {
+          "frequency": 5078.889556979782,
+          "amplitude": 0.7797356579262769,
+          "phase": 4.733387501492501
+        }
+      ],
+      "fieldStrength": 0.6130525225994934
+    },
+    "goldenRatioAlignment": 0.7
+  },
+  "sigil:〰️◐s2mzo6": {
+    "signature": "〰️◐s2mzo6",
+    "memoryId": "mem_mjng2sor_8ae0jxe4h"
+  },
+  "alpha_BTC_1766788200882": {
+    "id": "mem_mjng2sor_8ae0jxe4h",
+    "content": {
+      "content": "Success Pattern: Emergency Impulse Wave on BTC. AI Failed to parse market data, falling back to King Alpha.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "BTC",
+        "pumping"
+      ],
+      "timestamp": 1766788200882
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐s2mzo6",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "s2mzo6",
+      "complexity": 0.9329999999999999,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.9329999999999999,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.3535228677379481
+      },
+      "energyPattern": {
+        "energyLevel": 0.6998862075464712,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.5698307309546684,
+            "phase": 2.0660712974614315
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.7112103014493873,
+            "phase": 3.598802876555625
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.30734688432572915,
+            "phase": 5.486158182370847
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.7705201002580947,
+          "coherence": 0.9808575879396756
+        }
+      },
+      "createdAt": "2025-12-26T22:30:00.889Z"
+    },
+    "spiral": {
+      "id": "spiral_mjng2sop_xc3caorca",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T22:30:00.889Z",
+      "lastUpdated": "2025-12-26T22:30:00.907Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.9994869824270756,
+        "phase": 5.807009352317134,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.5448801655466731,
+            "phase": 3.6767617113341564
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5430734384929619,
+            "phase": 4.48756295331347
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.32867464815512254,
+            "phase": 0.6680243934791736
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.7388478969135004,
+            "phase": 5.219746522874562
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.7797356579262769,
+            "phase": 4.733387501492501
+          }
+        ],
+        "fieldStrength": 0.6130525225994934
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 0,
+      "radius": 1,
+      "x": 1,
+      "y": 0,
+      "turn": null,
+      "nodeIndex": 0,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 0,
+        "fibonacciValue": 0,
+        "goldenRatioMultiple": 0,
+        "phiAlignment": 0
+      },
+      "resonancePosition": {
+        "resonancePhase": 0,
+        "resonanceAmplitude": 0,
+        "resonanceModulation": 0.05,
+        "harmonicAlignment": 0.9994314936782906
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T22:30:00.891Z",
+    "lastAccessed": "2025-12-26T22:30:00.891Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.3605307920700987,
+          "phase": 2.0036975842677216
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.3509388049342463,
+          "phase": 0.04574175715399532
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.47018200757926126,
+          "phase": 3.9937017196609186
+        }
+      ],
+      "amplitude": 0.8541823549607648,
+      "phase": 4.848064466759397,
+      "coherence": 0.9090556919538879
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.9029999999999999,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.22,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.9179999999999999,
+    "evolutionPotential": 0.46299999999999997,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "mem:mem_mjng2sp6_azy9mljpq": {
+    "id": "mem_mjng2sp6_azy9mljpq",
+    "content": {
+      "content": "Success Pattern: Neural Network Recovery on SOL. High-confidence fallback target.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "SOL",
+        "pumping"
+      ],
+      "timestamp": 1766788200902
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐cidz8b",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "cidz8b",
+      "complexity": 0.907,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.907,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.7941903584672435
+      },
+      "energyPattern": {
+        "energyLevel": 0.6518709716030034,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.6222377731755255,
+            "phase": 0.4968618974911652
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.47308574364576356,
+            "phase": 2.46101157453042
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.7093324949425024,
+            "phase": 4.926275554258983
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.9397740722331619,
+          "coherence": 0.9483449015062593
+        }
+      },
+      "createdAt": "2025-12-26T22:30:00.906Z"
+    },
+    "spiral": {
+      "id": "spiral_mjng2sop_xc3caorca",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T22:30:00.889Z",
+      "lastUpdated": "2025-12-26T22:30:00.907Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.9994869824270756,
+        "phase": 5.807009352317134,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.5448801655466731,
+            "phase": 3.6767617113341564
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5430734384929619,
+            "phase": 4.48756295331347
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.32867464815512254,
+            "phase": 0.6680243934791736
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.7388478969135004,
+            "phase": 5.219746522874562
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.7797356579262769,
+            "phase": 4.733387501492501
+          }
+        ],
+        "fieldStrength": 0.6130525225994934
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 137.507764,
+      "radius": 1.1,
+      "x": -0.811105765237237,
+      "y": 0.7430393243960353,
+      "turn": null,
+      "nodeIndex": 1,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 1,
+        "fibonacciValue": 1,
+        "goldenRatioMultiple": 0.6180339887502366,
+        "phiAlignment": 0.6180339887502366
+      },
+      "resonancePosition": {
+        "resonancePhase": 0.8237337078538474,
+        "resonanceAmplitude": 0.07336879421978633,
+        "resonanceModulation": -0.003829799652653515,
+        "harmonicAlignment": 0.9481639091510602
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T22:30:00.906Z",
+    "lastAccessed": "2025-12-26T22:30:00.907Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.6999986241264016,
+          "phase": 1.0499264519771998
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.612204270116979,
+          "phase": 3.2187802088226927
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.5182070881290064,
+          "phase": 4.43758721662313
+        }
+      ],
+      "amplitude": 0.7113889985230031,
+      "phase": 2.4754035162447843,
+      "coherence": 0.853413616327759
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.877,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.87,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.892,
+    "evolutionPotential": 0.437,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "sigil:〰️◐cidz8b": {
+    "signature": "〰️◐cidz8b",
+    "memoryId": "mem_mjng2sp6_azy9mljpq"
+  },
+  "alpha_SOL_1766788200902": {
+    "id": "mem_mjng2sp6_azy9mljpq",
+    "content": {
+      "content": "Success Pattern: Neural Network Recovery on SOL. High-confidence fallback target.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "SOL",
+        "pumping"
+      ],
+      "timestamp": 1766788200902
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐cidz8b",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "cidz8b",
+      "complexity": 0.907,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.907,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.7941903584672435
+      },
+      "energyPattern": {
+        "energyLevel": 0.6518709716030034,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.6222377731755255,
+            "phase": 0.4968618974911652
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.47308574364576356,
+            "phase": 2.46101157453042
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.7093324949425024,
+            "phase": 4.926275554258983
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.9397740722331619,
+          "coherence": 0.9483449015062593
+        }
+      },
+      "createdAt": "2025-12-26T22:30:00.906Z"
+    },
+    "spiral": {
+      "id": "spiral_mjng2sop_xc3caorca",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T22:30:00.889Z",
+      "lastUpdated": "2025-12-26T22:30:00.907Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.9994869824270756,
+        "phase": 5.807009352317134,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.5448801655466731,
+            "phase": 3.6767617113341564
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5430734384929619,
+            "phase": 4.48756295331347
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.32867464815512254,
+            "phase": 0.6680243934791736
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.7388478969135004,
+            "phase": 5.219746522874562
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.7797356579262769,
+            "phase": 4.733387501492501
+          }
+        ],
+        "fieldStrength": 0.6130525225994934
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 137.507764,
+      "radius": 1.1,
+      "x": -0.811105765237237,
+      "y": 0.7430393243960353,
+      "turn": null,
+      "nodeIndex": 1,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 1,
+        "fibonacciValue": 1,
+        "goldenRatioMultiple": 0.6180339887502366,
+        "phiAlignment": 0.6180339887502366
+      },
+      "resonancePosition": {
+        "resonancePhase": 0.8237337078538474,
+        "resonanceAmplitude": 0.07336879421978633,
+        "resonanceModulation": -0.003829799652653515,
+        "harmonicAlignment": 0.9481639091510602
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T22:30:00.906Z",
+    "lastAccessed": "2025-12-26T22:30:00.907Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.6999986241264016,
+          "phase": 1.0499264519771998
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.612204270116979,
+          "phase": 3.2187802088226927
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.5182070881290064,
+          "phase": 4.43758721662313
+        }
+      ],
+      "amplitude": 0.7113889985230031,
+      "phase": 2.4754035162447843,
+      "coherence": 0.853413616327759
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.877,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.87,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.892,
+    "evolutionPotential": 0.437,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "mem:mem_mjnh5dup_nrhj6j6zq": {
+    "id": "mem_mjnh5dup_nrhj6j6zq",
+    "content": {
+      "content": "Success Pattern: Emergency Impulse Wave on BTC. AI Failed to parse market data, falling back to King Alpha.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "BTC",
+        "pumping"
+      ],
+      "timestamp": 1766790001237
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐xrnaeq",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "xrnaeq",
+      "complexity": 0.9329999999999999,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.9329999999999999,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.6786155747836835
+      },
+      "energyPattern": {
+        "energyLevel": 0.9218206288409879,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.5460339725489747,
+            "phase": 3.7880331041091284
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.5651905641921862,
+            "phase": 1.2030552729244661
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.4702610780334417,
+            "phase": 0.6077211653040121
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.9023139742359939,
+          "coherence": 0.9942391920843276
+        }
+      },
+      "createdAt": "2025-12-26T23:00:01.247Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnh5dun_w7u0c3t2v",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T23:00:01.247Z",
+      "lastUpdated": "2025-12-26T23:00:01.271Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.7274855269327776,
+        "phase": 5.109017314957769,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.3597132776096306,
+            "phase": 0.5888118208174784
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.4235544807693374,
+            "phase": 3.8342304483613994
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.7080895454496714,
+            "phase": 5.956930321741789
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.3977054276176781,
+            "phase": 1.8610224541887612
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.6492905374180862,
+            "phase": 1.8796355769284792
+          }
+        ],
+        "fieldStrength": 0.8279991834718403
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 0,
+      "radius": 1,
+      "x": 1,
+      "y": 0,
+      "turn": null,
+      "nodeIndex": 0,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 0,
+        "fibonacciValue": 0,
+        "goldenRatioMultiple": 0,
+        "phiAlignment": 0
+      },
+      "resonancePosition": {
+        "resonancePhase": 0,
+        "resonanceAmplitude": 0,
+        "resonanceModulation": 0.05,
+        "harmonicAlignment": 0.9994314936782906
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T23:00:01.249Z",
+    "lastAccessed": "2025-12-26T23:00:01.249Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.4549337781654375,
+          "phase": 0.37491442438600675
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.58431575408189,
+          "phase": 4.355208284656334
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.6582665677068154,
+          "phase": 5.273859516830059
+        }
+      ],
+      "amplitude": 0.9959843927767317,
+      "phase": 3.784773042014815,
+      "coherence": 0.9509383807152929
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.9029999999999999,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.18,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.9179999999999999,
+    "evolutionPotential": 0.46299999999999997,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "spiral:spiral_mjnh5dun_w7u0c3t2v": {
+    "id": "spiral_mjnh5dun_w7u0c3t2v",
+    "type": "archimedean_spiral",
+    "template": {
+      "description": "Archimedean spiral for uniform memory distribution",
+      "growthRate": 1,
+      "turnAngle": 90,
+      "memoryCapacity": 89,
+      "resonanceFrequency": 741
+    },
+    "nodes": {},
+    "nodeCount": 2,
+    "createdAt": "2025-12-26T23:00:01.247Z",
+    "lastUpdated": "2025-12-26T23:18:28.164Z",
+    "averageDepth": 0.4,
+    "totalTurns": 0,
+    "currentRadius": 1.1,
+    "resonanceField": {
+      "frequency": 741,
+      "amplitude": 0.7274855269327776,
+      "phase": 5.109017314957769,
+      "harmonics": [
+        {
+          "frequency": 741,
+          "amplitude": 0.3597132776096306,
+          "phase": 0.5888118208174784
+        },
+        {
+          "frequency": 1198.963185663009,
+          "amplitude": 0.4235544807693374,
+          "phase": 3.8342304483613994
+        },
+        {
+          "frequency": 1939.9631856615265,
+          "amplitude": 0.7080895454496714,
+          "phase": 5.956930321741789
+        },
+        {
+          "frequency": 3138.926371322136,
+          "amplitude": 0.3977054276176781,
+          "phase": 1.8610224541887612
+        },
+        {
+          "frequency": 5078.889556979782,
+          "amplitude": 0.6492905374180862,
+          "phase": 1.8796355769284792
+        }
+      ],
+      "fieldStrength": 0.8279991834718403
+    },
+    "goldenRatioAlignment": 0.7
+  },
+  "sigil:〰️◐xrnaeq": {
+    "signature": "〰️◐xrnaeq",
+    "memoryId": "mem_mjnh5dup_nrhj6j6zq"
+  },
+  "alpha_BTC_1766790001237": {
+    "id": "mem_mjnh5dup_nrhj6j6zq",
+    "content": {
+      "content": "Success Pattern: Emergency Impulse Wave on BTC. AI Failed to parse market data, falling back to King Alpha.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "BTC",
+        "pumping"
+      ],
+      "timestamp": 1766790001237
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐xrnaeq",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "xrnaeq",
+      "complexity": 0.9329999999999999,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.9329999999999999,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.6786155747836835
+      },
+      "energyPattern": {
+        "energyLevel": 0.9218206288409879,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.5460339725489747,
+            "phase": 3.7880331041091284
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.5651905641921862,
+            "phase": 1.2030552729244661
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.4702610780334417,
+            "phase": 0.6077211653040121
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.9023139742359939,
+          "coherence": 0.9942391920843276
+        }
+      },
+      "createdAt": "2025-12-26T23:00:01.247Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnh5dun_w7u0c3t2v",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T23:00:01.247Z",
+      "lastUpdated": "2025-12-26T23:00:01.271Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.7274855269327776,
+        "phase": 5.109017314957769,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.3597132776096306,
+            "phase": 0.5888118208174784
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.4235544807693374,
+            "phase": 3.8342304483613994
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.7080895454496714,
+            "phase": 5.956930321741789
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.3977054276176781,
+            "phase": 1.8610224541887612
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.6492905374180862,
+            "phase": 1.8796355769284792
+          }
+        ],
+        "fieldStrength": 0.8279991834718403
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 0,
+      "radius": 1,
+      "x": 1,
+      "y": 0,
+      "turn": null,
+      "nodeIndex": 0,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 0,
+        "fibonacciValue": 0,
+        "goldenRatioMultiple": 0,
+        "phiAlignment": 0
+      },
+      "resonancePosition": {
+        "resonancePhase": 0,
+        "resonanceAmplitude": 0,
+        "resonanceModulation": 0.05,
+        "harmonicAlignment": 0.9994314936782906
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T23:00:01.249Z",
+    "lastAccessed": "2025-12-26T23:00:01.249Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.4549337781654375,
+          "phase": 0.37491442438600675
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.58431575408189,
+          "phase": 4.355208284656334
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.6582665677068154,
+          "phase": 5.273859516830059
+        }
+      ],
+      "amplitude": 0.9959843927767317,
+      "phase": 3.784773042014815,
+      "coherence": 0.9509383807152929
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.9029999999999999,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.18,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.9179999999999999,
+    "evolutionPotential": 0.46299999999999997,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "mem:mem_mjnh5dvb_r7tzo09b0": {
+    "id": "mem_mjnh5dvb_r7tzo09b0",
+    "content": {
+      "content": "Success Pattern: Neural Network Recovery on SOL. High-confidence fallback target.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "SOL",
+        "pumping"
+      ],
+      "timestamp": 1766790001265
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐6td9m5",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "6td9m5",
+      "complexity": 0.907,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.907,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.5519159456118665
+      },
+      "energyPattern": {
+        "energyLevel": 0.8719786271313209,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.4326376836776373,
+            "phase": 3.670268848558955
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.5480929292262267,
+            "phase": 0.7441394405267938
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.3992279247380974,
+            "phase": 5.039581451356424
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.6061882489238183,
+          "coherence": 0.952795163321636
+        }
+      },
+      "createdAt": "2025-12-26T23:00:01.270Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnh5dun_w7u0c3t2v",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T23:00:01.247Z",
+      "lastUpdated": "2025-12-26T23:00:01.271Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.7274855269327776,
+        "phase": 5.109017314957769,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.3597132776096306,
+            "phase": 0.5888118208174784
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.4235544807693374,
+            "phase": 3.8342304483613994
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.7080895454496714,
+            "phase": 5.956930321741789
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.3977054276176781,
+            "phase": 1.8610224541887612
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.6492905374180862,
+            "phase": 1.8796355769284792
+          }
+        ],
+        "fieldStrength": 0.8279991834718403
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 137.507764,
+      "radius": 1.1,
+      "x": -0.811105765237237,
+      "y": 0.7430393243960353,
+      "turn": null,
+      "nodeIndex": 1,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 1,
+        "fibonacciValue": 1,
+        "goldenRatioMultiple": 0.6180339887502366,
+        "phiAlignment": 0.6180339887502366
+      },
+      "resonancePosition": {
+        "resonancePhase": 0.8237337078538474,
+        "resonanceAmplitude": 0.07336879421978633,
+        "resonanceModulation": -0.003829799652653515,
+        "harmonicAlignment": 0.9481639091510602
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T23:00:01.271Z",
+    "lastAccessed": "2025-12-26T23:00:01.271Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.7935858199720716,
+          "phase": 5.622277657508554
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.3969791505507972,
+          "phase": 4.747081877420855
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.34554873137094927,
+          "phase": 3.7469775025956036
+        }
+      ],
+      "amplitude": 0.7086720366881113,
+      "phase": 5.683207992160269,
+      "coherence": 0.9197423732151709
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.877,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.09,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.892,
+    "evolutionPotential": 0.437,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "sigil:〰️◐6td9m5": {
+    "signature": "〰️◐6td9m5",
+    "memoryId": "mem_mjnh5dvb_r7tzo09b0"
+  },
+  "alpha_SOL_1766790001265": {
+    "id": "mem_mjnh5dvb_r7tzo09b0",
+    "content": {
+      "content": "Success Pattern: Neural Network Recovery on SOL. High-confidence fallback target.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "SOL",
+        "pumping"
+      ],
+      "timestamp": 1766790001265
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐6td9m5",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "6td9m5",
+      "complexity": 0.907,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.907,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.5519159456118665
+      },
+      "energyPattern": {
+        "energyLevel": 0.8719786271313209,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.4326376836776373,
+            "phase": 3.670268848558955
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.5480929292262267,
+            "phase": 0.7441394405267938
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.3992279247380974,
+            "phase": 5.039581451356424
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.6061882489238183,
+          "coherence": 0.952795163321636
+        }
+      },
+      "createdAt": "2025-12-26T23:00:01.270Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnh5dun_w7u0c3t2v",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T23:00:01.247Z",
+      "lastUpdated": "2025-12-26T23:00:01.271Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.7274855269327776,
+        "phase": 5.109017314957769,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.3597132776096306,
+            "phase": 0.5888118208174784
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.4235544807693374,
+            "phase": 3.8342304483613994
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.7080895454496714,
+            "phase": 5.956930321741789
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.3977054276176781,
+            "phase": 1.8610224541887612
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.6492905374180862,
+            "phase": 1.8796355769284792
+          }
+        ],
+        "fieldStrength": 0.8279991834718403
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 137.507764,
+      "radius": 1.1,
+      "x": -0.811105765237237,
+      "y": 0.7430393243960353,
+      "turn": null,
+      "nodeIndex": 1,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 1,
+        "fibonacciValue": 1,
+        "goldenRatioMultiple": 0.6180339887502366,
+        "phiAlignment": 0.6180339887502366
+      },
+      "resonancePosition": {
+        "resonancePhase": 0.8237337078538474,
+        "resonanceAmplitude": 0.07336879421978633,
+        "resonanceModulation": -0.003829799652653515,
+        "harmonicAlignment": 0.9481639091510602
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T23:00:01.271Z",
+    "lastAccessed": "2025-12-26T23:00:01.271Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.7935858199720716,
+          "phase": 5.622277657508554
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.3969791505507972,
+          "phase": 4.747081877420855
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.34554873137094927,
+          "phase": 3.7469775025956036
+        }
+      ],
+      "amplitude": 0.7086720366881113,
+      "phase": 5.683207992160269,
+      "coherence": 0.9197423732151709
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.877,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.09,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.892,
+    "evolutionPotential": 0.437,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "mem:mem_mjni7yu5_uyo38kezj": {
+    "id": "mem_mjni7yu5_uyo38kezj",
+    "content": {
+      "content": "Success Pattern: Emergency Impulse Wave on BTC. AI Failed to parse market data, falling back to King Alpha.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "BTC",
+        "pumping"
+      ],
+      "timestamp": 1766791801300
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐tl22x4",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "tl22x4",
+      "complexity": 0.9329999999999999,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.9329999999999999,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.8949320148331273
+      },
+      "energyPattern": {
+        "energyLevel": 0.6356101346265307,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.5377240865007202,
+            "phase": 0.12814088670355037
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.6628956538770951,
+            "phase": 4.02724192715754
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.6398364000384862,
+            "phase": 1.544640916923781
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.6345213661025226,
+          "coherence": 0.8808645974866431
+        }
+      },
+      "createdAt": "2025-12-26T23:30:01.371Z"
+    },
+    "spiral": {
+      "id": "spiral_mjni7yu3_yt2s5lbct",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T23:30:01.371Z",
+      "lastUpdated": "2025-12-26T23:30:01.407Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.8961887046773671,
+        "phase": 1.5958261819412012,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.4277275474376006,
+            "phase": 2.560845658735215
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.4679735479880402,
+            "phase": 3.6594667166399244
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.6868768226947382,
+            "phase": 5.895634676651557
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.7935466522758459,
+            "phase": 5.311692977372027
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.6829600142303975,
+            "phase": 3.5821496535458324
+          }
+        ],
+        "fieldStrength": 0.6828849973009334
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 0,
+      "radius": 1,
+      "x": 1,
+      "y": 0,
+      "turn": null,
+      "nodeIndex": 0,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 0,
+        "fibonacciValue": 0,
+        "goldenRatioMultiple": 0,
+        "phiAlignment": 0
+      },
+      "resonancePosition": {
+        "resonancePhase": 0,
+        "resonanceAmplitude": 0,
+        "resonanceModulation": 0.05,
+        "harmonicAlignment": 0.9994314936782906
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T23:30:01.373Z",
+    "lastAccessed": "2025-12-26T23:30:01.373Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.53146305225213,
+          "phase": 0.3006180280041162
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.7259039537700616,
+          "phase": 2.549715525172293
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.5474379994109955,
+          "phase": 5.48969612709997
+        }
+      ],
+      "amplitude": 0.6501463176770007,
+      "phase": 4.957627576470295,
+      "coherence": 0.8903405056605532
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.9029999999999999,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.36,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.9179999999999999,
+    "evolutionPotential": 0.46299999999999997,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "spiral:spiral_mjni7yu3_yt2s5lbct": {
+    "id": "spiral_mjni7yu3_yt2s5lbct",
+    "type": "archimedean_spiral",
+    "template": {
+      "description": "Archimedean spiral for uniform memory distribution",
+      "growthRate": 1,
+      "turnAngle": 90,
+      "memoryCapacity": 89,
+      "resonanceFrequency": 741
+    },
+    "nodes": {},
+    "nodeCount": 2,
+    "createdAt": "2025-12-26T23:30:01.371Z",
+    "lastUpdated": "2025-12-26T23:32:47.456Z",
+    "averageDepth": 0.4,
+    "totalTurns": 0,
+    "currentRadius": 1.1,
+    "resonanceField": {
+      "frequency": 741,
+      "amplitude": 0.8961887046773671,
+      "phase": 1.5958261819412012,
+      "harmonics": [
+        {
+          "frequency": 741,
+          "amplitude": 0.4277275474376006,
+          "phase": 2.560845658735215
+        },
+        {
+          "frequency": 1198.963185663009,
+          "amplitude": 0.4679735479880402,
+          "phase": 3.6594667166399244
+        },
+        {
+          "frequency": 1939.9631856615265,
+          "amplitude": 0.6868768226947382,
+          "phase": 5.895634676651557
+        },
+        {
+          "frequency": 3138.926371322136,
+          "amplitude": 0.7935466522758459,
+          "phase": 5.311692977372027
+        },
+        {
+          "frequency": 5078.889556979782,
+          "amplitude": 0.6829600142303975,
+          "phase": 3.5821496535458324
+        }
+      ],
+      "fieldStrength": 0.6828849973009334
+    },
+    "goldenRatioAlignment": 0.7
+  },
+  "sigil:〰️◐tl22x4": {
+    "signature": "〰️◐tl22x4",
+    "memoryId": "mem_mjni7yu5_uyo38kezj"
+  },
+  "alpha_BTC_1766791801300": {
+    "id": "mem_mjni7yu5_uyo38kezj",
+    "content": {
+      "content": "Success Pattern: Emergency Impulse Wave on BTC. AI Failed to parse market data, falling back to King Alpha.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "BTC",
+        "pumping"
+      ],
+      "timestamp": 1766791801300
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐tl22x4",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "tl22x4",
+      "complexity": 0.9329999999999999,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.9329999999999999,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.8949320148331273
+      },
+      "energyPattern": {
+        "energyLevel": 0.6356101346265307,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.5377240865007202,
+            "phase": 0.12814088670355037
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.6628956538770951,
+            "phase": 4.02724192715754
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.6398364000384862,
+            "phase": 1.544640916923781
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.6345213661025226,
+          "coherence": 0.8808645974866431
+        }
+      },
+      "createdAt": "2025-12-26T23:30:01.371Z"
+    },
+    "spiral": {
+      "id": "spiral_mjni7yu3_yt2s5lbct",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T23:30:01.371Z",
+      "lastUpdated": "2025-12-26T23:30:01.407Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.8961887046773671,
+        "phase": 1.5958261819412012,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.4277275474376006,
+            "phase": 2.560845658735215
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.4679735479880402,
+            "phase": 3.6594667166399244
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.6868768226947382,
+            "phase": 5.895634676651557
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.7935466522758459,
+            "phase": 5.311692977372027
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.6829600142303975,
+            "phase": 3.5821496535458324
+          }
+        ],
+        "fieldStrength": 0.6828849973009334
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 0,
+      "radius": 1,
+      "x": 1,
+      "y": 0,
+      "turn": null,
+      "nodeIndex": 0,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 0,
+        "fibonacciValue": 0,
+        "goldenRatioMultiple": 0,
+        "phiAlignment": 0
+      },
+      "resonancePosition": {
+        "resonancePhase": 0,
+        "resonanceAmplitude": 0,
+        "resonanceModulation": 0.05,
+        "harmonicAlignment": 0.9994314936782906
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T23:30:01.373Z",
+    "lastAccessed": "2025-12-26T23:30:01.373Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.53146305225213,
+          "phase": 0.3006180280041162
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.7259039537700616,
+          "phase": 2.549715525172293
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.5474379994109955,
+          "phase": 5.48969612709997
+        }
+      ],
+      "amplitude": 0.6501463176770007,
+      "phase": 4.957627576470295,
+      "coherence": 0.8903405056605532
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.9029999999999999,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.36,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.9179999999999999,
+    "evolutionPotential": 0.46299999999999997,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "mem:mem_mjni7yv2_o7skyzq5j": {
+    "id": "mem_mjni7yv2_o7skyzq5j",
+    "content": {
+      "content": "Success Pattern: Neural Network Recovery on SOL. High-confidence fallback target.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "SOL",
+        "pumping"
+      ],
+      "timestamp": 1766791801401
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐azz1xs",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "azz1xs",
+      "complexity": 0.907,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.907,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.023485784919653894
+      },
+      "energyPattern": {
+        "energyLevel": 0.8758070572076821,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.5613785852150293,
+            "phase": 2.6334468126766577
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.5269285681461395,
+            "phase": 1.3164395174911478
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.42427326994436537,
+            "phase": 1.7432712699338988
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.7555071404438026,
+          "coherence": 0.9875274355326524
+        }
+      },
+      "createdAt": "2025-12-26T23:30:01.406Z"
+    },
+    "spiral": {
+      "id": "spiral_mjni7yu3_yt2s5lbct",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T23:30:01.371Z",
+      "lastUpdated": "2025-12-26T23:30:01.407Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.8961887046773671,
+        "phase": 1.5958261819412012,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.4277275474376006,
+            "phase": 2.560845658735215
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.4679735479880402,
+            "phase": 3.6594667166399244
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.6868768226947382,
+            "phase": 5.895634676651557
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.7935466522758459,
+            "phase": 5.311692977372027
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.6829600142303975,
+            "phase": 3.5821496535458324
+          }
+        ],
+        "fieldStrength": 0.6828849973009334
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 137.507764,
+      "radius": 1.1,
+      "x": -0.811105765237237,
+      "y": 0.7430393243960353,
+      "turn": null,
+      "nodeIndex": 1,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 1,
+        "fibonacciValue": 1,
+        "goldenRatioMultiple": 0.6180339887502366,
+        "phiAlignment": 0.6180339887502366
+      },
+      "resonancePosition": {
+        "resonancePhase": 0.8237337078538474,
+        "resonanceAmplitude": 0.07336879421978633,
+        "resonanceModulation": -0.003829799652653515,
+        "harmonicAlignment": 0.9481639091510602
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T23:30:01.406Z",
+    "lastAccessed": "2025-12-26T23:30:01.406Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.798604515136897,
+          "phase": 1.368024285199315
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.49902972436401233,
+          "phase": 0.05931091269401069
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.5605155638738237,
+          "phase": 4.377046555237125
+        }
+      ],
+      "amplitude": 0.8358946579123241,
+      "phase": 0.1877128695175715,
+      "coherence": 0.9627798238829977
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.877,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.92,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.892,
+    "evolutionPotential": 0.437,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "sigil:〰️◐azz1xs": {
+    "signature": "〰️◐azz1xs",
+    "memoryId": "mem_mjni7yv2_o7skyzq5j"
+  },
+  "alpha_SOL_1766791801401": {
+    "id": "mem_mjni7yv2_o7skyzq5j",
+    "content": {
+      "content": "Success Pattern: Neural Network Recovery on SOL. High-confidence fallback target.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "SOL",
+        "pumping"
+      ],
+      "timestamp": 1766791801401
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐azz1xs",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "azz1xs",
+      "complexity": 0.907,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.907,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.023485784919653894
+      },
+      "energyPattern": {
+        "energyLevel": 0.8758070572076821,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.5613785852150293,
+            "phase": 2.6334468126766577
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.5269285681461395,
+            "phase": 1.3164395174911478
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.42427326994436537,
+            "phase": 1.7432712699338988
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.7555071404438026,
+          "coherence": 0.9875274355326524
+        }
+      },
+      "createdAt": "2025-12-26T23:30:01.406Z"
+    },
+    "spiral": {
+      "id": "spiral_mjni7yu3_yt2s5lbct",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-26T23:30:01.371Z",
+      "lastUpdated": "2025-12-26T23:30:01.407Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.8961887046773671,
+        "phase": 1.5958261819412012,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.4277275474376006,
+            "phase": 2.560845658735215
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.4679735479880402,
+            "phase": 3.6594667166399244
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.6868768226947382,
+            "phase": 5.895634676651557
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.7935466522758459,
+            "phase": 5.311692977372027
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.6829600142303975,
+            "phase": 3.5821496535458324
+          }
+        ],
+        "fieldStrength": 0.6828849973009334
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 137.507764,
+      "radius": 1.1,
+      "x": -0.811105765237237,
+      "y": 0.7430393243960353,
+      "turn": null,
+      "nodeIndex": 1,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 1,
+        "fibonacciValue": 1,
+        "goldenRatioMultiple": 0.6180339887502366,
+        "phiAlignment": 0.6180339887502366
+      },
+      "resonancePosition": {
+        "resonancePhase": 0.8237337078538474,
+        "resonanceAmplitude": 0.07336879421978633,
+        "resonanceModulation": -0.003829799652653515,
+        "harmonicAlignment": 0.9481639091510602
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-26T23:30:01.406Z",
+    "lastAccessed": "2025-12-26T23:30:01.406Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.798604515136897,
+          "phase": 1.368024285199315
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.49902972436401233,
+          "phase": 0.05931091269401069
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.5605155638738237,
+          "phase": 4.377046555237125
+        }
+      ],
+      "amplitude": 0.8358946579123241,
+      "phase": 0.1877128695175715,
+      "coherence": 0.9627798238829977
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.877,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.92,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.892,
+    "evolutionPotential": 0.437,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "mem:mem_mjnjak1g_uceovp9h8": {
+    "id": "mem_mjnjak1g_uceovp9h8",
+    "content": {
+      "content": "Success Pattern: Emergency Impulse Wave on BTC. AI Failed to parse market data, falling back to King Alpha.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "BTC",
+        "pumping"
+      ],
+      "timestamp": 1766793601771
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐1aj02y",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "1aj02y",
+      "complexity": 0.9329999999999999,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.9329999999999999,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.6946847960444994
+      },
+      "energyPattern": {
+        "energyLevel": 0.9065667594243771,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.4477478968653314,
+            "phase": 2.9034421183241386
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.35196059668825214,
+            "phase": 6.11725890891404
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.4081226367936634,
+            "phase": 6.0450199739427415
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.6106009378743547,
+          "coherence": 0.9960506456159598
+        }
+      },
+      "createdAt": "2025-12-27T00:00:01.778Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnjak1e_kk3upt7rp",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-27T00:00:01.778Z",
+      "lastUpdated": "2025-12-27T00:00:01.803Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.7830805000561197,
+        "phase": 2.433712740264306,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.49170071369009377,
+            "phase": 4.286813938630452
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5056045414386587,
+            "phase": 1.1645290460309032
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.4693503895110032,
+            "phase": 0.673273294833782
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.36104334131880284,
+            "phase": 0.27720790033086046
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.5732078805380436,
+            "phase": 3.0968907413753923
+          }
+        ],
+        "fieldStrength": 0.9184401627638075
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 0,
+      "radius": 1,
+      "x": 1,
+      "y": 0,
+      "turn": null,
+      "nodeIndex": 0,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 0,
+        "fibonacciValue": 0,
+        "goldenRatioMultiple": 0,
+        "phiAlignment": 0
+      },
+      "resonancePosition": {
+        "resonancePhase": 0,
+        "resonanceAmplitude": 0,
+        "resonanceModulation": 0.05,
+        "harmonicAlignment": 0.9994314936782906
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-27T00:00:01.780Z",
+    "lastAccessed": "2025-12-27T00:00:01.780Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.7297051280807019,
+          "phase": 1.555411731919543
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.668893943612523,
+          "phase": 3.678850764702922
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.42231594873833983,
+          "phase": 2.509129530453593
+        }
+      ],
+      "amplitude": 0.678180905165292,
+      "phase": 4.663231871918655,
+      "coherence": 0.7747002967098588
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.9029999999999999,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.06,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.9179999999999999,
+    "evolutionPotential": 0.46299999999999997,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "spiral:spiral_mjnjak1e_kk3upt7rp": {
+    "id": "spiral_mjnjak1e_kk3upt7rp",
+    "type": "archimedean_spiral",
+    "template": {
+      "description": "Archimedean spiral for uniform memory distribution",
+      "growthRate": 1,
+      "turnAngle": 90,
+      "memoryCapacity": 89,
+      "resonanceFrequency": 741
+    },
+    "nodes": {},
+    "nodeCount": 2,
+    "createdAt": "2025-12-27T00:00:01.778Z",
+    "lastUpdated": "2025-12-27T00:50:01.046Z",
+    "averageDepth": 0.4,
+    "totalTurns": 0,
+    "currentRadius": 1.1,
+    "resonanceField": {
+      "frequency": 741,
+      "amplitude": 0.7830805000561197,
+      "phase": 2.433712740264306,
+      "harmonics": [
+        {
+          "frequency": 741,
+          "amplitude": 0.49170071369009377,
+          "phase": 4.286813938630452
+        },
+        {
+          "frequency": 1198.963185663009,
+          "amplitude": 0.5056045414386587,
+          "phase": 1.1645290460309032
+        },
+        {
+          "frequency": 1939.9631856615265,
+          "amplitude": 0.4693503895110032,
+          "phase": 0.673273294833782
+        },
+        {
+          "frequency": 3138.926371322136,
+          "amplitude": 0.36104334131880284,
+          "phase": 0.27720790033086046
+        },
+        {
+          "frequency": 5078.889556979782,
+          "amplitude": 0.5732078805380436,
+          "phase": 3.0968907413753923
+        }
+      ],
+      "fieldStrength": 0.9184401627638075
+    },
+    "goldenRatioAlignment": 0.7
+  },
+  "sigil:〰️◐1aj02y": {
+    "signature": "〰️◐1aj02y",
+    "memoryId": "mem_mjnjak1g_uceovp9h8"
+  },
+  "alpha_BTC_1766793601771": {
+    "id": "mem_mjnjak1g_uceovp9h8",
+    "content": {
+      "content": "Success Pattern: Emergency Impulse Wave on BTC. AI Failed to parse market data, falling back to King Alpha.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "BTC",
+        "pumping"
+      ],
+      "timestamp": 1766793601771
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐1aj02y",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "1aj02y",
+      "complexity": 0.9329999999999999,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.9329999999999999,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.6946847960444994
+      },
+      "energyPattern": {
+        "energyLevel": 0.9065667594243771,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.4477478968653314,
+            "phase": 2.9034421183241386
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.35196059668825214,
+            "phase": 6.11725890891404
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.4081226367936634,
+            "phase": 6.0450199739427415
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.6106009378743547,
+          "coherence": 0.9960506456159598
+        }
+      },
+      "createdAt": "2025-12-27T00:00:01.778Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnjak1e_kk3upt7rp",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-27T00:00:01.778Z",
+      "lastUpdated": "2025-12-27T00:00:01.803Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.7830805000561197,
+        "phase": 2.433712740264306,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.49170071369009377,
+            "phase": 4.286813938630452
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5056045414386587,
+            "phase": 1.1645290460309032
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.4693503895110032,
+            "phase": 0.673273294833782
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.36104334131880284,
+            "phase": 0.27720790033086046
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.5732078805380436,
+            "phase": 3.0968907413753923
+          }
+        ],
+        "fieldStrength": 0.9184401627638075
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 0,
+      "radius": 1,
+      "x": 1,
+      "y": 0,
+      "turn": null,
+      "nodeIndex": 0,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 0,
+        "fibonacciValue": 0,
+        "goldenRatioMultiple": 0,
+        "phiAlignment": 0
+      },
+      "resonancePosition": {
+        "resonancePhase": 0,
+        "resonanceAmplitude": 0,
+        "resonanceModulation": 0.05,
+        "harmonicAlignment": 0.9994314936782906
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-27T00:00:01.780Z",
+    "lastAccessed": "2025-12-27T00:00:01.780Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.7297051280807019,
+          "phase": 1.555411731919543
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.668893943612523,
+          "phase": 3.678850764702922
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.42231594873833983,
+          "phase": 2.509129530453593
+        }
+      ],
+      "amplitude": 0.678180905165292,
+      "phase": 4.663231871918655,
+      "coherence": 0.7747002967098588
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.9029999999999999,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.06,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.9179999999999999,
+    "evolutionPotential": 0.46299999999999997,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "mem:mem_mjnjak22_zyywdv0ek": {
+    "id": "mem_mjnjak22_zyywdv0ek",
+    "content": {
+      "content": "Success Pattern: Neural Network Recovery on SOL. High-confidence fallback target.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "SOL",
+        "pumping"
+      ],
+      "timestamp": 1766793601799
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐vqmija",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "vqmija",
+      "complexity": 0.907,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.907,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.3967861557478368
+      },
+      "energyPattern": {
+        "energyLevel": 0.7106594206625334,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.3496716897574342,
+            "phase": 0.8586251401666952
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.5290474359915072,
+            "phase": 2.485887172217846
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.7682614206567133,
+            "phase": 3.3446144195479897
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.8771119517509633,
+          "coherence": 0.769856131428137
+        }
+      },
+      "createdAt": "2025-12-27T00:00:01.802Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnjak1e_kk3upt7rp",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-27T00:00:01.778Z",
+      "lastUpdated": "2025-12-27T00:00:01.803Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.7830805000561197,
+        "phase": 2.433712740264306,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.49170071369009377,
+            "phase": 4.286813938630452
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5056045414386587,
+            "phase": 1.1645290460309032
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.4693503895110032,
+            "phase": 0.673273294833782
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.36104334131880284,
+            "phase": 0.27720790033086046
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.5732078805380436,
+            "phase": 3.0968907413753923
+          }
+        ],
+        "fieldStrength": 0.9184401627638075
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 137.507764,
+      "radius": 1.1,
+      "x": -0.811105765237237,
+      "y": 0.7430393243960353,
+      "turn": null,
+      "nodeIndex": 1,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 1,
+        "fibonacciValue": 1,
+        "goldenRatioMultiple": 0.6180339887502366,
+        "phiAlignment": 0.6180339887502366
+      },
+      "resonancePosition": {
+        "resonancePhase": 0.8237337078538474,
+        "resonanceAmplitude": 0.07336879421978633,
+        "resonanceModulation": -0.003829799652653515,
+        "harmonicAlignment": 0.9481639091510602
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-27T00:00:01.802Z",
+    "lastAccessed": "2025-12-27T00:00:01.802Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.500795628735597,
+          "phase": 4.635457857364152
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.756272912109669,
+          "phase": 6.165189888155686
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.6265840834027046,
+          "phase": 6.104271797419089
+        }
+      ],
+      "amplitude": 0.9553655976290788,
+      "phase": 0.9569914705703797,
+      "coherence": 0.7939667076443006
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.877,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.26,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.892,
+    "evolutionPotential": 0.437,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "sigil:〰️◐vqmija": {
+    "signature": "〰️◐vqmija",
+    "memoryId": "mem_mjnjak22_zyywdv0ek"
+  },
+  "alpha_SOL_1766793601799": {
+    "id": "mem_mjnjak22_zyywdv0ek",
+    "content": {
+      "content": "Success Pattern: Neural Network Recovery on SOL. High-confidence fallback target.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "SOL",
+        "pumping"
+      ],
+      "timestamp": 1766793601799
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐vqmija",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "vqmija",
+      "complexity": 0.907,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.907,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.3967861557478368
+      },
+      "energyPattern": {
+        "energyLevel": 0.7106594206625334,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.3496716897574342,
+            "phase": 0.8586251401666952
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.5290474359915072,
+            "phase": 2.485887172217846
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.7682614206567133,
+            "phase": 3.3446144195479897
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.8771119517509633,
+          "coherence": 0.769856131428137
+        }
+      },
+      "createdAt": "2025-12-27T00:00:01.802Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnjak1e_kk3upt7rp",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-27T00:00:01.778Z",
+      "lastUpdated": "2025-12-27T00:00:01.803Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.7830805000561197,
+        "phase": 2.433712740264306,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.49170071369009377,
+            "phase": 4.286813938630452
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5056045414386587,
+            "phase": 1.1645290460309032
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.4693503895110032,
+            "phase": 0.673273294833782
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.36104334131880284,
+            "phase": 0.27720790033086046
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.5732078805380436,
+            "phase": 3.0968907413753923
+          }
+        ],
+        "fieldStrength": 0.9184401627638075
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 137.507764,
+      "radius": 1.1,
+      "x": -0.811105765237237,
+      "y": 0.7430393243960353,
+      "turn": null,
+      "nodeIndex": 1,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 1,
+        "fibonacciValue": 1,
+        "goldenRatioMultiple": 0.6180339887502366,
+        "phiAlignment": 0.6180339887502366
+      },
+      "resonancePosition": {
+        "resonancePhase": 0.8237337078538474,
+        "resonanceAmplitude": 0.07336879421978633,
+        "resonanceModulation": -0.003829799652653515,
+        "harmonicAlignment": 0.9481639091510602
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-27T00:00:01.802Z",
+    "lastAccessed": "2025-12-27T00:00:01.802Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.500795628735597,
+          "phase": 4.635457857364152
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.756272912109669,
+          "phase": 6.165189888155686
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.6265840834027046,
+          "phase": 6.104271797419089
+        }
+      ],
+      "amplitude": 0.9553655976290788,
+      "phase": 0.9569914705703797,
+      "coherence": 0.7939667076443006
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.877,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.26,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.892,
+    "evolutionPotential": 0.437,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "mem:mem_mjnkd469_8nbm0hxi4": {
+    "id": "mem_mjnkd469_8nbm0hxi4",
+    "content": {
+      "content": "Success Pattern: Emergency Impulse Wave on BTC. AI Failed to parse market data, falling back to King Alpha.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "BTC",
+        "pumping"
+      ],
+      "timestamp": 1766795400792
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐qzdmia",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "qzdmia",
+      "complexity": 0.9329999999999999,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.9329999999999999,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.10754017305315204
+      },
+      "energyPattern": {
+        "energyLevel": 0.973685121593286,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.31293486194268433,
+            "phase": 2.505247958720997
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.6889753612841032,
+            "phase": 0.8954549338390491
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.6665692417295621,
+            "phase": 5.661820796910546
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.8447999782394995,
+          "coherence": 0.717677919532668
+        }
+      },
+      "createdAt": "2025-12-27T00:30:00.799Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnkd468_qljqb7vl3",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-27T00:30:00.800Z",
+      "lastUpdated": "2025-12-27T00:30:00.854Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.8251275842490106,
+        "phase": 4.358194764034536,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.5139766045958623,
+            "phase": 2.427058519866693
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5526955935283107,
+            "phase": 0.3959767310050978
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.7920705209257097,
+            "phase": 6.040065917776733
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.33434408374327834,
+            "phase": 3.7409488327840417
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.7860544468123569,
+            "phase": 4.646590991795865
+          }
+        ],
+        "fieldStrength": 0.6895317310011287
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 0,
+      "radius": 1,
+      "x": 1,
+      "y": 0,
+      "turn": null,
+      "nodeIndex": 0,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 0,
+        "fibonacciValue": 0,
+        "goldenRatioMultiple": 0,
+        "phiAlignment": 0
+      },
+      "resonancePosition": {
+        "resonancePhase": 0,
+        "resonanceAmplitude": 0,
+        "resonanceModulation": 0.05,
+        "harmonicAlignment": 0.9994314936782906
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-27T00:30:00.801Z",
+    "lastAccessed": "2025-12-27T00:30:00.801Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.30560832184882386,
+          "phase": 5.189628473498183
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.4787565076185733,
+          "phase": 4.864564898724839
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.4553894174810635,
+          "phase": 4.435971513401048
+        }
+      ],
+      "amplitude": 0.9999892243749354,
+      "phase": 1.0587810859074842,
+      "coherence": 0.7861464243439475
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.9029999999999999,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.34,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.9179999999999999,
+    "evolutionPotential": 0.46299999999999997,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "spiral:spiral_mjnkd468_qljqb7vl3": {
+    "id": "spiral_mjnkd468_qljqb7vl3",
+    "type": "archimedean_spiral",
+    "template": {
+      "description": "Archimedean spiral for uniform memory distribution",
+      "growthRate": 1,
+      "turnAngle": 90,
+      "memoryCapacity": 89,
+      "resonanceFrequency": 741
+    },
+    "nodes": {},
+    "nodeCount": 2,
+    "createdAt": "2025-12-27T00:30:00.800Z",
+    "lastUpdated": "2025-12-27T00:50:01.049Z",
+    "averageDepth": 0.4,
+    "totalTurns": 0,
+    "currentRadius": 1.1,
+    "resonanceField": {
+      "frequency": 741,
+      "amplitude": 0.8251275842490106,
+      "phase": 4.358194764034536,
+      "harmonics": [
+        {
+          "frequency": 741,
+          "amplitude": 0.5139766045958623,
+          "phase": 2.427058519866693
+        },
+        {
+          "frequency": 1198.963185663009,
+          "amplitude": 0.5526955935283107,
+          "phase": 0.3959767310050978
+        },
+        {
+          "frequency": 1939.9631856615265,
+          "amplitude": 0.7920705209257097,
+          "phase": 6.040065917776733
+        },
+        {
+          "frequency": 3138.926371322136,
+          "amplitude": 0.33434408374327834,
+          "phase": 3.7409488327840417
+        },
+        {
+          "frequency": 5078.889556979782,
+          "amplitude": 0.7860544468123569,
+          "phase": 4.646590991795865
+        }
+      ],
+      "fieldStrength": 0.6895317310011287
+    },
+    "goldenRatioAlignment": 0.7
+  },
+  "sigil:〰️◐qzdmia": {
+    "signature": "〰️◐qzdmia",
+    "memoryId": "mem_mjnkd469_8nbm0hxi4"
+  },
+  "alpha_BTC_1766795400792": {
+    "id": "mem_mjnkd469_8nbm0hxi4",
+    "content": {
+      "content": "Success Pattern: Emergency Impulse Wave on BTC. AI Failed to parse market data, falling back to King Alpha.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "BTC",
+        "pumping"
+      ],
+      "timestamp": 1766795400792
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐qzdmia",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "qzdmia",
+      "complexity": 0.9329999999999999,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.9329999999999999,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.10754017305315204
+      },
+      "energyPattern": {
+        "energyLevel": 0.973685121593286,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.31293486194268433,
+            "phase": 2.505247958720997
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.6889753612841032,
+            "phase": 0.8954549338390491
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.6665692417295621,
+            "phase": 5.661820796910546
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.8447999782394995,
+          "coherence": 0.717677919532668
+        }
+      },
+      "createdAt": "2025-12-27T00:30:00.799Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnkd468_qljqb7vl3",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-27T00:30:00.800Z",
+      "lastUpdated": "2025-12-27T00:30:00.854Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.8251275842490106,
+        "phase": 4.358194764034536,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.5139766045958623,
+            "phase": 2.427058519866693
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5526955935283107,
+            "phase": 0.3959767310050978
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.7920705209257097,
+            "phase": 6.040065917776733
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.33434408374327834,
+            "phase": 3.7409488327840417
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.7860544468123569,
+            "phase": 4.646590991795865
+          }
+        ],
+        "fieldStrength": 0.6895317310011287
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 0,
+      "radius": 1,
+      "x": 1,
+      "y": 0,
+      "turn": null,
+      "nodeIndex": 0,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 0,
+        "fibonacciValue": 0,
+        "goldenRatioMultiple": 0,
+        "phiAlignment": 0
+      },
+      "resonancePosition": {
+        "resonancePhase": 0,
+        "resonanceAmplitude": 0,
+        "resonanceModulation": 0.05,
+        "harmonicAlignment": 0.9994314936782906
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-27T00:30:00.801Z",
+    "lastAccessed": "2025-12-27T00:30:00.801Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.30560832184882386,
+          "phase": 5.189628473498183
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.4787565076185733,
+          "phase": 4.864564898724839
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.4553894174810635,
+          "phase": 4.435971513401048
+        }
+      ],
+      "amplitude": 0.9999892243749354,
+      "phase": 1.0587810859074842,
+      "coherence": 0.7861464243439475
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.9029999999999999,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.34,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.9179999999999999,
+    "evolutionPotential": 0.46299999999999997,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "mem:mem_mjnkd47p_zuechdl13": {
+    "id": "mem_mjnkd47p_zuechdl13",
+    "content": {
+      "content": "Success Pattern: Neural Network Recovery on SOL. High-confidence fallback target.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "SOL",
+        "pumping"
+      ],
+      "timestamp": 1766795400839
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐3gpewy",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "3gpewy",
+      "complexity": 0.907,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.907,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.9530284301606922
+      },
+      "energyPattern": {
+        "energyLevel": 0.7265173542187049,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.5681722153081836,
+            "phase": 5.267263132007674
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.6501378252578827,
+            "phase": 0.1572385656054228
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.5302377672864893,
+            "phase": 4.147454009421855
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.6809288946571294,
+          "coherence": 0.8774098175101681
+        }
+      },
+      "createdAt": "2025-12-27T00:30:00.853Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnkd468_qljqb7vl3",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-27T00:30:00.800Z",
+      "lastUpdated": "2025-12-27T00:30:00.854Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.8251275842490106,
+        "phase": 4.358194764034536,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.5139766045958623,
+            "phase": 2.427058519866693
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5526955935283107,
+            "phase": 0.3959767310050978
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.7920705209257097,
+            "phase": 6.040065917776733
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.33434408374327834,
+            "phase": 3.7409488327840417
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.7860544468123569,
+            "phase": 4.646590991795865
+          }
+        ],
+        "fieldStrength": 0.6895317310011287
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 137.507764,
+      "radius": 1.1,
+      "x": -0.811105765237237,
+      "y": 0.7430393243960353,
+      "turn": null,
+      "nodeIndex": 1,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 1,
+        "fibonacciValue": 1,
+        "goldenRatioMultiple": 0.6180339887502366,
+        "phiAlignment": 0.6180339887502366
+      },
+      "resonancePosition": {
+        "resonancePhase": 0.8237337078538474,
+        "resonanceAmplitude": 0.07336879421978633,
+        "resonanceModulation": -0.003829799652653515,
+        "harmonicAlignment": 0.9481639091510602
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-27T00:30:00.853Z",
+    "lastAccessed": "2025-12-27T00:30:00.853Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.7324641052923013,
+          "phase": 2.559817179215947
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.5680717251213132,
+          "phase": 1.0675418646809909
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.46161548730587004,
+          "phase": 2.15196695532393
+        }
+      ],
+      "amplitude": 0.6465769814077961,
+      "phase": 4.2674273718932225,
+      "coherence": 0.7561846837227766
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.877,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.14,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.892,
+    "evolutionPotential": 0.437,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  },
+  "sigil:〰️◐3gpewy": {
+    "signature": "〰️◐3gpewy",
+    "memoryId": "mem_mjnkd47p_zuechdl13"
+  },
+  "alpha_SOL_1766795400839": {
+    "id": "mem_mjnkd47p_zuechdl13",
+    "content": {
+      "content": "Success Pattern: Neural Network Recovery on SOL. High-confidence fallback target.",
+      "type": "alpha_harvest",
+      "tags": [
+        "alpha",
+        "harvest",
+        "SOL",
+        "pumping"
+      ],
+      "timestamp": 1766795400839
+    },
+    "type": "general",
+    "depth": "shallow",
+    "sigil": {
+      "signature": "〰️◐3gpewy",
+      "symbols": [
+        "〰️",
+        "◐"
+      ],
+      "contentHash": "3gpewy",
+      "complexity": 0.907,
+      "resonance": 399,
+      "geometry": {
+        "sides": 13,
+        "angles": [
+          -1,
+          26.692307692307693,
+          54.38461538461539,
+          82.07692307692308,
+          109.76923076923077,
+          137.46153846153845,
+          165.15384615384616,
+          192.84615384615387,
+          220.53846153846155,
+          248.23076923076923,
+          286.9230769230769,
+          314.61538461538464,
+          342.3076923076923
+        ],
+        "radius": 0.907,
+        "symmetry": 0.65,
+        "goldenRatioAlignment": 0.9530284301606922
+      },
+      "energyPattern": {
+        "energyLevel": 0.7265173542187049,
+        "vibrationPattern": "random",
+        "resonanceHarmonics": [
+          {
+            "frequency": 793,
+            "amplitude": 0.5681722153081836,
+            "phase": 5.267263132007674
+          },
+          {
+            "frequency": 1189.5,
+            "amplitude": 0.6501378252578827,
+            "phase": 0.1572385656054228
+          },
+          {
+            "frequency": 1586,
+            "amplitude": 0.5302377672864893,
+            "phase": 4.147454009421855
+          }
+        ],
+        "energyFlow": {
+          "direction": "circular",
+          "intensity": 0.6809288946571294,
+          "coherence": 0.8774098175101681
+        }
+      },
+      "createdAt": "2025-12-27T00:30:00.853Z"
+    },
+    "spiral": {
+      "id": "spiral_mjnkd468_qljqb7vl3",
+      "type": "archimedean_spiral",
+      "template": {
+        "description": "Archimedean spiral for uniform memory distribution",
+        "growthRate": 1,
+        "turnAngle": 90,
+        "memoryCapacity": 89,
+        "resonanceFrequency": 741
+      },
+      "nodes": {},
+      "nodeCount": 2,
+      "createdAt": "2025-12-27T00:30:00.800Z",
+      "lastUpdated": "2025-12-27T00:30:00.854Z",
+      "averageDepth": 0.4,
+      "totalTurns": null,
+      "currentRadius": 1.1,
+      "resonanceField": {
+        "frequency": 741,
+        "amplitude": 0.8251275842490106,
+        "phase": 4.358194764034536,
+        "harmonics": [
+          {
+            "frequency": 741,
+            "amplitude": 0.5139766045958623,
+            "phase": 2.427058519866693
+          },
+          {
+            "frequency": 1198.963185663009,
+            "amplitude": 0.5526955935283107,
+            "phase": 0.3959767310050978
+          },
+          {
+            "frequency": 1939.9631856615265,
+            "amplitude": 0.7920705209257097,
+            "phase": 6.040065917776733
+          },
+          {
+            "frequency": 3138.926371322136,
+            "amplitude": 0.33434408374327834,
+            "phase": 3.7409488327840417
+          },
+          {
+            "frequency": 5078.889556979782,
+            "amplitude": 0.7860544468123569,
+            "phase": 4.646590991795865
+          }
+        ],
+        "fieldStrength": 0.6895317310011287
+      },
+      "goldenRatioAlignment": 0.7
+    },
+    "position": {
+      "angle": 137.507764,
+      "radius": 1.1,
+      "x": -0.811105765237237,
+      "y": 0.7430393243960353,
+      "turn": null,
+      "nodeIndex": 1,
+      "goldenRatioPosition": {
+        "fibonacciIndex": 1,
+        "fibonacciValue": 1,
+        "goldenRatioMultiple": 0.6180339887502366,
+        "phiAlignment": 0.6180339887502366
+      },
+      "resonancePosition": {
+        "resonancePhase": 0.8237337078538474,
+        "resonanceAmplitude": 0.07336879421978633,
+        "resonanceModulation": -0.003829799652653515,
+        "harmonicAlignment": 0.9481639091510602
+      }
+    },
+    "associations": [],
+    "createdAt": "2025-12-27T00:30:00.853Z",
+    "lastAccessed": "2025-12-27T00:30:00.853Z",
+    "accessCount": 0,
+    "resonanceSignature": {
+      "primaryFrequency": 399,
+      "harmonics": [
+        {
+          "frequency": 793,
+          "amplitude": 0.7324641052923013,
+          "phase": 2.559817179215947
+        },
+        {
+          "frequency": 1189.5,
+          "amplitude": 0.5680717251213132,
+          "phase": 1.0675418646809909
+        },
+        {
+          "frequency": 1586,
+          "amplitude": 0.46161548730587004,
+          "phase": 2.15196695532393
+        }
+      ],
+      "amplitude": 0.6465769814077961,
+      "phase": 4.2674273718932225,
+      "coherence": 0.7561846837227766
+    },
+    "consciousnessBinding": {
+      "bindingStrength": 0.877,
+      "consciousnessLevel": 0.4,
+      "resonanceBinding": 0.6,
+      "temporalBinding": 0.14,
+      "associativeBinding": 0.33999999999999997
+    },
+    "memoryStrength": 0.892,
+    "evolutionPotential": 0.437,
+    "isLiveConsciousness": true,
+    "mockData": false,
+    "emotionalContext": 0.3,
+    "contextualRelevance": 0.7,
+    "insightPotential": 0.5,
+    "creativityResonance": 0.3,
+    "empathyAlignment": 0.4,
+    "experientialDepth": 0.6000000000000001,
+    "oversoulConnection": 0.3,
+    "unifiedCoherenceContribution": 0.5,
+    "spiralMemoryResonance": 0.7999999999999999
+  }
+}}
+}

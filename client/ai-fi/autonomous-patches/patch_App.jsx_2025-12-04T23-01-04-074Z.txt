@@ -1,0 +1,168 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T23:01:04.074Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect, useCallback } from 'react';
+
+// Assuming these components and services already exist in the project
+import Header from './components/Header';
+import PairSelector from './components/PairSelector';
+import InfoCards from './components/InfoCards';
+import Chart from './components/Chart';
+import api from './services/api'; // Assuming a service layer for API calls
+import './App.css';
+
+/**
+ * LoadingOverlay provides a full-screen loading indicator for the initial app load.
+ * This is a self-contained component to avoid creating extra files.
+ */
+const LoadingOverlay = () => (
+  <div style={{
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    width: '100vw',
+    height: '100vh',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(10, 10, 25, 0.95)',
+    zIndex: 9999,
+    flexDirection: 'column',
+    gap: '20px',
+    color: '#e0e0e0',
+    fontFamily: 'sans-serif',
+  }}>
+    <div className="spinner"></div>
+    <p style={{ fontSize: '1.2rem', letterSpacing: '0.5px' }}>Initializing AI-Fi Interface...</p>
+    <style>{`
+      .spinner {
+        border: 4px solid rgba(255, 255, 255, 0.2);
+        border-top-color: #00d8ff;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    `}</style>
+  </div>
+);
+
+/**
+ * AppError provides a user-friendly message when the application fails to load.
+ */
+const AppError = ({ message, onRetry }) => (
+    <div style={{
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
+      height: '100vh',
+      color: '#ff4d4d',
+      backgroundColor: '#10101a',
+      fontFamily: 'sans-serif',
+      padding: '20px',
+      textAlign: 'center',
+    }}>
+        <h2 style={{ marginBottom: '15px' }}>Application Error</h2>
+        <p style={{ marginBottom: '25px' }}>{message}</p>
+        <button onClick={onRetry} style={{
+            padding: '10px 20px',
+            fontSize: '1rem',
+            color: 'white',
+            backgroundColor: '#007bff',
+            border: 'none',
+            borderRadius: '5px',
+            cursor: 'pointer',
+            transition: 'background-color 0.2s',
+        }} onMouseOver={e => e.currentTarget.style.backgroundColor = '#0056b3'} onMouseOut={e => e.currentTarget.style.backgroundColor = '#007bff'}>
+            Try Again
+        </button>
+    </div>
+);
+
+
+function App() {
+  const [wallet, setWallet] = useState(null);
+  const [pairs, setPairs] = useState([]);
+  const [selectedPair, setSelectedPair] = useState(null);
+  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(true); // FIX: Added loading state
+
+  const initializeApp = useCallback(async () => {
+    // Reset state before fetching
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      // Fetch critical data in parallel for a faster initial load
+      const [walletData, pairsData] = await Promise.all([
+        api.fetchWallet(),
+        api.fetchPairs(),
+      ]);
+
+      setWallet(walletData);
+      setPairs(pairsData);
+
+      // Set a default selected pair once data is available
+      if (pairsData && pairsData.length > 0) {
+        setSelectedPair(pairsData[0]);
+      }
+    } catch (err) {
+      console.error("Failed to initialize the application:", err);
+      setError("Could not connect to services. Please check your connection and try again.");
+    } finally {
+      // FIX: Ensure loading is set to false after fetching is complete,
+      // regardless of success or failure.
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    initializeApp();
+  }, [initializeApp]);
+
+  const handlePairSelect = (pair) => {
+    // In a real app, you might show a smaller, localized loader here while chart data updates
+    setSelectedPair(pair);
+  };
+
+  // FIX: Conditionally render a full-page loading indicator.
+  // This prevents the user from seeing a blank or partially-loaded page.
+  if (isLoading) {
+    return <LoadingOverlay />;
+  }
+
+  // Render a user-friendly error screen if initialization failed
+  if (error) {
+    return <AppError message={error} onRetry={initializeApp} />;
+  }
+
+  return (
+    <div className="App">
+      <Header wallet={wallet} />
+      <main>
+        <PairSelector
+          pairs={pairs}
+          selectedPair={selectedPair}
+          onSelect={handlePairSelect}
+        />
+        <div className="main-content">
+          <InfoCards pair={selectedPair} />
+          <Chart pair={selectedPair} />
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;

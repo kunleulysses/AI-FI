@@ -1,0 +1,32 @@
+{
+    "compilerOptions": {
+        "target": "es2020",
+        "module": "commonjs",
+        "lib": [
+            "es2020"
+        ],
+        "outDir": "../dist/consciousness",
+        "rootDir": "./consciousness",
+        "baseUrl": ".",
+        "moduleResolution": "node",
+        "allowJs": false,
+        "checkJs": false,
+        "strict": false,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "resolveJsonModule": true,
+        "declaration": false,
+        "sourceMap": false,
+        "noEmitOnError": false
+    },
+    "include": [
+        "./consciousness/**/*.ts"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist",
+        "consciousness/generated",
+        "consciousness/scripts/test_bridge.ts"
+    ]
+}

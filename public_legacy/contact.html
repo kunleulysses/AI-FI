@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact AI-Fi | Get in Touch with the Architects</title>
+    <meta name="description" content="Connect with the AI-Fi team for early access, partnerships, or support.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0d9488;
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: rgba(0, 0, 0, 0.06);
+            --text-main: #020617;
+            --text-sub: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #020617 0%, #0d9488 50%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140%;
+            height: 50%;
+            background: radial-gradient(circle at 50% 50%, rgba(13, 148, 136, 0.05), transparent_70%);
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        .premium-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        .dot-grid {
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+
+<body class="dot-grid">
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+
+        const Icons = {
+            Logo: () => (
+                <img src="assets/logo.png" alt="AI-Fi Logo" className="w-8 h-8" />
+            ),
+            ArrowRight: ({ className }) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>,
+            Mail: ({ className }) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M22 7l-10 6L2 7" /></svg>,
+            MapPin: ({ className }) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" /></svg>,
+            MessageSquare: ({ className }) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" /></svg>,
+        };
+
+        const Nav = () => (
+            <nav className="fixed top-0 left-0 right-0 z-50">
+                <div className="max-w-7xl mx-auto px-6 py-6">
+                    <div className="flex items-center justify-between bg-white/70 backdrop-blur-xl border border-black/[0.05] rounded-full px-6 py-2 shadow-sm">
+                        <a href="index.html" className="flex items-center gap-3 text-slate-900 font-bold tracking-tight">
+                            <Icons.Logo />
+                            <span className="text-xl">AI-Fi</span>
+                        </a>
+                        <div className="hidden md:flex items-center gap-10 text-[13px] font-medium text-slate-500 uppercase tracking-wider">
+                            <a href="about.html" className="hover:text-black transition-colors">About</a>
+                            <a href="index.html#simulation" className="hover:text-black transition-colors">Demo</a>
+                            <a href="index.html#capabilities" className="hover:text-black transition-colors">Features</a>
+                            <a href="contact.html" className="text-black font-bold transition-colors">Contact</a>
+                        </div>
+                        <a href="index.html#contact" className="px-6 py-2.5 bg-slate-900 text-white text-[13px] font-bold rounded-full hover:bg-slate-800 transition-all shadow-md active:scale-95">
+                            Get Access
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        );
+
+        const Footer = () => (
+            <footer className="py-12 px-6 border-t border-slate-100 bg-white">
+                <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div className="flex items-center gap-4">
+                        <Icons.Logo />
+                        <span className="font-black text-2xl tracking-tighter">AI-Fi</span>
+                        <div className="h-4 w-px bg-slate-200" />
+                        <span className="text-slate-400 text-xs font-bold uppercase tracking-widest">© 2025 AI-Fi Systems</span>
+                    </div>
+                    <div className="flex gap-10 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                        <a href="privacy.html" className="hover:text-black transition-colors">Privacy</a>
+                        <a href="terms.html" className="hover:text-black transition-colors">Terms</a>
+                        <a href="contact.html" className="hover:text-black transition-colors">Contact</a>
+                    </div>
+                    <div className="flex items-center gap-3">
+                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Global Status</span>
+                        <span className="w-2 h-2 rounded-full bg-teal-500 shadow-[0_0_10px_rgba(20,184,166,0.5)]" />
+                    </div>
+                </div>
+            </footer>
+        );
+
+        const Contact = () => {
+            const [status, setStatus] = useState('');
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                setStatus('sending');
+                setTimeout(() => setStatus('sent'), 1500);
+            };
+
+            return (
+                <div className="min-h-screen pt-48 pb-20 px-6">
+                    <section className="relative max-w-6xl mx-auto">
+                        <div className="hero-glow" />
+                        <div className="relative z-10 text-center mb-24">
+                            <h1 className="text-7xl md:text-[90px] font-black tracking-tighter leading-none mb-10 text-slate-950">
+                                Connect with the<br />
+                                <span class="gradient-text">Architects.</span>
+                            </h1>
+                            <p className="text-xl md:text-2xl text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium">
+                                Whether you're an investor, a potential design partner, or just curious about the future of business—we're here.
+                            </p>
+                        </div>
+
+                        <div className="grid md:grid-cols-3 gap-12 relative z-10">
+                            <div className="md:col-span-1 space-y-8">
+                                <div className="premium-card rounded-[32px] p-8 flex items-start gap-6 transition-all hover:border-teal-500/20">
+                                    <div className="w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center text-teal-600 shadow-sm border border-teal-100/50">
+                                        <Icons.Mail className="w-7 h-7" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-black text-slate-900 mb-1 tracking-tight">Email</h3>
+                                        <p className="text-slate-500 text-sm font-medium">hello@aifi.systems</p>
+                                    </div>
+                                </div>
+                                <div className="premium-card rounded-[32px] p-8 flex items-start gap-6 transition-all hover:border-violet-500/20">
+                                    <div className="w-14 h-14 bg-violet-50 rounded-2xl flex items-center justify-center text-violet-600 shadow-sm border border-violet-100/50">
+                                        <Icons.MapPin className="w-7 h-7" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-black text-slate-900 mb-1 tracking-tight">HQ</h3>
+                                        <p className="text-slate-500 text-sm font-medium">San Francisco, CA</p>
+                                    </div>
+                                </div>
+                                <div className="premium-card rounded-[32px] p-8 flex items-start gap-6 transition-all hover:border-pink-500/20">
+                                    <div className="w-14 h-14 bg-pink-50 rounded-2xl flex items-center justify-center text-pink-600 shadow-sm border border-pink-100/50">
+                                        <Icons.MessageSquare className="w-7 h-7" />
+                                    </div>
+                                    <div>
+                                        <h3 className="font-black text-slate-900 mb-1 tracking-tight">Support</h3>
+                                        <p className="text-slate-500 text-sm font-medium">24/7 Autonomous Help</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="md:col-span-2 premium-card rounded-[40px] p-10 md:p-14">
+                                {status === 'sent' ? (
+                                    <div className="text-center py-20">
+                                        <div className="w-20 h-20 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center mx-auto mb-10 shadow-xl shadow-teal-500/10">
+                                            <svg className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="4" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg>
+                                        </div>
+                                        <h2 className="text-4xl font-black mb-6 text-slate-900 tracking-tight">Transmission Received.</h2>
+                                        <p className="text-slate-500 text-lg font-medium">Our system has logged your intent. Expect a response shortly.</p>
+                                        <button onClick={() => setStatus('')} className="mt-12 text-teal-600 font-bold hover:underline">Send another message</button>
+                                    </div>
+                                ) : (
+                                    <form onSubmit={handleSubmit} className="space-y-10">
+                                        <div className="grid md:grid-cols-2 gap-10">
+                                            <div className="space-y-3">
+                                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Full Name</label>
+                                                <input required className="w-full bg-slate-50 border border-slate-100 rounded-[20px] px-6 py-4 text-slate-900 font-bold focus:outline-none focus:border-black focus:bg-white transition-all placeholder-slate-400 shadow-inner" placeholder="John Galt" />
+                                            </div>
+                                            <div className="space-y-3">
+                                                <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Work Email</label>
+                                                <input type="email" required className="w-full bg-slate-50 border border-slate-100 rounded-[20px] px-6 py-4 text-slate-900 font-bold focus:outline-none focus:border-black focus:bg-white transition-all placeholder-slate-400 shadow-inner" placeholder="john@company.com" />
+                                            </div>
+                                        </div>
+                                        <div className="space-y-3">
+                                            <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Your Message</label>
+                                            <textarea required rows="6" className="w-full bg-slate-50 border border-slate-100 rounded-[20px] px-6 py-4 text-slate-900 font-bold focus:outline-none focus:border-black focus:bg-white transition-all placeholder-slate-400 shadow-inner resize-none" placeholder="How can AI-Fi help you?" />
+                                        </div>
+                                        <button disabled={status === 'sending'} className="w-full py-6 bg-slate-900 text-white font-black rounded-full hover:bg-black transition-all flex items-center justify-center gap-3 shadow-2xl shadow-slate-900/10 active:scale-95 text-lg">
+                                            {status === 'sending' ? 'Transmitting...' : 'Transmit Intent'}
+                                            <Icons.ArrowRight className="w-6 h-6" />
+                                        </button>
+                                    </form>
+                                )}
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+
+        function App() {
+            return (
+                <div className="bg-white min-h-screen">
+                    <Nav />
+                    <Contact />
+                    <Footer />
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+
+</html>

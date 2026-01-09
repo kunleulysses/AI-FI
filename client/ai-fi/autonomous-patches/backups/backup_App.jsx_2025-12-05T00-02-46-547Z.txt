@@ -1,0 +1,149 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import './App.css';
+
+// --- Configuration ---
+const API_ENDPOINT = 'https://aifi.systems/api/v1/data';
+const MAX_RETRIES = 3;
+const INITIAL_RETRY_DELAY_MS = 1000;
+
+// --- Helper Functions & Components ---
+
+/**
+ * A utility to pause execution for a given number of milliseconds.
+ * @param {number} ms - The number of milliseconds to wait.
+ */
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+/**
+ * A simple loading spinner component.
+ */
+const LoadingSpinner = () => (
+  <div className="status-container">
+    <div className="spinner" />
+    <p>Connecting to AI-FI Systems...</p>
+  </div>
+);
+
+/**
+ * A component to display a user-friendly error message with a retry button.
+ * @param {object} props
+ * @param {string} props.message - The error message to display.
+ * @param {Function} props.onRetry - The function to call when the retry button is clicked.
+ */
+const ErrorDisplay = ({ message, onRetry }) => (
+  <div className="status-container error-container">
+    <h2>Connection Unsuccessful</h2>
+    <p>{message}</p>
+    <button onClick={onRetry} className="retry-button">
+      Try Again
+    </button>
+  </div>
+);
+
+/**
+ * A placeholder for the main application content, displayed on successful data fetch.
+ * @param {object} props
+ * @param {any} props.data - The data fetched from the API.
+ */
+const MainContent = ({ data }) => (
+  <div className="main-content">
+    <h1>System Dashboard</h1>
+    <div className="data-card">
+      <h3>System Status</h3>
+      <p className="status-ok">{data?.status || 'Operational'}</p>
+    </div>
+    <div className="data-card">
+      <h3>Received Data</h3>
+      <pre>{JSON.stringify(data, null, 2)}</pre>
+    </div>
+  </div>
+);
+
+
+/**
+ * The main application component.
+ * Implements a robust data fetching strategy with exponential backoff to handle
+ * transient server errors like 502 Bad Gateway.
+ */
+function App() {
+  const [appData, setAppData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const fetchData = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
+
+    for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+      try {
+        const response = await fetch(API_ENDPOINT);
+
+        // A 502 Bad Gateway or other server-side errors will have a non-ok status.
+        if (!response.ok) {
+          // We retry on 5xx server errors as they are often transient.
+          if (response.status >= 500 && response.status < 600) {
+            throw new Error(`Server returned status ${response.status}.`);
+          } else {
+            // For other errors (e.g., 4xx), we fail fast without retrying.
+            setError(`Failed to fetch data: ${response.status} ${response.statusText}`);
+            setIsLoading(false);
+            return;
+          }
+        }
+
+        const data = await response.json();
+        setAppData(data);
+        setIsLoading(false);
+        return; // Success! Exit the function.
+
+      } catch (err) {
+        console.error(`Attempt ${attempt + 1} failed: ${err.message}`);
+
+        if (attempt + 1 >= MAX_RETRIES) {
+          // All retries have failed.
+          setError('Could not connect to the server after multiple attempts. Please try again later.');
+          setIsLoading(false);
+        } else {
+          // Wait before the next retry using exponential backoff.
+          const delay = INITIAL_RETRY_DELAY_MS * Math.pow(2, attempt);
+          await sleep(delay);
+        }
+      }
+    }
+  }, []);
+
+  // Fetch data on initial component mount.
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  const renderContent = () => {
+    if (isLoading) {
+      return <LoadingSpinner />;
+    }
+    if (error) {
+      // Pass the fetchData function to allow the user to manually trigger a retry.
+      return <ErrorDisplay message={error} onRetry={fetchData} />;
+    }
+    if (appData) {
+      return <MainContent data={appData} />;
+    }
+    // This case should ideally not be reached.
+    return <ErrorDisplay message="An unexpected error occurred." onRetry={fetchData} />;
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        {/* Assuming logo.svg is in the public folder */}
+        <img src="/logo.svg" className="App-logo" alt="AI-FI Systems Logo" />
+        <h1>AI-FI Systems</h1>
+      </header>
+      <main className="App-main">
+        {renderContent()}
+      </main>
+    </div>
+  );
+}
+
+export default App;

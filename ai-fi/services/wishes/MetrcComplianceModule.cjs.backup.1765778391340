@@ -1,0 +1,116 @@
+/**
+ * Wish 1: Metrc Data Synchronization & Compliance Reporting Module
+ * 
+ * Purpose: Automate cannabis compliance reporting to Metrc.
+ * Function: Syncs sales, inventory, and package data.
+ */
+
+class MetrcComplianceModule {
+    constructor() {
+        this.apiEndpoint = process.env.METRC_API_URL || 'https://sandbox-api-ca.metrc.com';
+        this.apiKey = process.env.METRC_API_KEY;
+        this.syncInterval = parseInt(process.env.METRC_SYNC_INTERVAL_MS, 10) || 3600000; // 1 hour, configurable
+        this.state = 'STOPPED'; // States: STOPPED, RUNNING, SYNCING, DISABLED, ERROR
+        this.timeoutId = null;
+        this.abortController = null; // To control async operations
+    }
+
+    initialize() {
+        if (!this.apiKey) {
+            console.warn('🌿 [MetrcCompliance] WARNING: METRC_API_KEY not found. Module is disabled.');
+            this.state = 'DISABLED';
+            return;
+        }
+        console.log(`🌿 [MetrcCompliance] Module Initialized. Sync interval: ${this.syncInterval / 1000}s.`);
+        this.start();
+    }
+
+    start() {
+        if (this.state === 'RUNNING' || this.state === 'SYNCING') {
+            console.log('🌿 [MetrcCompliance] Sync loop is already active.');
+            return;
+        }
+        this.state = 'RUNNING';
+        this.abortController = new AbortController();
+        console.log('🌿 [MetrcCompliance] Starting sync loop...');
+        // Use setImmediate to avoid blocking the event loop on initial start
+        setImmediate(() => this.runSyncLoop());
+    }
+
+    stop() {
+        console.log('🌿 [MetrcCompliance] Stopping sync loop...');
+        this.state = 'STOPPED';
+        if (this.abortController) {
+            this.abortController.abort();
+            this.abortController = null;
+        }
+        if (this.timeoutId) {
+            clearTimeout(this.timeoutId);
+            this.timeoutId = null;
+        }
+    }
+
+    async runSyncLoop() {
+        if (this.state !== 'RUNNING' || this.abortController.signal.aborted) {
+            return;
+        }
+
+        try {
+            await this.syncData(this.abortController.signal);
+        } catch (error) {
+            if (error.name === 'AbortError') {
+                console.log('🌿 [MetrcCompliance] Sync operation was aborted.');
+                return; // Graceful stop, do not reschedule
+            }
+            console.error('🌿 [MetrcCompliance] Critical error during synchronization:', error.message);
+            this.state = 'ERROR';
+            // In an error state, use a longer backoff before retrying
+            this.timeoutId = setTimeout(() => {
+                if (this.state === 'STOPPED') return; // Check if stopped during backoff
+                this.state = 'RUNNING'; // Attempt to recover
+                this.runSyncLoop();
+            }, this.syncInterval * 5);
+            return;
+        }
+        
+        // Schedule the next run only on success and if not aborted
+        if (!this.abortController.signal.aborted) {
+            this.timeoutId = setTimeout(() => this.runSyncLoop(), this.syncInterval);
+        }
+    }
+
+    async syncData(signal) {
+        this.state = 'SYNCING';
+        console.log('🌿 [MetrcCompliance] Starting data synchronization...');
+        
+        const sales = await this.fetchPendingSales(signal);
+        signal.throwIfAborted(); // Fast-fail if aborted after DB query
+
+        if (sales.length > 0) {
+            console.log(`🌿 [MetrcCompliance] Found ${sales.length} pending receipts to upload.`);
+            // Mock API call. In a real scenario, the signal would be passed to axios/fetch.
+            // await axios.post(`${this.apiEndpoint}/sales/v1/receipts`, sales, { 
+            //   headers: { 'Authorization': `Basic ${this.apiKey}` },
+            //   signal: signal 
+            // });
+            console.log('🌿 [MetrcCompliance] Successfully uploaded receipts.');
+        } else {
+            console.log('🌿 [MetrcCompliance] No pending data to sync.');
+        }
+        
+        console.log('🌿 [MetrcCompliance] Synchronization complete.');
+        this.state = 'RUNNING'; // Return to idle running state
+    }
+
+    async fetchPendingSales(signal) {
+        // In a real app, a DB client that supports AbortSignal would be used here.
+        // For now, we just check the signal.
+        if (signal?.aborted) {
+            throw new DOMException('Aborted', 'AbortError');
+        }
+        // Simulate DB query
+        return [];
+    }
+}
+
+module.exports = new MetrcComplianceModule();

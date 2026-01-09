@@ -1,0 +1,173 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T11:23:38.796Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+// Assuming a base CSS file (like from Tailwind) is linked in index.html for utility classes.
+// e.g., <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+// For this example, we'll use inline styles and utility-like class names for structure.
+
+const App = () => {
+  // Styles for the new CTA button to make it prominent and match the site's aesthetic
+  const ctaButtonStyle = {
+    background: 'linear-gradient(90deg, #4F46E5, #A855F7)',
+    color: 'white',
+    padding: '16px 32px',
+    borderRadius: '9999px',
+    border: 'none',
+    fontSize: '1.125rem', // 18px
+    lineHeight: '1.75rem',
+    fontWeight: '600',
+    cursor: 'pointer',
+    marginTop: '2rem', // 32px
+    display: 'inline-block',
+    textDecoration: 'none',
+    boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.1)',
+    transition: 'transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out',
+  };
+
+  const handleMouseEnter = (e) => {
+    e.currentTarget.style.transform = 'scale(1.05)';
+    e.currentTarget.style.boxShadow = '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(255, 255, 255, 0.1)';
+  };
+
+  const handleMouseLeave = (e) => {
+    e.currentTarget.style.transform = 'scale(1)';
+    e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.1)';
+  };
+
+
+  return (
+    <div style={{ backgroundColor: '#0A0A0A', color: 'white', fontFamily: 'sans-serif' }}>
+      {/* Header */}
+      <header style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
+        backgroundColor: 'rgba(10, 10, 10, 0.8)',
+        backdropFilter: 'blur(10px)',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
+      }}>
+        <div style={{
+          maxWidth: '1280px',
+          margin: '0 auto',
+          padding: '1rem 1.5rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center' }}>
+            {/* Simplified SVG Logo */}
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginRight: '0.5rem' }}>
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            <span style={{ fontSize: '1.25rem', fontWeight: 'bold' }}>Ai-Fi</span>
+          </div>
+          <nav style={{ display: 'none', md: 'flex', alignItems: 'center', gap: '2rem' }}>
+            {/* Nav links would go here */}
+          </nav>
+          <div>
+            <a href="https://console.aifi.systems" target="_blank" rel="noopener noreferrer" style={{
+              backgroundColor: '#1E1E1E',
+              padding: '0.5rem 1rem',
+              borderRadius: '0.375rem',
+              fontSize: '0.875rem',
+              fontWeight: '500',
+              textDecoration: 'none',
+              color: 'white'
+            }}>
+              Try Ai-Fi
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main>
+        {/* Hero Section */}
+        <section style={{ paddingTop: '8rem', paddingBottom: '5rem', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
+          {/* Background Grid */}
+          <div style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundImage: 'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)',
+              backgroundSize: '30px 30px',
+              zIndex: 0,
+          }} />
+          <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem', position: 'relative', zIndex: 10 }}>
+            <h1 style={{ fontSize: '3.75rem', md: '4.5rem', fontWeight: '800', letterSpacing: '-0.025em', marginBottom: '1rem' }}>
+              The <span style={{
+                background: 'linear-gradient(90deg, #6366F1, #A855F7)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent'
+              }}>AI-Native</span> Networking Standard
+            </h1>
+            <p style={{ maxWidth: '48rem', margin: '0 auto', fontSize: '1.125rem', md: '1.25rem', color: '#A1A1AA', marginBottom: '2rem' }}>
+              Ai-Fi is a new connectivity protocol designed for the age of AI. It lets you create, manage, and scale private, secure, and high-performance networks for AI agents, apps, and models in minutes.
+            </p>
+            
+            {/* --- FIX START: ADDED PRIMARY CALL-TO-ACTION --- */}
+            <a 
+              href="https://console.aifi.systems"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={ctaButtonStyle}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
+            >
+              Get Started for Free
+            </a>
+            {/* --- FIX END --- */}
+
+            {/* Placeholder for the visual diagram */}
+            <div style={{ marginTop: '4rem', position: 'relative' }}>
+              <p style={{color: '#4B5563'}}> [Visual representation of the Ai-Fi network architecture] </p>
+              {/* In a real app, this would be an <img /> or a complex SVG component */}
+              <div style={{
+                  height: '300px',
+                  border: '1px dashed #374151',
+                  borderRadius: '0.75rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginTop: '1rem',
+                  backgroundColor: 'rgba(255, 255, 255, 0.02)'
+              }}>
+                <span style={{color: '#6B7280'}}>Diagram Placeholder</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Placeholder for subsequent sections */}
+        <section style={{ padding: '5rem 0' }}>
+            <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}>
+                <h2 style={{ fontSize: '2.25rem', fontWeight: '700', marginBottom: '3rem' }}>More About Ai-Fi</h2>
+                <div style={{color: '#A1A1AA'}}>(Content sections for Features, Use Cases, etc. would follow here)</div>
+            </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)', padding: '2rem 0' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center', color: '#6B7280' }}>
+          <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;

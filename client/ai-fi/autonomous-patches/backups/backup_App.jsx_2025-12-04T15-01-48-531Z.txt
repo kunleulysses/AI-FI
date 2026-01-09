@@ -1,0 +1,92 @@
+import React from 'react';
+import './App.css';
+
+// --- Mock Components for realistic structure ---
+// In a real app, these would be in separate files.
+const Header = () => (
+  <header className="header">
+    <div className="container">
+      <a href="/" className="logo">
+        <svg width="80" height="24" viewBox="0 0 100 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <text x="0" y="25" fontFamily="Arial, sans-serif" fontSize="30" fontWeight="bold" fill="white">AI:FI</text>
+        </svg>
+        <span className="logo-text">Systems</span>
+      </a>
+      <nav className="main-nav">
+        <a href="#solutions">Solutions</a>
+        <a href="#platform">Platform</a>
+        <a href="#resources">Resources</a>
+        <a href="#company">Company</a>
+      </nav>
+      <div className="header-actions">
+        <a href="/login" className="login-link">Log In</a>
+        <a href="/request-demo" className="cta-button-small">Request a Demo</a>
+      </div>
+    </div>
+  </header>
+);
+
+const Footer = () => (
+  <footer className="footer">
+    <div className="container">
+      <p>&copy; {new Date().getFullYear()} AI:FI Systems, Inc. All rights reserved.</p>
+      <div className="footer-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+);
+// --- End Mock Components ---
+
+
+function App() {
+  return (
+    <div className="app-wrapper">
+      <Header />
+      <main>
+        <section className="hero-section">
+          <div className="container hero-container">
+            <div className="hero-content">
+              <h1 className="hero-title">The Operating System for Enterprise AI</h1>
+              <p className="hero-subtitle">
+                Unify your data, models, and teams on a single, powerful platform. Build, deploy, and manage scalable, real-world AI applications with confidence.
+              </p>
+              
+              {/*
+                FIX START: Added a clear, specific primary call-to-action container.
+                This introduces two prominent buttons: a primary one for demos 
+                and a secondary one for exploring solutions, directly addressing 
+                the UX issue of a weak or missing CTA.
+              */}
+              <div className="hero-cta-group">
+                <a href="/request-demo" className="cta-button cta-primary">
+                  Request a Demo
+                </a>
+                <a href="#solutions" className="cta-button cta-secondary">
+                  Explore Solutions
+                </a>
+              </div>
+              {/* FIX END */}
+
+            </div>
+            <div className="hero-visual">
+              {/* Placeholder for a graphic or animation */}
+              <div className="visual-placeholder"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="placeholder-content" className="content-section">
+          <div className="container">
+            <h2>Trusted by Industry Leaders</h2>
+            {/* Placeholder for client logos */}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

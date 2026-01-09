@@ -1,0 +1,142 @@
+/**
+ * Wish 3: Cross-System Workflow Orchestration Layer
+ * 
+ * Purpose: Autonomously manage complex business processes.
+ * Function: Execute multi-step workflows involving API calls, DB updates, and user alerts.
+ */
+
+class WorkflowOrchestrator {
+    constructor() {
+        this.activeWorkflows = new Map();
+    }
+
+    initialize() {
+        console.log('🎼 [WorkflowOrchestrator] Layer Initialized.');
+    }
+
+    startWorkflow(name, steps) {
+        const id = `wf-${Date.now()}`;
+        console.log(`🎼 [WorkflowOrchestrator] Starting workflow '${name}' (ID: ${id})`);
+
+        this.activeWorkflows.set(id, { name, steps, status: 'running', progress: 0 });
+
+        // Execute steps sequentially (mock)
+        this.executeSteps(id, steps);
+        return id;
+    }
+
+    async executeSteps(id, steps) {
+        const workflow = this.activeWorkflows.get(id);
+        const stepPromises = new Map();
+        const stepContext = {
+            results: {},
+            workflowId: id
+        };
+
+        const executeSingleStep = async (step) => {
+            // Await promises of all dependencies before starting this step
+            if (step.dependencies && step.dependencies.length > 0) {
+                const dependencyPromises = step.dependencies.map(depId => {
+                    if (!stepPromises.has(depId)) {
+                        throw new Error(`Unresolved dependency: Step '${step.id}' depends on '${depId}', which does not exist.`);
+                    }
+                    return stepPromises.get(depId);
+                });
+                await Promise.all(dependencyPromises);
+            }
+
+            // Conditional Execution
+            if (step.condition && !step.condition(stepContext)) {
+                console.log(`🎼 [WorkflowOrchestrator] ID ${id}: Skipping step '${step.id}' due to condition.`);
+                const result = { success: true, status: 'skipped', output: `Skipped by condition` };
+                stepContext.results[step.id] = result;
+                return result;
+            }
+
+            const retryConfig = { attempts: 1, delay: 100, ...step.retry };
+            for (let attempt = 1; attempt <= retryConfig.attempts; attempt++) {
+                try {
+                    console.log(`🎼 [WorkflowOrchestrator] ID ${id}: Executing step '${step.action}' (ID: ${step.id}, Attempt ${attempt}/${retryConfig.attempts})`);
+
+                    // EVOLUTION 3: Step Timeouts
+                    const executionPromise = new Promise(async (resolve) => {
+                        // Mocking the actual execution. In a real system, this would be:
+                        // const result = await step.execute(stepContext);
+                        await new Promise(res => setTimeout(res, 50 + Math.random() * 100));
+                        resolve({ success: true, status: 'completed', output: `Data from ${step.action}` });
+                    });
+
+                    const racePromises = [executionPromise];
+                    if (step.timeout) {
+                        const timeoutPromise = new Promise((_, reject) =>
+                            setTimeout(() => reject(new Error(`Step '${step.id}' timed out after ${step.timeout}ms`)), step.timeout)
+                        );
+                        racePromises.push(timeoutPromise);
+                    }
+
+                    const result = await Promise.race(racePromises);
+                    stepContext.results[step.id] = result;
+                    return result; // Success, exit retry loop.
+
+                } catch (error) {
+                    console.warn(`🎼 [WorkflowOrchestrator] ID ${id}: Step '${step.id}' failed on attempt ${attempt}.`, error.message);
+                    if (attempt === retryConfig.attempts) {
+                        console.error(`🎼 [WorkflowOrchestrator] ID ${id}: Step '${step.id}' failed after all retries.`);
+
+                        // EVOLUTION 4: Advanced Error Handling
+                        const onErrorPolicy = step.onError || 'fail'; // Default to failing the workflow
+
+                        if (typeof onErrorPolicy === 'function') {
+                            console.log(`🎼 [WorkflowOrchestrator] ID ${id}: Executing custom 'onError' handler for step '${step.id}'.`);
+                            const result = onErrorPolicy(error, stepContext);
+                            stepContext.results[step.id] = { success: false, status: 'handled', output: result };
+                            return stepContext.results[step.id]; // Continue workflow with handled result
+                        }
+
+                        if (onErrorPolicy === 'continue') {
+                            console.log(`🎼 [WorkflowOrchestrator] ID ${id}: Continuing workflow despite failure of step '${step.id}'.`);
+                            const result = { success: false, status: 'failed_continued', error: error.message };
+                            stepContext.results[step.id] = result;
+                            return result; // Continue workflow, but this step is marked as failed
+                        }
+
+                        // Default 'fail' policy
+                        workflow.status = 'failed';
+                        throw new Error(`Step '${step.id}' failed, halting dependent steps.`);
+                    }
+                    if (retryConfig.delay > 0) {
+                        await new Promise(resolve => setTimeout(resolve, retryConfig.delay));
+                    }
+                }
+            }
+        };
+
+        // Create a promise for each step's execution
+        steps.forEach(step => {
+            if (!step.id) throw new Error("All workflow steps must have a unique 'id'.");
+            const stepPromise = executeSingleStep(step).then(result => {
+                // Centralized progress update
+                const completedCount = Object.keys(stepContext.results).length;
+                workflow.progress = (completedCount / steps.length) * 100;
+                console.log(`🎼 [WorkflowOrchestrator] ID ${id}: Step '${step.id}' resolved. Progress: ${workflow.progress.toFixed(0)}%`);
+                return result;
+            });
+            stepPromises.set(step.id, stepPromise);
+        });
+
+        try {
+            await Promise.all(Array.from(stepPromises.values()));
+
+            if (workflow.status !== 'failed') {
+                workflow.status = 'completed';
+                workflow.progress = 100;
+                console.log(`🎼 [WorkflowOrchestrator] ID ${id}: Workflow completed successfully.`);
+            }
+        } catch (error) {
+            // The main catch block handles the case where the workflow fails due to the 'fail' policy.
+            console.error(`🎼 [WorkflowOrchestrator] ID ${id}: Workflow execution failed.`, error.message);
+        }
+    }
+}
+
+module.exports = new WorkflowOrchestrator();

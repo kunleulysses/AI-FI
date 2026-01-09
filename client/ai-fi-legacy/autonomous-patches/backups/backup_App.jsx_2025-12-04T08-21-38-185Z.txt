@@ -1,0 +1,152 @@
+import React from 'react';
+import './App.css';
+
+// --- Import image assets ---
+import logo from './assets/logo.svg';
+import heroIllustration from './assets/hero-illustration.svg';
+import smartHomeIcon from './assets/smart-home-icon.svg';
+import healthcareIcon from './assets/healthcare-icon.svg';
+import securityIcon from './assets/security-icon.svg';
+import techDiagram from './assets/tech-diagram.svg';
+import teamMember1 from './assets/team-member-1.jpg';
+import teamMember2 from './assets/team-member-2.jpg';
+import teamMember3 from './assets/team-member-3.jpg';
+import linkedinIcon from './assets/linkedin-icon.svg';
+import twitterIcon from './assets/twitter-icon.svg';
+import githubIcon from './assets/github-icon.svg';
+
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container">
+          <nav className="navbar">
+            <a href="/" className="logo">
+              <img src={logo} alt="Ai-Fi Systems Logo" />
+            </a>
+            <ul className="nav-links">
+              <li><a href="#about">About</a></li>
+              <li><a href="#use-cases">Use Cases</a></li>
+              <li><a href="#technology">Technology</a></li>
+              <li><a href="#team">Team</a></li>
+              <li><a href="#contact" className="cta-button">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="container hero-content">
+            <div className="hero-text">
+              <h1>The Future of Sensing is Here.</h1>
+              <p>Ai-Fi Systems leverages existing Wi-Fi signals to sense motion, presence, and biometrics without cameras or wearables.</p>
+              <a href="#contact" className="cta-button">Get in Touch</a>
+            </div>
+            <div className="hero-image">
+              <img src={heroIllustration} alt="Abstract graphic representing Ai-Fi technology sensing waves" />
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section">
+          <div className="container">
+            <h2>What is Ai-Fi?</h2>
+            <p className="section-subtitle">
+              Ai-Fi, or Artificial Intelligence on Wi-Fi, is a revolutionary technology that analyzes disruptions in standard Wi-Fi signals to understand the physical world. By applying advanced AI and machine learning algorithms, we can detect human activity and vital signs with incredible accuracy and privacy.
+            </p>
+          </div>
+        </section>
+
+        <section id="use-cases" className="section section-light">
+          <div className="container">
+            <h2>Use Cases</h2>
+            <div className="features-grid">
+              <div className="feature-card">
+                <img src={smartHomeIcon} alt="Smart home icon" className="feature-icon" />
+                <h3>Smart Home</h3>
+                <p>Automate lighting, climate, and security based on occupancy, enhancing comfort and energy efficiency without intrusive cameras.</p>
+              </div>
+              <div className="feature-card">
+                <img src={healthcareIcon} alt="Healthcare icon with a heart and pulse line" className="feature-icon" />
+                <h3>Healthcare</h3>
+                <p>Monitor patient vitals, sleep patterns, and detect falls remotely, providing a new layer of non-invasive, continuous care.</p>
+              </div>
+              <div className="feature-card">
+                <img src={securityIcon} alt="Security icon with a shield" className="feature-icon" />
+                <h3>Security</h3>
+                <p>Detect intrusions and motion through walls, offering comprehensive security solutions that respect privacy.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="technology" className="section">
+          <div className="container">
+            <h2>Our Technology</h2>
+            <p className="section-subtitle">
+              Our proprietary system captures Channel State Information (CSI) from standard Wi-Fi routers. This data is then processed by our cloud-based AI engine to deliver actionable insights.
+            </p>
+            <img src={techDiagram} alt="Diagram showing Wi-Fi signals processed by AI to generate actionable insights" className="tech-diagram" />
+          </div>
+        </section>
+
+        <section id="team" className="section section-light">
+          <div className="container">
+            <h2>Meet the Team</h2>
+            <div className="team-grid">
+              <div className="team-member">
+                <img src={teamMember1} alt="Photo of Dr. Evelyn Reed, CEO" className="team-photo" />
+                <h3>Dr. Evelyn Reed</h3>
+                <p>CEO & Co-Founder</p>
+              </div>
+              <div className="team-member">
+                <img src={teamMember2} alt="Photo of Ben Carter, CTO" className="team-photo" />
+                <h3>Ben Carter</h3>
+                <p>CTO & Co-Founder</p>
+              </div>
+              <div className="team-member">
+                <img src={teamMember3} alt="Photo of Dr. Lena Petrova, Lead AI Researcher" className="team-photo" />
+                <h3>Dr. Lena Petrova</h3>
+                <p>Lead AI Researcher</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="section contact-section">
+          <div className="container">
+            <h2>Contact Us</h2>
+            <p>Ready to revolutionize your industry? Let's talk.</p>
+            <form className="contact-form">
+              <input type="text" placeholder="Your Name" aria-label="Your Name" />
+              <input type="email" placeholder="Your Email" aria-label="Your Email" />
+              <textarea placeholder="Your Message" aria-label="Your Message"></textarea>
+              <button type="submit" className="cta-button">Send Message</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-content">
+          <p>&copy; {new Date().getFullYear()} Ai-Fi Systems, Inc. All rights reserved.</p>
+          <div className="social-links">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+              <img src={linkedinIcon} alt="LinkedIn" />
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+              <img src={twitterIcon} alt="Twitter" />
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+              <img src={githubIcon} alt="GitHub" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

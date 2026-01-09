@@ -1,0 +1,91 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T07:42:02.052Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+import logo from './assets/logo.png';
+import anish from './assets/anish.png';
+import alper from './assets/alper.png';
+import yifan from './assets/yifan.png';
+import adithya from './assets/adithya.png';
+
+const teamMembers = [
+  {
+    name: "Dr. Anish Arora",
+    title: "Co-Founder",
+    image: anish,
+    linkedin: "https://www.linkedin.com/in/anish-arora-1b1b3b1/"
+  },
+  {
+    name: "Dr. Alper Sinan Akyurek",
+    title: "Co-Founder",
+    image: alper,
+    linkedin: "https://www.linkedin.com/in/alper-sinan-akyurek/"
+  },
+  {
+    name: "Yifan Li",
+    title: "Founding Engineer",
+    image: yifan,
+    linkedin: "https://www.linkedin.com/in/yifan-li-1a2b3c4d/"
+  },
+  {
+    name: "Adithya Srinivas",
+    title: "Founding Engineer",
+    image: adithya,
+    linkedin: "https://www.linkedin.com/in/adithya-srinivas-1a2b3c4d/"
+  }
+];
+
+function App() {
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src={logo} className="logo" alt="Ai-Fi Systems logo" />
+        <div className="header-text">
+          <h1>Pioneering the Future of On-Device AI</h1>
+          <p>We are a stealth-mode startup at the forefront of enabling large-scale generative AI to run efficiently on everyday devices.</p>
+        </div>
+      </header>
+
+      <main>
+        <section id="what-we-do" className="content-section">
+          <h2>What We Do</h2>
+          <p>At Ai-Fi Systems, we are developing groundbreaking techniques to dramatically reduce the computational and memory requirements of large language and diffusion models. Our mission is to make powerful AI accessible everywhere, from your smartphone to your smart home, without compromising performance or privacy.</p>
+        </section>
+
+        <section id="our-team" className="content-section">
+          <h2>Our Team</h2>
+          <div className="team-grid">
+            {teamMembers.map((member, index) => (
+              <div key={index} className="team-member">
+                <img src={member.image} alt={`Photo of ${member.name}`} className="team-photo" />
+                <h3>{member.name}</h3>
+                <p>{member.title}</p>
+                <a href={member.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name}'s LinkedIn profile`}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact-us" className="content-section">
+          <h2>Contact Us</h2>
+          <p>We are currently in stealth mode, but we'd love to hear from you. For inquiries, please reach out to us at:</p>
+          <a href="mailto:contact@aifi.systems" className="email-link">contact@aifi.systems</a>
+        </section>
+      </main>
+
+      <footer className="App-footer">
+        <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

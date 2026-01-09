@@ -1,0 +1,113 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-13T03:01:19.009Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const generateImage = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || loading) {
+      return;
+    }
+
+    // Reset states for a new request
+    setLoading(true);
+    setError(null);
+    setImageUrl('');
+
+    try {
+      const response = await fetch('http://localhost:3001/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!response.ok) {
+        // Try to parse error message from server, otherwise use status text
+        const errorData = await response.json().catch(() => null);
+        throw new Error(errorData?.message || response.statusText || 'An unknown error occurred');
+      }
+
+      const data = await response.json();
+      setImageUrl(data.imageUrl);
+
+    } catch (err) {
+      console.error("Failed to generate image:", err);
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <h1>AI-Fi Image Generator</h1>
+        <p>Turn your text prompts into stunning visuals</p>
+      </header>
+
+      <main className="app-main">
+        <form onSubmit={generateImage} className="prompt-form">
+          <input
+            type="text"
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="e.g., A futuristic city at sunset in synthwave style"
+            className="prompt-input"
+            disabled={loading}
+            aria-label="Image generation prompt"
+          />
+          <button type="submit" className="generate-button" disabled={loading || !prompt.trim()}>
+            {loading ? 'Generating...' : 'Generate'}
+          </button>
+        </form>
+
+        <div className="image-display-area">
+          {loading && (
+            <div className="loading-container" role="status" aria-live="polite">
+              <div className="spinner"></div>
+              <p>Conjuring your masterpiece...</p>
+            </div>
+          )}
+
+          {error && (
+            <div className="error-container" role="alert">
+              <p className="error-message"><strong>Error:</strong> {error}</p>
+            </div>
+          )}
+
+          {!loading && !error && imageUrl && (
+            <div className="image-result">
+              <img src={imageUrl} alt={prompt} className="generated-image" />
+            </div>
+          )}
+
+          {!loading && !error && !imageUrl && (
+            <div className="placeholder">
+              <p>Your generated image will appear here.</p>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <footer className="app-footer">
+        <p>&copy; 2024 AI-Fi Creations</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

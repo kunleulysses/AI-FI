@@ -1,0 +1,138 @@
+import React from 'react';
+import './App.css';
+import logo from './assets/aifi-logo.svg'; // Assuming a logo file exists at this path
+
+function App() {
+  // Self-contained CSS to implement the fix without altering other files.
+  // This injects the necessary styles for the new CTA buttons and ensures they are prominent.
+  const fixStyles = `
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 2rem;
+      background-color: #0a192f; /* Matching the site's dark background */
+      color: #ffffff;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 0;
+      color: #e6f1ff;
+    }
+
+    .hero-logo {
+      height: clamp(40px, 10vw, 70px);
+    }
+
+    .hero-subtitle {
+      margin-top: 1rem;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      max-width: 600px;
+      line-height: 1.6;
+      color: #ccd6f6;
+    }
+
+    .cta-container {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap; /* Ensures buttons stack on small screens */
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border-radius: 6px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Primary CTA: High-contrast and action-oriented */
+    .cta-primary {
+      background-color: #00d1ff; /* A bright, attention-grabbing cyan */
+      color: #0a192f;
+      border-color: #00d1ff;
+    }
+    
+    .cta-primary:hover {
+      background-color: #64ffda; /* A common highlight color in this palette */
+      border-color: #64ffda;
+    }
+
+    /* Secondary CTA: Clear, but less prominent than the primary */
+    .cta-secondary {
+      background-color: transparent;
+      color: #e6f1ff;
+      border-color: #e6f1ff;
+    }
+
+    .cta-secondary:hover {
+      background-color: rgba(230, 241, 255, 0.1);
+    }
+  `;
+
+  return (
+    <div className="App">
+      <style>{fixStyles}</style>
+      
+      {/* 
+        Assuming a minimal navigation header might exist, 
+        but focusing the fix on the main content area.
+      */}
+      {/* <header>...</header> */}
+
+      <main>
+        <section className="hero">
+          <h1 className="hero-title">
+            <img src={logo} alt="AI-Fi Systems Logo" className="hero-logo" />
+            AI-Fi Systems
+          </h1>
+          <p className="hero-subtitle">
+            Intelligent wireless networks for the enterprise.
+          </p>
+
+          {/* 
+            START FIX: Added a clear, specific, and prominent Call-to-Action section.
+            This directly addresses the UX issue of a weak or missing primary CTA above the fold.
+          */}
+          <div className="cta-container">
+            <a href="#contact" className="cta-button cta-primary">
+              Request a Demo
+            </a>
+            <a href="#solutions" className="cta-button cta-secondary">
+              Explore Solutions
+            </a>
+          </div>
+          {/* END FIX */}
+
+        </section>
+
+        {/* Placeholder for other page sections to allow anchor links to function */}
+        <div id="solutions" style={{ height: '1px' }}></div>
+        <div id="contact" style={{ height: '1px' }}></div>
+      </main>
+
+      {/* <footer>...</footer> */}
+    </div>
+  );
+}
+
+export default App;

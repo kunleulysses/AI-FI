@@ -1,0 +1,52 @@
+import React from 'react';
+import './App.css';
+import logo from './assets/logo.svg'; 
+import particleBackground from './assets/particle-background.mp4';
+
+function App() {
+  return (
+    <div className="App">
+      <video autoPlay loop muted playsInline className="background-video">
+        <source src={particleBackground} type="video/mp4" />
+      </video>
+      <div className="content-overlay">
+        <header className="app-header">
+          <div className="logo-container">
+            <img src={logo} className="app-logo" alt="logo" />
+            <span>AI-FI SYSTEMS</span>
+          </div>
+          <nav className="app-nav">
+            <a href="https://docs.aifi.systems" target="_blank" rel="noopener noreferrer">Docs</a>
+            <a href="https://discord.gg/your-discord" target="_blank" rel="noopener noreferrer">Community</a>
+            <a href="https://app.aifi.systems" target="_blank" rel="noopener noreferrer" className="nav-launch-button">Launch App</a>
+          </nav>
+        </header>
+
+        <main className="hero-section">
+          <h1 className="hero-title">AI-FI SYSTEMS</h1>
+          <p className="hero-subtitle">Decentralized AI Agents on the Blockchain</p>
+          <div className="cta-container">
+            <a 
+              href="https://app.aifi.systems" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="cta-button primary"
+            >
+              Launch App
+            </a>
+            <a 
+              href="https://docs.aifi.systems" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="cta-button secondary"
+            >
+              Read the Docs
+            </a>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default App;

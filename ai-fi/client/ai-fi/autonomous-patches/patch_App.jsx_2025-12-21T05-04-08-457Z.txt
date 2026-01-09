@@ -1,0 +1,142 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-21T05:04:08.457Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+
+// Self-contained CSS for the loading spinner to ensure the patch is complete
+const spinnerStyles = `
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 300px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.spinner {
+  border: 5px solid rgba(255, 255, 255, 0.2);
+  border-left-color: #007bff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+`;
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (loading || !prompt.trim()) {
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    setImageUrl('');
+
+    try {
+      // Assuming an API endpoint at /api/generate
+      const response = await fetch('/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Network response was not ok: ${response.statusText}`);
+      }
+
+      const data = await response.json();
+
+      if (data.imageUrl) {
+        setImageUrl(data.imageUrl);
+      } else {
+        throw new Error('Received invalid data from the server.');
+      }
+    } catch (err) {
+      console.error('Generation failed:', err);
+      setError(err.message || 'An unknown error occurred. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const renderOutput = () => {
+    if (loading) {
+      return (
+        <div className="spinner-container">
+          <div className="spinner"></div>
+        </div>
+      );
+    }
+
+    if (error) {
+      return <p className="error-message">Error: {error}</p>;
+    }
+
+    if (imageUrl) {
+      return <img src={imageUrl} alt={prompt} className="ai-generated-image" />;
+    }
+
+    return <p className="placeholder-text">Your generated image will appear here.</p>;
+  };
+
+
+  return (
+    <>
+      <style>{spinnerStyles}</style>
+      <div className="App">
+        <header className="App-header">
+          <h1>AI-Fi Image Studio</h1>
+          <p>Transform your text prompts into stunning visuals.</p>
+        </header>
+        <main>
+          <form className="generation-form" onSubmit={handleSubmit}>
+            <input
+              type="text"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="e.g., A photo of a Shiba Inu dog wearing a beret and black turtleneck"
+              disabled={loading}
+              aria-busy={loading}
+              required
+            />
+            <button type="submit" disabled={loading || !prompt.trim()}>
+              {loading ? 'Generating...' : 'Generate'}
+            </button>
+          </form>
+
+          <section className="output-container">
+            {renderOutput()}
+          </section>
+        </main>
+        <footer className="App-footer">
+            <p>&copy; 2024 AI-Fi Creations</p>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

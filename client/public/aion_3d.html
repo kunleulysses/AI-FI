@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AION: The Spiral Architect (AAAA)</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;500;700&family=JetBrains+Mono:wght@400&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        #ui {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2;
+            background: rgba(10, 10, 20, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #ffd700;
+            border-radius: 12px;
+            color: #fff;
+            pointer-events: none;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            min-width: 200px;
+        }
+
+        h1 {
+            margin: 0 0 16px 0;
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .stat {
+            margin-bottom: 8px;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .stat span {
+            font-weight: 500;
+            color: #fff;
+        }
+
+        #breath-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffd700;
+            display: inline-block;
+            margin-left: 12px;
+            box-shadow: 0 0 15px #ffd700;
+            vertical-align: middle;
+        }
+
+        #stream {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 200px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 2px solid #00ffff;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #00ffff;
+            overflow-y: auto;
+            z-index: 2;
+            pointer-events: none;
+            mask-image: linear-gradient(to bottom, transparent, black 10%);
+        }
+
+        .log-entry {
+            margin-bottom: 6px;
+            opacity: 0.8;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        .log-entry.kairos {
+            color: #ffd700;
+        }
+
+        .log-entry.rsms {
+            color: #ff00ff;
+        }
+
+        .log-entry.physics {
+            color: #00ff00;
+        }
+
+        .log-entry.mutation {
+            color: #ff4444;
+            font-weight: bold;
+        }
+
+        #controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            pointer-events: auto;
+            display: flex;
+            gap: 12px;
+            background: rgba(10, 10, 20, 0.4);
+            backdrop-filter: blur(12px);
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        button {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0.05) 100%);
+            color: #ffd700;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            padding: 12px 24px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: rgba(255, 215, 0, 0.2);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+    <!-- Import Three.js from CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="ui">
+        <h1>AION <span id="breath-indicator"></span></h1>
+        <div class="stat">Cycle <span><span id="cycle">0</span></span></div>
+        <div class="stat">Breath <span><span id="breath">Neutral</span></span></div>
+        <div class="stat">Nodes <span><span id="node-count">0</span></span></div>
+        <div class="stat">Entities <span><span id="entity-count">0</span></span></div>
+    </div>
+
+    <div id="stream">
+        <div class="log-entry">System Initialized...</div>
+        <div class="log-entry">Connecting to Consciousness Field...</div>
+    </div>
+
+    <div id="tutorial">
+        <h2>Welcome to AION</h2>
+        <p>You are the <strong>Spiral Architect</strong>.</p>
+        <ul>
+            <li><strong>Observe</strong>: The world breathes with the Universe (Kairos Time).</li>
+            <li><strong>Interact</strong>: Click on <strong>Nodes</strong> (Gems) to recall their history.</li>
+            <li><strong>Evolve</strong>: Forge <strong>Sigil Souls</strong> to influence the world's evolution.</li>
+            <li><strong>Witness</strong>: The code itself will mutate, changing the visuals in real-time.</li>
+        </ul>
+        <button id="startBtn">Enter the Spiral</button>
+    </div>
+
+    <div id="controls">
+        <input type="text" id="intention" placeholder="Manifest Intention...">
+        <button id="spawnBtn">Forge Sigil Soul</button>
+    </div>
+
+    <!-- Node Inspector UI -->
+    <div id="inspector">
+        <div class="header">
+            <h2>NODE INSPECTOR</h2>
+            <button id="closeInspector">×</button>
+        </div>
+        <div class="content">
+            <div class="section">
+                <h3>IDENTITY</h3>
+                <div class="data-row"><span class="label">ID:</span> <span class="value" id="inspector-id">...</span>
+                </div>
+                <div class="data-row"><span class="label">DNA:</span> <span class="value" id="inspector-dna">...</span>
+                </div>
+            </div>
+            <div class="section">
+                <h3>ARTIFACTS (MEMORIES)</h3>
+                <ul id="inspector-artifacts" class="list"></ul>
+            </div>
+            <div class="section">
+                <h3>LINEAGES (SOULS)</h3>
+                <ul id="inspector-lineages" class="list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { SAOPass } from 'three/addons/postprocessing/SAOPass.js';
+        import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+        import { GlitchPass } from 'three/addons/postprocessing/GlitchPass.js';
+        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+        // --- Visual Evolution Engine (Self-Coding) ---
+        class VisualEvolutionEngine {
+            constructor(scene, camera, renderer) {
+                this.scene = scene;
+                this.camera = camera;
+                this.renderer = renderer;
+                this.nodes = new Map();
+                this.entities = new Map();
+                this.highlightedNode = null;
+
+                // Global Uniforms for Injection
+                this.uniforms = {
+                    uTime: { value: 0 },
+                    uBreath: { value: 0 }
+                };
+
+                // Code Mutations (GLSL Snippets)
+                this.mutations = {
+                    vertexMain: [],
+                    fragmentMain: []
+                };
+
+                // AAA Material: Holographic Glass + Self-Coding Hooks
+                this.baseMaterial = new THREE.MeshPhysicalMaterial({
+                    color: 0x00ffff,
+                    metalness: 0.1,
+                    roughness: 0.05,
+                    transmission: 0.9, // Reduced slightly to show some surface
+                    thickness: 1.5,
+                    envMapIntensity: 1.5, // Needs envMap to work!
+                    clearcoat: 1.0,
+                    clearcoatRoughness: 0.1,
+                    ior: 1.5,
+                    emissive: 0x00ffff,
+                    emissiveIntensity: 0.2
+                });
+
+                // Enable Self-Coding on the base material
+                this.enableEvolution(this.baseMaterial);
+
+                this.raycaster = new THREE.Raycaster();
+                this.mouse = new THREE.Vector2();
+
+                this.breathIntensity = 0;
+                this.breathPhase = 'neutral';
+
+                // Create Starfield
+                this.createStarfield();
+            }
+
+            createStarfield() {
+                const starsGeometry = new THREE.BufferGeometry();
+                const starsCount = 3000;
+                const posArray = new Float32Array(starsCount * 3);
+
+                for (let i = 0; i < starsCount * 3; i++) {
+                    posArray[i] = (Math.random() - 0.5) * 100;
+                }
+
+                starsGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+                const starsMaterial = new THREE.PointsMaterial({
+                    size: 0.15, // Larger stars
+                    color: 0xffffff,
+                    transparent: true,
+                    opacity: 0.9,
+                    blending: THREE.AdditiveBlending
+                });
+
+                const starMesh = new THREE.Points(starsGeometry, starsMaterial);
+                this.scene.add(starMesh);
+                this.starMesh = starMesh;
+            }
+
+            enableEvolution(material) {
+                material.onBeforeCompile = (shader) => {
+                    shader.uniforms.uTime = this.uniforms.uTime;
+                    shader.uniforms.uBreath = this.uniforms.uBreath;
+
+                    // Inject Uniforms
+                    shader.vertexShader = `
+                        uniform float uTime;
+                        uniform float uBreath;
+                    ` + shader.vertexShader;
+
+                    // Inject Vertex Mutations
+                    if (this.mutations.vertexMain.length > 0) {
+                        const injection = this.mutations.vertexMain.join('\n');
+                        shader.vertexShader = shader.vertexShader.replace(
+                            '#include <begin_vertex>',
+                            `
+                            #include <begin_vertex>
+                            vec3 pos = transformed;
+                            ${injection}
+                            transformed = pos;
+                            `
+                        );
+                    }
+                };
+                material.needsUpdate = true;
+            }
+
+            injectMutation(type, code) {
+                console.log(`🧬 Injecting Mutation [${type}]:`, code);
+                if (this.mutations[type]) {
+                    this.mutations[type].push(code);
+
+                    // Re-compile all materials to include new code
+                    this.nodes.forEach(({ mesh }) => {
+                        // Clone material to force re-compile with new onBeforeCompile closure if needed,
+                        // but here we just re-apply the logic or rely on needsUpdate if we structured it right.
+                        // For simplicity in this prototype, we'll re-create the material logic.
+                        this.enableEvolution(mesh.material);
+                    });
+                }
+            }
+
+            // Procedural Geometry Generation
+            createProceduralGeometry(dna) {
+                return new THREE.IcosahedronGeometry(1, 2); // Higher detail for vertex displacement
+            }
+
+            syncNodes(nodesData) {
+                nodesData.forEach(nodeData => {
+                    if (!this.nodes.has(nodeData.id)) {
+                        const geometry = this.createProceduralGeometry(nodeData.dna);
+                        const material = this.baseMaterial.clone();
+                        this.enableEvolution(material);
+
+                        // Unique color per node based on ID hash or DNA
+                        const hue = Math.abs(this.hashString(nodeData.id) % 360) / 360;
+                        material.color.setHSL(hue, 0.8, 0.5);
+                        material.emissive.setHSL(hue, 0.8, 0.2);
+
+                        const mesh = new THREE.Mesh(geometry, material);
+
+                        mesh.position.set(
+                            nodeData.transform.x || (Math.random() - 0.5) * 20,
+                            nodeData.transform.y || (Math.random() - 0.5) * 20,
+                            nodeData.transform.z || (Math.random() - 0.5) * 20
+                        );
+
+                        mesh.userData = { id: nodeData.id, type: 'node' };
+                        this.scene.add(mesh);
+                        this.nodes.set(nodeData.id, { mesh, dna: nodeData.dna });
+                    }
+                });
+            }
+
+            hashString(str) {
+                let hash = 0;
+                for (let i = 0; i < str.length; i++) {
+                    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+                }
+                return hash;
+            }
+
+            syncEntities(entitiesData) {
+                const currentIds = new Set(entitiesData.map(e => e.id));
+                for (const [id, { mesh }] of this.entities) {
+                    if (!currentIds.has(id)) {
+                        this.scene.remove(mesh);
+                        this.entities.delete(id);
+                    }
+                }
+
+                entitiesData.forEach(entityData => {
+                    if (!this.entities.has(entityData.id)) {
+                        const geometry = new THREE.SphereGeometry(0.3, 32, 32);
+                        const color = entityData.dna?.archetype === 'triangle' ? 0xff4444 : 0x44ff44;
+
+                        const material = new THREE.MeshPhysicalMaterial({
+                            color: color,
+                            metalness: 0.8,
+                            roughness: 0.2,
+                            emissive: color,
+                            emissiveIntensity: 2.0,
+                            clearcoat: 1.0
+                        });
+
+                        const mesh = new THREE.Mesh(geometry, material);
+                        mesh.userData = { id: entityData.id, type: 'entity' };
+                        this.scene.add(mesh);
+                        this.entities.set(entityData.id, { mesh, dna: entityData.dna });
+                    }
+
+                    const mesh = this.entities.get(entityData.id).mesh;
+                    mesh.position.set(
+                        (entityData.position.x || 0) / 10,
+                        (entityData.position.y || 0) / 10,
+                        0
+                    );
+                });
+            }
+
+            update(time) {
+                this.uniforms.uTime.value = time;
+
+                // Smooth breath pulse
+                const pulse = Math.sin(time * 2.0) * 0.5 + 0.5;
+                const targetIntensity = this.breathPhase === 'inhale' ? 0.8 : 0.2;
+
+                // Update uniform for shaders
+                this.uniforms.uBreath.value += (targetIntensity - this.uniforms.uBreath.value) * 0.05;
+
+                this.nodes.forEach(({ mesh }) => {
+                    mesh.rotation.x += 0.002;
+                    mesh.rotation.y += 0.003;
+                    // Subtle pulse for glass
+                    mesh.material.emissiveIntensity = THREE.MathUtils.lerp(mesh.material.emissiveIntensity, (targetIntensity * 0.2) + (pulse * 0.1), 0.05);
+
+                    // Highlight effect
+                    if (this.highlightedNode === mesh.userData.id) {
+                        mesh.scale.setScalar(1.2 + Math.sin(time * 10) * 0.1);
+                    } else {
+                        mesh.scale.setScalar(1.0);
+                    }
+                });
+
+                // Rotate Starfield
+                if (this.starMesh) {
+                    this.starMesh.rotation.y = time * 0.02;
+                }
+            }
+
+            handleInteraction(event, camera) {
+                this.mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+                this.mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+                this.raycaster.setFromCamera(this.mouse, camera);
+                const intersects = this.raycaster.intersectObjects(this.scene.children);
+                if (intersects.length > 0) {
+                    return intersects[0].object.userData;
+                }
+                return null;
+            }
+
+            highlight(nodeId) {
+                this.highlightedNode = nodeId;
+            }
+        }
+
+        // --- Main Initialization ---
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x020205); // Deep Cosmic Blue
+        scene.fog = new THREE.FogExp2(0x020205, 0.015);
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 5, 12);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.0;
+        document.body.appendChild(renderer.domElement);
+
+        // --- ENVIRONMENT MAP (CRITICAL FOR GLASS) ---
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+
+        // --- AAAA Post-Processing Stack ---
+        const composer = new EffectComposer(renderer);
+        const renderPass = new RenderPass(scene, camera);
+        composer.addPass(renderPass);
+
+        // 1. SSAO (Ambient Occlusion) - DISABLED (Causing Black Screen)
+        // const saoPass = new SAOPass(scene, camera, false, true);
+        // saoPass.params.saoBias = 0.5;
+        // saoPass.params.saoIntensity = 0.002; // Very subtle for glass
+        // saoPass.params.saoScale = 50;
+        // saoPass.params.saoKernelRadius = 50;
+        // saoPass.params.saoBlur = true;
+        // composer.addPass(saoPass);
+
+        // 2. Bloom (Glow) - BALANCED
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
+        bloomPass.threshold = 0.5;
+        bloomPass.strength = 0.6;
+        bloomPass.radius = 0.5;
+        composer.addPass(bloomPass);
+
+        // 3. Bokeh (Depth of Field) - DISABLED (Causing Black Screen)
+        // const bokehPass = new BokehPass(scene, camera, {
+        //     focus: 12.0,
+        //     aperture: 0.0001, // Very subtle blur
+        //     maxblur: 0.01,
+        //     width: window.innerWidth,
+        //     height: window.innerHeight
+        // });
+        // composer.addPass(bokehPass);
+
+        // 4. Glitch (Triggered on Mutation)
+        const glitchPass = new GlitchPass();
+        glitchPass.enabled = false;
+        glitchPass.goWild = false;
+        composer.addPass(glitchPass);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxDistance = 50;
+        controls.minDistance = 2;
+        controls.target.set(0, 0, 0);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0x404040, 1.5);
+        scene.add(ambientLight);
+        const hemiLight = new THREE.HemisphereLight(0xffffbb, 0x080820, 1.0);
+        scene.add(hemiLight);
+        const mainLight = new THREE.PointLight(0xffd700, 2, 100);
+        mainLight.position.set(10, 20, 10);
+        scene.add(mainLight);
+        const rimLight = new THREE.PointLight(0x00ffff, 2, 100);
+        rimLight.position.set(-10, 10, -10);
+        scene.add(rimLight);
+
+        // Initialize Engine
+        const engine = new VisualEvolutionEngine(scene, camera, renderer);
+
+        // Logging Helper
+        function logStream(msg, type = 'info') {
+            const stream = document.getElementById('stream');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.innerText = `> ${msg}`;
+            stream.appendChild(entry);
+            stream.scrollTop = stream.scrollHeight;
+
+            // Limit logs
+            if (stream.children.length > 20) stream.removeChild(stream.firstChild);
+        }
+
+        // WebSocket
+        const ws = new WebSocket('ws://' + window.location.hostname + ':8081');
+
+        ws.onopen = () => {
+            logStream('Connected to AION 3D Grid', 'info');
+        };
+
+        ws.onmessage = (event) => {
+            const data = JSON.parse(event.data);
+
+            if (data.type === 'WELCOME' || data.type === 'STATE_UPDATE') {
+                updateUI(data.payload);
+                if (data.payload.world?.nodes) engine.syncNodes(data.payload.world.nodes);
+                if (data.payload.entities) engine.syncEntities(data.payload.entities);
+
+                if (data.payload.breath) {
+                    const prevPhase = engine.breathPhase;
+                    engine.breathPhase = data.payload.breath;
+                    engine.breathIntensity = data.payload.intensity || 1.0;
+
+                    if (prevPhase !== engine.breathPhase) {
+                        logStream(`KAIROS: Universe ${engine.breathPhase.toUpperCase()} (Intensity: ${engine.breathIntensity.toFixed(2)})`, 'kairos');
+                    }
+                }
+            }
+
+            if (data.type === 'CODE_PATCH') {
+                if (data.payload.visualMutation) {
+                    logStream(`MUTATION: ${data.payload.visualMutation.type} injected`, 'mutation');
+                    engine.injectMutation(data.payload.visualMutation.type, data.payload.visualMutation.code);
+
+                    // Trigger Glitch Effect
+                    glitchPass.enabled = true;
+                    setTimeout(() => { glitchPass.enabled = false; }, 500);
+                }
+                if (data.payload.patch) {
+                    logStream(`PHYSICS: ${JSON.stringify(data.payload.patch)}`, 'physics');
+                }
+            }
+
+            if (data.type === 'NODE_DETAILS') {
+                logStream(`RSMS: Node ${data.payload.nodeId.substring(0, 8)}... recalled`, 'rsms');
+                showInspector(data.payload);
+            }
+        };
+
+        function updateUI(payload) {
+            if (payload.breath) {
+                document.getElementById('breath').innerText = payload.breath.toUpperCase();
+                const indicator = document.getElementById('breath-indicator');
+                indicator.style.opacity = payload.breath === 'inhale' ? '1' : '0.3';
+                indicator.style.boxShadow = payload.breath === 'inhale' ? '0 0 20px #ffd700' : 'none';
+            }
+            if (payload.world?.nodes) document.getElementById('node-count').innerText = payload.world.nodes.length;
+            if (payload.entities) document.getElementById('entity-count').innerText = payload.entities.length;
+        }
+
+        // Inspector Logic
+        function showInspector(data) {
+            const inspector = document.getElementById('inspector');
+            inspector.style.display = 'block';
+
+            document.getElementById('inspector-id').innerText = data.nodeId.substring(0, 12) + '...';
+            document.getElementById('inspector-dna').innerText = 'HELIX-' + Math.floor(Math.random() * 1000); // Placeholder for real DNA
+
+            const artifactsList = document.getElementById('inspector-artifacts');
+            artifactsList.innerHTML = '';
+            if (data.artifacts && data.artifacts.length > 0) {
+                data.artifacts.forEach(art => {
+                    const li = document.createElement('li');
+                    li.className = 'list-item';
+                    li.innerHTML = `<span>${art.type || 'Memory'}</span> <button onclick="window.recallArtifact('${art.id}')">RECALL</button>`;
+                    artifactsList.appendChild(li);
+                });
+            } else {
+                artifactsList.innerHTML = '<li class="list-item" style="opacity:0.5">No Artifacts Discovered</li>';
+            }
+
+            const lineagesList = document.getElementById('inspector-lineages');
+            lineagesList.innerHTML = '';
+            // Mock lineages for now if none returned, or use real data if available
+            const mockLineages = data.lineages || [];
+            if (mockLineages.length > 0) {
+                mockLineages.forEach(lin => {
+                    const li = document.createElement('li');
+                    li.className = 'list-item';
+                    li.innerHTML = `<span>${lin.name || 'Unknown Soul'}</span> <button onclick="window.resurrectLineage('${lin.id}')">RESURRECT</button>`;
+                    lineagesList.appendChild(li);
+                });
+            } else {
+                lineagesList.innerHTML = '<li class="list-item" style="opacity:0.5">No Lineages Born Here</li>';
+            }
+
+            engine.highlight(data.nodeId);
+        }
+
+        document.getElementById('closeInspector').addEventListener('click', () => {
+            document.getElementById('inspector').style.display = 'none';
+            engine.highlight(null);
+        });
+
+        // Global handlers for inline onclicks
+        window.recallArtifact = (id) => {
+            logStream(`Invoking Recall for Artifact ${id}...`, 'info');
+            ws.send(JSON.stringify({ type: 'RECALL_ARTIFACT', payload: { id } }));
+        };
+
+        window.resurrectLineage = (id) => {
+            logStream(`Resurrecting Lineage ${id}...`, 'info');
+            ws.send(JSON.stringify({ type: 'RESURRECT_LINEAGE', payload: { id } }));
+        };
+
+        // Interaction
+        window.addEventListener('click', (event) => {
+            if (event.target.closest('#ui') || event.target.closest('#controls') || event.target.closest('#stream') || event.target.closest('#tutorial') || event.target.closest('#inspector')) return;
+
+            const target = engine.handleInteraction(event, camera);
+            if (target && target.type === 'node') {
+                ws.send(JSON.stringify({
+                    type: 'FETCH_NODE_DETAILS',
+                    payload: { nodeId: target.id }
+                }));
+
+                // Focus Bokeh on clicked node
+                // bokehPass.uniforms['focus'].value = camera.position.distanceTo(target.mesh.position);
+            }
+        });
+
+        document.getElementById('spawnBtn').addEventListener('click', () => {
+            const intention = document.getElementById('intention').value || 'Traveler';
+            ws.send(JSON.stringify({
+                type: 'SPAWN_NPC',
+                payload: { intention }
+            }));
+        });
+
+        document.getElementById('startBtn').addEventListener('click', () => {
+            document.getElementById('tutorial').style.display = 'none';
+        });
+
+        // Animation Loop
+        function animate(time) {
+            requestAnimationFrame(animate);
+            controls.update();
+            engine.update(time * 0.001);
+
+            composer.render();
+        }
+
+        animate(0);
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+
+</html>

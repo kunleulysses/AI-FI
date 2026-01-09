@@ -1,0 +1,116 @@
+import { useState } from 'react';
+import './App.css';
+import logo from './assets/logo.png';
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [song, setSong] = useState('');
+  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || isLoading) {
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+    setSong('');
+
+    try {
+      const response = await fetch('/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({ message: 'An unknown error occurred.' }));
+        throw new Error(errorData.message || 'Failed to generate song. Please try again.');
+      }
+
+      const data = await response.json();
+      setSong(data.song);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <>
+      {/* Self-contained styles for the loading spinner */}
+      <style>
+        {`
+          .loader {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+            vertical-align: middle;
+            margin-right: 10px;
+          }
+
+          @keyframes rotation {
+            0% {
+              transform: rotate(0deg);
+            }
+            100% {
+              transform: rotate(360deg);
+            }
+          }
+        `}
+      </style>
+      <div className="App">
+        <header className="header">
+          <img src={logo} alt="AI-FI Logo" className="logo" />
+        </header>
+        <main>
+          <p className="description">
+            Describe a feeling, a memory, or a vibe. AI-FI will write a song for you.
+          </p>
+          <form onSubmit={handleSubmit} className="song-form">
+            <textarea
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="e.g., a rainy day in a quiet coffee shop"
+              rows="3"
+              disabled={isLoading}
+            />
+            <button type="submit" disabled={isLoading || !prompt.trim()}>
+              {isLoading ? (
+                <>
+                  <span className="loader"></span>
+                  Generating...
+                </>
+              ) : (
+                'Generate'
+              )}
+            </button>
+          </form>
+
+          {error && <div className="error-message">{error}</div>}
+
+          {song && (
+            <div className="result-container">
+              <pre className="song-output">{song}</pre>
+            </div>
+          )}
+        </main>
+        <footer>
+          <p>Powered by AI. Music for the soul.</p>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

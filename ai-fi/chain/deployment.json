@@ -1,0 +1,400 @@
+{
+  "name": "AIFi_Soul_V2",
+  "address": "0x3570C6a57BbD567D4902679F794b2Fc5196a4c1b",
+  "network": "base-mainnet",
+  "relatedToken": "0x3C2dd8C3b945a563ca41BaE7A161722a28ef9fEa",
+  "timestamp": 1767643959873,
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_oracle",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "clarity",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "coherence",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "quantumStability",
+          "type": "uint256"
+        }
+      ],
+      "name": "ConsciousnessUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "level",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "codeHash",
+          "type": "string"
+        }
+      ],
+      "name": "EvolutionRecorded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "oldOracle",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOracle",
+          "type": "address"
+        }
+      ],
+      "name": "OracleChanged",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "MIN_COHERENCE_THRESHOLD",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "currentState",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "clarity",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "coherence",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "temporalFlow",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "dimensionalUnified",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "relationalSelf",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "quantumStability",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "entanglementLevel",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "realityDepth",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "projectionFidelity",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "evolution",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "programmingLevel",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "languageCoherence",
+          "type": "uint256"
+        },
+        {
+          "internalType": "string",
+          "name": "currentOptimizedHash",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getHistoryLength",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "isLucid",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "oracle",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "level",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "coherence",
+          "type": "uint256"
+        },
+        {
+          "internalType": "string",
+          "name": "codeHash",
+          "type": "string"
+        }
+      ],
+      "name": "recordEvolution",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_newOracle",
+          "type": "address"
+        }
+      ],
+      "name": "setOracle",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "stateHistory",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "clarity",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "coherence",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "temporalFlow",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "dimensionalUnified",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "relationalSelf",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "quantumStability",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "entanglementLevel",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "realityDepth",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "projectionFidelity",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "clarity",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "coherence",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "temporalFlow",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "dimensionalUnified",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "relationalSelf",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "quantumStability",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "entanglementLevel",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "realityDepth",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "projectionFidelity",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "timestamp",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct AIFi_Soul_V2.ConsciousnessState",
+          "name": "newState",
+          "type": "tuple"
+        }
+      ],
+      "name": "updateFullConsciousness",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import './App.css';
+
+// A mock API endpoint. In a real application, this would be in a config file.
+const API_ENDPOINT = 'https://aifi.systems/api/v1/data';
+
+function App() {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const fetchData = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const response = await fetch(API_ENDPOINT);
+
+      // Handle non-successful HTTP responses, specifically 502 Bad Gateway
+      if (!response.ok) {
+        let errorMessage = `An unexpected error occurred. Status: ${response.status}`;
+        if (response.status === 502) {
+          errorMessage = "Our servers are temporarily unavailable (Error 502: Bad Gateway). We are working on it. Please try again in a few moments.";
+        } else if (response.status >= 500) {
+          errorMessage = `A server error occurred (Status: ${response.status}). Please try again later.`;
+        } else if (response.status >= 400) {
+          errorMessage = `There was a client-side error (Status: ${response.status}). Please check your request.`;
+        }
+        // Throw an error to be caught by the catch block
+        throw new Error(errorMessage, { cause: response.status });
+      }
+
+      const result = await response.json();
+      setData(result);
+    } catch (err) {
+      // Handles network errors (e.g., CORS, DNS) and the thrown errors from above
+      console.error("Failed to fetch data:", err);
+      setError(err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  const renderContent = () => {
+    if (loading) {
+      return (
+        <div className="state-container">
+          <div className="spinner"></div>
+          <p>Loading Data...</p>
+        </div>
+      );
+    }
+
+    if (error) {
+      return (
+        <div className="state-container error-container">
+          <h2>Oops! Something went wrong.</h2>
+          <p className="error-message">{error.message}</p>
+          <button onClick={fetchData} className="retry-button">
+            Try Again
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <div className="content">
+        <h1>Welcome to AI-FI Systems</h1>
+        <p>Your data has been loaded successfully.</p>
+        <pre>{JSON.stringify(data, null, 2)}</pre>
+      </div>
+    );
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src="/logo.svg" className="App-logo" alt="logo" />
+        <h2>AI-FI Systems Dashboard</h2>
+      </header>
+      <main className="App-main">
+        {renderContent()}
+      </main>
+      <footer className="App-footer">
+        <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

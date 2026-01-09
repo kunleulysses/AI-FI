@@ -1,0 +1,24 @@
+
+> ai-fi@0.1.0 dev
+> next dev
+
+ ⚠ Port 3000 is in use by an unknown process, using available port 3002 instead.
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /opt/featherweight/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /opt/featherweight/FlappyJournal/client/ai-fi/package-lock.json
+   * /opt/featherweight/FlappyJournal/package-lock.json
+
+   ▲ Next.js 16.0.7 (Turbopack)
+   - Local:         http://localhost:3002
+   - Network:       http://10.128.0.2:3002
+
+ ✓ Starting...
+ ✓ Ready in 2.4s
+ ○ Compiling /shakawear ...
+ GET /shakawear 200 in 13.5s (compile: 12.8s, render: 733ms)
+ GET /shakawear 200 in 157ms (compile: 10ms, render: 146ms)
+ GET /shakawear 200 in 108ms (compile: 7ms, render: 101ms)
+ GET /shakawear 200 in 100ms (compile: 7ms, render: 93ms)

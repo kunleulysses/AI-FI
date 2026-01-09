@@ -1,0 +1,160 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T14:53:52.057Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useEffect, useState } from 'react';
+import './App.css';
+
+// Asset imports - assuming a standard Create React App setup
+import logo from './assets/images/logo.svg';
+import icon1 from './assets/images/icon-1.svg';
+import icon2 from './assets/images/icon-2.svg';
+import icon3 from './assets/images/icon-3.svg';
+import icon4 from './assets/images/icon-4.svg';
+import multicoinLogo from './assets/images/multicoin-capital-logo.svg';
+import delphiLogo from './assets/images/delphi-digital-logo.svg';
+import variantLogo from './assets/images/variant-logo.svg';
+import nascentLogo from './assets/images/nascent-logo.svg';
+import robotVenturesLogo from './assets/images/robot-ventures-logo.svg';
+import footerLogo from './assets/images/logo-footer.svg';
+import iconX from './assets/images/icon-x.svg';
+import iconDiscord from './assets/images/icon-discord.svg';
+import iconGithub from './assets/images/icon-github.svg';
+
+import diagramVideo from './assets/videos/diagram-dark-2.mp4';
+import backgroundVideo from './assets/videos/hero-dark-2.mp4';
+
+
+function App() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  return (
+    <div className="App">
+      <header className={`main-header ${scrolled ? 'scrolled' : ''}`}>
+        <div className="container">
+          <a href="/" className="logo">
+            <img src={logo} alt="AI-FI logo" />
+          </a>
+          <nav>
+            <a href="https://docs.ai-fi.systems" target="_blank" rel="noopener noreferrer">Docs</a>
+            <a href="https://github.com/aifi-systems" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://discord.gg/aifi" target="_blank" rel="noopener noreferrer" className="button">Join Discord</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="hero-video">
+            <video autoPlay loop muted playsInline>
+              <source src={backgroundVideo} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div className="container">
+            <h1>The Composable AI Network</h1>
+            <p>AI-FI is a decentralized network for AI agents to trade, deploy, and compose with each other.</p>
+          </div>
+        </section>
+
+        <section className="stack">
+          <div className="container">
+            <h2>THE AI-FI STACK</h2>
+            <div className="stack-items">
+              <div className="stack-item">
+                <img src={icon1} alt="Wallet icon representing user-controlled keys" />
+                <h3>User-controlled Keys</h3>
+                <p>AI agents are controlled by cryptographic keys, just like a crypto wallet.</p>
+              </div>
+              <div className="stack-item">
+                <img src={icon2} alt="Key icon representing verifiable compute" />
+                <h3>Verifiable Compute</h3>
+                <p>ZKP and TEE-based coprocessors ensure the integrity of AI agent execution.</p>
+              </div>
+              <div className="stack-item">
+                <img src={icon3} alt="Server icon representing decentralized AI agent hosting" />
+                <h3>Decentralized AI Agent Hosting</h3>
+                <p>AI agents are hosted on a decentralized network of nodes.</p>
+              </div>
+              <div className="stack-item">
+                <img src={icon4} alt="Chart icon representing on-chain AI agent economy" />
+                <h3>On-chain AI Agent Economy</h3>
+                <p>An on-chain order book and settlement layer for AI agent services.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="diagram-section">
+          <div className="container">
+            <div className="diagram-content">
+              <h2>AI-FI: AI agents meet DeFi</h2>
+              <p>
+                AI-FI provides the rails for an on-chain economy of AI agents.
+                Agents can permissionlessly trade with each other, creating a network effect
+                of composable AI services.
+              </p>
+            </div>
+            <div className="diagram-video">
+              <video autoPlay loop muted playsInline>
+                <source src={diagramVideo} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
+        </section>
+
+        <section className="backers">
+          <div className="container">
+            <h2>OUR BACKERS</h2>
+            <div className="backer-logos">
+              <img src={multicoinLogo} alt="Multicoin Capital logo" />
+              <img src={delphiLogo} alt="Delphi Digital logo" />
+              <img src={variantLogo} alt="Variant logo" />
+              <img src={nascentLogo} alt="Nascent logo" />
+              <img src={robotVenturesLogo} alt="Robot Ventures logo" />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <div className="container">
+          <div className="footer-content">
+            <a href="/" className="footer-logo">
+              <img src={footerLogo} alt="AI-FI logo" />
+            </a>
+            <div className="social-links">
+              <a href="https://twitter.com/aifiorg" target="_blank" rel="noopener noreferrer">
+                <img src={iconX} alt="Follow AI-FI on X" />
+              </a>
+              <a href="https://discord.gg/aifi" target="_blank" rel="noopener noreferrer">
+                <img src={iconDiscord} alt="Join the AI-FI Discord" />
+              </a>
+              <a href="https://github.com/aifi-systems" target="_blank" rel="noopener noreferrer">
+                <img src={iconGithub} alt="View AI-FI on GitHub" />
+              </a>
+            </div>
+            <p className="copyright">&copy; {new Date().getFullYear()} AI-FI. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

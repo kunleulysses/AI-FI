@@ -1,0 +1,51 @@
+{
+  "id": "dWnnRJc3V3FkYNTUNfgpS6",
+  "object": "task",
+  "created_at": "1767153327",
+  "updated_at": "1767153365",
+  "status": "completed",
+  "model": "manus-1.6-lite-agent",
+  "metadata": {
+    "task_title": "Finding AI Finance Startups in New York with Contacts",
+    "task_url": "https://manus.im/app/dWnnRJc3V3FkYNTUNfgpS6"
+  },
+  "output": [
+    {
+      "id": "Jx9vApnhQJMxqPlS7dzq6t",
+      "status": "completed",
+      "role": "user",
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "RESEARCH TASK:\n        Find 5 REAL businesses that match this description: \"AI startups in New York focusing on finance\".\n        For each business, find a contact person (ideally CEO/Founder) and their actual or best-guess email.\n        \n        OUTPUT FORMAT:\n        Return ONLY a raw JSON array. Do not include markdown formatting (like '''json). Do not include any introductory text.\n        \n        JSON Structure:\n        [\n            { \"email\": \"person@company.com\", \"name\": \"Firstname Lastname\", \"company\": \"Company Name\", \"notes\": \"One sentence about why they are a good fit\" }\n        ]"
+        }
+      ]
+    },
+    {
+      "id": "6Xt4EJuYlXxoXet5lkX79A",
+      "status": "completed",
+      "role": "assistant",
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "I will find 5 AI startups in New York focusing on finance, identify a key contact person for each, and provide their email addresses in the requested JSON format."
+        }
+      ]
+    },
+    {
+      "id": "zAi5DyQTz589DGApZGa99d",
+      "status": "completed",
+      "role": "assistant",
+      "type": "message",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "[\n    {\n        \"email\": \"ali@tabs.com\",\n        \"name\": \"Ali Hussain\",\n        \"company\": \"Tabs\",\n        \"notes\": \"CEO and Founder of an AI-powered accounts receivable platform that automates revenue and collections for finance teams.\"\n    },\n    {\n        \"email\": \"mdesjadon@findanomaly.com\",\n        \"name\": \"Mike Desjadon\",\n        \"company\": \"Anomaly\",\n        \"notes\": \"CEO of an AI-driven healthcare billing and payment solution that helps payers and providers reduce fraud and billing errors.\"\n    },\n    {\n        \"email\": \"matt.harpe@getbasis.ai\",\n        \"name\": \"Matt Harpe\",\n        \"company\": \"Basis\",\n        \"notes\": \"Co-Founder of an AI platform specifically designed to automate workflows and empower professionals in accounting firms.\"\n    },\n    {\n        \"email\": \"josh@wiselayer.com\",\n        \"name\": \"Josh Stein\",\n        \"company\": \"WiseLayer\",\n        \"notes\": \"CEO and Co-Founder of a startup deploying AI digital workers to automate complex accounting and finance workflows.\"\n    },\n    {\n        \"email\": \"matthew@antimetal.com\",\n        \"name\": \"Matthew Parkhurst\",\n        \"company\": \"Antimetal\",\n        \"notes\": \"CEO and Co-Founder of an AI-powered platform that automates AWS cloud cost optimization and management for businesses.\"\n    }\n]"
+        }
+      ]
+    }
+  ],
+  "credit_usage": 43
+}

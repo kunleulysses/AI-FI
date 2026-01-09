@@ -1,0 +1,202 @@
+import React from 'react';
+import './App.css';
+
+// Assuming image assets are in an assets folder
+import logo from './assets/logo.svg';
+import heroIllustration from './assets/hero-illustration.png';
+import aiIcon from './assets/ai-icon.svg';
+import fiIcon from './assets/fi-icon.svg';
+import synergyIcon from './assets/synergy-icon.svg';
+import tokenProduct from './assets/product-token.png';
+import botProduct from './assets/product-bot.png';
+import stakingProduct from './assets/product-staking.png';
+import tokenomicsChart from './assets/tokenomics-chart.png';
+import roadmapRocket from './assets/roadmap-q1.svg';
+import roadmapMagnifier from './assets/roadmap-q2.svg';
+import roadmapCommunity from './assets/roadmap-q3.svg';
+import roadmapGlobe from './assets/roadmap-q4.svg';
+import teamMember1 from './assets/team-member-1.jpg';
+import teamMember2 from './assets/team-member-2.jpg';
+import teamMember3 from './assets/team-member-3.jpg';
+import twitterIcon from './assets/twitter.svg';
+import telegramIcon from './assets/telegram.svg';
+import discordIcon from './assets/discord.svg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <nav className="navbar">
+          <img src={logo} className="logo" alt="Ai-Fi Systems logo" />
+          <ul className="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#tokenomics">Tokenomics</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#team">Team</a></li>
+          </ul>
+          <button className="cta-button">Launch App</button>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="hero-content">
+            <h1>The Future of Finance is Artificially Intelligent</h1>
+            <p>Harnessing the power of AI to create a decentralized, intelligent, and accessible financial ecosystem for everyone.</p>
+            <button className="cta-button large">Get Started</button>
+          </div>
+          <div className="hero-image-container">
+            <img src={heroIllustration} alt="An illustrative cityscape representing the fusion of artificial intelligence and finance, with glowing data streams connecting futuristic buildings." />
+          </div>
+        </section>
+
+        <section id="about" className="about-section">
+          <h2>What is Ai-Fi?</h2>
+          <div className="about-cards">
+            <div className="card">
+              <img src={aiIcon} alt="Stylized icon of a brain with interconnected nodes, representing artificial intelligence." />
+              <h3>Artificial Intelligence</h3>
+              <p>Leveraging machine learning and predictive analytics for smarter financial decisions.</p>
+            </div>
+            <div className="card">
+              <img src={fiIcon} alt="Icon of a financial chart showing positive growth, representing finance." />
+              <h3>Decentralized Finance</h3>
+              <p>Built on the blockchain for a transparent, secure, and permissionless financial system.</p>
+            </div>
+            <div className="card">
+              <img src={synergyIcon} alt="Icon of interconnected gears and network nodes, symbolizing the synergy between AI and finance." />
+              <h3>Powerful Synergy</h3>
+              <p>The convergence of AI and DeFi unlocks unprecedented opportunities for growth and innovation.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="products" className="products-section">
+          <h2>Our Products</h2>
+          <div className="product-cards">
+            <div className="product-card">
+              <img src={tokenProduct} alt="The official logo for the AIFI token." />
+              <h3>AIFI Token</h3>
+              <p>The native utility token that powers the Ai-Fi ecosystem, used for governance, staking, and rewards.</p>
+            </div>
+            <div className="product-card">
+              <img src={botProduct} alt="Illustration of a sophisticated trading bot analyzing financial data charts." />
+              <h3>AI Trading Bot</h3>
+              <p>An autonomous trading bot that uses advanced algorithms to execute trades with precision and efficiency.</p>
+            </div>
+            <div className="product-card">
+              <img src={stakingProduct} alt="Icon representing a secure staking platform for digital assets." />
+              <h3>Staking Platform</h3>
+              <p>Stake your AIFI tokens to earn rewards and contribute to the security and stability of the network.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="tokenomics" className="tokenomics-section">
+          <h2>Tokenomics</h2>
+          <div className="tokenomics-content">
+            <div className="tokenomics-chart">
+              <img src={tokenomicsChart} alt="Pie chart of AIFI tokenomics: 40% presale, 20% liquidity, 15% staking rewards, 10% team, 10% marketing, 5% ecosystem fund." />
+            </div>
+            <div className="tokenomics-details">
+              <ul>
+                <li><strong>Presale:</strong> 40%</li>
+                <li><strong>Liquidity:</strong> 20%</li>
+                <li><strong>Staking Rewards:</strong> 15%</li>
+                <li><strong>Team:</strong> 10% (Vested)</li>
+                <li><strong>Marketing:</strong> 10%</li>
+                <li><strong>Ecosystem Fund:</strong> 5%</li>
+              </ul>
+              <p><strong>Total Supply:</strong> 1,000,000,000 AIFI</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="roadmap" className="roadmap-section">
+          <h2>Our Roadmap</h2>
+          <div className="roadmap-timeline">
+            <div className="roadmap-item">
+              <img src={roadmapRocket} alt="Icon of a rocket launching, symbolizing the project launch phase." />
+              <h3>Q1 2024</h3>
+              <p>Project Launch & Token Presale</p>
+            </div>
+            <div className="roadmap-item">
+              <img src={roadmapMagnifier} alt="Icon of a magnifying glass over a financial chart, representing research and development." />
+              <h3>Q2 2024</h3>
+              <p>Staking Platform Beta & CEX Listings</p>
+            </div>
+            <div className="roadmap-item">
+              <img src={roadmapCommunity} alt="Icon of a community or team, representing partnership and ecosystem expansion." />
+              <h3>Q3 2024</h3>
+              <p>AI Trading Bot Launch & Key Partnerships</p>
+            </div>
+            <div className="roadmap-item">
+              <img src={roadmapGlobe} alt="Icon of a globe, representing global expansion and future developments." />
+              <h3>Q4 2024</h3>
+              <p>Governance Portal & Global Expansion</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="team-section">
+          <h2>Meet the Team</h2>
+          <div className="team-members">
+            <div className="team-member">
+              <img src={teamMember1} alt="John Doe, Chief Executive Officer." />
+              <h3>John Doe</h3>
+              <p>Chief Executive Officer</p>
+            </div>
+            <div className="team-member">
+              <img src={teamMember2} alt="Jane Smith, Chief Technology Officer." />
+              <h3>Jane Smith</h3>
+              <p>Chief Technology Officer</p>
+            </div>
+            <div className="team-member">
+              <img src={teamMember3} alt="Peter Jones, Chief Marketing Officer." />
+              <h3>Peter Jones</h3>
+              <p>Chief Marketing Officer</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-brand">
+            <img src={logo} className="logo" alt="Ai-Fi Systems logo" />
+            <p>The Future of Finance, Reimagined.</p>
+          </div>
+          <div className="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#">Whitepaper</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div className="footer-social">
+            <h4>Join Our Community</h4>
+            <div className="social-icons">
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+                <img src={twitterIcon} alt="Follow Ai-Fi on Twitter" />
+              </a>
+              <a href="https://telegram.org" target="_blank" rel="noopener noreferrer">
+                <img src={telegramIcon} alt="Join the Ai-Fi Telegram group" />
+              </a>
+              <a href="https://discord.com" target="_blank" rel="noopener noreferrer">
+                <img src={discordIcon} alt="Join the Ai-Fi Discord server" />
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

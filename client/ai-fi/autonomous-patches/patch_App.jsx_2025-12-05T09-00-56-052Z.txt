@@ -1,0 +1,96 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T09:00:56.052Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Mock components for a realistic file structure
+const Header = () => (
+  <header className="header">
+    <div className="container header__container">
+      <a href="/" className="logo">
+        <strong>ai-fi</strong>.systems
+      </a>
+      <nav className="nav">
+        <a href="#features" className="nav__link">Features</a>
+        <a href="#use-cases" className="nav__link">Use Cases</a>
+        <a href="#pricing" className="nav__link">Pricing</a>
+        <a href="#docs" className="nav__link">Developers</a>
+      </nav>
+      <div className="header__actions">
+        <a href="/login" className="btn btn--text">Log In</a>
+        <a href="/contact-sales" className="btn btn--outline">Contact Sales</a>
+      </div>
+    </div>
+  </header>
+);
+
+const Footer = () => (
+  <footer className="footer">
+    <div className="container">
+      <p>&copy; {new Date().getFullYear()} AiFi Systems Inc. All rights reserved.</p>
+    </div>
+  </footer>
+);
+
+
+function App() {
+  return (
+    <div className="app-wrapper">
+      <Header />
+      <main>
+        {/* --- FIX START: Add a clear, specific CTA above the fold --- */}
+        <section className="hero">
+          <div className="container hero__layout">
+            <div className="hero__content">
+              <h1 className="hero__title">
+                The Operating System for Autonomous Finance
+              </h1>
+              <p className="hero__subtitle">
+                Leverage our AI-powered infrastructure to build, deploy, and scale next-generation financial applications with unparalleled speed and intelligence.
+              </p>
+              <div className="hero__cta-group">
+                <a href="/request-demo" className="btn btn--primary btn--large">
+                  Request a Demo
+                </a>
+                <a href="/docs" className="btn btn--secondary btn--large">
+                  Explore the API
+                </a>
+              </div>
+            </div>
+            <div className="hero__visual">
+              {/* Placeholder for a visual element like an abstract graphic or product animation */}
+              <div className="visual-placeholder">
+                <p>Visual Representation</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        {/* --- FIX END --- */}
+
+        {/* Placeholder for other page sections to illustrate context */}
+        <section id="features" className="page-section">
+          <div className="container">
+            <h2>Platform Features</h2>
+            {/* ... content ... */}
+          </div>
+        </section>
+
+        <section id="use-cases" className="page-section page-section--dark">
+          <div className="container">
+            <h2>Built for Modern Use Cases</h2>
+            {/* ... content ... */}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,18 @@
+🤖 [System Verification] Starting Full Stack Check...
+
+📱 1. Testing Late API Connection...
+🔍 [LateBridge] Fetching connected accounts...
+   ✅ Found Instagram Account: aifi.systems (69412386f43160a0bc99b851)
+   ✅ Late API Connected! Account ID: 69412386f43160a0bc99b851
+
+🧠 2. Testing Google AI Models...
+   - Gemini 2.5 Flash: ❌ [GoogleCreativeBridge] Caption generation failed: [VertexAI.ClientError]: got status: 404 Not Found. {"error":{"code":404,"message":"Publisher Model `projects/driven-density-478622-f4/locations/us-central1/publishers/google/models/gemini-2.5-flash-001` not found.","status":"NOT_FOUND"}}
+✅ "Systems online. Observing the flow."
+   - Imagen 3.0: 🎨 [GoogleCreativeBridge] Generating Image for: "Test icon"
+✅ (598148 bytes)
+   - Veo 3.0: 🎥 [GoogleCreativeBridge] Generating Video (Veo) for: "Test video"
+❌ [GoogleCreativeBridge] Video generation failed: Request failed with status code 429
+   API Error: {"error":{"code":429,"message":"Quota exceeded for aiplatform.googleapis.com/online_prediction_requests_per_base_model with base model: veo-3.0-generate-001. Please submit a quota increase request. https://cloud.google.com/vertex-ai/docs/generative-ai/quotas-genai.","status":"RESOURCE_EXHAUSTED"}}
+❌ Failed (Check Quota)
+
+🏁 Verification Complete.

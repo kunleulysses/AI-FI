@@ -1,0 +1,69 @@
+# Autonomous Patch Draft
+# Issue: Missing mobile viewport meta tag
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T00:02:46.552Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import { Helmet, HelmetProvider } from 'react-helmet-async';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import './App.css';
+
+// Placeholder components for a realistic structure
+const HomePage = () => (
+  <div style={{ padding: '2rem', textAlign: 'center' }}>
+    <h1>Welcome to AI-FI Systems</h1>
+    <p>Pioneering the future of intelligent connectivity.</p>
+  </div>
+);
+
+const AboutPage = () => (
+  <div style={{ padding: '2rem', textAlign: 'center' }}>
+    <h1>About Us</h1>
+    <p>Learn more about our mission and technology.</p>
+  </div>
+);
+
+
+function App() {
+  return (
+    <HelmetProvider>
+      <Router>
+        <div className="App">
+          <Helmet>
+            <meta charset="utf-8" />
+            <link rel="icon" href="/favicon.ico" />
+            {/* FIX: Added mobile viewport meta tag for responsive design */}
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <meta name="theme-color" content="#000000" />
+            <meta
+              name="description"
+              content="AI-FI Systems official website"
+            />
+            <link rel="apple-touch-icon" href="/logo192.png" />
+            <link rel="manifest" href="/manifest.json" />
+            <title>AI-FI Systems</title>
+          </Helmet>
+          
+          <header className="App-header">
+            <nav>
+              <Link to="/" style={{ marginRight: '1rem' }}>Home</Link>
+              <Link to="/about">About</Link>
+            </nav>
+          </header>
+
+          <main>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+            </Routes>
+          </main>
+        </div>
+      </Router>
+    </HelmetProvider>
+  );
+}
+
+export default App;

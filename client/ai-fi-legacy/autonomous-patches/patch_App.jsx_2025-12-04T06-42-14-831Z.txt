@@ -1,0 +1,265 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T06:42:14.831Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Link, Outlet, useLocation, NavLink } from 'react-router-dom';
+
+// --- STYLES ---
+// In a real-world scenario, these would be in separate CSS/SCSS files.
+// For this single-file fix, we'll inject them via a component.
+const GlobalStyles = () => (
+  <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    :root {
+      --background-primary: #121212;
+      --background-secondary: #1E1E1E;
+      --text-primary: #E0E0E0;
+      --text-secondary: #B0B0B0;
+      --accent-primary: #00A3FF;
+      --accent-secondary: #333;
+      --border-color: #2a2a2a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--background-primary);
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    .app-container {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: var(--background-secondary);
+      border-right: 1px solid var(--border-color);
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--text-primary);
+    }
+
+    .sidebar-header span {
+      color: var(--accent-primary);
+    }
+
+    .sidebar-nav ul {
+      list-style: none;
+    }
+
+    .sidebar-nav li {
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar-nav a {
+      display: block;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sidebar-nav a:hover {
+      background-color: var(--accent-secondary);
+      color: var(--text-primary);
+    }
+
+    .sidebar-nav a.active {
+      background-color: var(--accent-primary);
+      color: #fff;
+    }
+
+    .content-area {
+      flex-grow: 1;
+      padding: 2rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-placeholder {
+      border: 1px dashed var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      background-color: var(--background-secondary);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .page-placeholder h1 {
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+
+    .page-placeholder p {
+      color: var(--text-secondary);
+    }
+
+    .loading-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .spinner {
+      border: 4px solid var(--accent-secondary);
+      border-top: 4px solid var(--accent-primary);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  `}</style>
+);
+
+// --- COMPONENTS ---
+
+const LoadingSpinner = () => (
+  <div className="loading-container">
+    <div className="spinner"></div>
+  </div>
+);
+
+const SideBar = () => (
+  <aside className="sidebar">
+    <div className="sidebar-header">
+      ai.<span>fi</span>
+    </div>
+    <nav className="sidebar-nav">
+      <ul>
+        <li><NavLink to="/">Overview</NavLink></li>
+        <li><NavLink to="/wallet-tracker">Wallet Tracker</NavLink></li>
+        <li><NavLink to="/smart-contract-scanner">Smart Contract Scanner</NavLink></li>
+        <li><NavLink to="/new-token-scanner">New Token Scanner</NavLink></li>
+        <li><NavLink to="/governance">Governance</NavLink></li>
+        <li><NavLink to="/swap">Swap</NavLink></li>
+      </ul>
+    </nav>
+  </aside>
+);
+
+// --- PAGE COMPONENTS (Placeholders) ---
+
+const PagePlaceholder = ({ title, children }) => (
+  <div className="page-placeholder">
+    <h1>{title}</h1>
+    <p>{children}</p>
+  </div>
+);
+
+const Overview = () => <PagePlaceholder title="Overview">Dashboard content loads here.</PagePlaceholder>;
+const WalletTracker = () => <PagePlaceholder title="Wallet Tracker">Wallet tracking interface and data will be displayed here after loading.</PagePlaceholder>;
+const SmartContractScanner = () => <PagePlaceholder title="Smart Contract Scanner">Contract analysis results will appear here.</PagePlaceholder>;
+const NewTokenScanner = () => <PagePlaceholder title="New Token Scanner">Live feed of new tokens will populate this area.</PagePlaceholder>;
+const Governance = () => <PagePlaceholder title="Governance">Governance proposals and voting data will be shown here.</PagePlaceholder>;
+const Swap = () => <PagePlaceholder title="Swap">Token swap interface will load here.</PagePlaceholder>;
+
+
+// --- LAYOUT & ROUTING LOGIC ---
+
+/**
+ * MainLayout component handles the overall page structure and
+ * the core logic for the loading state.
+ */
+const MainLayout = () => {
+  const [loading, setLoading] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    // We don't want a loading spinner on the very first page load.
+    // This check can be more sophisticated (e.g., using session storage).
+    const isInitialLoad = !window.performance.getEntriesByType("navigation").map((nav) => nav.type).includes("navigate");
+    
+    if (isInitialLoad && location.pathname === '/') {
+        return;
+    }
+    
+    // Set loading to true when the route changes
+    setLoading(true);
+
+    // Simulate an API call / data fetching delay
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1200); // 1.2 second delay to demonstrate the spinner
+
+    // Cleanup timer on component unmount or if location changes again
+    return () => clearTimeout(timer);
+  }, [location.pathname]); // Dependency array: re-run effect only when pathname changes
+
+  return (
+    <div className="app-container">
+      <SideBar />
+      <main className="content-area">
+        {loading ? <LoadingSpinner /> : <Outlet />}
+      </main>
+    </div>
+  );
+};
+
+/**
+ * The root App component that sets up the router.
+ */
+function App() {
+  return (
+    <>
+      <GlobalStyles />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<MainLayout />}>
+            <Route index element={<Overview />} />
+            <Route path="wallet-tracker" element={<WalletTracker />} />
+            <Route path="smart-contract-scanner" element={<SmartContractScanner />} />
+            <Route path="new-token-scanner" element={<NewTokenScanner />} />
+            <Route path="governance" element={<Governance />} />
+            <Route path="swap" element={<Swap />} />
+            {/* A catch-all route could be added here for 404s */}
+            <Route path="*" element={<PagePlaceholder title="404 Not Found">Please select a page from the sidebar.</PagePlaceholder>} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </>
+  );
+}
+
+export default App;

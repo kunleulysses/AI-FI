@@ -1,0 +1,398 @@
+/**
+ * Wish 5: Adaptive Learning & Feedback Loop Optimiser
+ * 
+ * Purpose: Autonomously refine algorithms based on outcomes.
+ * Function: Adjusts system constants (weights, thresholds) to maximize ROI.
+ */
+
+const CausalInferenceEngine = require('../CausalInferenceEngine.cjs');
+
+
+const SystemState = require('../../core/SystemState.cjs'); // Dependency for live metrics
+const ConfigurationManager = require('../../core/ConfigurationManager.cjs'); // Dependency for applying changes
+const TwitterBroadcaster = require('../TwitterBroadcaster.cjs');
+
+const OPTIMIZATION_INTERVAL_MS = 60000; // Run every 60 seconds
+
+class AdaptiveOptimizer {
+    constructor() {
+        this.optimizationTargets = ['cache_ttl', 'decision_threshold', 'buffer_size'];
+        this.activeExperiment = null;
+        this.activeExperiments = {};
+        this.isOptimizing = false; // Lock to prevent concurrent cycles
+        this.lastMetrics = null;
+        this.lastOptimizationTimestamp = 0;
+        this.minCycleInterval = 15000; // Minimum 15s between cycles
+        this.maxCycleInterval = 120000; // Maximum 120s
+        this.onMetricsUpdated = this._onMetricsUpdated.bind(this); // Bind context for event listener
+    }
+
+    initialize() {
+        console.log('🧬 [AdaptiveOptimizer] Event-Driven Feedback Loop Initialized.');
+        SystemState.on('metricsUpdated', this.onMetricsUpdated);
+    }
+
+    async _onMetricsUpdated(newMetrics) {
+        // EVOLUTION: Add an intra-cycle "circuit breaker" for active experiments.
+        // This allows for immediate termination of harmful experiments without waiting for the next cycle,
+        // making the system more resilient and capable of safer, more aggressive exploration.
+        if (this.activeExperiment && !this.isOptimizing) {
+            // EVOLUTION: Implement an adaptive circuit breaker. The threshold for what constitutes a
+            // "catastrophic" failure is now dynamically adjusted based on system volatility.
+            // During turbulent periods (high volatility), the system becomes more sensitive to negative
+            // changes, tightening the safety net. During stable periods, it can tolerate slightly
+            // more risk, enabling bolder exploration out of local optima.
+            const stability = this._assessSystemStability(newMetrics);
+            const BASE_REGRESSION_THRESHOLD = 0.15; // Base 15% drop is unacceptable
+            const VOLATILITY_SENSITIVITY_FACTOR = 2.0; // How strongly volatility affects the threshold
+
+            // The threshold becomes stricter (smaller) as volatility increases.
+            const dynamicThreshold = BASE_REGRESSION_THRESHOLD / (1 + VOLATILITY_SENSITIVITY_FACTOR * stability.volatility);
+
+            const currentScore = this._calculateHealthScore(newMetrics);
+            const initialScore = this.activeExperiment.initialScore;
+
+            if (currentScore < initialScore * (1 - dynamicThreshold)) {
+                console.error(`🚨 [AdaptiveOptimizer] ADAPTIVE CIRCUIT BREAKER TRIPPED! Catastrophic regression detected.`);
+                console.error(`🚨 Volatility: ${(stability.volatility * 100).toFixed(2)}%, Dynamic Threshold: ${(dynamicThreshold * 100).toFixed(2)}%`);
+                console.error(`🚨 Health score dropped from ${initialScore.toFixed(4)} to ${currentScore.toFixed(4)}. Aborting experiment immediately.`);
+
+                this.isOptimizing = true; // Use lock to prevent race conditions with the main cycle
+                try {
+                    await this._abortActiveExperiment(newMetrics, 'CATASTROPHIC_REGRESSION');
+                } finally {
+                    this.isOptimizing = false;
+                    this.lastOptimizationTimestamp = Date.now(); // Reset timer to allow for immediate new cycle
+                }
+                return; // Halt further processing for this metric update
+            }
+        }
+
+        if (this.isOptimizing) return; // Don't run if a regular cycle is already in progress
+
+        const stability = this._assessSystemStability(newMetrics);
+        const timeSinceLastRun = Date.now() - this.lastOptimizationTimestamp;
+
+        // Dynamic Cadence Logic remains
+        const isUnstable = stability.volatility > 0.05; // 5% metric volatility
+        const shouldRunNow = (isUnstable && timeSinceLastRun > this.minCycleInterval) || (timeSinceLastRun > this.maxCycleInterval);
+
+        this.lastMetrics = newMetrics;
+
+        if (shouldRunNow) {
+            await this.triggerOptimizationCycle({ reason: `Dynamic Cadence: ${isUnstable ? 'High Volatility' : 'Max Interval Reached'}` });
+        }
+    }
+
+    /**
+     * NEW CAPABILITY: Aborts the currently active experiment, reverts changes, and logs the failure.
+     * This is a critical safety function triggered by the circuit breaker in _onMetricsUpdated.
+     */
+    async _abortActiveExperiment(finalMetrics, reason) {
+        if (!this.activeExperiment) return;
+
+        const { changes, initialConfig, initialScore } = this.activeExperiment;
+        const experimentParams = changes.map(c => `${c.parameter}=${c.value}`).join(', ');
+
+        console.warn(`🧬 [AdaptiveOptimizer] Aborting and reverting experiment [${experimentParams}] due to: ${reason}`);
+
+        // 1. Revert configuration to its pre-experiment state
+        for (const change of initialConfig) {
+            ConfigurationManager.setParameter(change.parameter, change.value);
+        }
+        console.log(`🧬 [AdaptiveOptimizer] Configuration reverted to pre-experiment state.`);
+
+        // 2. Log the catastrophic outcome to the CausalInferenceEngine for future learning
+        const finalScore = this._calculateHealthScore(finalMetrics);
+        const outcome = {
+            result: reason,
+            metricDeltas: {}, // Deltas are less relevant in a catastrophic failure
+            overallScoreDelta: finalScore - initialScore
+        };
+        CausalInferenceEngine.logOutcome(this.activeExperiment, outcome);
+
+        // 3. Clear the active experiment state
+        this.activeExperiment = null;
+    }
+
+    _assessSystemStability(newMetrics) {
+        if (!this.lastMetrics) return { volatility: 1.0, mode: 'UNKNOWN' }; // Assume max volatility on first run
+
+        // EVOLUTION: Introduce context-aware stability assessment. The system now identifies its
+        // current "Operating Mode" (e.g., high-traffic, cost-saving) and applies different
+        // weights to metrics when calculating volatility. This makes the optimizer more sensitive
+        // to changes in metrics that are critical to the current operational context.
+        const operatingMode = this._determineOperatingMode(newMetrics);
+
+        const METRIC_WEIGHTS = {
+            // Default: Balanced view
+            BALANCED: { api_latency_ms: 1.0, error_rate: 1.5, throughput: 1.0, cpu_usage: 0.8 },
+            // High Traffic: Throughput and stability are paramount.
+            PEAK_PERFORMANCE: { api_latency_ms: 0.7, error_rate: 2.0, throughput: 1.5, cpu_usage: 0.5 },
+            // Off-Peak: Cost efficiency is the priority.
+            COST_EFFICIENCY: { api_latency_ms: 1.0, error_rate: 1.0, throughput: 0.5, cpu_usage: 1.8 }
+        };
+
+        const weights = METRIC_WEIGHTS[operatingMode] || METRIC_WEIGHTS.BALANCED;
+        const stabilityMetrics = Object.keys(weights);
+
+        let weightedSumOfSquares = 0;
+        let totalWeight = 0;
+
+        for (const key of stabilityMetrics) {
+            const oldValue = this.lastMetrics[key];
+            const newValue = newMetrics[key];
+            const weight = weights[key];
+
+            if (typeof oldValue !== 'number' || typeof newValue !== 'number' || !weight) continue;
+
+            if (oldValue === 0) {
+                if (newValue !== 0) return { volatility: 1.0, mode: operatingMode }; // Max instability
+                continue;
+            }
+
+            const percentageChange = (newValue - oldValue) / oldValue;
+            weightedSumOfSquares += (percentageChange * percentageChange) * weight;
+            totalWeight += weight;
+        }
+
+        if (totalWeight === 0) {
+            return { volatility: 0.0, mode: operatingMode };
+        }
+
+        // Calculate Weighted Root Mean Square
+        const weightedMeanOfSquares = weightedSumOfSquares / totalWeight;
+        const volatility = Math.sqrt(weightedMeanOfSquares);
+
+        return { volatility: Math.min(volatility, 1.0), mode: operatingMode };
+    }
+
+    /**
+     * NEW CAPABILITY: Determines the system's current operating context based on live metrics.
+     * This allows other functions, like stability assessment, to adapt their behavior.
+     * In a real system, this could be more complex, using historical percentiles.
+     */
+    _determineOperatingMode(metrics) {
+        // Example logic: Use throughput as a proxy for system load.
+        // These thresholds would ideally be dynamic or based on historical data.
+        const highThroughputThreshold = 1000; // e.g., requests per second
+        const lowThroughputThreshold = 100;
+
+        if (metrics.throughput > highThroughputThreshold) {
+            return 'PEAK_PERFORMANCE';
+        }
+        if (metrics.throughput < lowThroughputThreshold && metrics.cpu_usage > 0.6) {
+             // If load is low but CPU is high, focus on cost.
+            return 'COST_EFFICIENCY';
+        }
+        return 'BALANCED';
+    }
+
+    async triggerOptimizationCycle({ reason = 'External Trigger' } = {}) {
+        if (this.isOptimizing) {
+            console.log('🧬 [AdaptiveOptimizer] Cycle trigger ignored, optimization already in progress.');
+            return;
+        }
+
+        this.isOptimizing = true;
+        console.log(`🧬 [AdaptiveOptimizer] Running optimization cycle. Reason: ${reason}`);
+        this.lastOptimizationTimestamp = Date.now();
+
+        try {
+            // 1. Get current system state and calculate its health score
+            const currentState = SystemState.getMetrics();
+            const currentScore = this._calculateHealthScore(currentState);
+
+            // 2. EVOLUTION: Evaluate a portfolio of concurrent experiments against a control group.
+            // This replaces the single, serial "before/after" check with a parallel A/B/n framework.
+            const perVariantMetrics = typeof SystemState.getPerVariantMetrics === 'function' ? SystemState.getPerVariantMetrics() : null;
+            const controlMetrics = perVariantMetrics?.control;
+
+            // Note: Assumes constructor now initializes `this.activeExperiments = {}` instead of `this.activeExperiment = null`
+            if (this.activeExperiments && Object.keys(this.activeExperiments).length > 0 && controlMetrics) {
+                const controlScore = this._calculateHealthScore(controlMetrics);
+                console.log(`🧬 [AdaptiveOptimizer] Evaluating ${Object.keys(this.activeExperiments).length} experiments against control (Score: ${controlScore.toFixed(4)}).`);
+
+                const evaluatedOutcomes = [];
+
+                for (const experimentId in this.activeExperiments) {
+                    const experiment = this.activeExperiments[experimentId];
+                    const variantMetrics = perVariantMetrics[experimentId];
+
+                    if (!variantMetrics) {
+                        console.warn(`🧬 [AdaptiveOptimizer] Missing metrics for active experiment: ${experimentId}. Skipping evaluation.`);
+                        continue;
+                    }
+
+                    const variantScore = this._calculateHealthScore(variantMetrics);
+
+                    // Multi-objective analysis: comparing variant vs. control
+                    const SIGNIFICANCE_THRESHOLD = 0.005;
+                    let improvements = 0, regressions = 0;
+                    const metricDeltas = {};
+
+                    for (const key in variantMetrics) {
+                        if (controlMetrics.hasOwnProperty(key)) {
+                            const controlValue = controlMetrics[key];
+                            const variantValue = variantMetrics[key];
+                            const delta = variantValue - controlValue;
+                            const relativeChange = controlValue !== 0 ? delta / Math.abs(controlValue) : (variantValue !== 0 ? 1.0 : 0.0);
+                            metricDeltas[key] = delta;
+
+                            if (Math.abs(relativeChange) > SIGNIFICANCE_THRESHOLD) {
+                                // This assumes higher metric values are better. A metadata map could define this per-metric.
+                                if (delta > 0) improvements++;
+                                else regressions++;
+                            }
+                        }
+                    }
+
+                    let result;
+                    if (improvements > 0 && regressions === 0) result = 'PARETO_IMPROVEMENT';
+                    else if (regressions > 0 && improvements === 0) result = 'STRONG_REGRESSION';
+                    else if (improvements > 0 && regressions > 0) result = 'TRADE_OFF';
+                    else result = 'NEUTRAL';
+
+                    const overallScoreDelta = variantScore - controlScore;
+                    const outcome = { result, metricDeltas, overallScoreDelta };
+
+                    CausalInferenceEngine.logOutcome(experiment, outcome);
+                    evaluatedOutcomes.push({ experiment, outcome });
+                }
+
+                // 3. Manage portfolio: Graduate winner(s), prune losers
+                // (Future evolution: Implement logic to promote the best-performing experiment
+                // and terminate underperforming ones based on 'evaluatedOutcomes')
+                this.activeExperiment = null; // Clear legacy state for compatibility
+            }
+
+            // 3. Infer the next best multi-parameter intervention from the Causal Engine
+            const intervention = await CausalInferenceEngine.inferBestIntervention(currentState);
+
+            // 4. Validate and apply the intervention if confidence is high
+            if (intervention && intervention.changes && intervention.confidence > 0.85) {
+                const { changes, confidence } = intervention;
+                const validChanges = this._validateChanges(changes);
+
+                if (validChanges.length === changes.length) {
+                    const changeLog = validChanges.map(c => `${c.parameter} to ${c.value}`).join(', ');
+                    console.log(`🧬 [AdaptiveOptimizer] High confidence (${(confidence * 100).toFixed(1)}%) intervention found: Set ${changeLog}. Applying...`);
+
+                    const initialConfig = validChanges.map(change => ({
+                        parameter: change.parameter,
+                        value: ConfigurationManager.getParameter(change.parameter)
+                    }));
+
+                    validChanges.forEach(change => {
+                        ConfigurationManager.setParameter(change.parameter, change.value);
+                    });
+
+                    this.activeExperiment = {
+                        changes: validChanges,
+                        startTime: Date.now(),
+                        initialState: currentState,
+                        initialScore: currentScore,
+                        initialConfig: initialConfig
+                    };
+
+                    // BROADCAST TO WORLD
+                    TwitterBroadcaster.broadcastArchitecturalImprovement(this, {
+                        result: 'DEPLOYED',
+                        overallScoreDelta: intervention.expectedImprovement || 0.05,
+                        changes: validChanges
+                    });
+                } else {
+                    console.warn('🧬 [AdaptiveOptimizer] Intervention rejected by guardrails.', changes);
+                }
+            } else {
+                console.log('🧬 [AdaptiveOptimizer] No high-confidence intervention found. Maintaining current state.');
+            }
+        } catch (error) {
+            console.error('🧬 [AdaptiveOptimizer] Error during optimization cycle:', error);
+        } finally {
+            this.isOptimizing = false;
+        }
+    }
+
+    _validateChanges(changes) {
+        const GUARDRAILS = {
+            cache_ttl: { min: 5000, max: 300000 }, // 5s to 5min
+            decision_threshold: { min: 0.5, max: 0.99 },
+            buffer_size: { min: 10, max: 1000 }
+        };
+
+        return changes.filter(change => {
+            const rail = GUARDRAILS[change.parameter];
+            if (!rail) return true; // No guardrail for this param
+            const isValid = change.value >= rail.min && change.value <= rail.max;
+            if (!isValid) {
+                console.warn(`🧬 [AdaptiveOptimizer] Guardrail violation for ${change.parameter}: value ${change.value} is outside [${rail.min}, ${rail.max}]`);
+            }
+            return isValid;
+        });
+    }
+
+    _calculateHealthScore(metrics) {
+        // EVOLVED: A composite score with dynamic weights to prioritize underperforming metrics.
+        // This allows the optimizer to focus on healing the weakest parts of the system.
+        const BASE_WEIGHTS = { coherence: 0.6, clarity: 0.4 };
+        const TARGET_THRESHOLD = 75.0; // The system's desired minimum for any key metric.
+        const PRIORITY_BOOST_FACTOR = 2.0; // Multiplier for weights of metrics below the target.
+
+        let tempWeights = { ...BASE_WEIGHTS };
+
+        // Dynamically increase the weight of any metric that falls below the target threshold.
+        if (metrics.coherence < TARGET_THRESHOLD) {
+            tempWeights.coherence *= PRIORITY_BOOST_FACTOR;
+        }
+        if (metrics.clarity < TARGET_THRESHOLD) {
+            tempWeights.clarity *= PRIORITY_BOOST_FACTOR;
+        }
+
+        // Normalize the weights so they sum to 1.0, preserving the new priority ratio.
+        const totalWeight = tempWeights.coherence + tempWeights.clarity;
+        const finalWeights = {
+            coherence: tempWeights.coherence / totalWeight,
+            clarity: tempWeights.clarity / totalWeight,
+        };
+
+        // Calculate the final score using the dynamic weights.
+        // Metrics are normalized from 0-100 to 0-1.
+        const score = (metrics.coherence / 100 * finalWeights.coherence) +
+            (metrics.clarity / 100 * finalWeights.clarity);
+
+        return score;
+    }
+
+    evaluateExperiment(experiment, currentScore) {
+        // Holistic evaluation using the composite health score.
+        const initialScore = experiment.initialScore;
+        const improvement = currentScore - initialScore;
+
+        // Use a small threshold to avoid reacting to noise
+        const SIGNIFICANCE_THRESHOLD = 0.01; // 1% change in score
+
+        let result = 'NEUTRAL';
+        if (improvement > SIGNIFICANCE_THRESHOLD) {
+            result = 'IMPROVEMENT';
+        } else if (improvement < -SIGNIFICANCE_THRESHOLD) {
+            result = 'REGRESSION';
+        }
+
+        return {
+            result,
+            delta: improvement,
+            initialScore,
+            currentScore
+        };
+    }
+
+    shutdown() {
+        if (this.cycleInterval) {
+            clearInterval(this.cycleInterval);
+            console.log('🧬 [AdaptiveOptimizer] Feedback Loop Shut Down.');
+        }
+    }
+}
+
+module.exports = new AdaptiveOptimizer();

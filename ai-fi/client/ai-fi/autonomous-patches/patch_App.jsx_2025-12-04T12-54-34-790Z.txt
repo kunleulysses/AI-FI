@@ -1,0 +1,310 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T12:54:34.790Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect, useCallback } from 'react';
+import { ethers } from 'ethers';
+import './App.css'; // Assuming base styles exist
+import aifiLogo from './assets/aifi-logo.png'; // Assuming logo asset path
+
+// Mock ABIs and Addresses for a production-ready example
+const AIFI_TOKEN_ABI = [
+  "function balanceOf(address owner) view returns (uint256)",
+  "function totalSupply() view returns (uint256)",
+];
+const AIRDROP_ABI = [
+  "function claimableTokens(address user) view returns (uint256)",
+  "function claim() external",
+];
+
+const AIFI_TOKEN_ADDRESS = '0x...'; // Replace with actual token address
+const AIRDROP_CONTRACT_ADDRESS = '0x...'; // Replace with actual airdrop contract address
+
+function App() {
+  const [provider, setProvider] = useState(null);
+  const [signer, setSigner] = useState(null);
+  const [account, setAccount] = useState(null);
+  const [userStats, setUserStats] = useState({ balance: '0', airdropClaimable: '0' });
+  const [tokenStats, setTokenStats] = useState({ totalSupply: '0', marketCap: '0' });
+  
+  // --- Start of Fix ---
+  const [isLoading, setIsLoading] = useState(true);
+  const [isClaiming, setIsClaiming] = useState(false);
+  // --- End of Fix ---
+  
+  const [notification, setNotification] = useState({ message: '', type: '', visible: false });
+
+  const formatNumber = (numStr) => {
+    const num = parseFloat(numStr);
+    if (isNaN(num)) return '0.00';
+    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(num);
+  };
+
+  const showNotification = (message, type = 'info') => {
+    setNotification({ message, type, visible: true });
+    setTimeout(() => {
+      setNotification({ message: '', type: '', visible: false });
+    }, 5000);
+  };
+
+  const connectWallet = async () => {
+    if (window.ethereum) {
+      try {
+        const web3Provider = new ethers.providers.Web3Provider(window.ethereum);
+        await web3Provider.send("eth_requestAccounts", []);
+        const web3Signer = web3Provider.getSigner();
+        const userAccount = await web3Signer.getAddress();
+
+        setProvider(web3Provider);
+        setSigner(web3Signer);
+        setAccount(userAccount);
+      } catch (error) {
+        console.error("Error connecting wallet:", error);
+        showNotification('Failed to connect wallet.', 'error');
+      }
+    } else {
+      showNotification('MetaMask is not installed. Please install it to use this app.', 'error');
+    }
+  };
+
+  const fetchData = useCallback(async () => {
+    if (!provider || !account) return;
+    
+    setIsLoading(true); // Set loading state before fetch
+    try {
+      const aifiTokenContract = new ethers.Contract(AIFI_TOKEN_ADDRESS, AIFI_TOKEN_ABI, provider);
+      const airdropContract = new ethers.Contract(AIRDROP_CONTRACT_ADDRESS, AIRDROP_ABI, provider);
+
+      const [balance, claimable, totalSupply] = await Promise.all([
+        aifiTokenContract.balanceOf(account),
+        airdropContract.claimableTokens(account),
+        aifiTokenContract.totalSupply(),
+      ]);
+
+      const price = 0.15; // Example price
+      const formattedTotalSupply = ethers.utils.formatUnits(totalSupply, 18);
+      const marketCap = parseFloat(formattedTotalSupply) * price;
+
+      setUserStats({
+        balance: ethers.utils.formatUnits(balance, 18),
+        airdropClaimable: ethers.utils.formatUnits(claimable, 18)
+      });
+      setTokenStats({
+        totalSupply: formattedTotalSupply,
+        marketCap: marketCap.toString()
+      });
+    } catch (error) {
+      console.error("Error fetching data:", error);
+      showNotification('Could not fetch data. Please check network and refresh.', 'error');
+    } finally {
+      setIsLoading(false); // Reset loading state after fetch completes or fails
+    }
+  }, [provider, account]);
+
+  useEffect(() => {
+    const init = async () => {
+      if (window.ethereum) {
+        try {
+          const web3Provider = new ethers.providers.Web3Provider(window.ethereum);
+          const accounts = await web3Provider.listAccounts();
+          if (accounts.length > 0) {
+            connectWallet();
+          } else {
+            setIsLoading(false); // Not connected, so not loading data
+          }
+        } catch (e) {
+          console.error("Could not auto-connect:", e);
+          setIsLoading(false);
+        }
+
+        window.ethereum.on('accountsChanged', (accounts) => {
+          if (accounts.length > 0) {
+            setAccount(accounts[0]);
+          } else {
+            setAccount(null);
+            setSigner(null);
+            setProvider(null);
+          }
+        });
+      } else {
+        setIsLoading(false); // No provider, not loading
+      }
+    };
+    init();
+  }, []);
+
+  useEffect(() => {
+    if(account && provider) {
+      fetchData();
+    }
+  }, [account, provider, fetchData]);
+
+  const handleClaimAirdrop = async () => {
+    if (!signer) {
+      showNotification('Please connect your wallet first.', 'error');
+      return;
+    }
+    
+    setIsClaiming(true); // Set claiming state
+    try {
+      const airdropContract = new ethers.Contract(AIRDROP_CONTRACT_ADDRESS, AIRDROP_ABI, signer);
+      const tx = await airdropContract.claim();
+      showNotification('Claim transaction sent...', 'info');
+      await tx.wait();
+      showNotification('Airdrop claimed successfully!', 'success');
+      fetchData(); // Refresh data after claim
+    } catch (error) {
+      console.error("Error claiming airdrop:", error);
+      const errorMessage = error?.data?.message || error.message || 'Airdrop claim failed.';
+      showNotification(errorMessage, 'error');
+    } finally {
+      setIsClaiming(false); // Reset claiming state
+    }
+  };
+
+  const LoadingSpinner = ({ small }) => (
+    <div className={`spinner ${small ? 'small' : ''}`}></div>
+  );
+
+  const renderDashboard = () => (
+    <div className="dashboard">
+      <header className="dashboard-header">
+        <h1>Your AI-Fi Stats</h1>
+        <p>Track your AI-Fi token holdings and airdrop status.</p>
+      </header>
+      <div className="stats-grid">
+        <div className="stat-card">
+          <h2>Your Balance</h2>
+          <p>{formatNumber(userStats.balance)} AI-FI</p>
+        </div>
+        <div className="stat-card">
+          <h2>Airdrop Claimable</h2>
+          <p>{formatNumber(userStats.airdropClaimable)} AI-FI</p>
+        </div>
+      </div>
+      <div className="action-section">
+        <button
+          className="claim-button"
+          onClick={handleClaimAirdrop}
+          disabled={isClaiming || parseFloat(userStats.airdropClaimable) <= 0}
+        >
+          {isClaiming ? <LoadingSpinner small={true} /> : 'Claim Airdrop'}
+        </button>
+      </div>
+      <hr className="divider" />
+      <div className="global-stats">
+        <h2>AI-Fi Token Stats</h2>
+        <div className="stats-grid">
+          <div className="stat-card">
+            <h2>Market Cap</h2>
+            <p>${formatNumber(tokenStats.marketCap)}</p>
+          </div>
+          <div className="stat-card">
+            <h2>Total Supply</h2>
+            <p>{formatNumber(tokenStats.totalSupply)} AI-FI</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const renderContent = () => {
+    if (!account) {
+      return (
+        <div className="connect-prompt">
+          <h2>Welcome to AI-Fi Systems</h2>
+          <p>Connect your wallet to manage your assets and view your stats.</p>
+          <button onClick={connectWallet} className="connect-button-large">
+            Connect Wallet
+          </button>
+        </div>
+      );
+    }
+    if (isLoading) {
+      return (
+        <div className="loading-container">
+          <LoadingSpinner />
+          <p>Loading AI-Fi Dashboard...</p>
+        </div>
+      );
+    }
+    return renderDashboard();
+  };
+
+  return (
+    <div className="App">
+      <style>
+      {`
+        .loading-container {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          height: calc(100vh - 80px); /* Full height minus navbar */
+          color: white;
+          text-align: center;
+        }
+        .loading-container p {
+          margin-top: 20px;
+          font-size: 1.2rem;
+          color: #ccc;
+        }
+        .spinner {
+          border: 4px solid rgba(255, 255, 255, 0.3);
+          border-radius: 50%;
+          border-top-color: #00d1ff;
+          width: 50px;
+          height: 50px;
+          animation: spin 1s linear infinite;
+        }
+        .spinner.small {
+          width: 20px;
+          height: 20px;
+          border-width: 3px;
+        }
+        .claim-button .spinner {
+          margin: 0 auto;
+        }
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        .claim-button:disabled {
+          background-color: #3a3f5a;
+          cursor: not-allowed;
+          color: #888;
+        }
+        .claim-button:disabled .spinner {
+          border-top-color: #888;
+        }
+      `}
+      </style>
+
+      {notification.visible && (
+        <div className={`notification ${notification.type}`}>
+          {notification.message}
+        </div>
+      )}
+
+      <nav className="navbar">
+        <div className="logo">
+          <img src={aifiLogo} alt="AI-Fi Logo" />
+          <span>AI-Fi Systems</span>
+        </div>
+        <button onClick={connectWallet} className="connect-button">
+          {account ? `${account.substring(0, 6)}...${account.substring(account.length - 4)}` : 'Connect Wallet'}
+        </button>
+      </nav>
+
+      <main className="main-content">
+        {renderContent()}
+      </main>
+    </div>
+  );
+}
+
+export default App;

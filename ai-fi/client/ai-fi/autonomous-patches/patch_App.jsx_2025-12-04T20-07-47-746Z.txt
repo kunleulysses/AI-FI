@@ -1,0 +1,77 @@
+# Autonomous Patch Draft
+# Issue: Missing mobile viewport meta tag
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:07:47.746Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import { Helmet, HelmetProvider } from 'react-helmet-async';
+import { BrowserRouter as Router, Route, Routes, Link } from 'react-router-dom';
+import './App.css';
+
+// Mock components for demonstration purposes
+const Home = () => (
+  <div>
+    <h2>Welcome to AI-FI Systems</h2>
+    <p>Pioneering the future of AI in finance.</p>
+  </div>
+);
+
+const About = () => (
+  <div>
+    <h2>About Us</h2>
+    <p>Our mission is to democratize financial intelligence through AI.</p>
+  </div>
+);
+
+const Services = () => (
+  <div>
+    <h2>Our Services</h2>
+    <p>We offer a range of AI-driven solutions for the financial industry.</p>
+  </div>
+);
+
+function App() {
+  return (
+    <HelmetProvider>
+      <Router>
+        <div className="App">
+          <Helmet>
+            <meta charSet="utf-8" />
+            {/* Fix: Added viewport meta tag for mobile responsiveness */}
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>AI-FI Systems</title>
+            <meta name="description" content="AI-FI Systems - The future of financial intelligence." />
+          </Helmet>
+          
+          <header className="app-header">
+            <nav className="app-nav">
+              <h1><Link to="/">AI-FI Systems</Link></h1>
+              <ul>
+                <li><Link to="/">Home</Link></li>
+                <li><Link to="/about">About</Link></li>
+                <li><Link to="/services">Services</Link></li>
+              </ul>
+            </nav>
+          </header>
+
+          <main className="app-main">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/services" element={<Services />} />
+            </Routes>
+          </main>
+
+          <footer className="app-footer">
+            <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+          </footer>
+        </div>
+      </Router>
+    </HelmetProvider>
+  );
+}
+
+export default App;

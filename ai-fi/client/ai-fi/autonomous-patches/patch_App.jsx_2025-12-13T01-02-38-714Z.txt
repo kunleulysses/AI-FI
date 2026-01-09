@@ -1,0 +1,85 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-13T01:02:38.714Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import './App.css';
+import Track from './components/Track';
+
+function App() {
+  const [tracks, setTracks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchTracks = async () => {
+      try {
+        // Reset states for potential refetches
+        setLoading(true);
+        setError(null);
+
+        const response = await fetch('http://localhost:3001/api/tracks');
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        const data = await response.json();
+        setTracks(data.tracks || []);
+      } catch (err) {
+        console.error("Error fetching tracks:", err);
+        setError("Couldn't load your playlist. Please try again later.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTracks();
+  }, []);
+
+  const renderContent = () => {
+    if (loading) {
+      return (
+        <div className="loading-container">
+          <div className="spinner"></div>
+          <p>Generating your playlist...</p>
+        </div>
+      );
+    }
+
+    if (error) {
+      return <div className="error-message">{error}</div>;
+    }
+    
+    if (tracks.length > 0) {
+      return (
+        <div className="track-list">
+          {tracks.map(track => (
+            <Track key={track.id} track={track} />
+          ))}
+        </div>
+      );
+    }
+
+    return <p>No tracks available at the moment.</p>;
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>AI-FI</h1>
+        <p>Your AI Powered Lo-Fi Playlist</p>
+      </header>
+      <main>
+        {renderContent()}
+      </main>
+      <footer>
+        <p>Powered by AI. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

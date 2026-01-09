@@ -1,0 +1,214 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T02:41:17.281Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+
+// This is a self-contained component representing the entire landing page.
+// All styles are inline to ensure it works as a drop-in replacement
+// without needing external CSS files.
+
+function App() {
+  // State for handling hover effects on the new CTA button via JavaScript
+  const [isCtaHovered, setIsCtaHovered] = useState(false);
+  const [isNavBtnHovered, setIsNavBtnHovered] = useState(false);
+
+  // Centralized style definitions for a clean and maintainable component
+  const styles = {
+    app: {
+      backgroundColor: '#0a0a1a',
+      color: '#f0f0f0',
+      fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      textAlign: 'center',
+      minHeight: '100vh',
+    },
+    header: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      padding: '20px 40px',
+      backgroundColor: 'rgba(10, 10, 26, 0.7)',
+      backdropFilter: 'blur(10px)',
+      borderBottom: '1px solid #2a2a4a',
+      position: 'sticky',
+      top: 0,
+      zIndex: 100,
+      width: 'calc(100% - 80px)', // Adjust for padding
+    },
+    logo: {
+      fontSize: '1.75rem',
+      fontWeight: 'bold',
+      color: '#ffffff',
+      textDecoration: 'none',
+    },
+    nav: {
+      display: 'flex',
+      gap: '30px',
+    },
+    navLink: {
+      color: '#c0c0e0',
+      textDecoration: 'none',
+      fontSize: '1rem',
+      transition: 'color 0.3s ease',
+    },
+    launchAppBtn: (isHovered) => ({
+      background: 'linear-gradient(90deg, #8A2BE2, #4B0082)',
+      color: '#ffffff',
+      padding: '10px 24px',
+      borderRadius: '50px',
+      textDecoration: 'none',
+      fontWeight: '600',
+      transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+      transform: isHovered ? 'scale(1.05)' : 'scale(1)',
+    }),
+    hero: {
+      padding: '120px 40px 100px',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: 'calc(100vh - 85px)', // Adjust for header height
+      background: 'radial-gradient(ellipse at center, rgba(30, 10, 60, 0.5) 0%, #0a0a1a 70%)',
+    },
+    heroH1: {
+      fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
+      fontWeight: '800',
+      marginBottom: '20px',
+      background: 'linear-gradient(90deg, #ffffff, #d0d0ff)',
+      WebkitBackgroundClip: 'text',
+      WebkitTextFillColor: 'transparent',
+      maxWidth: '800px',
+    },
+    heroP: {
+      fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
+      maxWidth: '700px',
+      lineHeight: '1.7',
+      color: '#c0c0e0',
+      marginBottom: '40px',
+    },
+    // --- FIX: Primary Call-to-Action Button Styles ---
+    primaryCta: (isHovered) => ({
+      display: 'inline-block',
+      padding: '18px 40px',
+      fontSize: '1.2rem',
+      fontWeight: 'bold',
+      color: '#ffffff',
+      background: 'linear-gradient(90deg, #9f4dff, #7a28b5)',
+      borderRadius: '50px',
+      textDecoration: 'none',
+      border: 'none',
+      cursor: 'pointer',
+      transition: 'transform 0.2s ease-in-out, box-shadow 0.3s ease-in-out',
+      boxShadow: isHovered
+        ? '0 8px 30px rgba(138, 43, 226, 0.5)'
+        : '0 4px 20px rgba(138, 43, 226, 0.3)',
+      transform: isHovered ? 'scale(1.05) translateY(-2px)' : 'scale(1)',
+    }),
+    // --- End of Fix ---
+    features: {
+      padding: '80px 40px',
+    },
+    featuresGrid: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+      gap: '30px',
+      maxWidth: '1200px',
+      margin: '40px auto 0',
+    },
+    featureCard: {
+      background: 'rgba(255, 255, 255, 0.03)',
+      padding: '30px',
+      borderRadius: '16px',
+      border: '1px solid #2a2a4a',
+      transition: 'transform 0.3s ease, border-color 0.3s ease',
+      textAlign: 'left',
+    },
+    featureCardTitle: {
+      fontSize: '1.5rem',
+      marginBottom: '15px',
+      color: '#ffffff',
+    },
+    featureCardText: {
+      color: '#c0c0e0',
+      lineHeight: '1.6',
+    },
+    footer: {
+      padding: '40px',
+      marginTop: '60px',
+      borderTop: '1px solid #2a2a4a',
+      color: '#888',
+    },
+  };
+
+  return (
+    <div style={styles.app}>
+      <header style={styles.header}>
+        <a href="#home" style={styles.logo}>AI-FI SYSTEMS</a>
+        <nav style={styles.nav}>
+          <a href="#features" style={styles.navLink}>Features</a>
+          <a href="#about" style={styles.navLink}>About</a>
+          <a href="#contact" style={styles.navLink}>Contact</a>
+        </nav>
+        <a
+          href="/app"
+          style={styles.launchAppBtn(isNavBtnHovered)}
+          onMouseEnter={() => setIsNavBtnHovered(true)}
+          onMouseLeave={() => setIsNavBtnHovered(false)}
+        >
+          Launch App
+        </a>
+      </header>
+
+      <main>
+        <section id="home" style={styles.hero}>
+          <h1 style={styles.heroH1}>AI Powered DeFi</h1>
+          <p style={styles.heroP}>
+            AI-Fi Systems is a pioneer in decentralized finance, offering a suite of AI-powered tools and services designed to optimize your crypto investments.
+          </p>
+          
+          {/* ==================================================================== */}
+          {/* =================== FIX: ADDED PRIMARY CTA BUTTON ================== */}
+          {/* ==================================================================== */}
+          <a
+            href="/app"
+            style={styles.primaryCta(isCtaHovered)}
+            onMouseEnter={() => setIsCtaHovered(true)}
+            onMouseLeave={() => setIsCtaHovered(false)}
+          >
+            Get Started with AI
+          </a>
+          {/* ==================================================================== */}
+          {/* ============================ END OF FIX ============================ */}
+          {/* ==================================================================== */}
+        </section>
+
+        <section id="features" style={styles.features}>
+          <div style={styles.featuresGrid}>
+            <div style={styles.featureCard}>
+              <h3 style={styles.featureCardTitle}>AI Portfolio Management</h3>
+              <p style={styles.featureCardText}>Leverage our AI algorithms to automatically rebalance your portfolio for optimal risk-reward ratios.</p>
+            </div>
+            <div style={styles.featureCard}>
+              <h3 style={styles.featureCardTitle}>Smart Contract Audits</h3>
+              <p style={styles.featureCardText}>Our AI-driven tools perform deep-level analysis to identify vulnerabilities in smart contracts, ensuring your assets are secure.</p>
+            </div>
+            <div style={styles.featureCard}>
+              <h3 style={styles.featureCardTitle}>Yield Farming Optimizer</h3>
+              <p style={styles.featureCardText}>Maximize your returns with our optimizer that constantly scans for the best yield farming opportunities across multiple DeFi protocols.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer style={styles.footer}>
+        <p>&copy; {new Date().getFullYear()} AI-Fi Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

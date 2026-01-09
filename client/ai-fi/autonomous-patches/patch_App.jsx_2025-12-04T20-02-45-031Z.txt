@@ -1,0 +1,47 @@
+# Autonomous Patch Draft
+# Issue: Missing mobile viewport meta tag
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:02:45.031Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import { Helmet } from 'react-helmet-async';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+// Assuming a standard project structure with components and pages
+import Header from './components/Header';
+import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+// Import other pages as needed
+// import AboutPage from './pages/AboutPage';
+// import ContactPage from './pages/ContactPage';
+
+import './styles/main.css';
+
+function App() {
+  return (
+    <>
+      <Helmet>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AiFi - The Future of Retail</title>
+      </Helmet>
+      <Router>
+        <div className="site-wrapper">
+          <Header />
+          <main className="site-content">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              {/* <Route path="/about" element={<AboutPage />} /> */}
+              {/* <Route path="/contact" element={<ContactPage />} /> */}
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </>
+  );
+}
+
+export default App;

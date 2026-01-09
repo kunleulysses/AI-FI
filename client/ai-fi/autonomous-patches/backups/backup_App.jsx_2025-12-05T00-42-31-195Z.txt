@@ -1,0 +1,173 @@
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+// Asset imports
+import logo from './assets/images/logo.svg';
+import heroBackground from './assets/images/hero-bg.jpg';
+import scrollDownArrow from './assets/images/down-arrow.svg';
+import aboutImage from './assets/images/about-image.png';
+import decentralizedIcon from './assets/images/decentralized-icon.svg';
+import autonomousIcon from './assets/images/autonomous-icon.svg';
+import intelligentIcon from './assets/images/intelligent-icon.svg';
+import dominicRyder from './assets/images/team-dominic.jpg';
+import benGoertzel from './assets/images/team-ben.jpg';
+import marcelloMari from './assets/images/team-marcello.jpg';
+import halcyon from './assets/images/team-halcyon.jpg';
+import singularityNetLogo from './assets/images/partner-snet.png';
+import singularityDaoLogo from './assets/images/partner-sdao.png';
+import cogitoLogo from './assets/images/partner-cogito.png';
+
+
+function App() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  return (
+    <div className="App">
+      <header className={`main-header ${scrolled ? 'scrolled' : ''}`}>
+        <nav className="container">
+          <a href="#home" className="logo">
+            <img src={logo} alt="AiFi Systems Logo" />
+          </a>
+          <ul className="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section id="home" className="hero-section" style={{ backgroundImage: `url(${heroBackground})` }}>
+          <div className="hero-content">
+            <h1>The Future of Finance is Decentralized AI</h1>
+            <p>Pioneering Autonomous, Intelligent, and Decentralized Financial Systems</p>
+            <a href="#about" className="scroll-down">
+              <img src={scrollDownArrow} alt="" />
+            </a>
+          </div>
+        </section>
+
+        <section id="about" className="content-section">
+          <div className="container">
+            <h2>What is AiFi?</h2>
+            <div className="about-content">
+              <div className="about-text">
+                <p>AiFi is a revolutionary framework designed to create a decentralized financial ecosystem powered by Artificial Intelligence. Our mission is to build a transparent, efficient, and accessible financial future for everyone, free from the limitations of traditional centralized systems.</p>
+                <p>By leveraging cutting-edge AI and blockchain technology, AiFi enables the creation of autonomous financial agents that can execute complex strategies, manage assets, and provide novel financial services with unprecedented intelligence and security.</p>
+              </div>
+              <div className="about-image">
+                <img src={aboutImage} alt="Abstract visualization of an interconnected AI network over a cityscape" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="technology" className="content-section gray-bg">
+          <div className="container">
+            <h2>The Technology</h2>
+            <div className="features">
+              <div className="feature-card">
+                <img src={decentralizedIcon} alt="Decentralized network icon" className="feature-icon" />
+                <h3>Decentralized</h3>
+                <p>Built on a distributed ledger, ensuring no single point of failure, censorship resistance, and ultimate transparency.</p>
+              </div>
+              <div className="feature-card">
+                <img src={autonomousIcon} alt="Autonomous agent icon" className="feature-icon" />
+                <h3>Autonomous</h3>
+                <p>AI agents operate independently, executing financial strategies and managing portfolios without human intervention.</p>
+              </div>
+              <div className="feature-card">
+                <img src={intelligentIcon} alt="Intelligent AI brain icon" className="feature-icon" />
+                <h3>Intelligent</h3>
+                <p>Utilizing advanced machine learning models to analyze market data, predict trends, and make optimal decisions in real-time.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="content-section">
+          <div className="container">
+            <h2>The Team & Partners</h2>
+            <div className="team-grid">
+              <div className="team-member">
+                <img src={dominicRyder} alt="Dominic Ryder, Founder" />
+                <h3>Dominic Ryder</h3>
+                <span>Founder</span>
+              </div>
+              <div className="team-member">
+                <img src={benGoertzel} alt="Dr. Ben Goertzel, Partner" />
+                <h3>Dr. Ben Goertzel</h3>
+                <span>Partner</span>
+              </div>
+              <div className="team-member">
+                <img src={marcelloMari} alt="Marcello Mari, Partner" />
+                <h3>Marcello Mari</h3>
+                <span>Partner</span>
+              </div>
+              <div className="team-member">
+                <img src={halcyon} alt="Halcyon, Partner" />
+                <h3>Halcyon</h3>
+                <span>Partner</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="partners" className="content-section gray-bg">
+          <div className="container">
+            <h2>Ecosystem Partners</h2>
+            <div className="partner-logos">
+              <a href="https://singularitynet.io/" target="_blank" rel="noopener noreferrer">
+                <img src={singularityNetLogo} alt="SingularityNET logo" />
+              </a>
+              <a href="https://singularitydao.ai/" target="_blank" rel="noopener noreferrer">
+                <img src={singularityDaoLogo} alt="SingularityDAO logo" />
+              </a>
+              <a href="https://cogito.finance/" target="_blank" rel="noopener noreferrer">
+                <img src={cogitoLogo} alt="Cogito Protocol logo" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="content-section">
+          <div className="container">
+            <h2>Get In Touch</h2>
+            <p>Follow our journey and join the conversation as we build the future of finance.</p>
+            <form className="contact-form">
+              <input type="email" placeholder="Enter your email" required />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <div className="container">
+          <div className="footer-content">
+            <img src={logo} alt="AiFi Systems logo" className="footer-logo" />
+            <p>&copy; {new Date().getFullYear()} AiFi Systems. All Rights Reserved.</p>
+            <ul className="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="/privacy-policy">Privacy Policy</a></li>
+                <li><a href="/terms-of-service">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

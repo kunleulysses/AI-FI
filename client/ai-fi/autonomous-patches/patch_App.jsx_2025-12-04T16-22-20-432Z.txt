@@ -1,0 +1,181 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T16:22:20.432Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css'; // Assuming a base CSS file for existing styles
+
+// Helper component to inject new styles for the CTA buttons
+const CtaStyles = () => (
+  <style>{`
+    .hero .cta-container {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero .cta-button {
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease-in-out;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .hero .cta-button.primary {
+      background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+      color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero .cta-button.primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+    }
+
+    .hero .cta-button.secondary {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #e5e7eb;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero .cta-button.secondary:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 640px) {
+      .hero .cta-container {
+        flex-direction: column;
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero .cta-button {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  `}</style>
+);
+
+
+function App() {
+  return (
+    <>
+      <CtaStyles />
+      <div className="App">
+        <header className="app-header">
+          <nav>
+            <div className="logo">
+              <a href="/">ai-fi</a>
+            </div>
+            <ul className="nav-links">
+              <li><a href="#features">Features</a></li>
+              <li><a href="#ecosystem">Ecosystem</a></li>
+              <li><a href="https://docs.aifi.systems" target="_blank" rel="noopener noreferrer">Docs</a></li>
+            </ul>
+            <a href="https://app.aifi.systems" target="_blank" rel="noopener noreferrer" className="launch-app-btn">Launch App</a>
+          </nav>
+        </header>
+
+        <main>
+          <section className="hero">
+            <div className="hero-content">
+              <h1>The decentralized AI network</h1>
+              <p>Connecting AI developers and users with compute resources</p>
+              {/* FIX START: Add clear, specific primary call-to-action */}
+              <div className="cta-container">
+                <a 
+                  href="https://app.aifi.systems" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="cta-button primary"
+                >
+                  Launch App
+                </a>
+                <a 
+                  href="#features" 
+                  className="cta-button secondary"
+                >
+                  Learn More
+                </a>
+              </div>
+              {/* FIX END */}
+            </div>
+            <div className="globe-container">
+              {/* Placeholder for the interactive globe visualization */}
+            </div>
+          </section>
+
+          <section id="features" className="features">
+            <h2>A new era for AI</h2>
+            <p>ai-fi enables a permissionless, decentralized, and competitive marketplace for AI compute.</p>
+            <div className="feature-cards">
+              <div className="card">
+                <h3>For Developers</h3>
+                <p>Access a global network of compute resources. Deploy and scale your AI models without censorship or high platform fees.</p>
+              </div>
+              <div className="card">
+                <h3>For Compute Providers</h3>
+                <p>Monetize your idle hardware by providing compute power to the network. Earn rewards for your contributions.</p>
+              </div>
+              <div className="card">
+                <h3>For Users</h3>
+                <p>Interact with cutting-edge AI models and services at a lower cost, with greater privacy and control.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="ecosystem" className="ecosystem">
+            <h2>Join a vibrant ecosystem</h2>
+            <p>Our network is built for collaboration, fostering innovation across the AI landscape.</p>
+            {/* Placeholder for ecosystem diagram or stats */}
+          </section>
+
+          <section className="get-started">
+            <h2>Get Started with ai-fi</h2>
+            <p>Whether you're building, providing compute, or exploring AI, the future is open.</p>
+             <a 
+                href="https://docs.aifi.systems" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="cta-button primary"
+                style={{marginTop: '1rem'}}
+              >
+                Read the Docs
+              </a>
+          </section>
+        </main>
+
+        <footer className="app-footer">
+          <div className="footer-content">
+            <div className="footer-logo">ai-fi</div>
+            <div className="footer-links">
+              <a href="https://twitter.com/aifinetwork" target="_blank" rel="noopener noreferrer">Twitter</a>
+              <a href="https://github.com/ai-fi" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer">Discord</a>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} ai-fi. All rights reserved.</p>
+          </div>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

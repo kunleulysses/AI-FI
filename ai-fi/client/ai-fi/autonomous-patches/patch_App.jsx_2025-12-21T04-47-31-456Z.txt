@@ -1,0 +1,181 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-21T04:47:31.457Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [isCtaHovered, setIsCtaHovered] = useState(false);
+
+  // In a real app, this would likely navigate to a sign-up page or open a modal.
+  const handleCtaClick = () => {
+    console.log("Call-to-action clicked! Navigating to /signup...");
+    alert("Navigating to the sign-up page!");
+  };
+
+  const styles = {
+    app: {
+      fontFamily: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
+      color: '#1a202c',
+      backgroundColor: '#ffffff',
+      minHeight: '100vh',
+    },
+    header: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      padding: '1rem 2rem',
+      backgroundColor: 'rgba(255, 255, 255, 0.8)',
+      backdropFilter: 'saturate(180%) blur(5px)',
+      borderBottom: '1px solid #e2e8f0',
+      position: 'sticky',
+      top: '0',
+      zIndex: '10',
+      width: '100%',
+      boxSizing: 'border-box',
+    },
+    logo: {
+      fontSize: '1.5rem',
+      fontWeight: '700',
+      color: '#2d3748',
+    },
+    nav: {
+        display: 'flex',
+        alignItems: 'center',
+    },
+    navLink: {
+      margin: '0 1rem',
+      textDecoration: 'none',
+      color: '#4a5568',
+      fontWeight: '500',
+      transition: 'color 0.2s',
+    },
+    loginButton: {
+      marginLeft: '1rem',
+      padding: '0.6rem 1.2rem',
+      border: '1px solid #4299e1',
+      borderRadius: '8px',
+      backgroundColor: 'transparent',
+      color: '#4299e1',
+      fontWeight: '600',
+      cursor: 'pointer',
+      transition: 'background-color 0.2s, color 0.2s',
+    },
+    main: {
+      // Main content wrapper
+    },
+    hero: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      textAlign: 'center',
+      padding: '6rem 1.5rem',
+      minHeight: 'calc(90vh - 85px)', // Ensure content is prominent above the fold
+      boxSizing: 'border-box',
+    },
+    heroContent: {
+      maxWidth: '768px',
+    },
+    heroHeadline: {
+      fontSize: 'clamp(2.5rem, 6vw, 4rem)',
+      fontWeight: '800',
+      lineHeight: '1.1',
+      color: '#1a202c',
+      marginBottom: '1.5rem',
+      letterSpacing: '-0.025em',
+    },
+    heroSubheadline: {
+      fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
+      color: '#4a5568',
+      marginBottom: '2.5rem',
+      maxWidth: '640px',
+      margin: '0 auto 2.5rem auto',
+      lineHeight: '1.6',
+    },
+    ctaButton: {
+      fontSize: '1.125rem',
+      fontWeight: '600',
+      color: 'white',
+      backgroundColor: isCtaHovered ? '#3182ce' : '#4299e1', // A strong, clear blue
+      border: 'none',
+      borderRadius: '8px',
+      padding: '1rem 2rem',
+      cursor: 'pointer',
+      boxShadow: '0 4px 14px 0 rgba(0, 118, 255, 0.39)',
+      transition: 'transform 0.2s ease-in-out, background-color 0.2s ease-in-out',
+      transform: isCtaHovered ? 'translateY(-2px)' : 'translateY(0)',
+    },
+    ctaMicrocopy: {
+      marginTop: '1rem',
+      fontSize: '0.875rem',
+      color: '#718096',
+    },
+    contentSection: {
+        padding: '4rem 2rem',
+        textAlign: 'center',
+        backgroundColor: '#f7fafc',
+    },
+    footer: {
+      textAlign: 'center',
+      padding: '2rem',
+      backgroundColor: '#1a202c',
+      color: '#a0aec0',
+    }
+  };
+
+  return (
+    <div className="App" style={styles.app}>
+      <header style={styles.header}>
+        <div style={styles.logo}>AI-FI</div>
+        <nav style={styles.nav}>
+          <a href="#features" style={styles.navLink}>Features</a>
+          <a href="#pricing" style={styles.navLink}>Pricing</a>
+          <a href="#contact" style={styles.navLink}>Contact</a>
+          <button style={styles.loginButton}>Log In</button>
+        </nav>
+      </header>
+
+      <main style={styles.main}>
+        {/* --- FIX START: Added a clear and prominent call-to-action hero section --- */}
+        <section style={styles.hero}>
+          <div style={styles.heroContent}>
+            <h1 style={styles.heroHeadline}>
+              AI-Powered Insights for Smarter Investing
+            </h1>
+            <p style={styles.heroSubheadline}>
+              Stop guessing. Start making data-driven decisions. Our platform analyzes market data to give you a personalized, intelligent financial edge.
+            </p>
+            <button
+              style={styles.ctaButton}
+              onClick={handleCtaClick}
+              onMouseEnter={() => setIsCtaHovered(true)}
+              onMouseLeave={() => setIsCtaHovered(false)}
+            >
+              Start Your Free Analysis
+            </button>
+            <p style={styles.ctaMicrocopy}>No credit card required. 14-day free trial.</p>
+          </div>
+        </section>
+        {/* --- FIX END --- */}
+
+        {/* Placeholder for the rest of the page content */}
+        <section id="features" style={styles.contentSection}>
+            <h2>Why AI-FI?</h2>
+            <p>Discover the features that set us apart from the competition.</p>
+        </section>
+      </main>
+
+      <footer style={styles.footer}>
+        <p>&copy; {new Date().getFullYear()} AI-FI. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

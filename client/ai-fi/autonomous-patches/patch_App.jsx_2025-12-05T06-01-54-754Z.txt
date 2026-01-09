@@ -1,0 +1,391 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T06:01:54.754Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useRef, useEffect } from 'react';
+
+// --- Replicating SVGs from the site for a complete file ---
+const Logo = () => (
+  <svg width="86" height="24" viewBox="0 0 86 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12.583 0.25H18.916L12.583 23.75H6.25L12.583 0.25Z" fill="white"/>
+    <path d="M26.25 0.25H32.583L26.25 23.75H19.917L26.25 0.25Z" fill="white"/>
+    <path d="M0.25 0.25H6.583L12.916 23.75H6.583L0.25 0.25Z" fill="#3B82F6"/>
+    <path d="M36.25 10.584V23.75H30.083V0.25H43.083C45.833 0.25 47.917 1.917 47.917 4.75C47.917 7.583 45.833 9.25 43.083 9.25H36.25V10.584ZM36.25 6.583H42.416C43.583 6.583 44.25 5.833 44.25 4.75C44.25 3.667 43.583 2.917 42.416 2.917H36.25V6.583Z" fill="white"/>
+    <path d="M60.25 12C60.25 18.417 55.417 24 49 24C42.583 24 37.75 18.417 37.75 12C37.75 5.583 42.583 0 49 0C55.417 0 60.25 5.583 60.25 12ZM41.417 12C41.417 16.5 44.75 20.333 49 20.333C53.25 20.333 56.583 16.5 56.583 12C56.583 7.5 53.25 3.667 49 3.667C44.75 3.667 41.417 7.5 41.417 12Z" fill="white" transform="translate(26 0)"/>
+    <path d="M68.5 0.25H74.667V23.75H68.5V0.25Z" fill="white" transform="translate(12 0)"/>
+  </svg>
+);
+
+const CloseIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+);
+
+
+// --- Modal Component ---
+const DemoModal = ({ isOpen, onClose }) => {
+  useEffect(() => {
+    const handleEsc = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [onClose]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true">
+      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose} aria-label="Close modal">
+          <CloseIcon />
+        </button>
+        <iframe
+          src="https://tally.so/r/w54BQE?transparentBackground=1&dynamicHeight=1"
+          width="100%"
+          height="100%"
+          frameBorder="0"
+          marginHeight="0"
+          marginWidth="0"
+          title="Request a Demo">
+        </iframe>
+      </div>
+    </div>
+  );
+};
+
+
+// --- Header Component ---
+const Header = ({ onDemoRequest }) => (
+  <header className="header">
+    <div className="container">
+      <div className="nav-left">
+        <a href="/" aria-label="AiFi Systems Home">
+          <Logo />
+        </a>
+      </div>
+      <nav className="nav-center">
+        <a href="#platform">Platform</a>
+        <a href="#company">Company</a>
+        <a href="#careers">Careers</a>
+        <a href="#blog">Blog</a>
+      </nav>
+      <div className="nav-right">
+        <button className="btn btn-primary" onClick={onDemoRequest}>
+          Request Demo
+        </button>
+      </div>
+    </div>
+  </header>
+);
+
+// --- Hero Component (with the fix) ---
+const Hero = ({ onDemoRequest, onExplore }) => (
+  <section className="hero">
+    <div className="hero-content">
+      <h1 className="hero-title">The World's First AI Native Finance Platform</h1>
+      <p className="hero-subtitle">On a mission to automate enterprise finance.</p>
+      <div className="hero-cta-group">
+        {/* FIX: Replaced weak "Get Started" with a clear, primary CTA */}
+        <button className="btn btn-primary btn-large" onClick={onDemoRequest}>
+          Request a Demo
+        </button>
+        {/* FIX: Added a secondary CTA for users who want to explore first */}
+        <button className="btn btn-secondary btn-large" onClick={onExplore}>
+          Explore the Platform
+        </button>
+      </div>
+    </div>
+  </section>
+);
+
+
+// --- Placeholder for other sections ---
+const PlaceholderSection = ({ id, title }) => (
+  <section id={id} className="placeholder-section">
+    <div className="container-narrow">
+      <h2>{title}</h2>
+      <p>Content for the {title.toLowerCase()} section goes here. This is a placeholder to demonstrate the scroll-to functionality.</p>
+    </div>
+  </section>
+);
+
+
+// --- Main App Component ---
+function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const platformSectionRef = useRef(null);
+
+  const handleDemoRequest = () => {
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleExplore = () => {
+    platformSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="App">
+      <Header onDemoRequest={handleDemoRequest} />
+      <main>
+        <Hero onDemoRequest={handleDemoRequest} onExplore={handleExplore} />
+        {/* Pass the ref to the target section */}
+        <div ref={platformSectionRef}>
+          <PlaceholderSection id="platform" title="Platform Features" />
+        </div>
+        <PlaceholderSection id="company" title="About Our Company" />
+        <PlaceholderSection id="careers" title="Careers at AiFi" />
+        <PlaceholderSection id="blog" title="From Our Blog" />
+      </main>
+      <footer className="footer">
+        <div className="container">
+          <p>&copy; {new Date().getFullYear()} AiFi Systems. All rights reserved.</p>
+        </div>
+      </footer>
+      <DemoModal isOpen={isModalOpen} onClose={closeModal} />
+      <style>{`
+        :root {
+          --background-color: #0d0d0d;
+          --text-color: #e5e7eb;
+          --primary-color: #3b82f6;
+          --primary-hover-color: #2563eb;
+          --secondary-text-color: #9ca3af;
+          --border-color: #374151;
+        }
+
+        body {
+          background-color: var(--background-color);
+          color: var(--text-color);
+          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+          margin: 0;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+        .App {
+          display: flex;
+          flex-direction: column;
+          min-height: 100vh;
+        }
+
+        .container, .container-narrow {
+          width: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 24px;
+          box-sizing: border-box;
+        }
+        
+        .container-narrow {
+          max-width: 800px;
+        }
+
+        /* Header */
+        .header {
+          position: sticky;
+          top: 0;
+          width: 100%;
+          padding: 16px 0;
+          background-color: rgba(13, 13, 13, 0.8);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border-bottom: 1px solid var(--border-color);
+          z-index: 10;
+        }
+
+        .header .container {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        
+        .nav-center {
+          display: flex;
+          gap: 32px;
+        }
+
+        .nav-center a {
+          color: var(--secondary-text-color);
+          text-decoration: none;
+          font-size: 16px;
+          transition: color 0.2s ease;
+        }
+
+        .nav-center a:hover {
+          color: var(--text-color);
+        }
+
+        /* Buttons */
+        .btn {
+          border: none;
+          border-radius: 8px;
+          padding: 10px 20px;
+          font-size: 16px;
+          font-weight: 500;
+          cursor: pointer;
+          transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+          text-decoration: none;
+          display: inline-block;
+          text-align: center;
+        }
+
+        .btn-large {
+          padding: 14px 28px;
+          font-size: 18px;
+        }
+
+        .btn-primary {
+          background-color: var(--primary-color);
+          color: white;
+        }
+
+        .btn-primary:hover {
+          background-color: var(--primary-hover-color);
+        }
+
+        .btn-secondary {
+          background-color: transparent;
+          color: var(--text-color);
+          border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+          background-color: var(--border-color);
+        }
+
+        /* Hero Section */
+        .hero {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          padding: 120px 24px;
+          min-height: 60vh;
+          box-sizing: border-box;
+        }
+
+        .hero-content {
+          max-width: 800px;
+        }
+
+        .hero-title {
+          font-size: 52px;
+          line-height: 1.2;
+          font-weight: 700;
+          margin: 0 0 24px;
+        }
+
+        .hero-subtitle {
+          font-size: 20px;
+          color: var(--secondary-text-color);
+          margin: 0 0 40px;
+          max-width: 600px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        
+        .hero-cta-group {
+          display: flex;
+          justify-content: center;
+          gap: 16px;
+          flex-wrap: wrap;
+        }
+        
+        /* Placeholder Section */
+        .placeholder-section {
+          padding: 100px 0;
+          text-align: center;
+          border-top: 1px solid var(--border-color);
+        }
+        .placeholder-section h2 {
+          font-size: 36px;
+          margin-bottom: 24px;
+        }
+
+        /* Footer */
+        .footer {
+          padding: 40px 0;
+          text-align: center;
+          color: var(--secondary-text-color);
+          border-top: 1px solid var(--border-color);
+          margin-top: auto;
+        }
+        
+        /* Modal */
+        .modal-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.7);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 1000;
+        }
+
+        .modal-content {
+          background: #1a1a1a;
+          border-radius: 12px;
+          width: 90%;
+          max-width: 600px;
+          height: 80vh;
+          max-height: 700px;
+          position: relative;
+          padding: 20px;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+          box-sizing: border-box;
+        }
+
+        .modal-content iframe {
+          border-radius: 8px;
+        }
+
+        .modal-close {
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          background: transparent;
+          border: none;
+          color: var(--secondary-text-color);
+          cursor: pointer;
+          padding: 8px;
+          border-radius: 50%;
+          line-height: 0;
+        }
+        .modal-close:hover {
+            color: var(--text-color);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+          .nav-center {
+            display: none;
+          }
+          .hero-title {
+            font-size: 36px;
+          }
+          .hero-subtitle {
+            font-size: 18px;
+          }
+        }
+      `}</style>
+    </div>
+  );
+}
+
+export default App;

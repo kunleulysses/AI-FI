@@ -1,0 +1,81 @@
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [query, setQuery] = useState('');
+  const [response, setResponse] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!query.trim() || isLoading) return;
+
+    setIsLoading(true);
+    setResponse('');
+    setError('');
+
+    try {
+      const res = await fetch('/api/ask', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ query }),
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`);
+      }
+
+      const data = await res.json();
+      setResponse(data.response);
+    } catch (err) {
+      console.error("Failed to fetch AI response:", err);
+      setError('Sorry, something went wrong. Please try again later.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const LoadingSpinner = () => (
+    <svg className="spinner" viewBox="0 0 50 50">
+      <circle className="path" cx="25" cy="25" r="20" fill="none" strokeWidth="5"></circle>
+    </svg>
+  );
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src="/aifi-logo.svg" className="App-logo" alt="logo" />
+        <h1>AI-Fi</h1>
+        <p className="subtitle">Your Decentralized AI Gateway</p>
+      </header>
+      <main>
+        <form onSubmit={handleSubmit} className="ai-form">
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Ask the AI..."
+            className="ai-input"
+            disabled={isLoading}
+          />
+          <button type="submit" className="ai-submit" disabled={isLoading}>
+            {isLoading ? <LoadingSpinner /> : 'Submit'}
+          </button>
+        </form>
+        <div className="response-area">
+          {isLoading && <p className="loading-text">Thinking...</p>}
+          {error && <p className="error-text">{error}</p>}
+          {response && <pre className="response-text">{response}</pre>}
+        </div>
+      </main>
+      <footer className="App-footer">
+        <p>Powered by a decentralized network of AI providers.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

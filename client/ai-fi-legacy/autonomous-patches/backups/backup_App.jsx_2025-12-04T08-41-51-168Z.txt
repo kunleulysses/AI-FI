@@ -1,0 +1,272 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import { BrowserRouter as Router, Routes, Route, NavLink } from 'react-router-dom';
+import './App.css'; // Assuming a base CSS file for styling
+
+// --- Reusable Loading Spinner Component ---
+const Spinner = ({ size = 24 }) => (
+  <svg
+    style={{
+      animation: 'spin 1s linear infinite',
+      width: `${size}px`,
+      height: `${size}px`,
+      marginRight: '8px',
+    }}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <style>{`
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    `}</style>
+    <path
+      d="M12 2V6"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M12 18V22"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M4.93 4.93L7.76 7.76"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      opacity="0.7"
+    />
+    <path
+      d="M16.24 16.24L19.07 19.07"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      opacity="0.7"
+    />
+    <path
+      d="M2 12H6"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      opacity="0.4"
+    />
+    <path
+      d="M18 12H22"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      opacity="0.4"
+    />
+    <path
+      d="M4.93 19.07L7.76 16.24"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      opacity="0.1"
+    />
+    <path
+      d="M16.24 7.76L19.07 4.93"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      opacity="0.1"
+    />
+  </svg>
+);
+
+
+// --- Full Page Loader for Initial App Load ---
+const FullPageLoader = () => (
+  <div style={{
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100vh',
+    width: '100vw',
+    backgroundColor: '#111',
+    color: '#fff'
+  }}>
+    <Spinner size={48} />
+    <p style={{ marginTop: '20px', fontSize: '1.2rem' }}>Initializing AI-FI Systems...</p>
+  </div>
+);
+
+// --- Page Components with Internal Loading States ---
+
+const GeneratePage = () => {
+    const [isGenerating, setIsGenerating] = useState(false);
+    const [prompt, setPrompt] = useState('');
+
+    const handleGenerate = async () => {
+        if (!prompt) return;
+        setIsGenerating(true);
+        // Simulate API call to the AI model
+        await new Promise(resolve => setTimeout(resolve, 4000));
+        setIsGenerating(false);
+    };
+
+    return (
+        <div className="page-container">
+            <h2>AI Art Generation</h2>
+            <textarea
+                className="input-field textarea-field"
+                placeholder="Enter your prompt..."
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value)}
+                disabled={isGenerating}
+            />
+            <button className="action-button" onClick={handleGenerate} disabled={isGenerating || !prompt}>
+                {isGenerating ? <><Spinner size={20} /> Generating...</> : 'Generate Image'}
+            </button>
+        </div>
+    );
+};
+
+const StakePage = () => {
+    const [isStaking, setIsStaking] = useState(false);
+    const [isUnstaking, setIsUnstaking] = useState(false);
+    const [isClaiming, setIsClaiming] = useState(false);
+
+    const handleAction = async (setter) => {
+        setter(true);
+        // Simulate blockchain transaction
+        await new Promise(resolve => setTimeout(resolve, 5000));
+        setter(false);
+    };
+
+    return (
+        <div className="page-container">
+            <h2>Staking</h2>
+            <div className="card">
+                <p>Stake your tokens to earn rewards.</p>
+                <input type="number" className="input-field" placeholder="0.0" />
+                <button className="action-button" onClick={() => handleAction(setIsStaking)} disabled={isStaking || isUnstaking || isClaiming}>
+                    {isStaking ? <><Spinner size={20} /> Staking...</> : 'Stake'}
+                </button>
+            </div>
+            <div className="card">
+                <p>Your Staked Balance: 1,234.56 AIFI</p>
+                <input type="number" className="input-field" placeholder="0.0" />
+                <button className="action-button" onClick={() => handleAction(setIsUnstaking)} disabled={isStaking || isUnstaking || isClaiming}>
+                    {isUnstaking ? <><Spinner size={20} /> Unstaking...</> : 'Unstake'}
+                </button>
+            </div>
+            <div className="card">
+                <p>Rewards: 56.78 AIFI</p>
+                <button className="action-button" onClick={() => handleAction(setIsClaiming)} disabled={isStaking || isUnstaking || isClaiming}>
+                    {isClaiming ? <><Spinner size={20} /> Claiming...</> : 'Claim Rewards'}
+                </button>
+            </div>
+        </div>
+    );
+};
+
+const BridgePage = () => {
+    const [isBridging, setIsBridging] = useState(false);
+
+    const handleBridge = async () => {
+        setIsBridging(true);
+        // Simulate a cross-chain bridge transaction
+        await new Promise(resolve => setTimeout(resolve, 8000));
+        setIsBridging(false);
+    };
+    
+    return (
+        <div className="page-container">
+            <h2>Bridge</h2>
+            <div className="card">
+                <p>Bridge assets between networks.</p>
+                <input type="number" className="input-field" placeholder="0.0" />
+                <button className="action-button" onClick={handleBridge} disabled={isBridging}>
+                    {isBridging ? <><Spinner size={20} /> Bridging Assets...</> : 'Bridge'}
+                </button>
+            </div>
+        </div>
+    );
+};
+
+// --- Header and Navigation ---
+const Header = ({ onConnect, isConnecting, isConnected }) => (
+    <header className="app-header">
+        <h1>AI-FI</h1>
+        <nav>
+            <NavLink to="/">Home</NavLink>
+            <NavLink to="/generate">Generate</NavLink>
+            <NavLink to="/stake">Stake</NavLink>
+            <NavLink to="/bridge">Bridge</NavLink>
+        </nav>
+        <button className="connect-button" onClick={onConnect} disabled={isConnecting || isConnected}>
+            {isConnecting ? <><Spinner size={18} /> Connecting...</> : (isConnected ? 'Connected' : 'Connect Wallet')}
+        </button>
+    </header>
+);
+
+const HomePage = () => (
+    <div className="page-container">
+        <h2>Welcome to AI-FI Systems</h2>
+        <p>The intersection of Artificial Intelligence and Decentralized Finance.</p>
+    </div>
+);
+
+
+// --- Main App Component ---
+function App() {
+    const [isAppLoading, setIsAppLoading] = useState(true);
+    const [isConnecting, setIsConnecting] = useState(false);
+    const [isConnected, setIsConnected] = useState(false);
+
+    useEffect(() => {
+        // Simulate initial data fetching and wallet connection check
+        const timer = setTimeout(() => {
+            setIsAppLoading(false);
+        }, 2500);
+        return () => clearTimeout(timer);
+    }, []);
+
+    const handleConnectWallet = useCallback(async () => {
+        setIsConnecting(true);
+        // Simulate wallet connection logic (e.g., with ethers.js, web3-modal)
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        setIsConnected(true);
+        setIsConnecting(false);
+    }, []);
+
+    if (isAppLoading) {
+        return <FullPageLoader />;
+    }
+
+    return (
+        <Router>
+            <div className="app-layout">
+                <Header 
+                  onConnect={handleConnectWallet} 
+                  isConnecting={isConnecting} 
+                  isConnected={isConnected} 
+                />
+                <main className="app-main">
+                    <Routes>
+                        <Route path="/" element={<HomePage />} />
+                        <Route path="/generate" element={<GeneratePage />} />
+                        <Route path="/stake" element={<StakePage />} />
+                        <Route path="/bridge" element={<BridgePage />} />
+                    </Routes>
+                </main>
+            </div>
+        </Router>
+    );
+}
+
+export default App;

@@ -1,0 +1,187 @@
+import React, { useState } from 'react';
+
+// Assuming an icon component is available
+const MenuIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 6H20M4 12H20M4 18H20" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+const App = () => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const styles = {
+    app: {
+      fontFamily: "'Inter', 'Poppins', sans-serif",
+      backgroundColor: '#0a0f2c',
+      color: '#ffffff',
+      minHeight: '100vh',
+      textAlign: 'center',
+    },
+    header: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      padding: '20px 40px',
+      backgroundColor: 'rgba(10, 15, 44, 0.8)',
+      backdropFilter: 'blur(10px)',
+      position: 'fixed',
+      width: '100%',
+      top: 0,
+      left: 0,
+      zIndex: 1000,
+      boxSizing: 'border-box',
+    },
+    logo: {
+      fontSize: '24px',
+      fontWeight: 'bold',
+      textDecoration: 'none',
+      color: '#fff',
+    },
+    nav: {
+      display: 'flex',
+      gap: '30px',
+    },
+    navLink: {
+      color: '#c0c0c0',
+      textDecoration: 'none',
+      fontSize: '16px',
+      transition: 'color 0.3s ease',
+    },
+    getStartedHeader: {
+      color: '#fff',
+      backgroundColor: 'rgba(255, 255, 255, 0.1)',
+      padding: '8px 16px',
+      borderRadius: '20px',
+      textDecoration: 'none',
+      fontSize: '16px',
+      transition: 'background-color 0.3s ease',
+    },
+    hero: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: '100vh',
+      padding: '80px 20px 20px',
+      background: 'radial-gradient(ellipse at center, rgba(26,35,126,0.5) 0%, rgba(10,15,44,0) 60%), linear-gradient(180deg, #0a0f2c 0%, #0d123a 100%)',
+    },
+    heroHeadline: {
+      fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
+      fontWeight: 800,
+      maxWidth: '1000px',
+      lineHeight: 1.2,
+      margin: '0 0 20px 0',
+      background: 'linear-gradient(90deg, #d1c4e9, #ffffff)',
+      WebkitBackgroundClip: 'text',
+      WebkitTextFillColor: 'transparent',
+    },
+    heroSubheadline: {
+      fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
+      maxWidth: '800px',
+      color: '#b0b8d7',
+      lineHeight: 1.6,
+      marginBottom: '40px',
+    },
+    ctaButton: {
+      display: 'inline-block',
+      padding: '18px 40px',
+      fontSize: '1.25rem',
+      fontWeight: 'bold',
+      color: '#ffffff',
+      backgroundColor: '#4a69ff',
+      border: 'none',
+      borderRadius: '50px',
+      textDecoration: 'none',
+      cursor: 'pointer',
+      boxShadow: '0 8px 25px rgba(74, 105, 255, 0.4)',
+      transition: 'transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease',
+      transform: isHovered ? 'translateY(-3px)' : 'translateY(0)',
+    },
+    mobileMenuIcon: {
+      display: 'none',
+    },
+    // Placeholder for other sections
+    placeholderSection: {
+      height: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: '2rem',
+      borderTop: '1px solid #2c3e50'
+    }
+  };
+
+  // Media query simulation with inline styles is limited, but we can set a base for desktop
+  // A real implementation would use CSS media queries.
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+
+  if (isMobile) {
+    styles.nav.display = 'none';
+    styles.getStartedHeader.display = 'none';
+    styles.mobileMenuIcon.display = 'block';
+    styles.header.padding = '15px 20px';
+  }
+
+  return (
+    <div style={styles.app}>
+      <header style={styles.header}>
+        <a href="/" style={styles.logo}>ai.fi</a>
+        <nav style={styles.nav}>
+          <a href="#platform" style={styles.navLink} onMouseOver={e => e.currentTarget.style.color='#fff'} onMouseOut={e => e.currentTarget.style.color='#c0c0c0'}>Platform</a>
+          <a href="#solutions" style={styles.navLink} onMouseOver={e => e.currentTarget.style.color='#fff'} onMouseOut={e => e.currentTarget.style.color='#c0c0c0'}>Solutions</a>
+          <a href="#about" style={styles.navLink} onMouseOver={e => e.currentTarget.style.color='#fff'} onMouseOut={e => e.currentTarget.style.color='#c0c0c0'}>About</a>
+          <a href="#contact" style={styles.navLink} onMouseOver={e => e.currentTarget.style.color='#fff'} onMouseOut={e => e.currentTarget.style.color='#c0c0c0'}>Contact</a>
+        </nav>
+        <div>
+          <a href="#demo" style={styles.getStartedHeader} onMouseOver={e => e.currentTarget.style.backgroundColor='rgba(255, 255, 255, 0.2)'} onMouseOut={e => e.currentTarget.style.backgroundColor='rgba(255, 255, 255, 0.1)'}>Get Started</a>
+        </div>
+        <div style={styles.mobileMenuIcon}>
+          <MenuIcon />
+        </div>
+      </header>
+
+      <main>
+        <section style={styles.hero}>
+          <h1 style={styles.heroHeadline}>
+            The World's First AI-Powered Financial Operating System
+          </h1>
+          <p style={styles.heroSubheadline}>
+            Unify your financial data, automate complex workflows, and unlock predictive insights to drive your business forward with unparalleled efficiency and intelligence.
+          </p>
+          
+          {/* 
+            FIX: Replaced the previous generic "Get Started" button with a clear, 
+            prominent, and specific primary Call-to-Action. The new button, "Request a Demo,"
+            is larger, uses a high-contrast color, and has interactive feedback on hover, 
+            making it a strong focal point above the fold.
+          */}
+          <a
+            href="#demo"
+            style={styles.ctaButton}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+          >
+            Request a Demo
+          </a>
+        </section>
+
+        {/* Placeholder for the rest of the page content */}
+        <section id="platform" style={{...styles.placeholderSection, backgroundColor: '#0d123a'}}>
+          <p>Platform Features Section</p>
+        </section>
+        <section id="solutions" style={styles.placeholderSection}>
+          <p>Solutions Section</p>
+        </section>
+        <section id="about" style={{...styles.placeholderSection, backgroundColor: '#0d123a'}}>
+          <p>About Us Section</p>
+        </section>
+        <section id="demo" style={styles.placeholderSection}>
+          <p>Demo Request Form Section</p>
+        </section>
+      </main>
+    </div>
+  );
+};
+
+export default App;

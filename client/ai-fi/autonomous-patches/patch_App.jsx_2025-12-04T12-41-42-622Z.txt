@@ -1,0 +1,122 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T12:41:42.622Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+
+/**
+ * A simple, reusable loader component.
+ * Relies on CSS for animation (defined in App.css).
+ */
+const LoadingSpinner = () => (
+  <div className="spinner-container" aria-label="Loading response">
+    <div className="spinner"></div>
+  </div>
+);
+
+function App() {
+  const [query, setQuery] = useState('');
+  const [response, setResponse] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!query.trim() || isLoading) {
+      return;
+    }
+
+    setIsLoading(true);
+    setResponse('');
+    setError(null);
+
+    try {
+      const apiResponse = await fetch('https://api.aifi.systems/v1/ask', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ query }),
+      });
+
+      if (!apiResponse.ok) {
+        let errorMessage = `An error occurred: ${apiResponse.statusText}`;
+        try {
+          const errorData = await apiResponse.json();
+          errorMessage = errorData.message || errorMessage;
+        } catch {
+          // Body might not be JSON, stick with the status text.
+        }
+        throw new Error(errorMessage);
+      }
+
+      const data = await apiResponse.json();
+      setResponse(data.answer);
+
+    } catch (err) {
+      console.error('API request failed:', err);
+      setError(err.message || 'Failed to fetch the response. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <h1 className="app-title">AI.FI</h1>
+        <p className="app-subtitle">Your Intelligent System for Inquiries</p>
+      </header>
+
+      <main className="app-main">
+        <form className="query-form" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            className="query-input"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Ask a question..."
+            aria-label="Your question"
+            disabled={isLoading}
+            required
+          />
+          <button
+            type="submit"
+            className="submit-button"
+            disabled={isLoading || !query.trim()}
+            aria-live="polite"
+          >
+            {isLoading ? (
+              <>
+                <span className="loading-text">Loading...</span>
+              </>
+            ) : (
+              'Submit'
+            )}
+          </button>
+        </form>
+
+        <div className="result-container">
+          {isLoading && <LoadingSpinner />}
+          {error && <div className="error-message" role="alert">{error}</div>}
+          {response && (
+            <div className="response-card">
+              <pre className="response-text">{response}</pre>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <footer className="app-footer">
+        <p>&copy; {new Date().getFullYear()} AI.FI Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

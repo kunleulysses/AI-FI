@@ -1,0 +1,6 @@
+diff --git a/client/ai-fi/src/main.jsx b/client/ai-fi/src/main.jsx
+--- a/client/ai-fi/src/main.jsx
++++ b/client/ai-fi/src/main.jsx
+@@
+-console.log('main.jsx: starting render (noop-change v2)');
++console.log('main.jsx: starting render (capability-test)');

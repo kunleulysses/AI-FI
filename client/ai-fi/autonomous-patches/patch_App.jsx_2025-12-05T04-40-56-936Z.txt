@@ -1,0 +1,149 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T04:40:56.936Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+
+// --- SVG Icons (for simplicity, included directly) ---
+
+const MenuIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
+  </svg>
+);
+
+const XIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+  </svg>
+);
+
+const CheckCircleIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+  </svg>
+);
+
+
+// --- Main App Component ---
+
+function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navLinks = [
+    { name: 'Product', href: '#' },
+    { name: 'Solutions', href: '#' },
+    { name: 'Resources', href: '#' },
+    { name: 'Pricing', href: '#' },
+  ];
+
+  return (
+    <div className="bg-gray-900 text-white font-sans">
+      {/* Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-80 backdrop-blur-md">
+        <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
+          <div className="text-2xl font-bold">
+            <a href="#">ai.fi</a>
+          </div>
+          <div className="hidden md:flex items-center space-x-8">
+            {navLinks.map(link => (
+              <a key={link.name} href={link.href} className="hover:text-blue-400 transition-colors">{link.name}</a>
+            ))}
+          </div>
+          <div className="hidden md:flex items-center space-x-4">
+            <a href="#" className="hover:text-blue-400 transition-colors">Log In</a>
+            <a href="#" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+              Get Started
+            </a>
+          </div>
+          <div className="md:hidden">
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="focus:outline-none">
+              {isMenuOpen ? <XIcon /> : <MenuIcon />}
+            </button>
+          </div>
+        </nav>
+        {isMenuOpen && (
+          <div className="md:hidden bg-gray-900 px-6 pb-4">
+            {navLinks.map(link => (
+              <a key={link.name} href={link.href} className="block py-2 hover:text-blue-400">{link.name}</a>
+            ))}
+            <a href="#" className="block py-2 hover:text-blue-400">Log In</a>
+            <a href="#" className="block mt-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg text-center">
+              Get Started
+            </a>
+          </div>
+        )}
+      </header>
+
+      {/* Hero Section - FIX APPLIED */}
+      <main className="pt-20">
+        <section className="container mx-auto px-6 py-24 md:py-32 text-center">
+          <div className="max-w-4xl mx-auto">
+            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500">
+              Build, Train & Deploy AI Models in Minutes
+            </h1>
+            <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+              Our intuitive no-code platform empowers you to bring your AI ideas to life. Go from data to deployment faster than ever before.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+              <a 
+                href="#" 
+                className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-lg text-lg transition-all transform hover:scale-105 shadow-lg shadow-blue-500/30"
+              >
+                Start Building for Free
+              </a>
+              <a 
+                href="#" 
+                className="w-full sm:w-auto bg-transparent border-2 border-gray-600 hover:bg-gray-800 hover:border-gray-500 text-gray-200 font-bold py-4 px-8 rounded-lg text-lg transition-colors"
+              >
+                Request a Demo
+              </a>
+            </div>
+            <div className="mt-8 flex justify-center items-center space-x-6 text-gray-400">
+              <div className="flex items-center">
+                <CheckCircleIcon />
+                <span>No credit card required</span>
+              </div>
+              <div className="flex items-center">
+                <CheckCircleIcon />
+                <span>Deploy in one-click</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Placeholder for other sections */}
+        <section id="features" className="container mx-auto px-6 py-20">
+          <h2 className="text-3xl font-bold text-center mb-12">Placeholder: Features Section</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-gray-800 p-6 rounded-lg">Feature 1</div>
+            <div className="bg-gray-800 p-6 rounded-lg">Feature 2</div>
+            <div className="bg-gray-800 p-6 rounded-lg">Feature 3</div>
+          </div>
+        </section>
+        
+        <section id="how-it-works" className="container mx-auto px-6 py-20">
+          <h2 className="text-3xl font-bold text-center mb-12">Placeholder: How It Works</h2>
+        </section>
+        
+        <section id="pricing" className="container mx-auto px-6 py-20">
+          <h2 className="text-3xl font-bold text-center mb-12">Placeholder: Pricing Section</h2>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gray-800">
+        <div className="container mx-auto px-6 py-8 text-center text-gray-400">
+          <p>&copy; {new Date().getFullYear()} ai.fi Systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

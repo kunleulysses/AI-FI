@@ -1,0 +1,194 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T11:42:54.067Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+
+// Inlined styles to avoid needing a separate CSS file and to match the site's aesthetic.
+const AppStyles = () => (
+  <style>{`
+    :root {
+      --background: #0c0a09;
+      --foreground: #fafaf9;
+      --muted-foreground: #a1a1aa;
+      --border-color: rgba(250, 250, 249, 0.1);
+      --primary: #a78bfa;
+      --primary-hover: #9370db;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+
+    /* Loading State Styles */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--background);
+      z-index: 9999;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    
+    /* Main App Layout Styles */
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.75rem;
+      letter-spacing: -0.05em;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 5rem 1rem;
+    }
+
+    .hero-heading {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      max-width: 800px;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-heading .gradient-text {
+      background: linear-gradient(45deg, #a78bfa, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+    }
+
+    .cta-button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease-in-out;
+    }
+
+    .cta-button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      color: var(--muted-foreground);
+    }
+  `}</style>
+);
+
+
+function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // This simulates a network request for initial data, assets, etc.
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000); // A 2-second delay to demonstrate the loading state
+
+    // Cleanup function to clear the timer if the component unmounts
+    return () => clearTimeout(timer);
+  }, []); // The empty dependency array ensures this effect runs only once on mount
+
+  if (isLoading) {
+    return (
+      <>
+        <AppStyles />
+        <div className="loading-overlay" aria-live="polite" aria-busy="true">
+          <div className="spinner" role="status">
+            <span className="sr-only">Loading...</span>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <AppStyles />
+      <div className="app">
+        <header className="app-header">
+          <div className="logo">ai-fi</div>
+          {/* nav links could go here */}
+        </header>
+
+        <main className="main-content">
+          <h1 className="hero-heading">
+            The new standard in <span className="gradient-text">AI-powered</span> audio production
+          </h1>
+          <button className="cta-button">
+            Try Ai-Fi now
+          </button>
+        </main>
+
+        <footer className="app-footer">
+          <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

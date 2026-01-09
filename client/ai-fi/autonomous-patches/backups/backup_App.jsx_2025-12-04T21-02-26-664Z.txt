@@ -1,0 +1,227 @@
+import React, { useState, useEffect, useCallback } from 'react';
+
+// Constants for API interaction and retry logic
+const API_ENDPOINT = 'https://aifi.systems/api/v1/status';
+const MAX_RETRIES = 3;
+const INITIAL_RETRY_DELAY_MS = 1000; // 1 second
+
+// --- UI Components ---
+
+// A simple loading spinner component
+const LoadingSpinner = () => (
+  <div style={styles.container}>
+    <div style={styles.spinner}></div>
+    <p style={styles.text}>Connecting to aifi.systems...</p>
+  </div>
+);
+
+// An error component that displays a message and offers a manual retry
+const ErrorDisplay = ({ message, onRetry }) => (
+  <div style={styles.container}>
+    <div style={styles.errorIcon}>!</div>
+    <h1 style={styles.errorTitle}>Connection Error</h1>
+    <p style={styles.text}>
+      We're having trouble connecting to our servers right now. This is likely a temporary issue.
+    </p>
+    <p style={styles.errorMessage}>Details: {message}</p>
+    <button onClick={onRetry} style={styles.button}>
+      Retry Now
+    </button>
+  </div>
+);
+
+// A placeholder for the main application dashboard, shown on success
+const Dashboard = ({ data }) => (
+  <div style={styles.container}>
+    <h1 style={styles.title}>AI.FI Systems</h1>
+    <div style={styles.card}>
+      <h2 style={styles.cardTitle}>System Status</h2>
+      <p style={styles.statusText(data.status)}>● {data.message}</p>
+      <small style={styles.text}>Last checked: {new Date().toLocaleTimeString()}</small>
+    </div>
+  </div>
+);
+
+// --- Main Application Component ---
+
+function App() {
+  const [appState, setAppState] = useState({
+    status: 'loading', // 'loading', 'success', 'error'
+    data: null,
+    error: null,
+  });
+
+  const fetchData = useCallback(async (attempt = 1) => {
+    // Set loading state only on the first attempt
+    if (attempt === 1) {
+      setAppState({ status: 'loading', data: null, error: null });
+    }
+
+    try {
+      const response = await fetch(API_ENDPOINT, {
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        // Set a timeout for the request
+        signal: AbortSignal.timeout(8000), 
+      });
+
+      if (!response.ok) {
+        // Specifically handle 502 Bad Gateway and other server errors
+        if (response.status >= 500 && response.status < 600) {
+          throw new Error(`Server Error: ${response.status} ${response.statusText}`);
+        }
+        // Handle other client-side errors
+        throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);
+      }
+
+      const result = await response.json();
+      setAppState({ status: 'success', data: result, error: null });
+
+    } catch (error) {
+      console.error(`Fetch attempt ${attempt} failed:`, error.message);
+      
+      if (attempt < MAX_RETRIES) {
+        // Implement exponential backoff for retries
+        const delay = INITIAL_RETRY_DELAY_MS * Math.pow(2, attempt - 1);
+        console.log(`Retrying in ${delay}ms...`);
+        setTimeout(() => fetchData(attempt + 1), delay);
+      } else {
+        // All retries have failed, set the final error state
+        setAppState({
+          status: 'error',
+          data: null,
+          error: `Failed to connect after ${MAX_RETRIES} attempts. Please check your network or try again later.`,
+        });
+      }
+    }
+  }, []);
+
+  // Trigger the initial data fetch on component mount
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  // The manual retry handler just calls the fetch function again from scratch
+  const handleRetry = () => {
+    fetchData();
+  };
+
+  // Render different UI based on the application state
+  const renderContent = () => {
+    switch (appState.status) {
+      case 'loading':
+        return <LoadingSpinner />;
+      case 'success':
+        return <Dashboard data={appState.data} />;
+      case 'error':
+        return <ErrorDisplay message={appState.error} onRetry={handleRetry} />;
+      default:
+        return null; // Should not happen
+    }
+  };
+
+  return <div style={styles.app}>{renderContent()}</div>;
+}
+
+// --- Styles ---
+
+const styles = {
+  app: {
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100vh',
+    width: '100vw',
+    backgroundColor: '#121212',
+    color: '#e0e0e0',
+  },
+  container: {
+    textAlign: 'center',
+    padding: '40px',
+    maxWidth: '600px',
+  },
+  title: {
+    fontSize: '2.5rem',
+    color: '#ffffff',
+    marginBottom: '2rem',
+  },
+  text: {
+    fontSize: '1rem',
+    color: '#a0a0a0',
+    lineHeight: '1.5',
+  },
+  spinner: {
+    border: '4px solid rgba(255, 255, 255, 0.2)',
+    borderTop: '4px solid #00aaff',
+    borderRadius: '50%',
+    width: '50px',
+    height: '50px',
+    animation: 'spin 1s linear infinite',
+    margin: '0 auto 20px auto',
+  },
+  errorIcon: {
+    fontSize: '3rem',
+    color: '#ff4d4d',
+    backgroundColor: 'rgba(255, 77, 77, 0.1)',
+    width: '80px',
+    height: '80px',
+    borderRadius: '50%',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    margin: '0 auto 20px auto',
+    fontWeight: 'bold',
+  },
+  errorTitle: {
+    fontSize: '2rem',
+    color: '#ff4d4d',
+    marginBottom: '1rem',
+  },
+  errorMessage: {
+    fontFamily: 'monospace',
+    backgroundColor: '#2a2a2a',
+    padding: '10px',
+    borderRadius: '4px',
+    color: '#cccccc',
+    margin: '20px 0',
+    wordBreak: 'break-word',
+  },
+  button: {
+    backgroundColor: '#007acc',
+    color: '#ffffff',
+    border: 'none',
+    padding: '12px 24px',
+    borderRadius: '6px',
+    fontSize: '1rem',
+    cursor: 'pointer',
+    transition: 'background-color 0.2s ease',
+    marginTop: '10px',
+  },
+  card: {
+    backgroundColor: '#1e1e1e',
+    padding: '2rem',
+    borderRadius: '8px',
+    boxShadow: '0 4px 15px rgba(0,0,0,0.3)',
+  },
+  cardTitle: {
+    marginTop: 0,
+    color: '#ffffff',
+  },
+  statusText: (status) => ({
+    color: status === 'ok' ? '#28a745' : '#dc3545',
+    fontSize: '1.2rem',
+    fontWeight: 'bold',
+  }),
+};
+
+// Add keyframes for spinner animation to the document head
+const styleSheet = document.createElement("style");
+styleSheet.type = "text/css";
+styleSheet.innerText = `@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`;
+document.head.appendChild(styleSheet);
+
+
+export default App;

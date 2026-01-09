@@ -1,0 +1,248 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T14:53:52.053Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+
+// --- STYLES (CSS-in-JS for a single-file solution) ---
+const styles = {
+  app: {
+    backgroundColor: '#0d0d0d',
+    color: '#ffffff',
+    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+    textAlign: 'center',
+  },
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: '1.5rem 5%',
+    position: 'fixed',
+    width: '90%',
+    top: 0,
+    left: 0,
+    zIndex: 1000,
+    backgroundColor: 'rgba(13, 13, 13, 0.8)',
+    backdropFilter: 'blur(10px)',
+  },
+  logo: {
+    fontWeight: 'bold',
+    fontSize: '1.5rem',
+    color: '#00facc',
+    textDecoration: 'none',
+  },
+  nav: {
+    display: 'flex',
+    gap: '2rem',
+  },
+  navLink: {
+    color: '#ffffff',
+    textDecoration: 'none',
+    fontSize: '1rem',
+  },
+  waitlistButtonNav: {
+    backgroundColor: 'rgba(0, 250, 204, 0.1)',
+    color: '#00facc',
+    padding: '0.5rem 1rem',
+    borderRadius: '6px',
+    textDecoration: 'none',
+    border: '1px solid #00facc',
+  },
+  main: {
+    paddingTop: '80px', // Offset for fixed header
+  },
+  section: {
+    padding: '100px 5%',
+    maxWidth: '1200px',
+    margin: '0 auto',
+  },
+  hero: {
+    minHeight: '80vh',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  h1: {
+    fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+    maxWidth: '800px',
+    margin: '0 0 1rem 0',
+    lineHeight: 1.2,
+  },
+  heroP: {
+    fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+    maxWidth: '700px',
+    color: 'rgba(255, 255, 255, 0.8)',
+    lineHeight: 1.6,
+  },
+  // --- FIX START ---
+  // Style for the new primary Call-To-Action button
+  primaryCtaButton: {
+    display: 'inline-block',
+    padding: '16px 32px',
+    backgroundColor: '#00facc',
+    color: '#0d0d0d',
+    fontSize: '18px',
+    fontWeight: '600',
+    borderRadius: '8px',
+    textDecoration: 'none',
+    textAlign: 'center',
+    marginTop: '32px',
+    border: 'none',
+    cursor: 'pointer',
+    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+    boxShadow: '0 4px 15px rgba(0, 250, 204, 0.2)',
+  },
+  // --- FIX END ---
+  h2: {
+    fontSize: '3rem',
+    marginBottom: '3rem',
+    color: '#00facc',
+  },
+  waitlistForm: {
+    backgroundColor: '#1a1a1a',
+    padding: '2rem',
+    borderRadius: '12px',
+    maxWidth: '500px',
+    margin: '0 auto',
+  },
+  input: {
+    width: 'calc(100% - 24px)',
+    padding: '12px',
+    marginBottom: '1rem',
+    borderRadius: '6px',
+    border: '1px solid #333',
+    backgroundColor: '#0d0d0d',
+    color: '#fff',
+    fontSize: '1rem',
+  },
+  submitButton: {
+    width: '100%',
+    padding: '12px',
+    backgroundColor: '#00facc',
+    color: '#0d0d0d',
+    fontSize: '1rem',
+    fontWeight: 'bold',
+    borderRadius: '6px',
+    border: 'none',
+    cursor: 'pointer',
+  },
+  footer: {
+    padding: '2rem 5%',
+    borderTop: '1px solid #222',
+  }
+};
+
+const Header = () => (
+  <header style={styles.header}>
+    <a href="/" style={styles.logo}>ai-fi</a>
+    <nav style={styles.nav}>
+      <a href="#features" style={styles.navLink}>Features</a>
+      <a href="#tokenomics" style={styles.navLink}>Tokenomics</a>
+      <a href="#roadmap" style={styles.navLink}>Roadmap</a>
+      <a href="#team" style={styles.navLink}>Team</a>
+      <a href="#waitlist" style={styles.waitlistButtonNav}>Join Waitlist</a>
+    </nav>
+  </header>
+);
+
+const HeroSection = () => (
+  <section style={{...styles.section, ...styles.hero}}>
+    <h1 style={styles.h1}>Decentralized AI for a new generation of finance</h1>
+    <p style={styles.heroP}>
+      Harnessing the power of decentralized AI to build a more intelligent, accessible, and transparent financial ecosystem.
+    </p>
+    {/* --- FIX: Added a clear, specific, and prominent primary call-to-action button --- */}
+    <a
+      href="#waitlist"
+      style={styles.primaryCtaButton}
+      onMouseOver={e => {
+        e.currentTarget.style.transform = 'translateY(-2px)';
+        e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 250, 204, 0.3)';
+      }}
+      onMouseOut={e => {
+        e.currentTarget.style.transform = 'translateY(0)';
+        e.currentTarget.style.boxShadow = '0 4px 15px rgba(0, 250, 204, 0.2)';
+      }}
+    >
+      Join The Waitlist
+    </a>
+    {/* --- END FIX --- */}
+  </section>
+);
+
+const WaitlistSection = () => {
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (email) {
+      console.log('Submitted email:', email);
+      setSubmitted(true);
+    }
+  };
+
+  return (
+    <section id="waitlist" style={styles.section}>
+      <h2 style={styles.h2}>Join The Waitlist</h2>
+      <div style={styles.waitlistForm}>
+        {submitted ? (
+          <p>Thank you for joining! We'll be in touch.</p>
+        ) : (
+          <form onSubmit={handleSubmit}>
+            <p>Be the first to get access to the ai-fi protocol.</p>
+            <input
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              style={styles.input}
+              required
+            />
+            <button type="submit" style={styles.submitButton}>
+              Get Early Access
+            </button>
+          </form>
+        )}
+      </div>
+    </section>
+  );
+};
+
+const PlaceholderSection = ({ id, title }) => (
+  <section id={id} style={styles.section}>
+    <h2 style={styles.h2}>{title}</h2>
+    <p>Content for {title} coming soon.</p>
+  </section>
+);
+
+const Footer = () => (
+    <footer style={styles.footer}>
+        <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+    </footer>
+);
+
+
+function App() {
+  return (
+    <div style={styles.app}>
+      <Header />
+      <main style={styles.main}>
+        <HeroSection />
+        <PlaceholderSection id="features" title="Features" />
+        <PlaceholderSection id="tokenomics" title="Tokenomics" />
+        <PlaceholderSection id="roadmap" title="Roadmap" />
+        <PlaceholderSection id="team" title="Team" />
+        <WaitlistSection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

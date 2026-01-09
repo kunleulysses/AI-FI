@@ -1,0 +1,174 @@
+import React, { useState } from 'react';
+import './App.css'; // Assuming a base CSS file for globals like body background
+
+// Helper for basic styling to keep the component self-contained
+const styles = {
+  app: {
+    backgroundColor: '#0a0a0a',
+    color: '#e0e0e0',
+    fontFamily: '"Inter", "Helvetica Neue", Helvetica, Arial, sans-serif',
+    minHeight: '100vh',
+  },
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: '2rem 5%',
+    maxWidth: '1400px',
+    margin: '0 auto',
+  },
+  logo: {
+    fontSize: '1.5rem',
+    fontWeight: 'bold',
+    color: '#ffffff',
+    textDecoration: 'none',
+  },
+  nav: {
+    display: 'flex',
+    gap: '2rem',
+  },
+  navLink: {
+    color: '#a0a0a0',
+    textDecoration: 'none',
+    fontSize: '1rem',
+    transition: 'color 0.3s ease',
+  },
+  hero: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    textAlign: 'center',
+    minHeight: '80vh',
+    padding: '2rem',
+  },
+  heroTitle: {
+    fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
+    fontWeight: '600',
+    color: '#ffffff',
+    marginBottom: '1rem',
+    maxWidth: '1000px',
+    lineHeight: '1.2',
+  },
+  heroSubtitle: {
+    fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+    color: '#a0a0a0',
+    maxWidth: '700px',
+    marginBottom: '2.5rem',
+    lineHeight: '1.6',
+  },
+  // --- FIX STARTS HERE ---
+  ctaButton: {
+    backgroundColor: '#007bff', // Changed from transparent to solid blue for primary emphasis
+    color: '#ffffff', // White text for contrast
+    border: '2px solid #007bff',
+    padding: '1rem 2.5rem',
+    fontSize: '1.1rem',
+    fontWeight: '600',
+    borderRadius: '8px',
+    cursor: 'pointer',
+    transition: 'background-color 0.3s ease, transform 0.2s ease',
+    textTransform: 'uppercase',
+    letterSpacing: '1px',
+  },
+  // --- FIX ENDS HERE ---
+  placeholderSection: {
+    padding: '6rem 5%',
+    textAlign: 'center',
+    borderTop: '1px solid #222',
+  },
+  footer: {
+    padding: '4rem 5%',
+    textAlign: 'center',
+    borderTop: '1px solid #222',
+    color: '#a0a0a0',
+  }
+};
+
+const Header = () => {
+  const [hoveredLink, setHoveredLink] = useState(null);
+
+  return (
+    <header style={styles.header}>
+      <a href="/" style={styles.logo}>aifi.systems</a>
+      <nav style={styles.nav}>
+        {['About', 'Network', 'Team', 'Contact'].map(item => (
+          <a
+            key={item}
+            href={`#${item.toLowerCase()}`}
+            style={{
+              ...styles.navLink,
+              color: hoveredLink === item ? '#ffffff' : styles.navLink.color
+            }}
+            onMouseEnter={() => setHoveredLink(item)}
+            onMouseLeave={() => setHoveredLink(null)}
+          >
+            {item}
+          </a>
+        ))}
+      </nav>
+    </header>
+  );
+};
+
+const Hero = () => {
+    const [isCtaHovered, setIsCtaHovered] = useState(false);
+  
+    const ctaStyle = {
+      ...styles.ctaButton,
+      transform: isCtaHovered ? 'scale(1.05)' : 'scale(1)',
+      backgroundColor: isCtaHovered ? '#0056b3' : styles.ctaButton.backgroundColor,
+      borderColor: isCtaHovered ? '#0056b3' : styles.ctaButton.border.split(' ')[2],
+    };
+
+    return (
+      <section style={styles.hero}>
+        <h1 style={styles.heroTitle}>The Global AI Finance Network</h1>
+        <p style={styles.heroSubtitle}>
+          A decentralized network for the development and distribution of financial algorithms, AI, and data.
+        </p>
+        {/*
+          FIX: Replaced weak "Join Waitlist" call-to-action with a stronger,
+          more specific "Get Early Access". The button is also styled as a
+          primary, solid-fill button to make it stand out above the fold.
+        */}
+        <button 
+          style={ctaStyle}
+          onMouseEnter={() => setIsCtaHovered(true)}
+          onMouseLeave={() => setIsCtaHovered(false)}
+        >
+          Get Early Access
+        </button>
+      </section>
+    );
+};
+
+const PlaceholderSection = ({ id, title }) => (
+  <section id={id} style={styles.placeholderSection}>
+    <h2 style={{ fontSize: '2.5rem', color: '#fff', marginBottom: '1rem' }}>{title}</h2>
+    <p style={{ color: '#a0a0a0', maxWidth: '600px', margin: '0 auto' }}>
+      Content for the {title} section will be displayed here. This is a placeholder to demonstrate page structure.
+    </p>
+  </section>
+);
+
+
+function App() {
+  return (
+    <div style={styles.app}>
+      <Header />
+      <main>
+        <Hero />
+        <PlaceholderSection id="about" title="About AiFi" />
+        <PlaceholderSection id="network" title="The Network" />
+        <PlaceholderSection id="team" title="Our Team" />
+        <PlaceholderSection id="contact" title="Contact Us" />
+      </main>
+      <footer style={styles.footer}>
+        <p>&copy; {new Date().getFullYear()} AiFi Systems. All Rights Reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

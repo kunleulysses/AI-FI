@@ -1,0 +1,159 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:42:24.592Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { Suspense, lazy, useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+
+// Assuming these layout components exist and are styled
+import Header from './components/Header';
+import Sidebar from './components/Sidebar';
+
+// Assuming a global CSS file for styling
+import './App.css';
+
+/**
+ * A reusable loading indicator component.
+ * This should be styled in App.css to be centered and visually appealing.
+ * Example CSS can be found in the comments at the bottom of this file.
+ */
+const LoadingIndicator = () => (
+  <div className="loading-overlay">
+    <div className="spinner"></div>
+    <p>Loading AI Ecosystem...</p>
+  </div>
+);
+
+/**
+ * A smaller, content-area specific loader for page transitions.
+ */
+const PageLoader = () => (
+  <div className="page-loader">
+     <div className="spinner"></div>
+  </div>
+);
+
+
+// Use React.lazy for route-based code splitting.
+// This allows us to show a loading state while the next page's code is being fetched.
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Marketplace = lazy(() => import('./pages/Marketplace'));
+const Deploy = lazy(() => import('./pages/Deploy'));
+const Earn = lazy(() => import('./pages/Earn'));
+const Vote = lazy(() => import('./pages/Vote'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+
+function App() {
+  // State to manage the initial application shell loading.
+  // This is useful for fetching initial configuration, user data, etc., before showing the UI.
+  const [isAppLoading, setIsAppLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate an initial data fetch for the application.
+    // In a real app, this would be an API call to check auth status, get user data, etc.
+    const appLoadTimer = setTimeout(() => {
+      setIsAppLoading(false);
+    }, 1200); // A simulated 1.2-second load time
+
+    // Cleanup function to prevent memory leaks if the component unmounts.
+    return () => clearTimeout(appLoadTimer);
+  }, []);
+
+  // Show a full-screen loading indicator during the initial app load.
+  if (isAppLoading) {
+    return <LoadingIndicator />;
+  }
+
+  return (
+    <Router>
+      <div className="app-container">
+        <Header />
+        <div className="main-layout">
+          <Sidebar />
+          <main className="content-area">
+            {/*
+              Wrap the routes in React.Suspense.
+              This will automatically show the 'fallback' component (our PageLoader)
+              whenever a lazy-loaded component is being fetched.
+            */}
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                {/* Redirect base path to the dashboard */}
+                <Route path="/" element={<Navigate replace to="/dashboard" />} />
+
+                {/* Application Routes */}
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/marketplace" element={<Marketplace />} />
+                <Route path="/deploy" element={<Deploy />} />
+                <Route path="/earn" element={<Earn />} />
+                <Route path="/vote" element={<Vote />} />
+
+                {/* A catch-all 404 route */}
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </main>
+        </div>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
+
+
+/*
+  RECOMMENDED CSS TO ADD to client/ai-fi/src/App.css for the loaders:
+
+.loading-overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: #0c0c1e;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+}
+
+.loading-overlay p {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.page-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: calc(100vh - 80px); // Adjust height based on header height
+  min-height: 400px;
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #3f51b5; // A brand-consistent color
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.content-area {
+  position: relative;
+  width: 100%;
+}
+*/

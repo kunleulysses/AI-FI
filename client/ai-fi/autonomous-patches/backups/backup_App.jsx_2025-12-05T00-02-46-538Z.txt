@@ -1,0 +1,131 @@
+import React, { useState, useCallback } from 'react';
+import './App.css';
+import logo from './logo.svg';
+
+const LoadingSpinner = () => (
+  <div className="loading-container">
+    <div className="spinner"></div>
+    <p>Analyzing network...</p>
+  </div>
+);
+
+const AnalysisCard = ({ title, score, description, recommendations }) => (
+  <div className="card">
+    <h3>{title}</h3>
+    <div className="score-badge">Score: {score}/100</div>
+    <p>{description}</p>
+    {recommendations && recommendations.length > 0 && (
+      <div className="recommendations">
+        <h4>Recommendations:</h4>
+        <ul>
+          {recommendations.map((rec, index) => (
+            <li key={index}>{rec}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+);
+
+function App() {
+  const [ssid, setSsid] = useState('');
+  const [analysis, setAnalysis] = useState(null);
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = useCallback(async (event) => {
+    event.preventDefault();
+    if (!ssid.trim()) {
+      setError('Please enter a Wi-Fi SSID to analyze.');
+      return;
+    }
+
+    setIsLoading(true);
+    setError('');
+    setAnalysis(null);
+
+    try {
+      // Simulate an API call
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Mock response based on a fictional API
+      if (ssid.toLowerCase() === 'fail_test') {
+         throw new Error('Analysis failed. The network could not be reached or does not exist.');
+      }
+      
+      setAnalysis({
+        ssid: ssid,
+        security: {
+          title: 'Security Analysis',
+          score: 85,
+          description: 'Your network uses WPA2 encryption, which is strong. However, WPS is enabled, which poses a minor security risk.',
+          recommendations: ['Disable WPS (Wi-Fi Protected Setup) on your router.', 'Ensure your router firmware is up to date.'],
+        },
+        performance: {
+          title: 'Performance Analysis',
+          score: 72,
+          description: 'Network performance is adequate. Signal strength appears stable, but channel congestion is detected, which may cause intermittent slowdowns.',
+          recommendations: ['Switch to a less congested Wi-Fi channel (e.g., 1, 6, or 11 for 2.4GHz).', 'Consider upgrading to a Wi-Fi 6 router for better performance in crowded areas.'],
+        },
+        reachability: {
+            title: 'Device Reachability',
+            score: 95,
+            description: 'The network is publicly broadcasting and appears to have a strong, stable signal. No packet loss was detected during the scan.',
+            recommendations: []
+        }
+      });
+
+    } catch (err) {
+      setError(err.message || 'An unknown error occurred. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  }, [ssid]);
+
+  return (
+    <div className="container">
+      <header>
+        <img src={logo} alt="AI-Fi Logo" className="logo" />
+        <h1>AI-Fi</h1>
+        <p className="subtitle">Analyze any Wi-Fi network with AI-powered insights.</p>
+      </header>
+
+      <main>
+        <form onSubmit={handleSubmit} className="analyze-form">
+          <input
+            type="text"
+            value={ssid}
+            onChange={(e) => setSsid(e.target.value)}
+            placeholder="Enter Wi-Fi Name (SSID)"
+            aria-label="Wi-Fi SSID Input"
+            disabled={isLoading}
+          />
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? 'Analyzing...' : 'Analyze'}
+          </button>
+        </form>
+
+        <div className="results-container">
+          {isLoading && <LoadingSpinner />}
+          {error && <div className="error-message">{error}</div>}
+          {analysis && (
+            <div id="analysis-results">
+              <h2>Analysis for "{analysis.ssid}"</h2>
+              <div className="cards-grid">
+                <AnalysisCard {...analysis.security} />
+                <AnalysisCard {...analysis.performance} />
+                <AnalysisCard {...analysis.reachability} />
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <footer>
+        <p>Built by aifi.systems</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

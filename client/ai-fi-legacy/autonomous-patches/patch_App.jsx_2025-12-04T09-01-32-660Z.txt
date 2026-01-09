@@ -1,0 +1,171 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T09:01:32.660Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+const App = () => {
+  // Styles are included here to ensure the component is self-contained,
+  // as per the request to modify only this file.
+  const styles = `
+    :root {
+      --background-color: #000;
+      --text-color: #fff;
+      --subtext-color: #a0a0a0;
+      --paragraph-color: #d0d0d0;
+      --footer-color: #666;
+      --footer-link-color: #888;
+      --cta-bg-color: #fff;
+      --cta-text-color: #000;
+      --cta-hover-bg-color: #1a1a1a;
+      --cta-hover-text-color: #fff;
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100%;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+
+    .content-wrapper {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: var(--subtext-color);
+      margin-top: 0;
+      margin-bottom: 2rem;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--paragraph-color);
+    }
+    
+    .cta-button {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--cta-text-color);
+      background-color: var(--cta-bg-color);
+      border: 1px solid var(--cta-bg-color);
+      border-radius: 5px;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .cta-button:hover,
+    .cta-button:focus {
+      background-color: var(--cta-hover-bg-color);
+      color: var(--cta-hover-text-color);
+      outline: none;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--footer-color);
+      padding: 0 1rem;
+    }
+
+    footer a {
+      color: var(--footer-link-color);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      h2 {
+        font-size: 1rem;
+      }
+      .cta-button {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+      }
+    }
+  `;
+
+  return (
+    <>
+      <style>{styles}</style>
+      <div className="app-container">
+        <div className="content-wrapper">
+          <header>
+            <h1>aifi systems</h1>
+            <h2>fully autonomous ai-powered software systems</h2>
+          </header>
+          <main>
+            <p>
+              we design, develop, and deploy fully autonomous ai-powered software
+              systems that operate and improve on their own with little to no human
+              intervention.
+            </p>
+            <a href="mailto:info@aifi.systems" className="cta-button">
+              Request a Consultation
+            </a>
+          </main>
+        </div>
+        <footer>
+          <p>
+            &copy; {new Date().getFullYear()} aifi systems, llc. all rights reserved.
+            {' | '}
+            <a href="mailto:info@aifi.systems">contact us</a>
+          </p>
+        </footer>
+      </div>
+    </>
+  );
+};
+
+export default App;

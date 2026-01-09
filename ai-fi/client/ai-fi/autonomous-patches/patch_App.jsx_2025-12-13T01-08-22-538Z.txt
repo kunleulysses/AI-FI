@@ -1,0 +1,122 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-13T01:08:22.538Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import { useState } from "react";
+import reactLogo from "./assets/react.svg";
+import "./App.css";
+
+const LoadingSpinner = () => (
+  <div className="spinner-container">
+    <div className="spinner"></div>
+    <p>Conjuring your playlist...</p>
+  </div>
+);
+
+function App() {
+  const [prompt, setPrompt] = useState("");
+  const [songs, setSongs] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const generatePlaylist = async (event) => {
+    event.preventDefault();
+    if (isLoading || !prompt.trim()) {
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+    setSongs([]); // Clear previous results for a better UX
+
+    try {
+      const response = await fetch("http://localhost:8080/generate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({ message: 'An unknown server error occurred.' }));
+        throw new Error(errorData.message || `HTTP error! Status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      setSongs(data.songs);
+    } catch (err) {
+      console.error("Failed to generate playlist:", err);
+      setError(err.message || "Failed to generate playlist. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const renderContent = () => {
+    if (isLoading) {
+      return <LoadingSpinner />;
+    }
+
+    if (error) {
+      return <div className="error-message">Error: {error}</div>;
+    }
+
+    if (songs.length > 0) {
+      return (
+        <div className="playlist">
+          <h2>Your Custom Playlist</h2>
+          <ul>
+            {songs.map((song, index) => (
+              <li key={index} className="song-item">
+                <span className="song-title">{song.title}</span>
+                <span className="song-artist">{song.artist}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    return (
+      <div className="placeholder">
+        <p>Your generated playlist will appear here.</p>
+        <p>Try something like "upbeat 80s synth-pop for coding" or "chilled-out lo-fi for a rainy day".</p>
+      </div>
+    );
+  };
+
+  return (
+    <div className="App">
+      <header className="header">
+        <img src={reactLogo} className="logo react" alt="React logo" />
+        <h1>AI-FI</h1>
+        <p>Your AI-Powered Playlist Generator</p>
+      </header>
+
+      <form onSubmit={generatePlaylist} className="prompt-form">
+        <input
+          type="text"
+          value={prompt}
+          onChange={(e) => setPrompt(e.target.value)}
+          placeholder="e.g., a road trip through the desert at sunset"
+          className="prompt-input"
+          disabled={isLoading}
+        />
+        <button type="submit" className="prompt-button" disabled={isLoading}>
+          {isLoading ? "Generating..." : "Generate Playlist"}
+        </button>
+      </form>
+
+      <main className="content">
+        {renderContent()}
+      </main>
+    </div>
+  );
+}
+
+export default App;

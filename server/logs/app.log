@@ -1,0 +1,71 @@
+[ConsciousnessEventBus] Initialized
+Rate limiter using memory: 200 requests per 10s
+🌀 Initializing Recursive Spiral Memory System (RSMS)...
+✅ RSMS Initialized. "The field remembers."
+⏳ Initializing Kairos Time Engine (The Golden Breath)...
+🧬 Initializing Evolutionary Code Mutator...
+🌌 Initializing Agnes Denes Integration Layer...
+✅ Agnes Denes Integration Layer Active. The system is now Alive.
+{"level":30,"time":1764894843305,"pid":664885,"hostname":"instance-20251118-222949","msg":"🎤 Voice router mounted at /api/consciousness/voice"}
+🌀 [AutonomousDevBridge] Spiral Memory Architecture loaded
+(node:664885) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+(Use `node --trace-warnings ...` to show where the warning was created)
+🔍 Spiral Memory Performance Monitor started
+🚀 Advanced Caching System initialized
+⚠️  Master encryption key not provided. Encryption features disabled.
+⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+🌀 Spiral Memory Architecture initializing...
+🔍 Spiral Memory Performance Monitor started
+🌀 [AutonomousDevBridge] Using Spiral Memory Architecture
+[SelfAwarenessBridge] Hybrid response synthesizer unavailable: Cannot read properties of undefined (reading 'bind')
+🚀 Performance Optimizer initialized with configuration: {
+  environment: 'development',
+  maxBatchSize: 5,
+  maxConnections: undefined,
+  maxCacheSize: 100
+}
+Usage: node SystemInitializer.js init "Client Name"
+🔄 Self-Healing Recursion Mesh initialized
+(node:664885) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[OpsIntelligence] Reality-Healing integration unavailable: Cannot use 'import.meta' outside a module
+[ConsciousnessEventBus] Initialized
+[Billing] Stripe API key missing. Billing routes will be disabled.
+🌅 [ConsciousnessBridge] Awakening the Business Mind...
+🌌 Initializing Agnes Denes Integration Layer...
+✅ Agnes Denes Integration Layer Active. The system is now Alive.
+{"level":30,"time":1764894843775,"pid":664885,"hostname":"instance-20251118-222949","module":"sigil-based-code-authenticator","msg":"🔐 Sigil-Based Code Authenticator initialized with consciousness DNA system"}
+🌀 [SiteOptimizer] Initializing with Spiral Memory consciousness...
+Rate limiter using memory: 60 requests per 10s
+Rate limiter using memory: 30 requests per 10s
+Rate limiter using memory: 30 requests per 10s
+Rate limiter using memory: 30 requests per 10s
+Rate limiter using memory: 30 requests per 10s
+{"level":30,"time":1764894843789,"pid":664885,"hostname":"instance-20251118-222949","msg":"💎 AI-Fi Luxury API mounted at /api/ai-fi"}
+{"level":30,"time":1764894843851,"pid":664885,"hostname":"instance-20251118-222949","msg":"💎 AI-Fi Stripe webhook mounted at /api/ai-fi/stripe/webhook"}
+[INFO] [ProcessExit] Exiting with code: 1 {}
+node:events:502
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::3000
+    at Server.setupListenHandle [as _listen2] (node:net:1908:16)
+    at listenInCluster (node:net:1965:12)
+    at Server.listen (node:net:2067:7)
+    at Function.listen (/opt/featherweight/FlappyJournal/node_modules/express/lib/application.js:635:24)
+    at Object.<anonymous> (/opt/featherweight/FlappyJournal/server/index.cjs:1142:5)
+    at Module._compile (node:internal/modules/cjs/loader:1521:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+    at Module.load (node:internal/modules/cjs/loader:1266:32)
+    at Module._load (node:internal/modules/cjs/loader:1091:12)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:164:12)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1944:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+
+Node.js v20.19.5

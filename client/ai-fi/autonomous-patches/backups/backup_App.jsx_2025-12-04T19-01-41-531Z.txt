@@ -1,0 +1,127 @@
+import React, { useState } from 'react';
+import './App.css';
+
+const LoadingSpinner = () => (
+  <div className="spinner-container">
+    <div className="loading-spinner"></div>
+    <p>AI is analyzing, please wait...</p>
+  </div>
+);
+
+const App = () => {
+  const [ticker, setTicker] = useState('');
+  const [analysis, setAnalysis] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    if (!ticker.trim()) {
+      setError('Please enter a stock ticker.');
+      return;
+    }
+
+    // Reset states for a new request
+    setIsLoading(true);
+    setError('');
+    setAnalysis(null);
+
+    try {
+      // In a real application, this would be an API call
+      // const response = await fetch(`/api/analyze?ticker=${ticker}`);
+      // if (!response.ok) {
+      //   const errorData = await response.json();
+      //   throw new Error(errorData.message || 'Failed to fetch analysis.');
+      // }
+      // const data = await response.json();
+      
+      // Simulating a network request delay
+      await new Promise(resolve => setTimeout(resolve, 3000));
+
+      // Mock data for demonstration purposes
+      const mockData = {
+        ticker: ticker.toUpperCase(),
+        recommendation: Math.random() > 0.5 ? "BUY" : "HOLD",
+        summary: "The analysis indicates strong fundamentals and positive market sentiment. The company has shown consistent revenue growth and is well-positioned within its sector. Technical indicators suggest a potential upward trend in the short to medium term.",
+        metrics: {
+          peRatio: (Math.random() * 20 + 10).toFixed(2),
+          marketCap: `${(Math.random() * 500 + 50).toFixed(2)}B`,
+          dividendYield: `${(Math.random() * 3 + 0.5).toFixed(2)}%`,
+        },
+      };
+
+      setAnalysis(mockData);
+
+    } catch (err) {
+      setError(err.message || 'An unexpected error occurred. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <div className="logo">AI-FI</div>
+        <h1>Intelligent Financial Analysis</h1>
+        <p>Enter a stock ticker to get an instant, AI-powered breakdown.</p>
+      </header>
+
+      <main className="app-main">
+        <form onSubmit={handleFormSubmit} className="analysis-form">
+          <input
+            type="text"
+            value={ticker}
+            onChange={(e) => setTicker(e.target.value)}
+            placeholder="e.g., MSFT, TSLA"
+            aria-label="Stock Ticker Input"
+            disabled={isLoading}
+          />
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? 'Analyzing...' : 'Generate Analysis'}
+          </button>
+        </form>
+
+        <div className="content-area">
+          {isLoading && <LoadingSpinner />}
+          {error && <div className="error-message">{error}</div>}
+          {analysis && !isLoading && (
+            <div className="analysis-card">
+              <div className="card-header">
+                <h2>{analysis.ticker}</h2>
+                <div className={`recommendation ${analysis.recommendation.toLowerCase()}`}>
+                  {analysis.recommendation}
+                </div>
+              </div>
+              <div className="card-body">
+                <h3>Summary</h3>
+                <p>{analysis.summary}</p>
+                <h3>Key Metrics</h3>
+                <ul className="metrics-list">
+                  <li>
+                    <span>P/E Ratio</span>
+                    <strong>{analysis.metrics.peRatio}</strong>
+                  </li>
+                  <li>
+                    <span>Market Cap</span>
+                    <strong>{analysis.metrics.marketCap}</strong>
+                  </li>
+                  <li>
+                    <span>Dividend Yield</span>
+                    <strong>{analysis.metrics.dividendYield}</strong>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <footer className="app-footer">
+        <p>&copy; {new Date().getFullYear()} AI-FI Systems. For informational purposes only.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;

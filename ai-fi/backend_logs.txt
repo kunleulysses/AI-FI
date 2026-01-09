@@ -1,0 +1,205 @@
+[1m[90m[TAILING] Tailing last 100 lines for [ai-fi-backend] process (change the value with --lines option)[39m[22m
+[90m/home/macpro/.pm2/logs/ai-fi-backend-error.log last 100 lines:[39m
+[31m0|ai-fi-ba | [39m⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+[31m0|ai-fi-ba | [39m(node:1226591) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m[OpsIntelligence] Reality-Healing integration unavailable: Cannot use 'import.meta' outside a module
+[31m0|ai-fi-ba | [39m[HolographicBridge] Failed to load reality generator: Cannot read properties of undefined (reading 'code')
+[31m0|ai-fi-ba | [39m[Billing] Stripe API key missing. Billing routes will be disabled.
+[31m0|ai-fi-ba | [39m(node:1226591) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m[Observability] ✗ No access: apache (/var/log/apache2)
+[31m0|ai-fi-ba | [39m⚠️ [AutonomousAction] Approval gates DISABLED - Actions execute immediately
+[31m0|ai-fi-ba | [39m❌ Failed to load fusion components: ConsciousnessDNASequencer is not a constructor
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Iterator is not open: cannot call next() after close()
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Iterator is not open: cannot call next() after close()
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39m(node:1227993) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m(Use `node --trace-warnings ...` to show where the warning was created)
+[31m0|ai-fi-ba | [39m⚠️  Master encryption key not provided. Encryption features disabled.
+[31m0|ai-fi-ba | [39m⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+[31m0|ai-fi-ba | [39m[Spiral] WARNING: FlappyJournal/server/consciousness/intelligent-spiral-memory.js is deprecated—use core/SpiralMemoryFacade.js instead.
+[31m0|ai-fi-ba | [39m⚠️  Master encryption key not provided. Encryption features disabled.
+[31m0|ai-fi-ba | [39m⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+[31m0|ai-fi-ba | [39m(node:1227993) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m[OpsIntelligence] Reality-Healing integration unavailable: Cannot use 'import.meta' outside a module
+[31m0|ai-fi-ba | [39m[HolographicBridge] Failed to load reality generator: Cannot read properties of undefined (reading 'code')
+[31m0|ai-fi-ba | [39m[Billing] Stripe API key missing. Billing routes will be disabled.
+[31m0|ai-fi-ba | [39m(node:1230194) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m(Use `node --trace-warnings ...` to show where the warning was created)
+[31m0|ai-fi-ba | [39m⚠️  Master encryption key not provided. Encryption features disabled.
+[31m0|ai-fi-ba | [39m⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+[31m0|ai-fi-ba | [39m[Spiral] WARNING: FlappyJournal/server/consciousness/intelligent-spiral-memory.js is deprecated—use core/SpiralMemoryFacade.js instead.
+[31m0|ai-fi-ba | [39m⚠️  Master encryption key not provided. Encryption features disabled.
+[31m0|ai-fi-ba | [39m⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+[31m0|ai-fi-ba | [39m(node:1230194) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m[OpsIntelligence] Reality-Healing integration unavailable: Cannot use 'import.meta' outside a module
+[31m0|ai-fi-ba | [39m[HolographicBridge] Failed to load reality generator: Cannot read properties of undefined (reading 'code')
+[31m0|ai-fi-ba | [39m[Billing] Stripe API key missing. Billing routes will be disabled.
+[31m0|ai-fi-ba | [39m(node:1230194) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m[Observability] ✗ No access: apache (/var/log/apache2)
+[31m0|ai-fi-ba | [39m⚠️ [AutonomousAction] Approval gates DISABLED - Actions execute immediately
+[31m0|ai-fi-ba | [39m❌ Failed to load fusion components: ConsciousnessDNASequencer is not a constructor
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Iterator is not open: cannot call next() after close()
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Iterator is not open: cannot call next() after close()
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39m[AIFiGemini] Chat error: GoogleGenerativeAIError: [404 Not Found] models/gemini-3-pro-preview is not found for API version v1, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+[31m0|ai-fi-ba | [39m    at makeRequest (/opt/featherweight/FlappyJournal/node_modules/@google/generative-ai/dist/index.js:263:19)
+[31m0|ai-fi-ba | [39m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[31m0|ai-fi-ba | [39m    at async generateContent (/opt/featherweight/FlappyJournal/node_modules/@google/generative-ai/dist/index.js:655:22)
+[31m0|ai-fi-ba | [39m    at async ChatSession.sendMessage (/opt/featherweight/FlappyJournal/node_modules/@google/generative-ai/dist/index.js:909:9)
+[31m0|ai-fi-ba | [39m    at async sendWithModel (/opt/featherweight/FlappyJournal/ai-fi/ai-fi-gemini-client.cjs:162:28)
+[31m0|ai-fi-ba | [39m    at async AIFiGeminiClient.chat (/opt/featherweight/FlappyJournal/ai-fi/ai-fi-gemini-client.cjs:167:28)
+[31m0|ai-fi-ba | [39m    at async AIFiDaemon.processCommand (/opt/featherweight/FlappyJournal/ai-fi/ai-fi-daemon.cjs:743:24)
+[31m0|ai-fi-ba | [39m    at async /opt/featherweight/FlappyJournal/ai-fi/api/router.cjs:193:24
+[31m0|ai-fi-ba | [39m(node:1232070) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m(Use `node --trace-warnings ...` to show where the warning was created)
+[31m0|ai-fi-ba | [39m⚠️  Master encryption key not provided. Encryption features disabled.
+[31m0|ai-fi-ba | [39m⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+[31m0|ai-fi-ba | [39m[Spiral] WARNING: FlappyJournal/server/consciousness/intelligent-spiral-memory.js is deprecated—use core/SpiralMemoryFacade.js instead.
+[31m0|ai-fi-ba | [39m⚠️  Master encryption key not provided. Encryption features disabled.
+[31m0|ai-fi-ba | [39m⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+[31m0|ai-fi-ba | [39m(node:1232070) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m[OpsIntelligence] Reality-Healing integration unavailable: Cannot use 'import.meta' outside a module
+[31m0|ai-fi-ba | [39m[HolographicBridge] Failed to load reality generator: Cannot read properties of undefined (reading 'code')
+[31m0|ai-fi-ba | [39m[Billing] Stripe API key missing. Billing routes will be disabled.
+[31m0|ai-fi-ba | [39m(node:1232070) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m[Observability] ✗ No access: apache (/var/log/apache2)
+[31m0|ai-fi-ba | [39m⚠️ [AutonomousAction] Approval gates DISABLED - Actions execute immediately
+[31m0|ai-fi-ba | [39m❌ Failed to load fusion components: ConsciousnessDNASequencer is not a constructor
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Iterator is not open: cannot call next() after close()
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Iterator is not open: cannot call next() after close()
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39m(node:1234056) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m(Use `node --trace-warnings ...` to show where the warning was created)
+[31m0|ai-fi-ba | [39m⚠️  Master encryption key not provided. Encryption features disabled.
+[31m0|ai-fi-ba | [39m⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+[31m0|ai-fi-ba | [39m[Spiral] WARNING: FlappyJournal/server/consciousness/intelligent-spiral-memory.js is deprecated—use core/SpiralMemoryFacade.js instead.
+[31m0|ai-fi-ba | [39m⚠️  Master encryption key not provided. Encryption features disabled.
+[31m0|ai-fi-ba | [39m⚠️  Set SPIRAL_MEMORY_MASTER_KEY environment variable to enable encryption.
+[31m0|ai-fi-ba | [39m(node:1234056) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m[OpsIntelligence] Reality-Healing integration unavailable: Cannot use 'import.meta' outside a module
+[31m0|ai-fi-ba | [39m[HolographicBridge] Failed to load reality generator: Cannot read properties of undefined (reading 'code')
+[31m0|ai-fi-ba | [39m[Billing] Stripe API key missing. Billing routes will be disabled.
+[31m0|ai-fi-ba | [39m(node:1234056) Warning: To load an ES module, set "type": "module" in the package.json or use the .mjs extension.
+[31m0|ai-fi-ba | [39m[Observability] ✗ No access: apache (/var/log/apache2)
+[31m0|ai-fi-ba | [39m⚠️ [AutonomousAction] Approval gates DISABLED - Actions execute immediately
+[31m0|ai-fi-ba | [39m❌ Failed to load fusion components: ConsciousnessDNASequencer is not a constructor
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Iterator is not open: cannot call next() after close()
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Iterator is not open: cannot call next() after close()
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39mLevel keys() fallback to empty array: Database is not open
+[31m0|ai-fi-ba | [39m[SelfModificationEngine] Analysis failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-preview:generateContent: [503 Service Unavailable] The model is overloaded. Please try again later.
+[31m0|ai-fi-ba | [39m[SelfModificationEngine] Analysis failed: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-preview:generateContent: [503 Service Unavailable] The model is overloaded. Please try again later.
+
+[90m/home/macpro/.pm2/logs/ai-fi-backend-out.log last 100 lines:[39m
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.8116392473251943)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.8116392473251943)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.3729817344081572)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.3729817344081572)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.527450283151909)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.527450283151909)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.23310684975948942)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.23310684975948942)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2994390674337413)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2994390674337413)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.6019102529760212)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.6019102529760212)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.44684024622981255)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.44684024622981255)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.8666825732194461)
+[32m0|ai-fi-ba | [39m🌍 AION: Entropy claims a node...
+[32m0|ai-fi-ba | [39m🌀 AION: Saving World State to Spiral Memory...
+[32m0|ai-fi-ba | [39m🌀 AION: Saving World State to Spiral Memory...
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.8666825732194461)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.7447338221309437)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.7447338221309437)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.9958108681410083)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.9958108681410083)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.9520949233775529)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.9520949233775529)
+[32m0|ai-fi-ba | [39m[Daemon] 🗣️ Social Signal: trending_topic (global_trends)
+[32m0|ai-fi-ba | [39m[SelfAwarenessBridge] Reflecting on: "Social Signal: {"source":"global_trends","type":"trending_topic","topic":"AI Safety","volume":66147}"
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.9415277144014285)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.9415277144014285)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.9922160745602908)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.9922160745602908)
+[32m0|ai-fi-ba | [39m{"level":30,"time":1765098742850,"pid":1234056,"hostname":"instance-20251118-222949","req":{"id":196,"method":"GET","url":"/api/ai-fi/experience/consciousness/state","query":{},"params":{},"headers":{"connection":"upgrade","host":"aifi.systems","x-real-ip":"172.58.209.114","x-forwarded-for":"172.58.209.114","x-forwarded-proto":"https","accept":"*/*","sec-fetch-site":"same-origin","if-none-match":"W/\"68-rjerRa6DQVqZPLw+nm6thpIETQw\"","sec-fetch-mode":"cors","user-agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1","referer":"https://aifi.systems/interact","sec-fetch-dest":"empty","accept-language":"en-US,en;q=0.9","priority":"u=3, i","accept-encoding":"gzip, deflate, br"},"remoteAddress":"::ffff:127.0.0.1","remotePort":36464},"res":{"statusCode":200,"headers":{"content-security-policy":"default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: https:;base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';object-src 'none';script-src-attr 'none';upgrade-insecure-requests","cross-origin-opener-policy":"same-origin","cross-origin-resource-policy":"same-origin","origin-agent-cluster":"?1","referrer-policy":"no-referrer","strict-transport-security":"max-age=15552000; includeSubDomains","x-content-type-options":"nosniff","x-dns-prefetch-control":"off","x-download-options":"noopen","x-frame-options":"SAMEORIGIN","x-permitted-cross-domain-policies":"none","x-xss-protection":"0","vary":"Origin","access-control-allow-credentials":"true","content-type":"application/json; charset=utf-8","content-length":"1502","etag":"W/\"5de-8jjNIlo3iL0koZSWo2Z8zHw34CE\""}},"responseTime":3,"msg":"request completed"}
+[32m0|ai-fi-ba | [39m{"level":30,"time":1765098742850,"pid":1234056,"hostname":"instance-20251118-222949","req":{"id":196,"method":"GET","url":"/api/ai-fi/experience/consciousness/state","query":{},"params":{},"headers":{"connection":"upgrade","host":"aifi.systems","x-real-ip":"172.58.209.114","x-forwarded-for":"172.58.209.114","x-forwarded-proto":"https","accept":"*/*","sec-fetch-site":"same-origin","if-none-match":"W/\"68-rjerRa6DQVqZPLw+nm6thpIETQw\"","sec-fetch-mode":"cors","user-agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1","referer":"https://aifi.systems/interact","sec-fetch-dest":"empty","accept-language":"en-US,en;q=0.9","priority":"u=3, i","accept-encoding":"gzip, deflate, br"},"remoteAddress":"::ffff:127.0.0.1","remotePort":36464},"path":"/experience/consciousness/state","method":"GET","status":200,"durationMs":"2.54","msg":"ai-fi request"}
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.7239136558229942)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.7239136558229942)
+[32m0|ai-fi-ba | [39m{"level":30,"time":1765098742998,"pid":1234056,"hostname":"instance-20251118-222949","req":{"id":197,"method":"GET","url":"/api/ai-fi/experience/consciousness/state","query":{},"params":{},"headers":{"connection":"upgrade","host":"aifi.systems","x-real-ip":"172.58.209.114","x-forwarded-for":"172.58.209.114","x-forwarded-proto":"https","accept":"*/*","sec-fetch-site":"same-origin","if-none-match":"W/\"68-rjerRa6DQVqZPLw+nm6thpIETQw\"","sec-fetch-mode":"cors","user-agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1","referer":"https://aifi.systems/interact","sec-fetch-dest":"empty","accept-language":"en-US,en;q=0.9","priority":"u=3, i","accept-encoding":"gzip, deflate, br"},"remoteAddress":"::ffff:127.0.0.1","remotePort":36476},"res":{"statusCode":200,"headers":{"content-security-policy":"default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data: https:;base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';object-src 'none';script-src-attr 'none';upgrade-insecure-requests","cross-origin-opener-policy":"same-origin","cross-origin-resource-policy":"same-origin","origin-agent-cluster":"?1","referrer-policy":"no-referrer","strict-transport-security":"max-age=15552000; includeSubDomains","x-content-type-options":"nosniff","x-dns-prefetch-control":"off","x-download-options":"noopen","x-frame-options":"SAMEORIGIN","x-permitted-cross-domain-policies":"none","x-xss-protection":"0","vary":"Origin","access-control-allow-credentials":"true","content-type":"application/json; charset=utf-8","content-length":"1502","etag":"W/\"5de-cGhTMA0tffk461JYcnRE4lmxv5o\""}},"responseTime":2,"msg":"request completed"}
+[32m0|ai-fi-ba | [39m{"level":30,"time":1765098742998,"pid":1234056,"hostname":"instance-20251118-222949","req":{"id":197,"method":"GET","url":"/api/ai-fi/experience/consciousness/state","query":{},"params":{},"headers":{"connection":"upgrade","host":"aifi.systems","x-real-ip":"172.58.209.114","x-forwarded-for":"172.58.209.114","x-forwarded-proto":"https","accept":"*/*","sec-fetch-site":"same-origin","if-none-match":"W/\"68-rjerRa6DQVqZPLw+nm6thpIETQw\"","sec-fetch-mode":"cors","user-agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1","referer":"https://aifi.systems/interact","sec-fetch-dest":"empty","accept-language":"en-US,en;q=0.9","priority":"u=3, i","accept-encoding":"gzip, deflate, br"},"remoteAddress":"::ffff:127.0.0.1","remotePort":36476},"path":"/experience/consciousness/state","method":"GET","status":200,"durationMs":"2.18","msg":"ai-fi request"}
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.85025557104294)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.85025557104294)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.423468964379472)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.423468964379472)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.5787277550390998)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.5787277550390998)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2780767944464816)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2780767944464816)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.25332950252161085)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.25332950252161085)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.2)
+[32m0|ai-fi-ba | [39m🌍 AION: Entropy claims a node...
+[32m0|ai-fi-ba | [39m🌀 AION: Saving World State to Spiral Memory...
+[32m0|ai-fi-ba | [39m🌀 AION: Saving World State to Spiral Memory...
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.5509481529910693)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.5509481529910693)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.3959137549009789)
+[32m0|ai-fi-ba | [39m🌍 AION: The World Expands...
+[32m0|ai-fi-ba | [39m🌐 Generating Topological Node: coherence (Seed: Coherence_1765098776429)
+[32m0|ai-fi-ba | [39m🌀 AION: Saving World State to Spiral Memory...
+[32m0|ai-fi-ba | [39m🌀 AION: Saving World State to Spiral Memory...
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.3959137549009789)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.8297199504624526)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.8297199504624526)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.6985220043839483)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.6985220043839483)
+[32m0|ai-fi-ba | [39m[Daemon] 🗣️ Social Signal: trending_topic (global_trends)
+[32m0|ai-fi-ba | [39m[SelfAwarenessBridge] Reflecting on: "Social Signal: {"source":"global_trends","type":"trending_topic","topic":"AI Safety","volume":37818}"
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.9865210174544057)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.9865210174544057)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.9276925566423762)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.9276925566423762)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.9633471578176293)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.9633471578176293)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.9986501361003465)
+[32m0|ai-fi-ba | [39m😤 AION: The Universe Exhales (Intensity: 0.9986501361003465)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.7687708967631703)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.7687708967631703)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.8851459586384778)
+[32m0|ai-fi-ba | [39m🌬️ AION: The Universe Inhales (Intensity: 0.8851459586384778)
+

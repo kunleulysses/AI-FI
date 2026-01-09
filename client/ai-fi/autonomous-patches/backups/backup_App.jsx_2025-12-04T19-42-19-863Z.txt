@@ -1,0 +1,138 @@
+import React from 'react';
+import './App.css';
+
+// Assuming images are imported from an assets folder
+import logo from './assets/logo.svg';
+import walletIcon from './assets/wallet-icon.svg';
+import poolIcon from './assets/pool-icon.svg';
+import earningIcon from './assets/earning-icon.svg';
+import decentralizedIcon from './assets/decentralized-icon.svg';
+import aiIcon from './assets/ai-icon.svg';
+import secureIcon from './assets/secure-icon.svg';
+import userFriendlyIcon from './assets/user-friendly-icon.svg';
+import teamMember1 from './assets/team-member-1.jpg';
+import teamMember2 from './assets/team-member-2.jpg';
+import teamMember3 from './assets/team-member-3.jpg';
+import twitterIcon from './assets/twitter-icon.svg';
+import telegramIcon from './assets/telegram-icon.svg';
+import discordIcon from './assets/discord-icon.svg';
+
+
+function App() {
+  return (
+    <div className="app">
+      <header className="app-header">
+        <nav className="navbar">
+          <div className="logo-container">
+            <img src={logo} className="logo" alt="Ai-Fi Systems logo" />
+            <span>Ai-Fi Systems</span>
+          </div>
+          <ul className="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#team">Team</a></li>
+          </ul>
+          <button className="connect-wallet-btn">Connect Wallet</button>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero-section">
+          <h1>Decentralized Liquidity Powered by AI</h1>
+          <p>Optimize your crypto yields with our intelligent, automated liquidity management platform.</p>
+          <button className="cta-btn">Launch App</button>
+        </section>
+
+        <section id="how-it-works" className="how-it-works-section">
+          <h2>How It Works</h2>
+          <div className="steps-container">
+            <div className="step">
+              <img src={walletIcon} alt="Digital wallet icon" />
+              <h3>1. Connect Your Wallet</h3>
+              <p>Easily connect your favorite Web3 wallet in just a few clicks.</p>
+            </div>
+            <div className="step">
+              <img src={poolIcon} alt="Liquidity pool icon with interconnected nodes" />
+              <h3>2. Choose a Pool</h3>
+              <p>Select from a variety of liquidity pools tailored to your risk appetite.</p>
+            </div>
+            <div className="step">
+              <img src={earningIcon} alt="Icon of a rising chart with a dollar sign" />
+              <h3>3. Start Earning</h3>
+              <p>Our AI goes to work, optimizing your position for maximum returns.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" className="features-section">
+          <h2>Core Features</h2>
+          <div className="features-grid">
+            <div className="feature-item">
+              <img src={decentralizedIcon} alt="Decentralized network icon" />
+              <h3>Fully Decentralized</h3>
+              <p>Built on a secure, trustless protocol. You are always in control of your assets.</p>
+            </div>
+            <div className="feature-item">
+              <img src={aiIcon} alt="Stylized brain with circuit patterns, representing AI" />
+              <h3>AI-Powered</h3>
+              <p>Our machine learning models analyze market data to predict the most profitable strategies.</p>
+            </div>
+            <div className="feature-item">
+              <img src={secureIcon} alt="Security shield icon" />
+              <h3>Secure & Audited</h3>
+              <p>Our smart contracts are rigorously tested and have been audited by top security firms.</p>
+            </div>
+            <div className="feature-item">
+              <img src={userFriendlyIcon} alt="Icon of a person with a checkmark, representing a user-friendly experience" />
+              <h3>User-Friendly</h3>
+              <p>A clean, intuitive interface makes it easy for anyone to participate in DeFi.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="team-section">
+          <h2>Meet Our Team</h2>
+          <div className="team-container">
+            <div className="team-member">
+              <img src={teamMember1} alt="Photo of Alex Johnson, Chief Executive Officer" />
+              <h3>Alex Johnson</h3>
+              <p>Chief Executive Officer</p>
+            </div>
+            <div className="team-member">
+              <img src={teamMember2} alt="Photo of Maria Garcia, Chief Technology Officer" />
+              <h3>Maria Garcia</h3>
+              <p>Chief Technology Officer</p>
+            </div>
+            <div className="team-member">
+              <img src={teamMember3} alt="Photo of Chen Wei, Lead Blockchain Developer" />
+              <h3>Chen Wei</h3>
+              <p>Lead Blockchain Developer</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="app-footer">
+        <div className="footer-content">
+          <div className="footer-logo-container">
+            <img src={logo} className="footer-logo" alt="Ai-Fi Systems logo" />
+            <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+          </div>
+          <div className="social-links">
+            <a href="https://twitter.com/aifi" target="_blank" rel="noopener noreferrer">
+              <img src={twitterIcon} alt="Follow Ai-Fi Systems on Twitter" />
+            </a>
+            <a href="https://t.me/aifi" target="_blank" rel="noopener noreferrer">
+              <img src={telegramIcon} alt="Join the Ai-Fi Systems Telegram group" />
+            </a>
+            <a href="https://discord.com/invite/aifi" target="_blank" rel="noopener noreferrer">
+              <img src={discordIcon} alt="Join the Ai-Fi Systems Discord server" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

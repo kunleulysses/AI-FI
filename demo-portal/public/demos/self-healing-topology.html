@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Healing - AI-Fi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .topology-canvas {
+            width: 100%;
+            height: 600px;
+            background: radial-gradient(circle at center, #ffffff 0%, #f8fafc 100%);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow:
+                inset 0 0 50px rgba(37, 99, 235, 0.05),
+                var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hud-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 280px;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: var(--primary-light);
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+            padding-bottom: 0.25rem;
+        }
+
+        .metric-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .btn-damage {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-damage:hover {
+            background: var(--danger);
+            color: white;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container animate-entry">
+        <div class="flex justify-between items-center mb-6">
+            <a href="../index.html" class="nav-back">&larr; Portal</a>
+            <div class="badge badge-blue">AUTONOMOUS MESH v4.2</div>
+        </div>
+
+        <div class="glass-panel text-center relative-container"
+            style="height: 600px; display: flex; align-items: center; justify-content: center; background: #0f172a;">
+
+            <canvas id="topology" class="topology-canvas"></canvas>
+
+            <!-- HUD Overlay -->
+            <div class="hud-panel">
+                <h3>Auto-Repair Network</h3>
+                <p class="text-sm text-subtle mb-4">Click any "Healthy Node" to break it. Watch the AI fix it instantly.
+                </p>
+
+                <div class="grid grid-2 gap-4 text-left">
+                    <div>
+                        <div class="text-xs text-subtle">NETWORK STATUS</div>
+                        <div class="text-success font-bold" id="stability">100% OPERATIONAL</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-subtle">ACTIVE NODES</div>
+                        <div class="mono">128/128</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <button class="btn btn-soft-red"
+                style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10;"
+                onclick="attack()">⚠ SIMULATE NETWORK CRASH</button>
+        </div>
+    </div>
+
+    <script>
+        const c = document.getElementById('topology');
+        const ctx = c.getContext('2d');
+
+        // High DPI setup
+        let width, height;
+        function resize() {
+            width = c.offsetWidth;
+            height = c.offsetHeight;
+            c.width = width * 2;
+            c.height = height * 2;
+            ctx.scale(2, 2);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const nodes = [];
+        const NODE_COUNT = 16;
+        let mouse = { x: -1000, y: -1000, down: false };
+
+        c.addEventListener('mousemove', e => {
+            const rect = c.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        });
+
+        c.addEventListener('mousedown', () => mouse.down = true);
+        c.addEventListener('mouseup', () => mouse.down = false);
+        c.addEventListener('mouseleave', () => mouse.x = -1000);
+
+        class Node {
+            constructor(id) {
+                this.id = id;
+                this.x = Math.random() * (width - 100) + 50;
+                this.y = Math.random() * (height - 100) + 50;
+                this.vx = (Math.random() - 0.5) * 0.8;
+                this.vy = (Math.random() - 0.5) * 0.8;
+                this.r = 8; // Slightly larger
+                this.status = 1; // 1=healthy, 0=dead, 0-1=healing
+                this.pulse = Math.random() * Math.PI;
+                // Fake stats
+                this.load = Math.floor(Math.random() * 40) + 20;
+                this.throughput = Math.floor(Math.random() * 800) + 200;
+            }
+
+            update() {
+                // Interactive Heal
+                const distMouse = Math.hypot(this.x - mouse.x, this.y - mouse.y);
+                const isHovered = distMouse < 30;
+
+                if (isHovered && mouse.down && this.status < 1) {
+                    this.status += 0.05; // Manual rapid heal
+                    if (this.status > 1) this.status = 1;
+                }
+
+                // Movement (stop if hovered)
+                if (!isHovered) {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                }
+
+                // Bounce
+                if (this.x < 20 || this.x > width - 20) this.vx *= -1;
+                if (this.y < 20 || this.y > height - 20) this.vy *= -1;
+
+                this.pulse += 0.05;
+
+                // Auto-Healing logic
+                if (this.status < 1 && this.status > 0) {
+                    this.status += 0.002; // Slow auto heal
+                    if (this.status > 1) this.status = 1;
+                } else if (this.status <= 0) {
+                    this.status = 0;
+                    // Stay dead briefly then auto-heal start
+                    if (Math.random() > 0.995) this.status = 0.01;
+                }
+            }
+
+            draw() {
+                // Draw connections
+                // (handled in main loop for efficiency, but needs access to coords)
+
+                const distMouse = Math.hypot(this.x - mouse.x, this.y - mouse.y);
+                const isHovered = distMouse < 30;
+
+                // Glow
+                ctx.beginPath();
+                const glowSize = (isHovered ? 25 : 15) + Math.sin(this.pulse) * 5;
+                const alpha = this.status === 1 ? 0.2 : (this.status === 0 ? 0.5 : 0.3);
+
+                let color = `37, 99, 235`; // Blue
+                if (this.status === 0) color = `239, 68, 68`; // Red
+                else if (this.status < 1) color = `245, 158, 11`; // Amber
+
+                const grad = ctx.createRadialGradient(this.x, this.y, this.r, this.x, this.y, glowSize);
+                grad.addColorStop(0, `rgba(${color}, ${alpha})`);
+                grad.addColorStop(1, `rgba(${color}, 0)`);
+                ctx.fillStyle = grad;
+                ctx.arc(this.x, this.y, glowSize, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Core
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgb(${color})`;
+                ctx.fill();
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Tooltip
+                if (isHovered) {
+                    ctx.save();
+                    ctx.translate(this.x + 15, this.y - 15);
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                    ctx.strokeStyle = '#cbd5e1';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.roundRect(0, 0, 120, 60, 8);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#1e293b';
+                    ctx.font = 'bold 10px Inter';
+                    ctx.fillText(`ID: NODE-${this.id.toString().padStart(3, '0')}`, 10, 20);
+
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = '9px Inter';
+                    ctx.fillText(`Load: ${this.load}%`, 10, 35);
+                    ctx.fillText(`Throughput: ${this.throughput} Mb/s`, 10, 48);
+
+                    if (this.status < 1) {
+                        ctx.fillStyle = '#ef4444';
+                        ctx.font = 'bold 9px Inter';
+                        ctx.fillText(this.status === 0 ? "CRITICAL FAILURE" : "HEALING...", 10, 58); // overdraws bottom
+                    }
+
+                    ctx.restore();
+
+                    // Interaction Hint
+                    document.body.style.cursor = 'pointer';
+                }
+            }
+        }
+
+        for (let i = 0; i < NODE_COUNT; i++) nodes.push(new Node(i));
+
+        function drawLines() {
+            ctx.lineWidth = 1;
+            document.body.style.cursor = 'default'; // Reset cursor
+
+            for (let i = 0; i < NODE_COUNT; i++) {
+                for (let j = i + 1; j < NODE_COUNT; j++) {
+                    const dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+
+                        const healed = Math.min(nodes[i].status, nodes[j].status);
+                        let stroke = `rgba(148, 163, 184, ${0.2 * (1 - dist / 150)})`;
+
+                        // If healing/dead connection
+                        if (healed < 1) stroke = `rgba(245, 158, 11, ${0.5 * (1 - dist / 150)})`;
+                        if (nodes[i].status === 0 || nodes[j].status === 0) stroke = `rgba(239, 68, 68, ${0.6})`;
+
+                        ctx.strokeStyle = stroke;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function loop() {
+            ctx.clearRect(0, 0, width, height);
+            drawLines(); // Resets cursor, so call before node update/draw
+            nodes.forEach(n => { n.update(); n.draw(); });
+
+            // Health calc
+            const health = nodes.reduce((a, b) => a + (b.status === 1 ? 1 : b.status), 0) / NODE_COUNT;
+            const stab = Math.round(health * 100);
+            const el = document.getElementById('stability');
+            el.innerText = stab + '%';
+            el.className = stab === 100 ? 'font-bold text-success' : 'font-bold text-danger ' + (stab < 50 ? 'animate-pulse' : '');
+
+            requestAnimationFrame(loop);
+        }
+        loop();
+
+        window.attack = function () {
+            // Kill 3 random nodes
+            for (let i = 0; i < 3; i++) {
+                const target = nodes[Math.floor(Math.random() * nodes.length)];
+                target.status = 0;
+            }
+
+            // Visual flash
+            c.style.backgroundColor = '#fee2e2';
+            setTimeout(() => c.style.backgroundColor = '', 100);
+        };
+    </script>
+</body>
+
+</html>

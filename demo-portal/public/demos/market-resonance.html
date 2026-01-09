@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resonance - AI-Fi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+            gap: 4px;
+            /* Card styles inheritance or manual align */
+            padding: 1rem;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            background: #f1f5f9;
+            border-radius: 4px;
+            transition: all 0.6s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cell:hover {
+            transform: scale(1.2);
+            z-index: 10;
+            border: 1px solid white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Heat levels */
+        .l1 {
+            background: #dceefb;
+        }
+
+        .l2 {
+            background: #93c5fd;
+        }
+
+        .l3 {
+            background: #60a5fa;
+        }
+
+        .l4 {
+            background: #3b82f6;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+        }
+
+        .l5 {
+            background: #2563eb;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: #0f172a;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 20;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container animate-entry">
+        <a href="../index.html" class="nav-back">&larr; Portal</a>
+
+        <div class="flex justify-between items-end mb-6">
+            <div>
+                <h2>Opportunity Hunter</h2>
+                <p class="text-muted">Real-time market scanning for high-value targets.</p>
+            </div>
+            <div class="text-right">
+                <div class="text-xs text-muted uppercase">Market Status</div>
+                <div class="text-success font-bold">ALGORITHMIC TRADING ACTIVE</div>
+            </div>
+        </div>
+
+        <div class="card grid-container" id="grid"></div>
+        <div id="tip" class="tooltip"></div>
+    </div>
+
+    <script>
+        const grid = document.getElementById('grid');
+        const tip = document.getElementById('tip');
+        const cols = 24 * 10;
+
+        // Generate grid
+        for (let i = 0; i < 300; i++) {
+            const d = document.createElement('div');
+            d.className = 'cell';
+            d.addEventListener('mouseenter', (e) => showTip(e, i));
+            d.addEventListener('mouseleave', () => tip.style.opacity = 0);
+            grid.appendChild(d);
+        }
+
+        const assets = ['BTC', 'ETH', 'SOL', 'AVAX', 'LINK', 'UNI', 'AAVE'];
+
+        function showTip(e, i) {
+            const rect = e.target.getBoundingClientRect();
+            tip.style.left = rect.left + 'px';
+            tip.style.top = (rect.top - 30) + 'px';
+            tip.style.opacity = 1;
+            const asset = assets[i % assets.length];
+            tip.innerText = `${asset}-PERP: ${(Math.random() * 100).toFixed(2)}% RES`;
+        }
+
+        setInterval(() => {
+            const cells = document.querySelectorAll('.cell');
+            // Randomly update 20 cells
+            for (let i = 0; i < 20; i++) {
+                const target = cells[Math.floor(Math.random() * cells.length)];
+                const heat = Math.random();
+                target.className = 'cell';
+                if (heat > 0.98) target.classList.add('l5');
+                else if (heat > 0.9) target.classList.add('l4');
+                else if (heat > 0.8) target.classList.add('l3');
+                else if (heat > 0.6) target.classList.add('l2');
+                else if (heat > 0.4) target.classList.add('l1');
+            }
+        }, 100);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T03:41:25.411Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import { motion } from 'framer-motion';
+
+// Mock asset imports - in a real app these would point to actual files
+const Logo = () => <svg viewBox="0 0 100 20"><text x="0" y="15">AIFI</text></svg>;
+const aifiOrb = "https://aifi.systems/images/hero-bg-2.jpeg";
+const featureIcon1 = "https://aifi.systems/icons/protocol-icon.svg";
+const featureIcon2 = "https://aifi.systems/icons/oracles-icon.svg";
+const featureIcon3 = "https://aifi.systems/icons/appchains-icon.svg";
+
+
+const navItems = [
+  { name: 'Protocol', href: 'https://docs.aifi.systems/aifi-protocol/introduction' },
+  { name: 'Ecosystem', href: 'https://docs.aifi.systems/ecosystem/decentralized-ai-network' },
+  { name: 'Community', href: 'https://t.me/aifiprotocol' },
+  { name: 'Whitepaper', href: 'https://docs.aifi.systems/' },
+];
+
+const features = [
+  {
+    icon: featureIcon1,
+    title: 'AI Protocol',
+    description: 'A decentralized, crypto-economic protocol for universal access to AI.',
+  },
+  {
+    icon: featureIcon2,
+    title: 'AI Oracles',
+    description: 'Verifiable and trust-minimized AI inference for any smart contract.',
+  },
+  {
+    icon: featureIcon3,
+    title: 'AI AppChains',
+    description: 'Deploy custom, high-performance AI blockchains in minutes.',
+  },
+];
+
+
+function App() {
+  return (
+    <div className="bg-black text-white font-['Inter',_sans-serif]">
+      <div className="relative min-h-screen">
+        
+        {/* Background Animation */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+            <motion.img 
+              src={aifiOrb} 
+              alt="Abstract background"
+              className="absolute top-1/2 left-1/2 w-[150%] max-w-none h-auto -translate-x-1/2 -translate-y-1/2 opacity-20"
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 60, ease: "linear" }}
+            />
+            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        </div>
+
+        <div className="relative z-10">
+          {/* Header */}
+          <header className="container mx-auto max-w-7xl px-4 py-5 flex justify-between items-center">
+            <div className="flex items-center">
+              {/* Using an img tag as a placeholder for the logo component */}
+              <img src="https://aifi.systems/logos/logo-aifi-text-white.svg" alt="AIFI Logo" className="h-5 w-auto" />
+            </div>
+            <nav className="hidden lg:flex items-center space-x-8">
+              {navItems.map((item) => (
+                <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white transition-colors duration-200">
+                  {item.name}
+                </a>
+              ))}
+            </nav>
+            <a 
+              href="https://app.aifi.systems/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="hidden lg:block bg-[#1F64FF] hover:bg-blue-700 text-white font-medium py-2 px-5 rounded-lg transition-colors duration-200"
+            >
+              Launch App
+            </a>
+          </header>
+
+          {/* Hero Section */}
+          <main className="container mx-auto max-w-7xl px-4 pt-20 pb-28 md:pt-32 md:pb-40 text-center">
+            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-gray-400">
+              The Modular AI Layer for Web3
+            </h1>
+            <p className="mt-6 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+              Building the AI infrastructure to onboard a billion users to Web3.
+            </p>
+            
+            {/* --- CTA FIX START --- */}
+            <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href="https://app.aifi.systems/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg shadow-blue-500/30"
+              >
+                Launch App
+              </a>
+              <a
+                href="https://docs.aifi.systems/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto bg-gray-800/50 border-2 border-gray-600 hover:border-white text-gray-200 hover:text-white font-bold py-3 px-8 rounded-lg text-lg transition-all duration-300 ease-in-out"
+              >
+                Read Whitepaper
+              </a>
+            </div>
+            {/* --- CTA FIX END --- */}
+
+          </main>
+        </div>
+      </div>
+
+
+      {/* Features Section */}
+      <section className="py-20 bg-black">
+        <div className="container mx-auto max-w-7xl px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {features.map((feature) => (
+              <div key={feature.title} className="bg-gray-900/50 border border-gray-800 p-8 rounded-xl text-center transition-all duration-300 hover:border-blue-500 hover:bg-gray-900">
+                <img src={feature.icon} alt={`${feature.title} icon`} className="h-12 w-12 mx-auto mb-5" />
+                <h3 className="text-xl font-semibold mb-3 text-white">{feature.title}</h3>
+                <p className="text-gray-400 leading-relaxed">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-gray-800 bg-black">
+        <div className="container mx-auto max-w-7xl px-4 py-8 text-center text-gray-500">
+          &copy; {new Date().getFullYear()} AiFi Systems. All rights reserved.
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

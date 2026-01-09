@@ -1,0 +1,143 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-21T04:52:32.136Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+function App() {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      // Start in a loading state
+      setLoading(true);
+      setError(null);
+
+      try {
+        // Simulate a network delay to make the loading state visible
+        await new Promise(resolve => setTimeout(resolve, 1500));
+
+        // In a real app, you would fetch from your API endpoint
+        // For this example, we'll use mock data.
+        // const response = await fetch('/api/dashboard');
+        // if (!response.ok) {
+        //   throw new Error(`Network response was not ok: ${response.statusText}`);
+        // }
+        // const result = await response.json();
+        
+        const mockData = {
+          user: "Alex",
+          portfolioValue: 125430.50,
+          performance: 7.2,
+          recommendations: [
+            { ticker: "AI-TECH", action: "BUY", reason: "Strong Q2 earnings forecast." },
+            { ticker: "FIN-CORP", action: "HOLD", reason: "Market volatility expected." },
+            { ticker: "GREEN-E", action: "SELL", reason: "Profit-taking opportunity." },
+          ]
+        };
+        setData(mockData);
+
+      } catch (e) {
+        setError(e.message);
+        console.error("Failed to fetch data:", e);
+      } finally {
+        // Ensure loading is set to false after the operation completes
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []); // The empty dependency array ensures this effect runs only once on mount
+
+  const renderContent = () => {
+    if (loading) {
+      return (
+        <div className="loading-container">
+          <div className="spinner"></div>
+          <p>Analyzing market data...</p>
+        </div>
+      );
+    }
+
+    if (error) {
+      return (
+        <div className="error-container">
+          <h2>Oops! Something went wrong.</h2>
+          <p>We couldn't load your dashboard data. Please try again later.</p>
+          <pre>Error: {error}</pre>
+        </div>
+      );
+    }
+
+    if (data) {
+      return (
+        <>
+          <h2>Welcome back, {data.user}!</h2>
+          <div className="stats-grid">
+            <div className="stat-card">
+              <h3>Portfolio Value</h3>
+              <p>${data.portfolioValue.toLocaleString()}</p>
+            </div>
+            <div className="stat-card">
+              <h3>Performance (YTD)</h3>
+              <p className={data.performance > 0 ? 'positive' : 'negative'}>
+                {data.performance}%
+              </p>
+            </div>
+          </div>
+          <div className="recommendations">
+            <h3>AI-Powered Recommendations</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticker</th>
+                  <th>Action</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.recommendations.map(rec => (
+                  <tr key={rec.ticker}>
+                    <td>{rec.ticker}</td>
+                    <td>
+                      <span className={`action-badge action-${rec.action.toLowerCase()}`}>
+                        {rec.action}
+                      </span>
+                    </td>
+                    <td>{rec.reason}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      );
+    }
+
+    return null; // Should not be reached in normal flow
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>AI-Fi</h1>
+        <p>Your Personal AI Finance Assistant</p>
+      </header>
+      <main className="App-main">
+        {renderContent()}
+      </main>
+      <footer className="App-footer">
+        <p>&copy; 2024 AI-Fi Inc. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

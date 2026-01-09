@@ -1,0 +1,196 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T22:20:48.285Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// To make the patch self-contained and visually complete, 
+// styles are included here. In a real-world scenario, 
+// these would be in a separate .css file.
+const GlobalStyles = () => (
+  <style>{`
+    :root {
+      --primary-color: #007BFF;
+      --primary-hover-color: #0056b3;
+      --bg-dark: #0a0a1a;
+      --bg-secondary: #111122;
+      --text-primary: #ffffff;
+      --text-secondary: #c0c0d0;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+    }
+
+    .App {
+      text-align: center;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid #2a2a3a;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 85vh;
+      padding: 4rem 2rem;
+      background: linear-gradient(180deg, rgba(10, 10, 26, 0.8) 0%, rgba(10, 10, 26, 1) 100%), url('/hero-background.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      max-width: 800px;
+      background: linear-gradient(90deg, #fff, #aaccff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      max-width: 650px;
+      margin-bottom: 2.5rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* --- FIX: PRIMARY CALL-TO-ACTION --- */
+    .primary-cta-button {
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--primary-color);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 123, 255, 0.4);
+    }
+
+    .primary-cta-button:hover {
+      background-color: var(--primary-hover-color);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(0, 123, 255, 0.6);
+    }
+    /* --- END FIX --- */
+
+    .content-section {
+      padding: 5rem 5%;
+      border-top: 1px solid #2a2a3a;
+    }
+
+    .footer {
+      padding: 2rem 5%;
+      background-color: var(--bg-secondary);
+      color: var(--text-secondary);
+      border-top: 1px solid #2a2a3a;
+    }
+  `}</style>
+);
+
+const Header = () => (
+  <header className="header">
+    <a href="/" className="logo">ai-fi.systems</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#use-cases">Use Cases</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+);
+
+const Footer = () => (
+  <footer className="footer">
+    <p>&copy; {new Date().getFullYear()} aifi.systems. All rights reserved.</p>
+  </footer>
+);
+
+
+function App() {
+  return (
+    <div className="App">
+      <GlobalStyles />
+      <Header />
+      <main>
+        <section className="hero">
+          <h1 className="hero-title">
+            Unlock Autonomous Finance with Institutional-Grade AI
+          </h1>
+          <p className="hero-subtitle">
+            Our platform provides the infrastructure to build, test, and deploy sophisticated AI-driven financial strategies at scale.
+          </p>
+          
+          {/* 
+            ISSUE FIX: 
+            A clear, specific, and visually prominent primary call-to-action (CTA)
+            has been added here. It stands out and guides the user to the next
+            logical step.
+          */}
+          <a href="/request-demo" className="primary-cta-button">
+            Request a Demo
+          </a>
+
+        </section>
+
+        <section id="features" className="content-section">
+          <h2>Platform Features</h2>
+          <p>Explore the tools that power the next generation of finance.</p>
+          {/* Feature components would go here */}
+        </section>
+        
+        <section id="use-cases" className="content-section">
+          <h2>Transforming Industries</h2>
+          <p>From hedge funds to decentralized finance.</p>
+          {/* Use case components would go here */}
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

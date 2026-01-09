@@ -1,0 +1,559 @@
+import { useState } from "react";
+import { brainwave } from "./assets";
+import { navigation } from "./constants";
+import { useLocation } from "react-router-dom";
+import Button from "./components/Button";
+import MenuSvg from "./assets/svg/MenuSvg";
+import { HambugerMenu } from "./components/design/Header";
+import { disablePageScroll, enablePageScroll } from "scroll-lock";
+
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Benefits from "./components/Benefits";
+import Collaboration from "./components/Collaboration";
+import Services from "./components/Services";
+import Pricing from "./components/Pricing";
+import Roadmap from "./components/Roadmap";
+import Footer from "./components/Footer";
+import ButtonGradient from "./assets/svg/ButtonGradient";
+
+const App = () => {
+  return (
+    <>
+      <div className="pt-[4.75rem] lg:pt-[5.25rem] overflow-hidden">
+        <Header />
+        <Hero />
+        <Benefits />
+        <Collaboration />
+        <Services />
+        <Pricing />
+        <Roadmap />
+        <Footer />
+      </div>
+      <ButtonGradient />
+    </>
+  );
+};
+
+// Recreating components directly inside App.jsx based on the provided file path and structure.
+// In a real app, these would be in separate files.
+
+const Header = () => {
+  const pathname = useLocation();
+  const [openNavigation, setOpenNavigation] = useState(false);
+
+  const toggleNavigation = () => {
+    if (openNavigation) {
+      setOpenNavigation(false);
+      enablePageScroll();
+    } else {
+      setOpenNavigation(true);
+      disablePageScroll();
+    }
+  };
+
+  const handleClick = () => {
+    if (!openNavigation) return;
+
+    enablePageScroll();
+    setOpenNavigation(false);
+  };
+
+  return (
+    <div
+      className={`fixed top-0 left-0 w-full z-50  border-b border-n-6 lg:bg-n-8/90 lg:backdrop-blur-sm ${
+        openNavigation ? "bg-n-8" : "bg-n-8/90 backdrop-blur-sm"
+      }`}
+    >
+      <div className="flex items-center px-5 lg:px-7.5 xl:px-10 max-lg:py-4">
+        <a className="block w-[12rem] xl:mr-8" href="#hero">
+          <img src={brainwave} width={190} height={40} alt="AI-FI logo" />
+        </a>
+
+        <nav
+          className={`${
+            openNavigation ? "flex" : "hidden"
+          } fixed top-[5rem] left-0 right-0 bottom-0 bg-n-8 lg:static lg:flex lg:mx-auto lg:bg-transparent`}
+        >
+          <div className="relative z-2 flex flex-col items-center justify-center m-auto lg:flex-row">
+            {navigation.map((item) => (
+              <a
+                key={item.id}
+                href={item.url}
+                onClick={handleClick}
+                className={`block relative font-code text-2xl uppercase text-n-1 transition-colors hover:text-color-1 ${
+                  item.onlyMobile ? "lg:hidden" : ""
+                } px-6 py-6 md:py-8 lg:-mr-0.25 lg:text-xs lg:font-semibold ${
+                  item.url === pathname.hash
+                    ? "z-2 lg:text-n-1"
+                    : "lg:text-n-1/50"
+                } lg:leading-5 lg:hover:text-n-1 xl:px-12`}
+              >
+                {item.title}
+              </a>
+            ))}
+          </div>
+
+          <HambugerMenu />
+        </nav>
+
+        <a
+          href="#signup"
+          className="button hidden mr-8 text-n-1/50 transition-colors hover:text-n-1 lg:block"
+        >
+          New account
+        </a>
+        <Button className="hidden lg:flex" href="#login">
+          Sign in
+        </Button>
+
+        <Button
+          className="ml-auto lg:hidden"
+          px="px-3"
+          onClick={toggleNavigation}
+        >
+          <MenuSvg openNavigation={openNavigation} />
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+import { hero } from "./assets";
+import Section from "./components/Section";
+import { BackgroundCircles, BottomLine, Gradient } from "./components/design/Hero";
+
+const Hero = () => {
+  return (
+    <Section
+      className="pt-[12rem] -mt-[5.25rem]"
+      crosses
+      crossesOffset="lg:translate-y-[5.25rem]"
+      customPaddings
+      id="hero"
+    >
+      <div className="container relative">
+        <div className="relative z-1 max-w-[62rem] mx-auto text-center mb-[3.875rem] md:mb-20 lg:mb-[6.25rem]">
+          <h1 className="h1 mb-6">
+            Explore the Possibilities of&nbsp;AI&nbsp;Chatting with {` `}
+            <span className="inline-block relative">
+              AI-FI
+            </span>
+          </h1>
+          <p className="body-1 max-w-3xl mx-auto mb-6 text-n-2 lg:mb-8">
+            Unleash the power of AI within AI-FI. Upgrade your productivity
+            with AI-FI, the open AI chat app.
+          </p>
+          <Button href="/pricing" white>
+            Get started
+          </Button>
+        </div>
+        <div className="relative max-w-[23rem] mx-auto md:max-w-5xl xl:mb-24">
+          <div className="relative z-1 p-0.5 rounded-2xl bg-conic-gradient">
+            <div className="relative bg-n-8 rounded-[1rem]">
+              <div className="h-[1.4rem] bg-n-10 rounded-t-[0.9rem]" />
+              <div className="aspect-[33/40] rounded-b-[0.9rem] overflow-hidden md:aspect-[688/490] lg:aspect-[1024/490]">
+                <img
+                  src={hero}
+                  className="w-full scale-[1.7] translate-y-[8%] md:scale-[1] md:-translate-y-[10%] lg:-translate-y-[23%]"
+                  width={1024}
+                  height={490}
+                  alt="Illustration of a person interacting with a futuristic AI interface on a large screen."
+                />
+              </div>
+            </div>
+          </div>
+          <div className="absolute -top-[54%] left-1/2 w-[234%] -translate-x-1/2 md:-top-[46%] md:w-[138%] lg:-top-[104%]">
+            {/* Background image is decorative, alt text not needed */}
+          </div>
+          <BackgroundCircles />
+        </div>
+      </div>
+      <BottomLine />
+    </Section>
+  );
+};
+
+
+import { benefits } from "./constants";
+import Heading from "./components/Heading";
+import Arrow from "./assets/svg/Arrow";
+import { GradientLight } from "./components/design/Benefits";
+import ClipPath from "./assets/svg/ClipPath";
+
+const Benefits = () => {
+  return (
+    <Section id="features">
+      <div className="container relative z-2">
+        <Heading
+          className="md:max-w-md lg:max-w-2xl"
+          title="Chat Smarter, Not Harder with AI-FI"
+        />
+
+        <div className="flex flex-wrap gap-10 mb-10">
+          {benefits.map((item) => (
+            <div
+              className="block relative p-0.5 bg-no-repeat bg-[length:100%_100%] md:max-w-[24rem]"
+              style={{
+                backgroundImage: `url(${item.backgroundUrl})`,
+              }}
+              key={item.id}
+            >
+              <div className="relative z-2 flex flex-col min-h-[22rem] p-[2.4rem] pointer-events-none">
+                <h5 className="h5 mb-5">{item.title}</h5>
+                <p className="body-2 mb-6 text-n-3">{item.text}</p>
+                <div className="flex items-center mt-auto">
+                  <img
+                    src={item.iconUrl}
+                    width={48}
+                    height={48}
+                    alt={item.title}
+                  />
+                  <p className="ml-auto font-code text-xs font-bold text-n-1 uppercase tracking-wider">
+                    Explore more
+                  </p>
+                  <Arrow />
+                </div>
+              </div>
+
+              {item.light && <GradientLight />}
+
+              <div
+                className="absolute inset-0.5 bg-n-8"
+                style={{ clipPath: "url(#benefits)" }}
+              >
+                <div className="absolute inset-0 opacity-0 transition-opacity hover:opacity-10">
+                  {item.imageUrl && (
+                    <img
+                      src={item.imageUrl}
+                      width={380}
+                      height={362}
+                      alt={item.title}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                </div>
+              </div>
+
+              <ClipPath />
+            </div>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+};
+
+import { check, service1, service2, service3 } from "./assets";
+import { brainwaveServices, brainwaveServicesIcons } from "./constants";
+import Generating from "./components/Generating";
+import {
+  PhotoChatMessage,
+  Gradient as GradientServices,
+  VideoBar,
+  VideoChatMessage,
+} from "./components/design/Services";
+
+const Services = () => {
+  return (
+    <Section id="how-to-use">
+      <div className="container">
+        <Heading
+          title="Generative AI made for creators."
+          text="AI-FI unlocks the potential of AI-powered applications"
+        />
+
+        <div className="relative">
+          <div className="relative z-1 flex items-center h-[39rem] mb-5 p-8 border border-n-1/10 rounded-3xl overflow-hidden lg:p-20 xl:h-[46rem]">
+            <div className="absolute top-0 left-0 w-full h-full pointer-events-none md:w-3/5 xl:w-auto">
+              <img
+                className="w-full h-full object-cover md:object-right"
+                width={800}
+                alt="Smartest AI"
+                height={730}
+                src={service1}
+              />
+            </div>
+
+            <div className="relative z-1 max-w-[17rem] ml-auto">
+              <h4 className="h4 mb-4">Smartest AI</h4>
+              <p className="body-2 mb-[3rem] text-n-3">
+                AI-FI unlocks the potential of AI-powered applications
+              </p>
+              <ul className="body-2">
+                {brainwaveServices.map((item, index) => (
+                  <li
+                    key={index}
+                    className="flex items-start py-4 border-t border-n-6"
+                  >
+                    <img width={24} height={24} src={check} alt="Feature included checkmark" />
+                    <p className="ml-4">{item}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <Generating className="absolute left-4 right-4 bottom-4 border-n-1/10 border lg:left-1/2 lg-right-auto lg:bottom-8 lg:-translate-x-1/2" />
+          </div>
+
+          <div className="relative z-1 grid gap-5 lg:grid-cols-2">
+            <div className="relative min-h-[39rem] border border-n-1/10 rounded-3xl overflow-hidden">
+              <div className="absolute inset-0">
+                <img
+                  src={service2}
+                  className="h-full w-full object-cover"
+                  width={630}
+                  height={750}
+                  alt="robot"
+                />
+              </div>
+
+              <div className="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-b from-n-8/0 to-n-8/90 lg:p-15">
+                <h4 className="h4 mb-4">Photo editing</h4>
+                <p className="body-2 mb-[3rem] text-n-3">
+                  Automatically enhance your photos using our AI app's photo
+                  editing feature. Try it now!
+                </p>
+              </div>
+
+              <PhotoChatMessage />
+            </div>
+
+            <div className="p-4 bg-n-7 rounded-3xl overflow-hidden lg:min-h-[46rem]">
+              <div className="py-12 px-4 xl:px-8">
+                <h4 className="h4 mb-4">Video generation</h4>
+                <p className="body-2 mb-[2rem] text-n-3">
+                  The world’s most powerful AI photo and video art generation
+                  engine. What will you create?
+                </p>
+
+                <ul className="flex items-center justify-between">
+                  {brainwaveServicesIcons.map((item, index) => (
+                    <li
+                      key={index}
+                      className={`rounded-2xl flex items-center justify-center ${
+                        index === 2
+                          ? "w-[3rem] h-[3rem] p-0.25 bg-conic-gradient md:w-[4.5rem] md:h-[4.5rem]"
+                          : "flex w-10 h-10 bg-n-6 md:w-15 md:h-15"
+                      }`}
+                    >
+                      <div
+                        className={
+                          index === 2
+                            ? "flex items-center justify-center w-full h-full bg-n-7 rounded-[1rem]"
+                            : ""
+                        }
+                      >
+                        <img src={item} width={24} height={24} alt="service icon" />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="relative h-[20rem] bg-n-8 rounded-xl overflow-hidden md:h-[25rem]">
+                <img
+                  src={service3}
+                  className="w-full h-full object-cover"
+                  width={520}
+                  height={400}
+                  alt="robot"
+                />
+
+                <VideoChatMessage />
+                <VideoBar />
+              </div>
+            </div>
+          </div>
+
+          <GradientServices />
+        </div>
+      </div>
+    </Section>
+  );
+};
+
+
+import { pricing } from "./constants";
+import { check2, grid, loading } from "./assets";
+import { Rings } from "./components/design/Header";
+
+const Pricing = () => {
+  return (
+    <Section className="overflow-hidden" id="pricing">
+      <div className="container relative z-2">
+        <div className="hidden relative justify-center mb-[6.5rem] lg:flex">
+          <img
+            src={grid}
+            className="relative z-1"
+            width={550}
+            height={550}
+            alt="Sphere"
+          />
+          <div className="absolute top-1/2 left-1/2 w-[60rem] -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+            <img
+              src={loading}
+              className="w-full"
+              width={550}
+              height={550}
+              alt="AI loading animation"
+            />
+          </div>
+        </div>
+
+        <Heading
+          tag="Get started with AI-FI"
+          title="Pay-once, use forever"
+        />
+
+        <div className="relative">
+          <Rings />
+          <div className="flex gap-[1rem] max-lg:flex-wrap">
+            {pricing.map((item) => (
+              <div
+                key={item.id}
+                className="w-[19rem] max-lg:w-full h-full px-6 bg-n-8 border border-n-6 rounded-[2rem] lg:w-auto even:py-14 odd:py-8 odd:my-4 [&>h4]:first:text-color-2 [&>h4]:even:text-color-1 [&>h4]:last:text-color-3"
+              >
+                <h4 className="h4 mb-4">{item.title}</h4>
+
+                <p className="body-2 min-h-[4rem] mb-3 text-n-1/50">
+                  {item.description}
+                </p>
+
+                <div className="flex items-center h-[5.5rem] mb-6">
+                  {item.price && (
+                    <>
+                      <div className="h3">$</div>
+                      <div className="text-[5.5rem] leading-none font-bold">
+                        {item.price}
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <Button
+                  className="w-full mb-6"
+                  href={item.price ? "/pricing" : "mailto:contact@jsmastery.pro"}
+                  white={!!item.price}
+                >
+                  {item.price ? "Get started" : "Contact us"}
+                </Button>
+
+                <ul>
+                  {item.features.map((feature, index) => (
+                    <li
+                      key={index}
+                      className="flex items-start py-5 border-t border-n-6"
+                    >
+                      <img src={check2} width={24} height={24} alt="Feature included" />
+                      <p className="body-2 ml-4">{feature}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
+};
+
+
+import { roadmap } from "./constants";
+import { grid as roadmapGrid } from "./assets";
+import { Gradient as RoadmapGradient } from "./components/design/Roadmap";
+
+const Roadmap = () => (
+  <Section className="overflow-hidden" id="roadmap">
+    <div className="container md:pb-10">
+      <Heading tag="Ready to get started" title="What we’re working on" />
+      <div className="relative grid gap-6 md:grid-cols-2 md:gap-4 md:pb-[7rem]">
+        {roadmap.map((item) => {
+          const status = item.status === "done" ? "Done" : "In progress";
+
+          return (
+            <div
+              className={`md:flex even:md:translate-y-[7rem] p-0.25 rounded-[2.5rem] ${
+                item.colorful ? "bg-conic-gradient" : "bg-n-6"
+              }`}
+              key={item.id}
+            >
+              <div className="relative p-8 bg-n-8 rounded-[2.4375rem] overflow-hidden xl:p-15">
+                <div className="absolute top-0 left-0 max-w-full">
+                  <img
+                    className="w-full"
+                    src={roadmapGrid}
+                    width={550}
+                    height={550}
+                    alt="Grid"
+                  />
+                </div>
+                <div className="relative z-1">
+                  <div className="flex items-center justify-between max-w-[27rem] mb-8 md:mb-20">
+                    <div className="flex items-center px-4 py-1 bg-n-1 rounded text-n-8">
+                      <img
+                        className="mr-2.5"
+                        src={item.status === "done" ? check2 : loading}
+                        width={16}
+                        height={16}
+                        alt={status}
+                      />
+                      <div className="tagline">{status}</div>
+                    </div>
+                  </div>
+
+                  <div className="mb-10 -my-10 -mx-15">
+                    <img
+                      className="w-full"
+                      src={item.imageUrl}
+                      width={628}
+                      height={426}
+                      alt={item.title}
+                    />
+                  </div>
+                  <h4 className="h4 mb-4">{item.title}</h4>
+                  <p className="body-2 text-n-4">{item.text}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+
+        <RoadmapGradient />
+      </div>
+    </div>
+  </Section>
+);
+
+
+import { socials } from "./constants";
+
+const Footer = () => {
+  return (
+    <Section crosses className="!px-0 !py-10">
+      <div className="container flex sm:justify-between justify-center items-center gap-10 max-sm:flex-col">
+        <p className="caption text-n-4 lg:block">
+          © {new Date().getFullYear()}. All rights reserved.
+        </p>
+
+        <ul className="flex gap-5 flex-wrap">
+          {socials.map((item) => (
+            <a
+              key={item.id}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center w-10 h-10 bg-n-7 rounded-full transition-colors hover:bg-n-6"
+            >
+              <img src={item.iconUrl} width={16} height={16} alt={`${item.title} icon`} />
+            </a>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  );
+};
+
+
+export default App;

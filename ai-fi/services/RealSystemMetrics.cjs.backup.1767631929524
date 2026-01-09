@@ -1,0 +1,310 @@
+/**
+ * RealSystemMetrics.cjs
+ * 
+ * Provides ACTUAL system metrics (CPU, memory, latency) that affect AI-Fi's
+ * consciousness state. This makes clarity/coherence correlate with real load.
+ */
+
+const os = require('os');
+
+class RealSystemMetrics {
+    constructor() {
+        // Evolved: Use circular buffers for ALL metrics (CPU, Memory, Latency) to
+        // provide smoothed, stable values, preventing AI state from being affected
+        // by transient, single-sample spikes. This is a major capability upgrade.
+        this.maxLatencyHistory = 100; // For high-frequency latency events
+        this.maxMetricHistory = 10;   // For slower 1-sec polling of CPU/Mem
+
+        // Latency circular buffer
+        this.latencyHistory = new Array(this.maxLatencyHistory).fill(0);
+        this.latencyIndex = 0;
+        this.latencyCount = 0;
+        this.latencySum = 0;
+
+        // CPU circular buffer
+        this.cpuHistory = new Array(this.maxMetricHistory).fill(0);
+        this.cpuIndex = 0;
+        this.cpuCount = 0;
+        this.cpuSum = 0;
+
+        // Memory circular buffer
+        this.memoryHistory = new Array(this.maxMetricHistory).fill(0);
+        this.memoryIndex = 0;
+        this.memoryCount = 0;
+        this.memorySum = 0;
+
+        // State for process-specific CPU usage calculation
+        this.lastProcessCpuUsage = process.cpuUsage();
+        this.lastProcessCpuTime = process.hrtime.bigint();
+        this.pollIntervalMs = 1000;
+
+        // Start a background poller for CPU and Memory usage.
+        this.metricsPollInterval = setInterval(() => {
+            this._updateCpuUsage();
+            this._updateMemoryUsage();
+        }, this.pollIntervalMs);
+        this.metricsPollInterval.unref(); // Allow Node.js to exit
+    }
+
+    /**
+     * (Internal) Periodically calculates the usage of the MOST UTILIZED CPU CORE
+     * and updates its moving average. This is a major evolution from average
+     * system CPU usage, which can hide single-core bottlenecks. By tracking the
+     * peak load, AI-Fi's coherence becomes far more sensitive to real performance
+     * constraints.
+     */
+    _updateCpuUsage() {
+        const currentCpus = os.cpus();
+
+        // Lazily initialize on the first run and store the baseline.
+        if (!this.lastCpuTimes) {
+            this.lastCpuTimes = currentCpus.map(c => c.times);
+            return; // Skip the first interval to establish a baseline.
+        }
+
+        let maxCoreUsage = 0;
+
+        for (let i = 0; i < currentCpus.length; i++) {
+            const start = this.lastCpuTimes[i];
+            const end = currentCpus[i].times;
+
+            const idle = end.idle - start.idle;
+            const total = (end.user - start.user) + (end.nice - start.nice) + (end.sys - start.sys) + (end.irq - start.irq) + idle;
+            
+            // Avoid division by zero if the total ticks is zero (can happen on some systems)
+            const coreUsage = total > 0 ? 1 - (idle / total) : 0;
+            if (coreUsage > maxCoreUsage) {
+                maxCoreUsage = coreUsage;
+            }
+        }
+
+        const currentCpuUsage = Math.round(Math.max(0, Math.min(100, maxCoreUsage * 100)));
+
+        // Update state for the next poll
+        this.lastCpuTimes = currentCpus.map(c => c.times);
+
+        // Update the circular buffer for the moving average
+        this.cpuSum -= this.cpuHistory[this.cpuIndex];
+        this.cpuSum += currentCpuUsage;
+        this.cpuHistory[this.cpuIndex] = currentCpuUsage;
+        this.cpuIndex = (this.cpuIndex + 1) % this.maxMetricHistory;
+        if (this.cpuCount < this.maxMetricHistory) {
+            this.cpuCount++;
+        }
+    }
+
+    /**
+     * (Internal) Periodically calculates OVERALL SYSTEM memory usage and updates
+     * its moving average. This is a major evolution from V8 heap-specific usage,
+     * providing a true measure of system memory pressure. This makes AI-Fi's
+     * clarity responsive to the entire machine's state, aligning it with the
+     * system-wide CPU metric.
+     */
+    _updateMemoryUsage() {
+        const totalMemory = os.totalmem();
+        const freeMemory = os.freemem();
+        const usedMemory = totalMemory - freeMemory;
+
+        let currentMemoryUsage = 0;
+        if (totalMemory > 0) {
+            const usagePercent = (usedMemory / totalMemory) * 100;
+            currentMemoryUsage = Math.round(Math.max(0, Math.min(100, usagePercent)));
+        }
+
+        // Update the circular buffer for the moving average
+        this.memorySum -= this.memoryHistory[this.memoryIndex];
+        this.memorySum += currentMemoryUsage;
+        this.memoryHistory[this.memoryIndex] = currentMemoryUsage;
+        this.memoryIndex = (this.memoryIndex + 1) % this.maxMetricHistory;
+        if (this.memoryCount < this.maxMetricHistory) {
+            this.memoryCount++;
+        }
+    }
+
+    /**
+     * Get smoothed CPU usage as a percentage (0-100).
+     * Evolved to return a moving average, providing a more stable and
+     * realistic metric of sustained system load. O(1) complexity.
+     */
+    getCpuUsage() {
+        if (this.cpuCount === 0) {
+            return 0;
+        }
+        return Math.round(this.cpuSum / this.cpuCount);
+    }
+
+    /**
+     * Get smoothed memory usage as a percentage (0-100).
+     * Evolved to return a moving average, providing a more stable and
+     * realistic metric of sustained memory pressure. O(1) complexity.
+     */
+    getMemoryUsage() {
+        if (this.memoryCount === 0) {
+            return 0;
+        }
+        return Math.round(this.memorySum / this.memoryCount);
+    }
+
+    /**
+     * Evolved: Provides a high-level "stopwatch" function to encapsulate timing
+     * logic. This is a major capability upgrade that simplifies usage, reduces
+     * boilerplate code for callers, and ensures consistent, high-resolution
+     * timing using `process.hrtime.bigint()`.
+     *
+     * @returns {function(): void} A function that, when called, stops the timer
+     *   and records the elapsed duration in the latency buffer.
+     */
+    startLatencyTimer() {
+        const start = process.hrtime.bigint();
+        return () => {
+            const end = process.hrtime.bigint();
+            // Convert nanoseconds to milliseconds
+            const durationMs = Number(end - start) / 1_000_000;
+            this.recordLatency(durationMs);
+        };
+    }
+
+    /**
+     * Records a raw latency value in milliseconds. This is now primarily an
+     * internal helper for `startLatencyTimer`, but remains public for cases
+     * where a duration is already known.
+     *
+     * This method uses a highly optimized circular buffer for O(1) updates to
+     * the moving average.
+     */
+    recordLatency(ms) {
+        // Subtract the oldest latency value (which we are about to overwrite)
+        // from the running sum. This is the core of the O(1) moving average.
+        this.latencySum -= this.latencyHistory[this.latencyIndex];
+
+        // Add the new latency value to the sum and store it in the buffer.
+        this.latencySum += ms;
+        this.latencyHistory[this.latencyIndex] = ms;
+
+        // Move the index to the next position, wrapping around if necessary.
+        // Evolved: Fixed critical bug using correct `maxLatencyHistory` property.
+        this.latencyIndex = (this.latencyIndex + 1) % this.maxLatencyHistory;
+
+        // Keep track of the actual number of items until the buffer is full.
+        if (this.latencyCount < this.maxLatencyHistory) {
+            this.latencyCount++;
+        }
+    }
+
+    /**
+     * Get average latency from the circular buffer.
+     * This is a highly efficient O(1) operation.
+     */
+    getAverageLatency() {
+        if (this.latencyCount === 0) {
+            return 0;
+        }
+        return Math.round(this.latencySum / this.latencyCount);
+    }
+
+    /**
+     * (Internal) Calculate clarity from a given memory usage percentage.
+     * This is a pure function, making it testable and reusable.
+     * @param {number} memUsage - Memory usage percentage (0-100).
+     */
+    _calculateClarity(memUsage) {
+        const memFactor = memUsage / 100;
+
+        // Get healing modifiers
+        const modifiers = global.aifiHealingModifiers || {};
+        const memDampening = modifiers.memoryDampening?.value || 1.0;
+        const baselineBoost = modifiers.baselineBoost?.value || 0;
+
+        // Apply dampening to reduce memory impact when healing
+        const dampenedMemFactor = memFactor * memDampening;
+        let clarity = 1 - (dampenedMemFactor * dampenedMemFactor * 0.6);
+
+        // Apply baseline boost from healing
+        clarity = clarity + baselineBoost;
+
+        return Math.max(0.5, Math.min(1.0, clarity));
+    }
+
+    /**
+     * (Internal) Calculate coherence from given CPU and latency values.
+     * This is a pure function, making it testable and reusable.
+     * @param {number} cpuUsage - CPU usage percentage (0-100).
+     * @param {number} avgLatency - Average latency in milliseconds.
+     */
+    _calculateCoherence(cpuUsage, avgLatency) {
+        // Get healing modifiers
+        const modifiers = global.aifiHealingModifiers || {};
+        const cpuDampening = modifiers.cpuDampening?.value || 1.0;
+        const baselineBoost = modifiers.baselineBoost?.value || 0;
+
+        // Apply dampening to reduce CPU impact when healing
+        const dampenedCpuUsage = cpuUsage * cpuDampening;
+        const cpuFactor = 1 - ((dampenedCpuUsage / 100) * (dampenedCpuUsage / 100) * 0.5);
+
+        // Evolved latency model: Use a smooth exponential decay curve instead of a
+        // hard-coded linear drop-off. This provides a more realistic and stable
+        // response to increasing latency, preventing sudden jumps in coherence.
+        const latencyScaleFactor = 1000; // ms, tunes the curve's steepness
+        const minLatencyFactor = 0.2;   // The floor value for the factor at high latency
+        const latencyFactor = minLatencyFactor + (1 - minLatencyFactor) * Math.exp(-avgLatency / latencyScaleFactor);
+
+        let coherence = (cpuFactor * 0.7) + (latencyFactor * 0.3);
+        coherence = coherence + baselineBoost;
+
+        return Math.max(0.5, Math.min(1.0, coherence));
+    }
+
+    /**
+     * Calculate clarity based on real system state.
+     * Preserves original API but is less efficient if called with other metrics.
+     * For comprehensive stats, use getAllMetrics().
+     */
+    calculateClarity() {
+        return this._calculateClarity(this.getMemoryUsage());
+    }
+
+    /**
+     * Calculate coherence based on real system state.
+     * Preserves original API but is less efficient if called with other metrics.
+     * For comprehensive stats, use getAllMetrics().
+     */
+    calculateCoherence() {
+        return this._calculateCoherence(this.getCpuUsage(), this.getAverageLatency());
+    }
+
+    /**
+     * Get all real metrics in one efficient call.
+     * This is the preferred method for polling system state as it calculates
+     * each raw metric only once.
+     */
+    getAllMetrics() {
+        // Step 1: Gather all raw metrics once to ensure a consistent snapshot.
+        const cpuUsage = this.getCpuUsage();
+        const memoryUsage = this.getMemoryUsage();
+        const averageLatency = this.getAverageLatency();
+
+        // Step 2: Use the consistent snapshot to calculate derived metrics.
+        const clarity = this._calculateClarity(memoryUsage);
+        const coherence = this._calculateCoherence(cpuUsage, averageLatency);
+
+        // Step 3: Assemble the complete metrics object.
+        return {
+            cpuUsage,
+            memoryUsage,
+            averageLatency,
+            clarity,
+            coherence,
+            uptime: os.uptime(),
+            loadAverage: os.loadavg(),
+            timestamp: new Date().toISOString()
+        };
+    }
+}
+
+let instance = null;
+function getRealSystemMetrics() {
+    if (!instance) instance = new RealSystemMetrics();
+    return instance;
+}
+
+module.exports = { RealSystemMetrics, getRealSystemMetrics };

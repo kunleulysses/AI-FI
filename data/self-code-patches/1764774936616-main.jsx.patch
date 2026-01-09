@@ -1,0 +1,10 @@
+--- client/ai-fi/src/main.jsx
++++ client/ai-fi/src/main.jsx
+@@ -4,7 +4,7 @@ import App from './App.jsx'
+ import './index.css'
+ 
+-console.log('main.jsx: starting render (noop-change v2)');
++console.log('main.jsx: starting render (capability-test)');
+ // noop-change to verify self-mod pipeline hash bump
+ try {
+     const root = ReactDOM.createRoot(document.getElementById('root'));

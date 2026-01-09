@@ -1,0 +1,256 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T07:21:24.827Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css'; // Assume there's a base CSS file for fonts, etc.
+
+// Mock icons for demonstration purposes
+const ArrowRightIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6 ml-2">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+  </svg>
+);
+
+const CodeIcon = () => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8 mb-4 text-purple-400"><path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" /></svg>;
+const BrainIcon = () => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8 mb-4 text-blue-400"><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M8.25 21v-1.5M12 18.75a6 6 0 0 0 6-6H6a6 6 0 0 0 6 6Z" /></svg>;
+const LinkIcon = () => <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8 mb-4 text-green-400"><path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" /></svg>;
+
+const App = () => {
+  return (
+    <>
+      <style>{`
+        :root {
+          --background-start-rgb: 2, 0, 36;
+          --background-end-rgb: 9, 9, 121;
+          --text-primary: #ffffff;
+          --text-secondary: #a0aec0;
+          --card-bg: rgba(255, 255, 255, 0.05);
+          --card-border: rgba(255, 255, 255, 0.1);
+          --cta-bg-start: #8a2be2;
+          --cta-bg-end: #4a00e0;
+        }
+
+        body {
+          background-color: rgb(var(--background-start-rgb));
+          background: linear-gradient(90deg, rgba(var(--background-start-rgb),1) 0%, rgba(var(--background-end-rgb),1) 35%, rgba(0,212,255,1) 100%);
+          color: var(--text-primary);
+          font-family: 'Inter', sans-serif;
+          margin: 0;
+          overflow-x: hidden;
+        }
+
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 2rem;
+        }
+        
+        .header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1.5rem 0;
+        }
+
+        .header .logo {
+          font-size: 1.5rem;
+          font-weight: bold;
+        }
+
+        .nav a {
+          color: var(--text-secondary);
+          margin-left: 2rem;
+          text-decoration: none;
+          transition: color 0.3s;
+        }
+        
+        .nav a:hover {
+          color: var(--text-primary);
+        }
+
+        .hero {
+          text-align: center;
+          padding: 6rem 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .hero h1 {
+          font-size: 3.5rem;
+          max-width: 800px;
+          line-height: 1.2;
+          font-weight: 700;
+          margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+          font-size: 1.2rem;
+          color: var(--text-secondary);
+          max-width: 650px;
+          line-height: 1.6;
+          margin-bottom: 2.5rem;
+        }
+        
+        /* --- FIX START --- */
+        .cta-button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 1rem 2.5rem;
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: var(--text-primary);
+          background: linear-gradient(90deg, var(--cta-bg-start), var(--cta-bg-end));
+          border: none;
+          border-radius: 50px;
+          cursor: pointer;
+          text-decoration: none;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+          margin-bottom: 4rem;
+        }
+        
+        .cta-button:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 25px rgba(138, 43, 226, 0.4);
+        }
+        /* --- FIX END --- */
+
+        .products-section {
+          padding: 4rem 0;
+        }
+        
+        .products-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 2rem;
+        }
+
+        .product-card {
+          background: var(--card-bg);
+          border: 1px solid var(--card-border);
+          border-radius: 12px;
+          padding: 2rem;
+          backdrop-filter: blur(10px);
+          transition: transform 0.3s, border-color 0.3s;
+          text-align: left;
+        }
+        
+        .product-card:hover {
+          transform: translateY(-5px);
+          border-color: rgba(138, 43, 226, 0.5);
+        }
+
+        .product-card h3 {
+          font-size: 1.5rem;
+          margin-bottom: 1rem;
+        }
+        
+        .product-card p {
+          color: var(--text-secondary);
+          line-height: 1.6;
+          margin-bottom: 1.5rem;
+        }
+
+        .learn-more-link {
+          color: var(--text-primary);
+          text-decoration: none;
+          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          transition: color 0.3s;
+        }
+
+        .learn-more-link:hover {
+          color: #8a2be2;
+        }
+        
+        .w-6, .h-6 { width: 1.5rem; height: 1.5rem; }
+        .w-8, .h-8 { width: 2rem; height: 2rem; }
+        .ml-2 { margin-left: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .text-purple-400 { color: #c084fc; }
+        .text-blue-400 { color: #60a5fa; }
+        .text-green-400 { color: #4ade80; }
+      `}</style>
+      <div className="app-container">
+        <header className="header container">
+          <div className="logo">AI•FI</div>
+          <nav className="nav">
+            <a href="#products">Products</a>
+            <a href="#">Technology</a>
+            <a href="#">Company</a>
+            <a href="#">Contact</a>
+          </nav>
+        </header>
+
+        <main>
+          <section className="hero">
+            <div className="container">
+              <h1>THE WORLD'S FIRST AI FINANCIAL SYSTEMS</h1>
+              <p>
+                Unlocking the future of finance through decentralized AI. Our integrated
+                suite of products provides the infrastructure for a new generation
+                of intelligent financial applications.
+              </p>
+              {/* --- FIX START: ADDED PRIMARY CALL-TO-ACTION BUTTON --- */}
+              <a href="#products" className="cta-button">
+                Explore Our Products
+                <ArrowRightIcon />
+              </a>
+              {/* --- FIX END --- */}
+            </div>
+          </section>
+
+          {/* --- FIX START: ADDED ID FOR ANCHOR LINK --- */}
+          <section id="products" className="products-section container">
+          {/* --- FIX END --- */}
+            <div className="products-grid">
+              <div className="product-card">
+                <BrainIcon />
+                <h3>AI-FI AGENT</h3>
+                <p>
+                  A network of autonomous AI agents for executing complex financial
+                  strategies and automating on-chain activity.
+                </p>
+                <a href="#" className="learn-more-link">
+                  Learn more <ArrowRightIcon />
+                </a>
+              </div>
+              <div className="product-card">
+                <LinkIcon />
+                <h3>AI-FI ORACLE</h3>
+                <p>
+                  A decentralized oracle network that brings high-quality AI models and
+                  data on-chain for use in smart contracts.
+                </p>
+                <a href="#" className="learn-more-link">
+                  Learn more <ArrowRightIcon />
+                </a>
+              </div>
+              <div className="product-card">
+                <CodeIcon />
+                <h3>AI-FI PROTOCOL</h3>
+                <p>
+                  An open-source protocol for building, training, and monetizing AI
+                  models for financial applications.
+                </p>
+                <a href="#" className="learn-more-link">
+                  Learn more <ArrowRightIcon />
+                </a>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </>
+  );
+};
+
+export default App;

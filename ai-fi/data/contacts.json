@@ -1,0 +1,34 @@
+[
+  {
+    "email": "test-contact@example.com",
+    "message": "I want to integrate AI-Fi into my hedge fund.",
+    "source": "simulation",
+    "timestamp": "2025-12-30T08:38:28.597Z"
+  },
+  {
+    "email": "antigravity-test@example.com",
+    "message": "Verification test",
+    "source": "Antigravity Verification",
+    "timestamp": "2026-01-03T09:07:52.340Z"
+  },
+  {
+    "email": "test@aifi.systems",
+    "source": "local-test",
+    "timestamp": "2026-01-03T09:18:20.560Z"
+  },
+  {
+    "email": "verify_contact@aifi.systems",
+    "source": "proxy-test",
+    "timestamp": "2026-01-03T09:20:58.503Z"
+  },
+  {
+    "email": "local_3001_verify@aifi.systems",
+    "source": "local-test",
+    "timestamp": "2026-01-03T09:32:14.193Z"
+  },
+  {
+    "email": "live_final_verify@aifi.systems",
+    "source": "live-test",
+    "timestamp": "2026-01-03T09:34:28.828Z"
+  }
+]

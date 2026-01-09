@@ -1,0 +1,150 @@
+/**
+ * Wish 5: Adaptive Learning & Feedback Loop Optimiser
+ * 
+ * Purpose: Autonomously refine algorithms based on outcomes.
+ * Function: Adjusts system constants (weights, thresholds) to maximize ROI.
+ */
+
+const CausalInferenceEngine = require('../CausalInferenceEngine.cjs');
+
+
+const SystemState = require('../../core/SystemState.cjs'); // Dependency for live metrics
+const ConfigurationManager = require('../../core/ConfigurationManager.cjs'); // Dependency for applying changes
+
+const OPTIMIZATION_INTERVAL_MS = 60000; // Run every 60 seconds
+
+class AdaptiveOptimizer {
+    constructor() {
+        this.optimizationTargets = ['cache_ttl', 'decision_threshold', 'buffer_size'];
+        this.activeExperiment = null;
+        this.cycleInterval = null;
+    }
+
+    initialize() {
+        console.log(`🧬 [AdaptiveOptimizer] Feedback Loop Initialized. Cycle interval: ${OPTIMIZATION_INTERVAL_MS}ms.`);
+        this.cycleInterval = setInterval(() => this.runOptimizationCycle(), OPTIMIZATION_INTERVAL_MS);
+    }
+
+    async runOptimizationCycle() {
+        console.log('🧬 [AdaptiveOptimizer] Running optimization cycle...');
+
+        // 1. Get current system state and calculate its health score
+        const currentState = SystemState.getMetrics();
+        const currentScore = this._calculateHealthScore(currentState);
+
+        // 2. If an experiment is running, evaluate its impact
+        if (this.activeExperiment) {
+            const outcome = this.evaluateExperiment(this.activeExperiment, currentScore);
+            CausalInferenceEngine.logOutcome(this.activeExperiment, outcome);
+            
+            const experimentParams = this.activeExperiment.changes.map(c => `${c.parameter}=${c.value}`).join(', ');
+            console.log(`🧬 [AdaptiveOptimizer] Concluded experiment [${experimentParams}]. Outcome: ${outcome.result} (Score Δ: ${outcome.delta.toFixed(4)})`);
+            
+            // Revert changes if the outcome was a regression
+            if (outcome.result === 'REGRESSION') {
+                console.warn(`🧬 [AdaptiveOptimizer] Reverting changes due to performance regression.`);
+                for (const change of this.activeExperiment.initialConfig) {
+                    ConfigurationManager.setParameter(change.parameter, change.value);
+                }
+            }
+            this.activeExperiment = null;
+        }
+
+        // 3. Infer the next best multi-parameter intervention from the Causal Engine
+        const intervention = await CausalInferenceEngine.inferBestIntervention(currentState);
+
+        // 4. Validate and apply the intervention if confidence is high
+        if (intervention && intervention.changes && intervention.confidence > 0.85) {
+            const { changes, confidence } = intervention;
+            const validChanges = this._validateChanges(changes);
+
+            if (validChanges.length === changes.length) {
+                const changeLog = validChanges.map(c => `${c.parameter} to ${c.value}`).join(', ');
+                console.log(`🧬 [AdaptiveOptimizer] High confidence (${(confidence*100).toFixed(1)}%) intervention found: Set ${changeLog}. Applying...`);
+
+                const initialConfig = validChanges.map(change => ({
+                    parameter: change.parameter,
+                    value: ConfigurationManager.getParameter(change.parameter) // Assumes getter exists
+                }));
+
+                validChanges.forEach(change => {
+                    ConfigurationManager.setParameter(change.parameter, change.value);
+                });
+
+                this.activeExperiment = {
+                    changes: validChanges,
+                    startTime: Date.now(),
+                    initialState: currentState,
+                    initialScore: currentScore,
+                    initialConfig: initialConfig // Store old values for rollback
+                };
+            } else {
+                console.warn('🧬 [AdaptiveOptimizer] Intervention rejected by guardrails.', changes);
+            }
+        } else {
+            console.log('🧬 [AdaptiveOptimizer] No high-confidence intervention found. Maintaining current state.');
+        }
+    }
+
+    _validateChanges(changes) {
+        const GUARDRAILS = {
+            cache_ttl: { min: 5000, max: 300000 }, // 5s to 5min
+            decision_threshold: { min: 0.5, max: 0.99 },
+            buffer_size: { min: 10, max: 1000 }
+        };
+
+        return changes.filter(change => {
+            const rail = GUARDRAILS[change.parameter];
+            if (!rail) return true; // No guardrail for this param
+            const isValid = change.value >= rail.min && change.value <= rail.max;
+            if (!isValid) {
+                console.warn(`🧬 [AdaptiveOptimizer] Guardrail violation for ${change.parameter}: value ${change.value} is outside [${rail.min}, ${rail.max}]`);
+            }
+            return isValid;
+        });
+    }
+
+    _calculateHealthScore(metrics) {
+        // A composite score reflecting overall system health. Weights should be tuned.
+        // This allows optimizing for multiple objectives simultaneously.
+        const coherenceWeight = 0.6;
+        const clarityWeight = 0.4;
+        
+        // Assuming metrics are percentages (0-100). We normalize to 0-1.
+        const score = (metrics.coherence / 100 * coherenceWeight) + (metrics.clarity / 100 * clarityWeight);
+        
+        return score;
+    }
+
+    evaluateExperiment(experiment, currentScore) {
+        // Holistic evaluation using the composite health score.
+        const initialScore = experiment.initialScore;
+        const improvement = currentScore - initialScore;
+
+        // Use a small threshold to avoid reacting to noise
+        const SIGNIFICANCE_THRESHOLD = 0.01; // 1% change in score
+
+        let result = 'NEUTRAL';
+        if (improvement > SIGNIFICANCE_THRESHOLD) {
+            result = 'IMPROVEMENT';
+        } else if (improvement < -SIGNIFICANCE_THRESHOLD) {
+            result = 'REGRESSION';
+        }
+
+        return {
+            result,
+            delta: improvement,
+            initialScore,
+            currentScore
+        };
+    }
+
+    shutdown() {
+        if (this.cycleInterval) {
+            clearInterval(this.cycleInterval);
+            console.log('🧬 [AdaptiveOptimizer] Feedback Loop Shut Down.');
+        }
+    }
+}
+
+module.exports = new AdaptiveOptimizer();

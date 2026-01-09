@@ -1,0 +1,13 @@
+{
+  "degradedMode": false,
+  "forcedClarity": null,
+  "forcedCoherence": null,
+  "recoveredAt": "2025-12-05T08:21:55.339Z",
+  "previousState": {
+    "degradedMode": true,
+    "forcedClarity": 90,
+    "forcedCoherence": 90,
+    "degradedAt": "2025-12-05T08:18:17.086Z",
+    "reason": "CLI test"
+  }
+}

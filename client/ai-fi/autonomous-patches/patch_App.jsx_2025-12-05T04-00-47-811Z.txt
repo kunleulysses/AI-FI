@@ -1,0 +1,93 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T04:00:47.811Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import { useState } from 'react';
+import './App.css';
+import logo from './assets/aifi-logo.png';
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [response, setResponse] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || loading) return;
+
+    setLoading(true);
+    setError(null);
+    setResponse('');
+
+    try {
+      const res = await fetch('https://aifi.systems/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({ message: 'An unknown error occurred.' }));
+        throw new Error(errorData.message || `HTTP error! status: ${res.status}`);
+      }
+
+      const data = await res.json();
+      setResponse(data.response);
+    } catch (err) {
+      console.error("Failed to fetch AI response:", err);
+      setError('Sorry, we couldn\'t generate a response. Please try again later.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src={logo} className="App-logo" alt="logo" />
+        <h1>AI-Fi</h1>
+        <p>Your on-chain AI companion</p>
+      </header>
+      <main>
+        <form onSubmit={handleSubmit}>
+          <textarea
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="Enter your prompt here..."
+            rows="4"
+            disabled={loading}
+          />
+          <button type="submit" disabled={loading}>
+            {loading ? 'Generating...' : 'Generate'}
+          </button>
+        </form>
+        <div className="response-area">
+          {loading && (
+            <div className="loading-indicator">
+              <div className="spinner"></div>
+              <span>Thinking...</span>
+            </div>
+          )}
+          {error && <div className="error-message">{error}</div>}
+          {response && !loading && (
+            <pre>
+              <code>{response}</code>
+            </pre>
+          )}
+        </div>
+      </main>
+      <footer className="App-footer">
+        <p>&copy; {new Date().getFullYear()} AI-Fi Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,132 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-21T04:47:44.101Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import { useState } from 'react';
+import axios from 'axios';
+import './App.css';
+
+// A self-contained spinner component for the loading state
+const Spinner = () => {
+  const spinnerStyle = {
+    border: '4px solid rgba(255, 255, 255, 0.3)',
+    borderTop: '4px solid #61dafb', // Use a color that fits the theme
+    borderRadius: '50%',
+    width: '40px',
+    height: '40px',
+    animation: 'spin 1s linear infinite',
+    margin: '40px auto',
+  };
+
+  // Inject keyframes animation into the document head
+  const keyframes = `
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  `;
+
+  return (
+    <>
+      <style>{keyframes}</style>
+      <div style={spinnerStyle} aria-label="Loading content"></div>
+    </>
+  );
+};
+
+function App() {
+  const [songs, setSongs] = useState([]);
+  const [prompt, setPrompt] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [initialLoad, setInitialLoad] = useState(true);
+
+  const handlePromptChange = (e) => {
+    setPrompt(e.target.value);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || loading) return;
+
+    setLoading(true);
+    setError(null);
+    setSongs([]);
+    setInitialLoad(false);
+
+    try {
+      // Assuming the backend is running on port 8000
+      const response = await axios.post('http://localhost:8000/get-songs', { prompt });
+      
+      if (response.data && response.data.songs && response.data.songs.length > 0) {
+        setSongs(response.data.songs);
+      } else {
+        setError("Couldn't find any songs for that prompt. Try being more specific!");
+      }
+    } catch (err) {
+      console.error("Error fetching songs:", err);
+      setError('An error occurred while generating the playlist. Please check the server and try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>AI-Fi</h1>
+        <p>Your AI-powered playlist generator</p>
+      </header>
+      <main>
+        <form onSubmit={handleSubmit} className="song-form">
+          <input
+            type="text"
+            value={prompt}
+            onChange={handlePromptChange}
+            placeholder="e.g., 80s synthwave for a midnight drive"
+            disabled={loading}
+            aria-label="Playlist prompt"
+            required
+          />
+          <button type="submit" disabled={loading}>
+            {loading ? 'Generating...' : 'Generate Playlist'}
+          </button>
+        </form>
+
+        <div className="results-container">
+          {loading && <Spinner />}
+          
+          {error && !loading && <p className="error-message">{error}</p>}
+          
+          {!loading && !error && songs.length > 0 && (
+            <div className="playlist">
+              <h2>Your AI-Generated Playlist</h2>
+              <ul>
+                {songs.map((song, index) => (
+                  <li key={index} className="song">
+                    <span className="song-title">{song.title}</span>
+                    <span className="song-artist">{song.artist}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {!loading && !error && songs.length === 0 && !initialLoad && (
+             <p className="placeholder-text">No results found. Please try a different prompt.</p>
+          )}
+
+          {initialLoad && (
+            <p className="placeholder-text">Enter a mood, genre, or activity to get started.</p>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,118 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T19:22:33.517Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+import aifiLogo from './assets/aifi-logo.svg';
+import featureIcon1 from './assets/alpha-icon.svg';
+import featureIcon2 from './assets/risk-icon.svg';
+import featureIcon3 from './assets/integration-icon.svg';
+
+function App() {
+  // Styles for the new primary Call-to-Action button
+  const ctaStyles = `
+    .hero-content .primary-cta-button {
+      display: inline-block;
+      margin-top: 2.5rem;
+      padding: 1rem 2.5rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: linear-gradient(90deg, #4f46e5 0%, #c026d3 100%);
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .hero-content .primary-cta-button:hover,
+    .hero-content .primary-cta-button:focus {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(79, 70, 229, 0.5);
+      outline: none;
+    }
+  `;
+
+  return (
+    <div className="App">
+      <style>{ctaStyles}</style>
+      <header className="App-header">
+        <img src={aifiLogo} className="logo" alt="AI-FI Logo" />
+        <a href="https://app.aifi.systems" target="_blank" rel="noopener noreferrer" className="launch-app-button">
+          Launch App
+        </a>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="hero-content">
+            <h1>AI-FI</h1>
+            <p className="tagline">
+              Unlock alpha in any market condition with our institutional-grade AI trading systems.
+            </p>
+            {/* --- FIX START --- */}
+            {/* Added a clear, specific primary call-to-action above the fold */}
+            <a
+              href="https://app.aifi.systems"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="primary-cta-button"
+            >
+              Explore Trading Systems
+            </a>
+            {/* --- FIX END --- */}
+          </div>
+        </section>
+
+        <section id="features" className="features-section">
+          <h2>Core Features</h2>
+          <div className="features-grid">
+            <div className="feature-card">
+              <img src={featureIcon1} alt="Alpha Generation Icon" className="feature-icon" />
+              <h3>Alpha Generation</h3>
+              <p>Harness proprietary AI models that identify and execute on market inefficiencies across asset classes.</p>
+            </div>
+            <div className="feature-card">
+              <img src={featureIcon2} alt="Risk Management Icon" className="feature-icon" />
+              <h3>Dynamic Risk Management</h3>
+              <p>Our systems continuously adapt to market volatility, protecting capital with automated risk controls.</p>
+            </div>
+            <div className="feature-card">
+              <img src={featureIcon3} alt="Integration Icon" className="feature-icon" />
+              <h3>Seamless Integration</h3>
+              <p>Connect your brokerage accounts and deploy our strategies with a few clicks. No coding required.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="why-aifi" className="why-aifi-section">
+            <h2>Why AI-FI?</h2>
+            <p className="sub-heading">We build technology for a new era of financial markets.</p>
+            <div className="why-content">
+                <p>Traditional investment strategies are struggling to keep pace with today's hyper-connected, volatile markets. AI-FI provides a sophisticated, data-driven alternative. Our systems are not just backtested; they are live, continuously learning, and engineered to deliver consistent performance. We empower professional traders and funds with the tools to gain a definitive edge.</p>
+            </div>
+        </section>
+      </main>
+
+      <footer className="App-footer">
+        <div className="footer-content">
+          <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+          <div className="footer-links">
+            <a href="/terms">Terms of Service</a>
+            <a href="/privacy">Privacy Policy</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

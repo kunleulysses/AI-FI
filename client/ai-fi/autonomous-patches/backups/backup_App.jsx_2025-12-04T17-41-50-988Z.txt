@@ -1,0 +1,275 @@
+import React, { useState, useRef, useEffect } from 'react';
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [result, setResult] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+  const resultRef = useRef(null);
+
+  useEffect(() => {
+    if (result && resultRef.current) {
+      resultRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [result]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim()) {
+      setError('Please enter a topic or question.');
+      return;
+    }
+    if (isLoading) return;
+
+    setIsLoading(true);
+    setError('');
+    setResult('');
+
+    try {
+      // This is a mock API call to demonstrate the loading state.
+      // In a real application, you would replace this with a fetch() call to your backend.
+      await new Promise(resolve => setTimeout(resolve, 2500));
+
+      const response = {
+        ok: true,
+        data: {
+          text: `This is a dynamically generated response for your query about "${prompt}". AI-Fi Systems leverages advanced machine learning models to provide insightful and relevant information. Our platform is designed for scalability and performance, ensuring you get the answers you need, right when you need them.`
+        }
+      };
+      
+      if (!response.ok) {
+        throw new Error('Failed to connect to the AI service.');
+      }
+      
+      setResult(response.data.text);
+
+    } catch (err) {
+      setError(err.message || 'An unexpected error occurred. Please try again.');
+      console.error(err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  
+  const LoadingSpinner = () => (
+    <div className="spinner-overlay">
+      <div className="spinner-container">
+        <div className="spinner"></div>
+        <p>Generating Response...</p>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <style>{`
+        :root {
+          --background-color: #121212;
+          --text-color: #E0E0E0;
+          --primary-color: #00AEEF;
+          --secondary-color: #2a2a2a;
+          --border-color: #444;
+          --error-color: #FF5252;
+          --success-color: #4CAF50;
+        }
+
+        body {
+          margin: 0;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+            sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          background-color: var(--background-color);
+          color: var(--text-color);
+        }
+
+        .app-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          min-height: 100vh;
+          padding: 2rem 1rem;
+          box-sizing: border-box;
+          position: relative;
+        }
+        
+        .header {
+          text-align: center;
+          margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+          font-size: 3rem;
+          color: var(--primary-color);
+          margin: 0;
+          font-weight: 600;
+        }
+        
+        .header h1 span {
+          font-weight: 300;
+          color: var(--text-color);
+        }
+
+        .header p {
+          font-size: 1.2rem;
+          color: #b0b0b0;
+          max-width: 600px;
+        }
+
+        .form-container {
+          width: 100%;
+          max-width: 700px;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          background-color: var(--secondary-color);
+          padding: 2rem;
+          border-radius: 12px;
+          border: 1px solid var(--border-color);
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .prompt-input {
+          width: 100%;
+          padding: 1rem;
+          font-size: 1rem;
+          background-color: #1e1e1e;
+          border: 1px solid var(--border-color);
+          color: var(--text-color);
+          border-radius: 8px;
+          box-sizing: border-box;
+          transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .prompt-input:focus {
+          outline: none;
+          border-color: var(--primary-color);
+          box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.2);
+        }
+
+        .submit-button {
+          padding: 1rem;
+          font-size: 1rem;
+          font-weight: 600;
+          background-color: var(--primary-color);
+          color: #fff;
+          border: none;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .submit-button:hover:not(:disabled) {
+          background-color: #0095c7;
+        }
+        
+        .submit-button:disabled {
+          background-color: #555;
+          cursor: not-allowed;
+          opacity: 0.7;
+        }
+        
+        .error-message {
+          color: var(--error-color);
+          text-align: center;
+          margin-top: 1rem;
+        }
+
+        .result-container {
+          margin-top: 2rem;
+          width: 100%;
+          max-width: 700px;
+          background-color: var(--secondary-color);
+          padding: 2rem;
+          border-radius: 12px;
+          border: 1px solid var(--border-color);
+          line-height: 1.6;
+          animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .result-container h3 {
+          color: var(--primary-color);
+          margin-top: 0;
+        }
+        
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        .spinner-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(18, 18, 18, 0.8);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          z-index: 1000;
+          backdrop-filter: blur(5px);
+        }
+        
+        .spinner-container {
+          text-align: center;
+        }
+        
+        .spinner-container p {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-top: 1rem;
+        }
+
+        .spinner {
+          border: 6px solid var(--border-color);
+          border-top: 6px solid var(--primary-color);
+          border-radius: 50%;
+          width: 60px;
+          height: 60px;
+          animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      `}</style>
+      
+      {isLoading && <LoadingSpinner />}
+      
+      <div className="app-container">
+        <header className="header">
+          <h1>ai-fi<span>.systems</span></h1>
+          <p>Harnessing the power of generative AI. Enter a topic below to get started.</p>
+        </header>
+
+        <form onSubmit={handleSubmit} className="form-container">
+          <textarea
+            className="prompt-input"
+            rows="4"
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="e.g., Explain the theory of relativity in simple terms"
+            disabled={isLoading}
+          />
+          <button type="submit" className="submit-button" disabled={isLoading}>
+            {isLoading ? 'Processing...' : 'Generate'}
+          </button>
+        </form>
+
+        {error && <p className="error-message">{error}</p>}
+
+        {result && (
+          <div className="result-container" ref={resultRef}>
+            <h3>Generated Response:</h3>
+            <p>{result}</p>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+export default App;

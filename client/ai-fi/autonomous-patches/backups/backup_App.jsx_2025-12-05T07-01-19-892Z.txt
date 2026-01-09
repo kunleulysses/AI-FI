@@ -1,0 +1,139 @@
+import React, { useState, useRef, useEffect } from 'react';
+import './App.css';
+import logo from './assets/logo.png';
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [response, setResponse] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const responseRef = useRef(null);
+
+  useEffect(() => {
+    if ((response || error) && responseRef.current) {
+      responseRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [response, error]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || isLoading) return;
+
+    setIsLoading(true);
+    setError('');
+    setResponse('');
+
+    try {
+      // NOTE: Using a placeholder API endpoint for demonstration.
+      // Replace with the actual production endpoint.
+      const res = await fetch('https://api.aifi.systems/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!res.ok) {
+        let errorData;
+        try {
+          errorData = await res.json();
+        } catch (jsonError) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        throw new Error(errorData.message || `An unknown error occurred. Status: ${res.status}`);
+      }
+
+      const data = await res.json();
+      setResponse(data.response);
+
+    } catch (err) {
+      console.error("API Error:", err);
+      setError(err.message || 'Failed to get a response from the server. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const spinnerStyle = `
+    .loader {
+      border: 5px solid #4a5568; /* gray-700 */
+      border-top: 5px solid #667eea; /* indigo-500 */
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1.2s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  `;
+
+  return (
+    <div className="min-h-screen bg-gray-900 text-white flex flex-col items-center p-4 font-sans">
+      <style>{spinnerStyle}</style>
+
+      <header className="w-full max-w-3xl text-center my-8">
+        <img src={logo} alt="AIFI Systems Logo" className="mx-auto h-20 w-auto mb-4" />
+        <h1 className="text-4xl md:text-5xl font-bold text-gray-100">AIFI Systems</h1>
+        <p className="mt-2 text-lg text-gray-400">Decentralized AI Inference</p>
+      </header>
+
+      <main className="w-full max-w-3xl flex-grow">
+        <form onSubmit={handleSubmit} className="bg-gray-800 p-6 rounded-lg shadow-lg">
+          <label htmlFor="prompt-input" className="block text-sm font-medium text-gray-300 mb-2">
+            Enter your prompt
+          </label>
+          <textarea
+            id="prompt-input"
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="e.g., Explain the concept of zero-knowledge proofs in simple terms"
+            className="w-full p-3 bg-gray-700 border border-gray-600 rounded-md focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-150 ease-in-out resize-none text-base"
+            rows="4"
+            disabled={isLoading}
+          />
+          <button
+            type="submit"
+            disabled={isLoading || !prompt.trim()}
+            className="mt-4 w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-800 disabled:cursor-not-allowed disabled:text-gray-400 text-white font-bold py-3 px-4 rounded-md transition duration-150 ease-in-out flex items-center justify-center text-base"
+          >
+            {isLoading ? 'Generating...' : 'Submit'}
+          </button>
+        </form>
+
+        <div className="mt-8 bg-gray-800 p-6 rounded-lg shadow-lg min-h-[150px]" ref={responseRef}>
+          <h2 className="text-xl font-semibold mb-4 text-gray-200">Response</h2>
+          <div className="response-content">
+            {isLoading && (
+              <div className="flex justify-center items-center py-8">
+                <div className="loader"></div>
+              </div>
+            )}
+            {error && (
+              <div className="text-red-400 bg-red-900/50 p-4 rounded-md border border-red-700">
+                <p><strong>Error:</strong> {error}</p>
+              </div>
+            )}
+            {!isLoading && response && (
+              <div className="prose prose-invert max-w-none text-gray-300 whitespace-pre-wrap">
+                {response}
+              </div>
+            )}
+            {!isLoading && !error && !response && (
+              <p className="text-gray-500">The generated response will appear here.</p>
+            )}
+          </div>
+        </div>
+      </main>
+
+      <footer className="w-full max-w-3xl text-center py-6 mt-auto">
+        <p className="text-gray-500">&copy; {new Date().getFullYear()} AIFI Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

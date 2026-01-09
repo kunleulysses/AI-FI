@@ -1,0 +1,159 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-21T04:52:18.176Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+function App() {
+  // In a real application, this CSS would be in a separate file (e.g., App.css)
+  const styles = `
+    :root {
+      --primary-color: #007bff;
+      --primary-hover-color: #0056b3;
+      --text-dark: #2c3e50;
+      --text-light: #5a6a7a;
+      --background-light: #ffffff;
+      --background-hero: #f8f9fa;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--background-light);
+      color: var(--text-dark);
+    }
+
+    .app {
+      text-align: center;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background-color: var(--background-light);
+      border-bottom: 1px solid #e7e7e7;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .nav-links a {
+      margin-left: 2rem;
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .hero-section {
+      background-color: var(--background-hero);
+      padding: 120px 20px 120px 20px; /* Increased padding for more vertical space */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-headline {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      max-width: 800px;
+      line-height: 1.2;
+    }
+
+    .hero-subheadline {
+      font-size: 1.25rem;
+      color: var(--text-light);
+      max-width: 650px;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    .primary-cta-button {
+      background-color: var(--primary-color);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 16px 32px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+    }
+
+    .primary-cta-button:hover {
+      background-color: var(--primary-hover-color);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+    }
+
+    .content-section {
+      padding: 60px 20px;
+    }
+  `;
+
+  return (
+    <>
+      <style>{styles}</style>
+      <div className="app">
+        <header className="app-header">
+          <a href="/" className="logo">
+            AI-FI
+          </a>
+          <nav className="nav-links">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </header>
+
+        <main>
+          {/* START: Fix for missing primary call-to-action */}
+          <section className="hero-section">
+            <h1 className="hero-headline">
+              Revolutionize Your Finances with AI-Powered Insights
+            </h1>
+            <p className="hero-subheadline">
+              Stop guessing. Start making data-driven investment decisions with our
+              cutting-edge platform. Get real-time analysis and automated strategies.
+            </p>
+            <button className="primary-cta-button" onClick={() => alert('Navigate to sign up page!')}>
+              Get Started for Free
+            </button>
+          </section>
+          {/* END: Fix */}
+
+          <section id="features" className="content-section">
+            <h2>Platform Features</h2>
+            {/* Placeholder for future content */}
+            <p>More content about the product features would go here.</p>
+          </section>
+        </main>
+      </div>
+    </>
+  );
+}
+
+export default App;

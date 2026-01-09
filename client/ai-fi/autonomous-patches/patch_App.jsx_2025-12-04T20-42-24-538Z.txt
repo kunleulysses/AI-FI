@@ -1,0 +1,120 @@
+# Autonomous Patch Draft
+# Issue: Server returned status 502
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:42:24.538Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect, useCallback } from 'react';
+import './App.css';
+
+// The API endpoint we are trying to reach.
+const API_ENDPOINT = 'https://aifi.systems/api/v1/health';
+
+function App() {
+  const [status, setStatus] = useState({
+    loading: true,
+    error: null,
+    data: null,
+  });
+
+  // useCallback memoizes the fetchData function so it isn't recreated on every render.
+  const fetchData = useCallback(async () => {
+    // Reset state to loading and clear previous errors
+    setStatus({ loading: true, error: null, data: null });
+
+    try {
+      const response = await fetch(API_ENDPOINT, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      // The core of the fix: Check if the HTTP response is not successful.
+      if (!response.ok) {
+        let errorMessage;
+        // Provide a specific, user-friendly message for the 502 error.
+        if (response.status === 502) {
+          errorMessage = "The server is currently unavailable (Error 502: Bad Gateway). This is likely a temporary issue on our side. Please try again in a few moments.";
+        } else if (response.status >= 500) {
+          errorMessage = `A server error occurred (Status: ${response.status}). Our team has been notified. Please try again later.`;
+        } else {
+          errorMessage = `An error occurred while fetching data. Status: ${response.status}`;
+        }
+        throw new Error(errorMessage);
+      }
+
+      const responseData = await response.json();
+      setStatus({ loading: false, error: null, data: responseData });
+
+    } catch (error) {
+      console.error("API Fetch failed:", error);
+      // Handle network errors (e.g., DNS, CORS, or no internet) or the thrown errors above.
+      const finalErrorMessage = error.message.includes('Failed to fetch')
+        ? 'Cannot connect to the server. Please check your internet connection and try again.'
+        : error.message;
+
+      setStatus({ loading: false, error: finalErrorMessage, data: null });
+    }
+  }, []);
+
+  // useEffect with an empty dependency array runs once on component mount.
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  const renderStatusContent = () => {
+    if (status.loading) {
+      return (
+        <div className="status-card loading">
+          <div className="spinner"></div>
+          <p>Connecting to AI-FI Systems...</p>
+        </div>
+      );
+    }
+
+    if (status.error) {
+      return (
+        <div className="status-card error">
+          <h3>Connection Failed</h3>
+          <p className="error-message">{status.error}</p>
+          <button onClick={fetchData} className="retry-button">
+            Try Again
+          </button>
+        </div>
+      );
+    }
+
+    if (status.data) {
+      return (
+        <div className="status-card success">
+          <h3>Connection Successful</h3>
+          <p>Server status: <span className="api-status">{status.data.status || 'OK'}</span></p>
+          <pre>{JSON.stringify(status.data, null, 2)}</pre>
+        </div>
+      );
+    }
+    
+    return null;
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src="/logo.svg" className="App-logo" alt="AI-FI Systems Logo" />
+        <h1>AI-FI Systems Portal</h1>
+      </header>
+      <main className="App-main">
+        <h2>System Status Dashboard</h2>
+        {renderStatusContent()}
+      </main>
+      <footer className="App-footer">
+        <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

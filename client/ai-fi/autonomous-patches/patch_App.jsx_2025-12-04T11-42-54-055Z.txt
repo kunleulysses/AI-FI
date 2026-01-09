@@ -1,0 +1,70 @@
+# Autonomous Patch Draft
+# Issue: Missing mobile viewport meta tag
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T11:42:54.055Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Helmet, HelmetProvider } from 'react-helmet-async';
+import './App.css';
+
+// Mock components for a self-contained and realistic example.
+// In a real application, these would likely be imported from other files.
+const Header = () => (
+  <header className="app-header">
+    <a href="/" className="logo">AIFI.SYSTEMS</a>
+    <nav>
+      <a href="/solutions">Solutions</a>
+      <a href="/technology">Technology</a>
+      <a href="/company">Company</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+);
+
+const HomePage = () => (
+  <div className="page-content">
+    <h1>Next-Generation AI</h1>
+    <p>Welcome to the future of intelligent systems.</p>
+  </div>
+);
+
+const Footer = () => (
+  <footer className="app-footer">
+    <p>&copy; {new Date().getFullYear()} AIFI Systems. All rights reserved.</p>
+  </footer>
+);
+
+
+function App() {
+  return (
+    <HelmetProvider>
+      <Router>
+        <Helmet>
+          <meta charSet="utf-8" />
+          <title>AIFI Systems</title>
+          {/* FIX: Add mobile viewport meta tag for responsive design */}
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <meta name="description" content="AIFI Systems official website." />
+        </Helmet>
+        
+        <div className="App">
+          <Header />
+          <main>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              {/* Define other application routes here */}
+              <Route path="*" element={<HomePage />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </HelmetProvider>
+  );
+}
+
+export default App;

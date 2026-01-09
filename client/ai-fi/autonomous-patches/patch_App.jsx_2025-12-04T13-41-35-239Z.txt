@@ -1,0 +1,121 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T13:41:35.239Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Link, NavLink } from 'react-router-dom';
+import './App.css'; // Assuming a base stylesheet exists
+
+// --- Placeholder components for routing ---
+const PlaceholderComponent = ({ title }) => (
+  <div style={{ padding: '2rem', color: '#fff', textAlign: 'center' }}>
+    <h1>{title}</h1>
+    <p>This is a placeholder page.</p>
+  </div>
+);
+
+const Products = () => <PlaceholderComponent title="Our Products" />;
+const About = () => <PlaceholderComponent title="About Us" />;
+const Contact = () => <PlaceholderComponent title="Contact" />;
+// -----------------------------------------
+
+
+function App() {
+  return (
+    <Router>
+      <div className="App">
+        <style>
+          {`
+            .hero-section {
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              text-align: center;
+              height: 80vh;
+              min-height: 500px;
+              padding: 0 20px;
+              color: #ffffff;
+              background: #0a0a1a; /* Matching dark theme */
+            }
+
+            .hero-section h1 {
+              font-size: 3.5rem;
+              margin-bottom: 0.5rem;
+              font-weight: 700;
+              background: linear-gradient(90deg, #00c6ff, #0072ff);
+              -webkit-background-clip: text;
+              -webkit-text-fill-color: transparent;
+            }
+
+            .hero-section p {
+              font-size: 1.25rem;
+              max-width: 600px;
+              margin-bottom: 2rem;
+              color: #cccccc;
+            }
+
+            .primary-cta {
+              padding: 15px 35px;
+              font-size: 1.1rem;
+              font-weight: 600;
+              color: #ffffff;
+              background: linear-gradient(90deg, #00c6ff, #0072ff);
+              border: none;
+              border-radius: 50px;
+              text-decoration: none;
+              cursor: pointer;
+              transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+              box-shadow: 0 4px 15px rgba(0, 150, 255, 0.3);
+            }
+
+            .primary-cta:hover {
+              transform: translateY(-3px);
+              box-shadow: 0 8px 25px rgba(0, 150, 255, 0.5);
+            }
+          `}
+        </style>
+        <header className="App-header">
+          <nav>
+            <Link to="/" className="logo">Ai-Fi Systems</Link>
+            <ul>
+              <li><NavLink to="/">Home</NavLink></li>
+              <li><NavLink to="/products">Products</NavLink></li>
+              <li><NavLink to="/about">About Us</NavLink></li>
+              <li><NavLink to="/contact">Contact</NavLink></li>
+            </ul>
+          </nav>
+        </header>
+
+        <main>
+          <Routes>
+            <Route path="/" element={
+              <div className="hero-section">
+                <h1>Pioneering the Future of AI-Powered Wireless Networking</h1>
+                <p>
+                  Harnessing advanced artificial intelligence to create self-optimizing, secure, and ultra-reliable wireless networks for the next generation of connectivity.
+                </p>
+                <Link to="/products" className="primary-cta">
+                  Explore Our Solutions
+                </Link>
+              </div>
+            } />
+            <Route path="/products" element={<Products />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </main>
+
+        <footer>
+          <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+        </footer>
+      </div>
+    </Router>
+  );
+}
+
+export default App;

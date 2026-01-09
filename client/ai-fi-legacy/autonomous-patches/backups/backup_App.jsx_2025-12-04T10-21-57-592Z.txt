@@ -1,0 +1,144 @@
+import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+
+// In a real app, these components would be in their own files
+// e.g., import Header from './components/Header';
+const Header = () => <header style={{ padding: '1rem', background: '#111' }}><h1 style={{ margin: 0 }}>AiFi Systems</h1></header>;
+const Footer = () => <footer style={{ padding: '1rem', background: '#111', textAlign: 'center' }}>&copy; 2024 AiFi Systems</footer>;
+
+// Lazy load pages for better performance and to demonstrate loading between navigations
+const HomePage = lazy(() => import('./pages/HomePage')); // Assuming a HomePage component exists
+const DashboardPage = lazy(() => import('./pages/DashboardPage')); // Assuming a DashboardPage component exists
+
+// Self-contained CSS for the loading indicator and basic app layout
+const GlobalStyles = () => {
+  const styles = `
+    :root {
+      --bg-color: #0a0a0a;
+      --text-color: #e0e0e0;
+      --accent-color: #00ff99;
+      --font-family: 'Roboto Mono', monospace;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      font-family: var(--font-family);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .app-wrapper {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 1rem;
+    }
+
+    /* Loading Overlay */
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      width: 100%;
+      background-color: var(--bg-color);
+    }
+
+    .spinner {
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      border-left-color: var(--accent-color);
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1.2s linear infinite;
+    }
+
+    .loading-text {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      color: var(--text-color);
+      letter-spacing: 2px;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  `;
+  return <style>{styles}</style>;
+};
+
+
+const LoadingIndicator = ({ message = "Initializing AiFi Systems..." }) => (
+  <div className="loading-container">
+    <div className="spinner"></div>
+    <p className="loading-text">{message}</p>
+  </div>
+);
+
+function App() {
+  const [isInitializing, setIsInitializing] = useState(true);
+
+  // This effect simulates the initial loading of the application.
+  // In a real-world scenario, this would involve fetching essential data,
+  // checking authentication, or initializing third-party services.
+  useEffect(() => {
+    const initializeApp = () => {
+      // Simulate network requests and setup with a timeout
+      const initializationTimer = setTimeout(() => {
+        setIsInitializing(false);
+      }, 2500); // 2.5 second simulated load time
+
+      // Cleanup function to prevent state updates on an unmounted component
+      return () => clearTimeout(initializationTimer);
+    };
+
+    initializeApp();
+  }, []); // The empty dependency array ensures this effect runs only once on mount
+
+  // Render the initial loading screen while the app is initializing
+  if (isInitializing) {
+    return (
+      <>
+        <GlobalStyles />
+        <LoadingIndicator />
+      </>
+    );
+  }
+
+  // Once initialized, render the main application
+  return (
+    <>
+      <GlobalStyles />
+      <Router>
+        <div className="app-wrapper">
+          <Header />
+          <main className="main-content">
+            {/* Suspense provides a fallback loading indicator for lazy-loaded components */}
+            <Suspense fallback={<LoadingIndicator message="Loading Page..." />}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/dashboard" element={<DashboardPage />} />
+                {/* Define other application routes here */}
+              </Routes>
+            </Suspense>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </>
+  );
+}
+
+export default App;

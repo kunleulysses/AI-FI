@@ -1,0 +1,125 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-08T08:59:32.239Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import { useState, useRef, useEffect } from 'react';
+import './App.css';
+import Groq from 'groq-sdk';
+
+const groq = new Groq({
+  apiKey: import.meta.env.VITE_GROQ_API_KEY,
+  dangerouslyAllowBrowser: true,
+});
+
+function App() {
+  const [prompt, setPrompt] = useState("");
+  const [response, setResponse] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const textAreaRef = useRef(null);
+
+  useEffect(() => {
+    if (textAreaRef.current) {
+      textAreaRef.current.style.height = 'auto';
+      textAreaRef.current.style.height = `${textAreaRef.current.scrollHeight}px`;
+    }
+  }, [prompt]);
+
+  const getGroqCompletion = async () => {
+    if (!prompt.trim()) return;
+
+    setIsLoading(true);
+    setResponse(""); // Clear previous response
+
+    try {
+      const completion = await groq.chat.completions.create({
+        messages: [
+          {
+            role: "system",
+            content: "You are an expert financial advisor named AI-FI. Provide concise, accurate, and helpful financial advice. Format your responses clearly using markdown for readability."
+          },
+          {
+            role: "user",
+            content: prompt,
+          },
+        ],
+        model: "llama3-8b-8192",
+      });
+      setResponse(completion.choices[0]?.message?.content || "Sorry, I couldn't get a response. Please try again.");
+    } catch (error) {
+      console.error("Error fetching completion:", error);
+      setResponse("An error occurred while fetching the response. Please check your connection and API key.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handlePromptChange = (e) => {
+    setPrompt(e.target.value);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      getGroqCompletion();
+    }
+  };
+
+  const LoadingIndicator = () => (
+    <div className="flex justify-center items-center p-4">
+      <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-blue-500"></div>
+    </div>
+  );
+
+  return (
+    <main className="flex flex-col h-screen bg-gray-900 text-white font-sans">
+      <header className="bg-gray-800 p-4 shadow-md">
+        <h1 className="text-2xl font-bold text-center text-blue-400">AI-FI</h1>
+        <p className="text-center text-gray-400">Your Personal AI Financial Advisor</p>
+      </header>
+
+      <div className="flex-grow overflow-y-auto p-6">
+        <div className="max-w-4xl mx-auto">
+          {isLoading ? (
+            <LoadingIndicator />
+          ) : (
+            response && (
+              <div className="bg-gray-800 rounded-lg p-4 prose prose-invert max-w-none">
+                <pre className="whitespace-pre-wrap font-sans text-gray-200">{response}</pre>
+              </div>
+            )
+          )}
+        </div>
+      </div>
+
+      <footer className="bg-gray-800 p-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex items-center bg-gray-700 rounded-lg p-2">
+            <textarea
+              ref={textAreaRef}
+              className="flex-grow bg-transparent text-white placeholder-gray-400 focus:outline-none resize-none"
+              placeholder="Ask a financial question..."
+              value={prompt}
+              onChange={handlePromptChange}
+              onKeyDown={handleKeyDown}
+              rows={1}
+              disabled={isLoading}
+            />
+            <button
+              onClick={getGroqCompletion}
+              className="ml-2 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg disabled:bg-gray-500 disabled:cursor-not-allowed"
+              disabled={isLoading || !prompt.trim()}
+            >
+              Send
+            </button>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}
+
+export default App;

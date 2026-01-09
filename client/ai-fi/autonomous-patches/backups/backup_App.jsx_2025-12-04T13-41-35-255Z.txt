@@ -1,0 +1,165 @@
+import React from 'react';
+import './App.scss';
+
+// Asset Imports
+import AifiSystemsLogo from './assets/aifi-logo-light.svg';
+import AboutUsImg from './assets/about-us.webp';
+
+// 'What We Do' Icon Imports
+import webDevIcon from './assets/icons/web-dev.svg';
+import aiMlIcon from './assets/icons/ai-ml.svg';
+import computerVisionIcon from './assets/icons/computer-vision.svg';
+import dataScienceIcon from './assets/icons/data-science.svg';
+import devopsIcon from './assets/icons/devops.svg';
+import teamAugIcon from './assets/icons/team-aug.svg';
+import mobileAppIcon from './assets/icons/mobile-app.svg';
+import uxUiIcon from './assets/icons/ux-ui.svg';
+
+// 'Our Work' Image Imports
+import voxelLogo from './assets/logos/voxel.svg';
+import aifiBot from './assets/aifi-bot.webp';
+import medsafLogo from './assets/logos/medsaf.svg';
+import giglLogo from './assets/logos/gigl.svg';
+import koboLogo from './assets/logos/kobo.svg';
+import releafLogo from './assets/logos/releaf.svg';
+
+// Social Icon Imports
+import linkedinIcon from './assets/icons/linkedin.svg';
+import twitterIcon from './assets/icons/twitter.svg';
+import githubIcon from './assets/icons/github.svg';
+
+function App() {
+  const whatWeDoItems = [
+    { icon: webDevIcon, title: 'Web Development', alt: 'Web development icon' },
+    { icon: aiMlIcon, title: 'AI & ML', alt: 'Artificial intelligence and machine learning icon' },
+    { icon: computerVisionIcon, title: 'Computer Vision', alt: 'Computer vision icon' },
+    { icon: dataScienceIcon, title: 'Data Science', alt: 'Data science icon' },
+    { icon: devopsIcon, title: 'DevOps icon', alt: 'DevOps icon representing a continuous loop' },
+    { icon: teamAugIcon, title: 'Team Augmentation', alt: 'Team augmentation icon of a group' },
+    { icon: mobileAppIcon, title: 'Mobile App', alt: 'Mobile app development icon' },
+    { icon: uxUiIcon, title: 'UX & UI', alt: 'User experience and user interface design icon' },
+  ];
+
+  const ourWorkItems = [
+    { img: voxelLogo, title: 'Voxel', alt: 'Voxel project logo' },
+    { img: aifiBot, title: 'AIFI-Bot', alt: 'AIFI-Bot project illustration' },
+    { img: medsafLogo, title: 'Medsaf', alt: 'Medsaf project logo' },
+    { img: giglLogo, title: 'GIG Logistics', alt: 'GIG Logistics project logo' },
+    { img: koboLogo, title: 'Kobo', alt: 'Kobo360 project logo' },
+    { img: releafLogo, title: 'Releaf', alt: 'Releaf project logo' },
+  ];
+
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container">
+          <a href="/" className="header-logo">
+            <img src={AifiSystemsLogo} alt="AIFI Systems logo" />
+          </a>
+          <nav className="header-nav">
+            <a href="#about-us">about us</a>
+            <a href="#what-we-do">what we do</a>
+            <a href="#our-work">our work</a>
+          </nav>
+          <a href="mailto:hello@aifi.systems" className="button header-contact">
+            Contact us
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          {/* The hero background is a WebGL animation, not an <img> element, so no alt text is needed. */}
+          <div className="container">
+            <h1>We build AI-powered software solutions for ambitious companies.</h1>
+            <p>We are a full-service software development agency that helps startups and enterprises build and scale their products.</p>
+            <a href="mailto:hello@aifi.systems" className="button">
+              Let's build together
+            </a>
+          </div>
+        </section>
+
+        <section id="about-us" className="about-us">
+          <div className="container">
+            <div className="about-us-content">
+              <h2>about us</h2>
+              <h3>We are a team of visionary engineers and designers passionate about building scalable software solutions.</h3>
+              <p>We are a collective of highly skilled software engineers, data scientists, and designers with a shared passion for crafting innovative and scalable software solutions. With a deep-rooted expertise in artificial intelligence and a commitment to excellence, we empower businesses to thrive in the digital age.</p>
+            </div>
+            <div className="about-us-image">
+              <img src={AboutUsImg} alt="An engineer from the AIFI Systems team working on a computer in a dark room." />
+            </div>
+          </div>
+        </section>
+
+        <section id="what-we-do" className="what-we-do">
+          <div className="container">
+            <h2>what we do</h2>
+            <h3>Our services are tailored to meet the unique needs of our clients.</h3>
+            <div className="what-we-do-grid">
+              {whatWeDoItems.map((item, index) => (
+                <div key={index} className="what-we-do-item">
+                  <img src={item.icon} alt={item.alt} />
+                  <h4>{item.title}</h4>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="our-work" className="our-work">
+          <div className="container">
+            <h2>our work</h2>
+            <h3>We have worked with some of the most innovative companies in the world.</h3>
+            <div className="our-work-grid">
+              {ourWorkItems.map((item, index) => (
+                <div key={index} className="our-work-item">
+                  <img src={item.img} alt={item.alt} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container">
+          <div className="footer-top">
+            <div className="footer-info">
+              <a href="/" className="footer-logo">
+                <img src={AifiSystemsLogo} alt="AIFI Systems logo" />
+              </a>
+              <p>We build AI-powered software solutions for ambitious companies.</p>
+            </div>
+            <div className="footer-links">
+              <h4>Company</h4>
+              <a href="#about-us">About us</a>
+              <a href="#what-we-do">What we do</a>
+              <a href="#our-work">Our work</a>
+            </div>
+            <div className="footer-contact">
+              <h4>Contact</h4>
+              <a href="mailto:hello@aifi.systems">hello@aifi.systems</a>
+              <div className="footer-socials">
+                <a href="https://www.linkedin.com/company/aifi-systems/" target="_blank" rel="noopener noreferrer">
+                  <img src={linkedinIcon} alt="AIFI Systems on LinkedIn" />
+                </a>
+                <a href="https://twitter.com/aifisystems" target="_blank" rel="noopener noreferrer">
+                  <img src={twitterIcon} alt="AIFI Systems on Twitter" />
+                </a>
+                <a href="https://github.com/aifi-systems" target="_blank" rel="noopener noreferrer">
+                  <img src={githubIcon} alt="AIFI Systems on GitHub" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} AIFI Systems. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

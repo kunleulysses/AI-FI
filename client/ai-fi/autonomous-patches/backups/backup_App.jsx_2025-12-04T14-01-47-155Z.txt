@@ -1,0 +1,82 @@
+import React, { useState, useEffect } from 'react';
+import { Outlet } from 'react-router-dom';
+import Nav from './components/Nav';
+import Header from './components/Header';
+
+/**
+ * A full-screen loading indicator component.
+ * This is displayed during initial application data fetching.
+ */
+const AppLoader = () => (
+  <div style={{
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100vh',
+    width: '100%',
+    backgroundColor: '#101010',
+    color: '#E5E7EB',
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    zIndex: 9999,
+    fontFamily: 'sans-serif',
+  }}>
+    <div style={{
+      border: '4px solid rgba(255, 255, 255, 0.2)',
+      borderTop: '4px solid #4A90E2',
+      borderRadius: '50%',
+      width: '50px',
+      height: '50px',
+      animation: 'spin 1s linear infinite'
+    }}></div>
+    <p style={{ marginTop: '20px', fontSize: '1.1rem', color: '#9CA3AF' }}>Initializing AI-Fi Systems...</p>
+    <style>
+      {`
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      `}
+    </style>
+  </div>
+);
+
+function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Simulate initial data fetching required for the application to start.
+  // In a real application, this would be replaced with actual API calls.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000); // Simulate a 2-second network and processing delay
+
+    // Cleanup function to clear the timer if the component unmounts
+    // before the timer finishes, preventing potential memory leaks.
+    return () => clearTimeout(timer);
+  }, []); // The empty dependency array ensures this effect runs only once on mount.
+
+  // While loading, display the full-screen loader.
+  if (isLoading) {
+    return <AppLoader />;
+  }
+
+  // Once loading is complete, render the main application layout.
+  return (
+    <div className="flex h-screen bg-gray-900 text-gray-100">
+      <Nav />
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <Header />
+        <main className="flex-1 overflow-x-hidden overflow-y-auto bg-gray-800">
+          <div className="container mx-auto px-6 py-8">
+            <Outlet />
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default App;

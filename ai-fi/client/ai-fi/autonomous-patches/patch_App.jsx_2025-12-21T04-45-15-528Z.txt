@@ -1,0 +1,77 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-21T04:45:15.528Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+function App() {
+  const handleCTAClick = () => {
+    // In a real application, this would navigate to a sign-up page or trigger a modal.
+    console.log('Call-to-action button clicked!');
+    alert('Navigating to the sign-up page!');
+  };
+
+  return (
+    <div className="App">
+      <header className="app-header">
+        <div className="container">
+          <div className="logo">AI-FI</div>
+          <nav>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+            <button className="login-button">Log In</button>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="container hero-content">
+            <h1 className="hero-title">
+              Smarter Financial Decisions with AI
+            </h1>
+            <p className="hero-subtitle">
+              Leverage our cutting-edge artificial intelligence to analyze market trends, manage your portfolio, and unlock your financial potential.
+            </p>
+            <button className="cta-primary" onClick={handleCTAClick}>
+              Get Started for Free
+            </button>
+            <p className="cta-subtext">No credit card required.</p>
+          </div>
+        </section>
+
+        <section id="features" className="features">
+          <div className="container">
+            <h2>Why Choose AI-FI?</h2>
+            <div className="feature-grid">
+              <div className="feature-item">
+                <h3>Intelligent Analysis</h3>
+                <p>Real-time data processing to give you a competitive edge.</p>
+              </div>
+              <div className="feature-item">
+                <h3>Portfolio Optimization</h3>
+                <p>AI-driven suggestions to balance risk and reward.</p>
+              </div>
+              <div className="feature-item">
+                <h3>Secure & Private</h3>
+                <p>Your data is encrypted and protected with industry-leading security.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="app-footer">
+        <p>&copy; 2024 AI-FI. All Rights Reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,222 @@
+import React, { useState } from 'react';
+
+const App = () => {
+  // Using inline styles to keep everything in one file as requested.
+  // In a real production app, this would be in a separate CSS file or a CSS-in-JS solution.
+  const styles = {
+    app: {
+      backgroundColor: '#000000',
+      color: 'white',
+      fontFamily: "'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif",
+      minHeight: '100vh',
+      overflowX: 'hidden',
+      position: 'relative',
+    },
+    backgroundGlow: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      width: '100%',
+      height: '100%',
+      background: 'radial-gradient(circle at 50% 0%, rgba(20, 39, 155, 0.4), transparent 70%)',
+      zIndex: 0,
+    },
+    container: {
+      maxWidth: '1200px',
+      margin: '0 auto',
+      padding: '0 24px',
+      position: 'relative',
+      zIndex: 1,
+    },
+    header: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      padding: '24px 0',
+    },
+    logo: {
+      fontSize: '24px',
+      fontWeight: 'bold',
+      textDecoration: 'none',
+      color: 'white',
+    },
+    nav: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '32px',
+    },
+    navLink: {
+      color: '#a0aec0',
+      textDecoration: 'none',
+      fontSize: '16px',
+      transition: 'color 0.3s ease',
+    },
+    launchAppButton: {
+      background: 'linear-gradient(90deg, #4F46E5, #8B5CF6)',
+      color: 'white',
+      padding: '10px 20px',
+      borderRadius: '8px',
+      textDecoration: 'none',
+      fontWeight: '500',
+      transition: 'opacity 0.3s ease',
+    },
+    hero: {
+      textAlign: 'center',
+      padding: '120px 0',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+    },
+    heroTitle: {
+      fontSize: 'clamp(3rem, 5vw + 1rem, 5.5rem)',
+      fontWeight: '800',
+      margin: '0 0 16px 0',
+      lineHeight: 1.1,
+      background: 'linear-gradient(90deg, #FFFFFF, #A0AEC0)',
+      WebkitBackgroundClip: 'text',
+      WebkitTextFillColor: 'transparent',
+    },
+    heroSubtitle: {
+      fontSize: 'clamp(1.5rem, 2vw + 0.5rem, 2.5rem)',
+      fontWeight: '600',
+      margin: '0 0 24px 0',
+      color: '#e2e8f0',
+    },
+    heroDescription: {
+      fontSize: '18px',
+      color: '#a0aec0',
+      maxWidth: '600px',
+      margin: '0 auto 40px auto',
+      lineHeight: 1.6,
+    },
+    ctaContainer: {
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: '20px',
+      marginTop: '24px',
+    },
+    ctaPrimary: {
+      display: 'inline-block',
+      background: 'linear-gradient(90deg, #4F46E5, #8B5CF6)',
+      color: '#ffffff',
+      padding: '16px 32px',
+      borderRadius: '12px',
+      textDecoration: 'none',
+      fontWeight: '600',
+      fontSize: '18px',
+      transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+      border: 'none',
+      cursor: 'pointer',
+      boxShadow: '0 4px 15px rgba(139, 92, 246, 0.3)',
+    },
+    ctaSecondary: {
+      display: 'inline-block',
+      backgroundColor: 'transparent',
+      color: '#e2e8f0',
+      padding: '14px 30px',
+      borderRadius: '12px',
+      textDecoration: 'none',
+      fontWeight: '600',
+      fontSize: '18px',
+      transition: 'background-color 0.2s ease, color 0.2s ease',
+      border: '2px solid #4a5568',
+      cursor: 'pointer',
+    },
+  };
+
+  const [primaryHover, setPrimaryHover] = useState(false);
+  const [secondaryHover, setSecondaryHover] = useState(false);
+
+  const primaryCtaStyle = {
+    ...styles.ctaPrimary,
+    transform: primaryHover ? 'translateY(-2px)' : 'translateY(0)',
+    boxShadow: primaryHover ? '0 8px 25px rgba(139, 92, 246, 0.4)' : styles.ctaPrimary.boxShadow,
+  };
+  
+  const secondaryCtaStyle = {
+    ...styles.ctaSecondary,
+    backgroundColor: secondaryHover ? '#2d3748' : 'transparent',
+    borderColor: secondaryHover ? '#718096' : '#4a5568',
+  };
+
+  const navLinkHoverStyle = (isHovered) => ({
+    ...styles.navLink,
+    color: isHovered ? 'white' : '#a0aec0',
+  });
+  
+  const NavLink = ({ href, children }) => {
+    const [hover, setHover] = useState(false);
+    return (
+      <a 
+        href={href} 
+        style={navLinkHoverStyle(hover)}
+        onMouseEnter={() => setHover(true)}
+        onMouseLeave={() => setHover(false)}
+      >
+        {children}
+      </a>
+    );
+  };
+
+  return (
+    <div style={styles.app}>
+      <div style={styles.backgroundGlow}></div>
+      <div style={styles.container}>
+        <header style={styles.header}>
+          <a href="/" style={styles.logo}>AI-Fi</a>
+          <nav style={styles.nav}>
+            <NavLink href="#docs">Docs</NavLink>
+            <NavLink href="#community">Community</NavLink>
+            <a href="https://app.aifi.systems" style={styles.launchAppButton}
+               onMouseEnter={(e) => e.currentTarget.style.opacity = '0.9'}
+               onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
+            >
+              Launch App
+            </a>
+          </nav>
+        </header>
+
+        <main>
+          <section style={styles.hero}>
+            <h1 style={styles.heroTitle}>AI-Fi Systems</h1>
+            <h2 style={styles.heroSubtitle}>Decentralized AI Agents</h2>
+            <p style={styles.heroDescription}>
+              Building the next generation of decentralized AI infrastructure. Create, deploy, and manage autonomous agents on a global, permissionless network.
+            </p>
+            {/* START: Added Primary Call-to-Action */}
+            <div style={styles.ctaContainer}>
+              <a 
+                href="https://app.aifi.systems" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                style={primaryCtaStyle}
+                onMouseEnter={() => setPrimaryHover(true)}
+                onMouseLeave={() => setPrimaryHover(false)}
+              >
+                Explore the Ecosystem
+              </a>
+              <a 
+                href="#features"
+                style={secondaryCtaStyle}
+                onMouseEnter={() => setSecondaryHover(true)}
+                onMouseLeave={() => setSecondaryHover(false)}
+              >
+                Learn More
+              </a>
+            </div>
+            {/* END: Added Primary Call-to-Action */}
+          </section>
+        </main>
+      </div>
+      
+      {/* Placeholder for the rest of the page content */}
+      <div id="features" style={{ height: '50vh', paddingTop: '100px', textAlign: 'center' }}>
+          <h2 style={{ fontSize: '3rem' }}>Features Section</h2>
+          <p style={{color: '#a0aec0'}}>More content about the platform would go here.</p>
+      </div>
+    </div>
+  );
+};
+
+export default App;

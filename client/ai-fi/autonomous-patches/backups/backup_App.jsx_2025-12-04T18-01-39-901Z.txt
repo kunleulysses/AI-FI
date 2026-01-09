@@ -1,0 +1,194 @@
+import React from 'react';
+import './App.css';
+
+// --- SVG Icons (for a more complete look) ---
+
+const Logo = () => (
+  <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 0L93.3 25V75L50 100L6.7 75V25L50 0Z" fill="url(#paint0_linear_1_2)" />
+    <path d="M50 15L81.65 32.5V67.5L50 85L18.35 67.5V32.5L50 15Z" stroke="white" strokeWidth="4" />
+    <path d="M25 35.5L50 50L75 35.5" stroke="white" strokeOpacity="0.8" strokeWidth="3" />
+    <path d="M50 100V50" stroke="white" strokeOpacity="0.8" strokeWidth="3" />
+    <defs>
+      <linearGradient id="paint0_linear_1_2" x1="50" y1="0" x2="50" y2="100" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#6366F1" />
+        <stop offset="1" stopColor="#8B5CF6" />
+      </linearGradient>
+    </defs>
+  </svg>
+);
+
+const FeatureIcon = ({ children }) => (
+  <div style={{
+    backgroundColor: 'rgba(129, 140, 248, 0.1)',
+    borderRadius: '50%',
+    padding: '12px',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: '1rem',
+  }}>
+    {children}
+  </div>
+);
+
+// --- Main App Component ---
+
+function App() {
+
+  const navLinkStyle = {
+    color: '#E0E0E0',
+    textDecoration: 'none',
+    margin: '0 15px',
+    fontWeight: '500',
+    transition: 'color 0.3s ease',
+  };
+
+  const ctaButtonStyle = {
+    display: 'inline-block',
+    padding: '14px 32px',
+    fontSize: '18px',
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    background: 'linear-gradient(90deg, #4F46E5 0%, #7C3AED 100%)',
+    border: 'none',
+    borderRadius: '50px',
+    cursor: 'pointer',
+    textDecoration: 'none',
+    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+    boxShadow: '0 4px 15px rgba(0, 0, 0, 0.2)',
+    marginTop: '30px',
+  };
+  
+  const handleCtaHover = (e) => {
+    e.target.style.transform = 'translateY(-2px)';
+    e.target.style.boxShadow = '0 6px 20px rgba(79, 70, 229, 0.5)';
+  };
+
+  const handleCtaLeave = (e) => {
+    e.target.style.transform = 'translateY(0)';
+    e.target.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.2)';
+  };
+
+  return (
+    <div className="App" style={{
+      backgroundColor: '#0D1117',
+      color: '#C9D1D9',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"',
+    }}>
+      <header style={{
+        padding: '20px 5%',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        borderBottom: '1px solid #30363d',
+        position: 'sticky',
+        top: 0,
+        backgroundColor: 'rgba(13, 17, 23, 0.8)',
+        backdropFilter: 'blur(10px)',
+        zIndex: 1000,
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <Logo />
+          <span style={{ marginLeft: '10px', fontSize: '24px', fontWeight: 'bold' }}>AI-Fi Systems</span>
+        </div>
+        <nav>
+          <a href="#features" style={navLinkStyle} onMouseOver={e => e.target.style.color = '#fff'} onMouseOut={e => e.target.style.color = '#E0E0E0'}>Features</a>
+          <a href="#how-it-works" style={navLinkStyle} onMouseOver={e => e.target.style.color = '#fff'} onMouseOut={e => e.target.style.color = '#E0E0E0'}>How It Works</a>
+          <a href="#contact" style={navLinkStyle} onMouseOver={e => e.target.style.color = '#fff'} onMouseOut={e => e.target.style.color = '#E0E0E0'}>Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        {/* --- Hero Section with Primary CTA --- */}
+        <section style={{
+          textAlign: 'center',
+          padding: '120px 20px 140px 20px',
+          background: 'radial-gradient(ellipse at top, #161b22, #0d1117)',
+        }}>
+          <h1 style={{
+            fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
+            fontWeight: '800',
+            lineHeight: '1.2',
+            background: 'linear-gradient(90deg, #A5B4FC, #C4B5FD)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            maxWidth: '900px',
+            margin: '0 auto',
+          }}>
+            The World's First Generative AI for Wi-Fi
+          </h1>
+          <p style={{
+            fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
+            maxWidth: '750px',
+            margin: '25px auto 0 auto',
+            color: '#8B949E',
+            lineHeight: '1.6',
+          }}>
+            AI-Fi Systems autonomously designs, secures, and optimizes your wireless networks, delivering unparalleled performance and reliability. Stop managing networks. Start innovating.
+          </p>
+          {/* ****************************************************** */}
+          {/* ***               FIX APPLIED HERE                 *** */}
+          {/* ****************************************************** */}
+          <a 
+            href="/demo" 
+            style={ctaButtonStyle}
+            onMouseOver={handleCtaHover}
+            onMouseOut={handleCtaLeave}
+          >
+            Request a Demo
+          </a>
+          {/* ****************************************************** */}
+          {/* ***               END OF FIX                       *** */}
+          {/* ****************************************************** */}
+        </section>
+
+        {/* --- Features Section --- */}
+        <section id="features" style={{ padding: '80px 5%', backgroundColor: '#161B22' }}>
+          <h2 style={{ textAlign: 'center', fontSize: '36px', marginBottom: '60px' }}>Why AI-Fi?</h2>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '40px',
+            maxWidth: '1200px',
+            margin: '0 auto',
+          }}>
+            <div style={{ padding: '20px' }}>
+              <FeatureIcon>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+              </FeatureIcon>
+              <h3 style={{ fontSize: '22px', marginBottom: '10px' }}>Autonomous Design</h3>
+              <p style={{ color: '#8B949E' }}>Generative AI creates optimal network layouts and configurations based on your unique environment and requirements.</p>
+            </div>
+            <div style={{ padding: '20px' }}>
+              <FeatureIcon>
+                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </FeatureIcon>
+              <h3 style={{ fontSize: '22px', marginBottom: '10px' }}>Self-Healing Network</h3>
+              <p style={{ color: '#8B949E' }}>Proactively detects and resolves issues like interference and bottlenecks before users are impacted.</p>
+            </div>
+            <div style={{ padding: '20px' }}>
+              <FeatureIcon>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </FeatureIcon>
+              <h3 style={{ fontSize: '22px', marginBottom: '10px' }}>Generative Security</h3>
+              <p style={{ color: '#8B949E' }}>AI-driven threat detection and response that adapts to new attack vectors in real-time, keeping your network secure.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer style={{
+        padding: '40px 5%',
+        borderTop: '1px solid #30363d',
+        textAlign: 'center',
+        backgroundColor: '#0D1117',
+      }}>
+        <p style={{ color: '#8B949E' }}>&copy; {new Date().getFullYear()} AI-Fi Systems, Inc. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

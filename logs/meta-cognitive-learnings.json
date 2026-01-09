@@ -1,0 +1,63 @@
+[
+  {
+    "opportunities": [
+      {
+        "type": "low_coherence",
+        "value": 0.5
+      },
+      {
+        "type": "low_clarity",
+        "value": 0.4
+      }
+    ]
+  },
+  {
+    "opportunities": [
+      {
+        "type": "low_coherence",
+        "value": 0.55
+      }
+    ]
+  },
+  {
+    "opportunities": [
+      {
+        "type": "response_blocked",
+        "reason": "threshold"
+      }
+    ]
+  },
+  {
+    "opportunities": [
+      {
+        "type": "low_coherence",
+        "value": 0.48
+      },
+      {
+        "type": "low_clarity",
+        "value": 0.52
+      }
+    ]
+  },
+  {
+    "timestamp": "2025-12-05T20:56:00.787Z",
+    "promptLength": 11,
+    "responseLength": 13,
+    "coherence": 0.3,
+    "clarity": 0.4,
+    "wasBlocked": false,
+    "triAxialCoherence": null,
+    "opportunities": [
+      {
+        "type": "low_coherence",
+        "value": 0.3,
+        "action": "increase_coherence"
+      },
+      {
+        "type": "low_clarity",
+        "value": 0.4,
+        "action": "improve_clarity"
+      }
+    ]
+  }
+]

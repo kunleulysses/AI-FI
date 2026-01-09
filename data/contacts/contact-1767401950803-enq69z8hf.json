@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-01-03T00:59:10.803Z",
+  "name": "Test Verify User",
+  "email": "verify@example.com",
+  "message": "This is a verification of the autonomous neural link.",
+  "isInvestor": true,
+  "isResearcher": false,
+  "submissionId": "contact-1767401950803-enq69z8hf",
+  "ip": "127.0.0.1",
+  "userAgent": "TestAgent/1.0"
+}

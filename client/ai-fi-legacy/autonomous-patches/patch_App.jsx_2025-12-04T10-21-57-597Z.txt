@@ -1,0 +1,182 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T10:21:57.597Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Assume these assets are imported from a local directory
+import logo from './assets/logo.svg';
+import whatIsGraphic from './assets/what-is-graphic.svg';
+import defiIcon from './assets/defi-icon.svg';
+import aiIcon from './assets/ai-icon.svg';
+import auditIcon from './assets/audit-icon.svg';
+import howItWorksDiagram from './assets/how-it-works-diagram.svg';
+import teamMichael from './assets/team-michael.png';
+import teamIgor from './assets/team-igor.png';
+import teamIlya from './assets/team-ilya.png';
+import teamVolodymyr from './assets/team-volodymyr.png';
+import teamBohdan from './assets/team-bohdan.png';
+import partnerNvidia from './assets/partner-nvidia.svg';
+import partnerAWS from './assets/partner-aws.svg';
+import partnerTON from './assets/partner-ton.svg';
+import partnerBNB from './assets/partner-bnb.svg';
+import partnerEthereum from './assets/partner-ethereum.svg';
+import partnerPolygon from './assets/partner-polygon.svg';
+import iconX from './assets/icon-x.svg';
+import iconTelegram from './assets/icon-telegram.svg';
+import iconLinkedin from './assets/icon-linkedin.svg';
+import iconMedium from './assets/icon-medium.svg';
+
+const teamMembers = [
+  { name: "Michael O'Connor", role: "CEO & Founder", img: teamMichael, alt: "Photo of Michael O'Connor, CEO & Founder" },
+  { name: "Igor Kroitor", role: "COO", img: teamIgor, alt: "Photo of Igor Kroitor, COO" },
+  { name: "Ilya Shalev", role: "CVO", img: teamIlya, alt: "Photo of Ilya Shalev, CVO" },
+  { name: "Volodymyr Nosov", role: "Blockchain Lead", img: teamVolodymyr, alt: "Photo of Volodymyr Nosov, Blockchain Lead" },
+  { name: "Bohdan Hrytsai", role: "Fullstack Engineer", img: teamBohdan, alt: "Photo of Bohdan Hrytsai, Fullstack Engineer" },
+];
+
+const partners = [
+    { name: "NVIDIA", logo: partnerNvidia, alt: "NVIDIA logo" },
+    { name: "AWS", logo: partnerAWS, alt: "AWS logo" },
+    { name: "TON", logo: partnerTON, alt: "TON The Open Network logo" },
+    { name: "BNB Chain", logo: partnerBNB, alt: "BNB Chain logo" },
+    { name: "Ethereum", logo: partnerEthereum, alt: "Ethereum logo" },
+    { name: "Polygon", logo: partnerPolygon, alt: "Polygon logo" },
+];
+
+const socialLinks = [
+    { href: "#", icon: iconX, alt: "Follow aifi on X" },
+    { href: "#", icon: iconTelegram, alt: "Join aifi on Telegram" },
+    { href: "#", icon: iconLinkedin, alt: "Follow aifi on LinkedIn" },
+    { href: "#", icon: iconMedium, alt: "Read aifi on Medium" },
+];
+
+
+function App() {
+  return (
+    <div className="App">
+      <header className="App-header">
+        <a href="/">
+          <img src={logo} className="App-logo" alt="aifi logo" />
+        </a>
+        <nav>
+          <a href="#products">Products</a>
+          <a href="#team">Team</a>
+          <a href="#partners">Partners</a>
+        </nav>
+        <button className="cta-button">Contact Us</button>
+      </header>
+
+      <main>
+        <section className="hero">
+          <h1>The AI-Powered Toolkit for Web3</h1>
+          <p>AI-FI is an all-in-one platform that simplifies Web3 development, offering a comprehensive suite of tools for AI, DeFi, and Auditing.</p>
+          <button className="cta-button large">Get Started</button>
+        </section>
+
+        <section id="what-is" className="content-section">
+          <h2>What is aifi?</h2>
+          <div className="split-content">
+            <div className="text-content">
+              <p>aifi is a comprehensive platform designed to streamline and enhance the Web3 development experience. Our integrated suite of toolkits provides developers, businesses, and innovators with the essential resources to build, deploy, and secure decentralized applications (dApps) with greater efficiency and confidence.</p>
+            </div>
+            <div className="image-content">
+              <img src={whatIsGraphic} alt="Abstract graphic representing the interconnected network of AI and blockchain technology" />
+            </div>
+          </div>
+        </section>
+
+        <section id="products" className="content-section">
+          <h2>Our Products</h2>
+          <div className="card-container">
+            <div className="card">
+              <img src={defiIcon} alt="DeFi toolkit icon" />
+              <h3>DeFi Toolkit</h3>
+              <p>A comprehensive set of tools to build, test, and deploy decentralized finance applications.</p>
+            </div>
+            <div className="card">
+              <img src={aiIcon} alt="AI toolkit icon" />
+              <h3>AI Toolkit</h3>
+              <p>Integrate machine learning and AI capabilities into your dApps with our powerful APIs.</p>
+            </div>
+            <div className="card">
+              <img src={auditIcon} alt="Auditing toolkit icon" />
+              <h3>Auditing Toolkit</h3>
+              <p>Ensure the security and reliability of your smart contracts with our AI-powered auditing tools.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="content-section">
+            <h2>How it works</h2>
+            <div className="split-content reverse">
+                <div className="text-content">
+                    <p>Our platform acts as a powerful middleware, abstracting away the complexities of blockchain interaction. Developers can leverage our simple APIs to build sophisticated dApps without needing to be experts in the underlying protocols. This allows for faster development cycles, lower costs, and more secure applications.</p>
+                </div>
+                <div className="image-content">
+                    <img src={howItWorksDiagram} alt="Diagram showing a user interacting with the AI-FI platform which connects to various blockchain technologies, simplifying the process." />
+                </div>
+            </div>
+        </section>
+
+        <section id="team" className="content-section">
+          <h2>Our Team</h2>
+          <div className="team-container">
+            {teamMembers.map(member => (
+              <div key={member.name} className="team-member">
+                <img src={member.img} alt={member.alt} />
+                <h3>{member.name}</h3>
+                <p>{member.role}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="partners" className="content-section">
+            <h2>Partners & Integrations</h2>
+            <div className="partners-container">
+                {partners.map(partner => (
+                    <div key={partner.name} className="partner-logo">
+                        <img src={partner.logo} alt={partner.alt} />
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <section className="cta-section">
+            <h2>Ready to build the future of Web3?</h2>
+            <p>Join us and get access to the tools you need to succeed.</p>
+            <button className="cta-button large">Contact Us</button>
+        </section>
+      </main>
+
+      <footer className="App-footer">
+        <div className="footer-content">
+            <div className="footer-left">
+                <a href="/">
+                    <img src={logo} className="footer-logo" alt="aifi logo" />
+                </a>
+                <p>&copy; {new Date().getFullYear()} aifi. All rights reserved.</p>
+            </div>
+            <div className="footer-right">
+                <p>Follow us</p>
+                <div className="social-links">
+                    {socialLinks.map(link => (
+                        <a key={link.alt} href={link.href} target="_blank" rel="noopener noreferrer">
+                            <img src={link.icon} alt={link.alt} />
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,143 @@
+import React from 'react';
+import './App.css'; // Assuming a base CSS file for globals
+
+// In a real-world scenario, these would be separate SVG components/imports
+const Logo = () => (
+  <svg width="89" height="24" viewBox="0 0 89 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M11.916 22.88H9.332L3.836 14.288V22.88H1.252V1.04H3.836L9.332 9.632V1.04H11.916V22.88Z" fill="white"/>
+    <path d="M19.1023 1.04H21.6863V15.152L27.6703 1.04H30.5503L23.5743 13.04L30.9583 22.88H28.0783L22.9023 14.864L21.6863 16.304V22.88H19.1023V1.04Z" fill="white"/>
+    <path d="M36.1931 1.04H45.0971V3.52H38.7771V10.4H44.2731V12.88H38.7771V20.4H45.2931V22.88H36.1931V1.04Z" fill="white"/>
+    <path d="M51.533 1.04H54.117V22.88H51.533V1.04Z" fill="white"/>
+    <path d="M68.5719 22.88H65.9879L60.4919 14.288V22.88H57.9079V1.04H60.4919L65.9879 9.632V1.04H68.5719V22.88Z" fill="white"/>
+    <path d="M79.9433 12.88H74.4473V20.4H81.1673V22.88H71.8633V1.04H80.9713V3.52H74.4473V10.4H79.9433V12.88Z" fill="white"/>
+    <path d="M88.0967 1.04H85.5127V11.96L84.3927 10.4H83.2727L82.1527 11.96V1.04H79.5687V22.88H82.1527V12.88L83.8167 14.864L85.5127 12.88V22.88H88.0967V1.04Z" fill="#18F293"/>
+  </svg>
+);
+
+function App() {
+  return (
+    <div className="app-container">
+      {/* This style block contains the patch to fix the CTA issue.
+          In a larger application, this would be in a dedicated CSS file. */}
+      <style>{`
+        .hero {
+          text-align: center;
+          padding: 120px 20px 140px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          position: relative;
+          z-index: 2;
+        }
+
+        .hero-title {
+          max-width: 800px;
+        }
+
+        .hero-subtitle {
+          max-width: 680px;
+          margin-top: 24px;
+        }
+        
+        .hero-cta-container {
+          margin-top: 48px;
+        }
+
+        .primary-cta-button {
+          display: inline-block;
+          background-color: #18f293;
+          color: #000;
+          padding: 16px 36px;
+          font-size: 18px;
+          font-weight: 600;
+          text-decoration: none;
+          border-radius: 50px;
+          transition: transform 0.2s ease-in-out, box-shadow 0.3s ease, background-color 0.3s ease;
+          box-shadow: 0 4px 20px rgba(24, 242, 147, 0.3);
+          border: none;
+          cursor: pointer;
+        }
+
+        .primary-cta-button:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 25px rgba(24, 242, 147, 0.5);
+          background-color: #fff;
+        }
+
+        .nav-get-started {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .nav-get-started:hover {
+            background-color: #fff;
+            color: #000;
+        }
+
+        /* Minor adjustments for better layout */
+        .app-header {
+            padding: 20px 40px;
+        }
+
+        .main-navigation ul {
+            gap: 32px;
+        }
+      `}</style>
+
+      <div className="background-gradient"></div>
+
+      <header className="app-header">
+        <nav className="main-nav">
+          <div className="logo-container">
+            <a href="/"><Logo /></a>
+          </div>
+          <div className="main-navigation">
+            <ul>
+              <li><a href="/agents">Agents</a></li>
+              <li><a href="/platform">Platform</a></li>
+              <li><a href="/company">Company</a></li>
+              <li><a href="/blog">Blog</a></li>
+            </ul>
+          </div>
+          <div className="header-actions">
+            <a href="/contact" className="nav-button nav-get-started">Get Started</a>
+          </div>
+        </nav>
+      </header>
+      
+      <main>
+        <section className="hero">
+          <h1 className="hero-title">The AI-First Operating System for Autonomous Business.</h1>
+          <p className="hero-subtitle">Ai-Fi is building the complete software stack for autonomous businesses to design, build, and deploy AI Agents.</p>
+          
+          {/* 
+            FIX: Added a clear, specific, and prominent primary call-to-action button 
+            directly in the hero section, below the main value proposition.
+          */}
+          <div className="hero-cta-container">
+            <a href="/request-demo" className="primary-cta-button">
+              Request a Demo
+            </a>
+          </div>
+        </section>
+
+        {/* Placeholder for the rest of the page content */}
+        <section className="placeholder-section">
+          <div className="placeholder-content">
+            <h2>Features & Platform Details</h2>
+            <p>Content about the platform would follow here.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="app-footer">
+        <div className="footer-content">
+          <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

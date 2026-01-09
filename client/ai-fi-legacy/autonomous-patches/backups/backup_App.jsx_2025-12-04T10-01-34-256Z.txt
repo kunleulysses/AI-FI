@@ -1,0 +1,217 @@
+import React from 'react';
+
+// --- Style Objects ---
+const styles = {
+  app: {
+    fontFamily: "'Inter', 'system-ui', 'Avenir', 'Helvetica', 'Arial', sans-serif",
+    backgroundColor: '#0D0E21',
+    color: 'rgba(255, 255, 255, 0.87)',
+    minHeight: '100vh',
+    textAlign: 'center',
+  },
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: '1rem 5%',
+    backgroundColor: 'rgba(13, 14, 33, 0.8)',
+    backdropFilter: 'blur(10px)',
+    borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+    position: 'sticky',
+    top: 0,
+    zIndex: 100,
+  },
+  logo: {
+    fontSize: '1.5rem',
+    fontWeight: 'bold',
+    color: '#fff',
+    textDecoration: 'none',
+  },
+  nav: {
+    display: 'flex',
+    gap: '2rem',
+  },
+  navLink: {
+    color: 'rgba(255, 255, 255, 0.7)',
+    textDecoration: 'none',
+    fontSize: '1rem',
+    transition: 'color 0.3s ease',
+  },
+  main: {
+    padding: '2rem',
+  },
+  hero: {
+    padding: '10vh 20px',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    background: 'radial-gradient(circle, rgba(23,24,69,1) 0%, rgba(13,14,33,1) 100%)',
+  },
+  heroTitle: {
+    fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
+    fontWeight: 700,
+    margin: 0,
+    background: 'linear-gradient(90deg, #E0E7FF, #C7D2FE)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+  },
+  heroSubtitle: {
+    fontSize: 'clamp(1rem, 2vw, 1.5rem)',
+    color: 'rgba(255, 255, 255, 0.7)',
+    marginTop: '1rem',
+    marginBottom: '2.5rem',
+    maxWidth: '700px',
+  },
+  ctaButton: {
+    padding: '14px 32px',
+    fontSize: '1.1rem',
+    fontWeight: 600,
+    color: '#fff',
+    background: 'linear-gradient(90deg, #4F46E5, #8B5CF6)',
+    border: 'none',
+    borderRadius: '8px',
+    cursor: 'pointer',
+    textDecoration: 'none',
+    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+    boxShadow: '0 4px 15px rgba(79, 70, 229, 0.4)',
+  },
+  features: {
+    padding: '4rem 20px',
+  },
+  featuresTitle: {
+    fontSize: '2.5rem',
+    marginBottom: '3rem',
+  },
+  featuresGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+    gap: '2rem',
+    maxWidth: '1200px',
+    margin: '0 auto',
+  },
+  featureCard: {
+    background: 'rgba(255, 255, 255, 0.05)',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+    borderRadius: '12px',
+    padding: '2rem',
+    transition: 'transform 0.3s ease, background 0.3s ease',
+  },
+  featureCardTitle: {
+    fontSize: '1.5rem',
+    fontWeight: 600,
+    color: '#fff',
+    marginBottom: '1rem',
+  },
+  featureCardText: {
+    color: 'rgba(255, 255, 255, 0.7)',
+    lineHeight: 1.6,
+  },
+  footer: {
+    padding: '2rem',
+    marginTop: '4rem',
+    borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+  },
+};
+
+// --- Hover Styles ---
+const handleMouseOver = (e) => {
+  e.currentTarget.style.color = '#fff';
+};
+const handleMouseOut = (e) => {
+  e.currentTarget.style.color = 'rgba(255, 255, 255, 0.7)';
+};
+
+const handleButtonMouseOver = (e) => {
+    e.currentTarget.style.transform = 'translateY(-2px)';
+    e.currentTarget.style.boxShadow = '0 6px 20px rgba(79, 70, 229, 0.6)';
+};
+const handleButtonMouseOut = (e) => {
+    e.currentTarget.style.transform = 'translateY(0)';
+    e.currentTarget.style.boxShadow = '0 4px 15px rgba(79, 70, 229, 0.4)';
+};
+
+const handleCardMouseOver = (e) => {
+    e.currentTarget.style.transform = 'scale(1.03)';
+    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
+};
+const handleCardMouseOut = (e) => {
+    e.currentTarget.style.transform = 'scale(1)';
+    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+};
+
+
+// --- Components ---
+const Header = () => (
+  <header style={styles.header}>
+    <a href="#" style={styles.logo}>AI-Fi Systems</a>
+    <nav style={styles.nav}>
+      <a href="#" style={styles.navLink} onMouseOver={handleMouseOver} onMouseOut={handleMouseOut}>Home</a>
+      <a href="#" style={styles.navLink} onMouseOver={handleMouseOver} onMouseOut={handleMouseOut}>About</a>
+      <a href="#" style={styles.navLink} onMouseOver={handleMouseOver} onMouseOut={handleMouseOut}>Services</a>
+      <a href="#" style={styles.navLink} onMouseOver={handleMouseOver} onMouseOut={handleMouseOut}>Contact</a>
+    </nav>
+  </header>
+);
+
+const Hero = () => (
+  <section style={styles.hero}>
+    <h1 style={styles.heroTitle}>AI-Fi Systems</h1>
+    <p style={styles.heroSubtitle}>
+      Decentralized AI Agents for Web3. Powering the next generation of intelligent, autonomous, and verifiable applications on the blockchain.
+    </p>
+    {/* FIX: Added a clear, primary call-to-action button below the subtitle */}
+    <a 
+      href="#get-started" 
+      style={styles.ctaButton}
+      onMouseOver={handleButtonMouseOver}
+      onMouseOut={handleButtonMouseOut}
+    >
+      Get Started
+    </a>
+  </section>
+);
+
+const Feature = ({ title, children }) => (
+  <div style={styles.featureCard} onMouseOver={handleCardMouseOver} onMouseOut={handleCardMouseOut}>
+    <h3 style={styles.featureCardTitle}>{title}</h3>
+    <p style={styles.featureCardText}>{children}</p>
+  </div>
+);
+
+const Features = () => (
+  <section style={styles.features}>
+    <div style={styles.featuresGrid}>
+      <Feature title="Decentralized AI">
+        Run AI models and agents on a distributed network, ensuring censorship resistance and removing single points of failure.
+      </Feature>
+      <Feature title="Verifiable AI">
+        Utilize cryptographic proofs to verify AI computations, bringing trust and transparency to intelligent systems.
+      </Feature>
+      <Feature title="Tokenized AI">
+        Create and trade AI models as digital assets. Incentivize development and collaboration through token economics.
+      </Feature>
+    </div>
+  </section>
+);
+
+const Footer = () => (
+  <footer style={styles.footer}>
+    <p>&copy; {new Date().getFullYear()} AI-Fi Systems. All rights reserved.</p>
+  </footer>
+);
+
+function App() {
+  return (
+    <div style={styles.app}>
+      <Header />
+      <main style={styles.main}>
+        <Hero />
+        <Features />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

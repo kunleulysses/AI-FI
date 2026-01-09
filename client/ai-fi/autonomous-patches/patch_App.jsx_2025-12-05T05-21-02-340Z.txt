@@ -1,0 +1,262 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T05:21:02.340Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css'; // Assuming a base CSS file for globals, which we'll embed.
+
+const App = () => {
+  // To make this a single, self-contained file as requested,
+  // we are embedding the CSS that would normally be in App.css.
+  const GlobalStyles = () => (
+    <style jsx global>{`
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+      :root {
+        --background-color: #000000;
+        --text-color: #ffffff;
+        --text-muted-color: #a0a0a0;
+        --border-color: rgba(255, 255, 255, 0.2);
+        --card-bg-color: #111111;
+      }
+
+      body {
+        background-color: var(--background-color);
+        color: var(--text-color);
+        font-family: 'Space Grotesk', sans-serif;
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+      }
+
+      a {
+        color: var(--text-color);
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+      
+      .main-content {
+        padding-top: 80px; /* Offset for fixed header */
+      }
+    `}</style>
+  );
+
+  const Header = () => (
+    <header style={styles.header}>
+      <div style={styles.navContainer}>
+        <div style={styles.logo}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" strokeWidth="2" strokeLinejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="white" strokeWidth="2" strokeLinejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="white" strokeWidth="2" strokeLinejoin="round"/>
+          </svg>
+          <span style={styles.logoText}>aifi.systems</span>
+        </div>
+        <nav style={styles.nav}>
+          <a href="#" style={styles.navLink}>Developers</a>
+          <a href="#" style={styles.navLink}>Ecosystem</a>
+          <a href="#" style={styles.navLink}>Community</a>
+          <a href="#" style={styles.navLink}>Blog</a>
+        </nav>
+        <a href="#" style={styles.launchButton}>Launch App</a>
+      </div>
+    </header>
+  );
+
+  const Hero = () => (
+    <section style={styles.hero}>
+      <div className="container" style={styles.heroContent}>
+        <h1 style={styles.heroTitle}>The World Computer</h1>
+        <p style={styles.heroSubtitle}>
+          A decentralized AI network that connects models, data, and compute to power the new economy.
+        </p>
+        {/* FIX START: Added primary and secondary call-to-action buttons */}
+        <div style={styles.ctaContainer}>
+            <a href="#" style={{...styles.ctaButton, ...styles.ctaButtonPrimary}}>Start Building</a>
+            <a href="#" style={{...styles.ctaButton, ...styles.ctaButtonSecondary}}>Explore Ecosystem</a>
+        </div>
+        {/* FIX END */}
+      </div>
+    </section>
+  );
+
+  const Features = () => (
+    <section className="container" style={styles.features}>
+        <div style={styles.featuresGrid}>
+            <FeatureCard 
+                title="AI Network"
+                description="A decentralized physical infrastructure network of compute, storage, and bandwidth for AI."
+            />
+            <FeatureCard 
+                title="AI Models"
+                description="Access open-source AI models or deploy your own for others to use on the network."
+            />
+            <FeatureCard 
+                title="AI Agents"
+                description="Build, deploy, and manage autonomous AI agents that can perform tasks on your behalf."
+            />
+        </div>
+    </section>
+  );
+
+  const FeatureCard = ({ title, description }) => (
+    <div style={styles.featureCard}>
+      <div style={styles.cardIcon}>
+        {/* Placeholder Icon */}
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="24" height="24" rx="4" fill="rgba(255,255,255,0.1)"/>
+        </svg>
+      </div>
+      <h3 style={styles.cardTitle}>{title}</h3>
+      <p style={styles.cardDescription}>{description}</p>
+    </div>
+  );
+
+  return (
+    <>
+      <GlobalStyles />
+      <div style={styles.app}>
+        <Header />
+        <main className="main-content">
+          <Hero />
+          <Features />
+          {/* Other sections of the page would go here */}
+        </main>
+      </div>
+    </>
+  );
+};
+
+const styles = {
+  app: {
+    minHeight: '100vh',
+    background: 'var(--background-color)',
+  },
+  header: {
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    width: '100%',
+    zIndex: 1000,
+    background: 'rgba(0, 0, 0, 0.8)',
+    backdropFilter: 'blur(10px)',
+    borderBottom: '1px solid var(--border-color)',
+  },
+  navContainer: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    height: '80px',
+    maxWidth: '1200px',
+    margin: '0 auto',
+    padding: '0 2rem',
+  },
+  logo: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.5rem',
+  },
+  logoText: {
+    fontWeight: 500,
+    fontSize: '1.2rem',
+  },
+  nav: {
+    display: 'flex',
+    gap: '2rem',
+  },
+  navLink: {
+    color: 'var(--text-muted-color)',
+    transition: 'color 0.3s ease',
+  },
+  launchButton: {
+    border: '1px solid var(--border-color)',
+    padding: '0.5rem 1rem',
+    borderRadius: '8px',
+    transition: 'background-color 0.3s ease, border-color 0.3s ease',
+  },
+  hero: {
+    padding: '10rem 0 6rem',
+    textAlign: 'center',
+    background: 'radial-gradient(circle, rgba(30,30,30,1) 0%, rgba(0,0,0,1) 70%)',
+  },
+  heroContent: {
+    maxWidth: '800px',
+    margin: '0 auto',
+  },
+  heroTitle: {
+    fontSize: '4.5rem',
+    fontWeight: 700,
+    lineHeight: 1.1,
+    marginBottom: '1.5rem',
+    background: 'linear-gradient(90deg, #fff, #aaa)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+  },
+  heroSubtitle: {
+    fontSize: '1.25rem',
+    color: 'var(--text-muted-color)',
+    maxWidth: '600px',
+    margin: '0 auto 2.5rem auto', // Increased margin-bottom to make space for CTAs
+  },
+  ctaContainer: {
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '1rem',
+    marginBottom: '6rem', // Space between CTAs and the cards below
+  },
+  ctaButton: {
+    display: 'inline-block',
+    padding: '0.9rem 2rem',
+    fontSize: '1rem',
+    fontWeight: 500,
+    borderRadius: '8px',
+    cursor: 'pointer',
+    transition: 'transform 0.2s ease, background-color 0.3s ease, color 0.3s ease',
+  },
+  ctaButtonPrimary: {
+    backgroundColor: 'var(--text-color)',
+    color: 'var(--background-color)',
+    border: '1px solid var(--text-color)',
+  },
+  ctaButtonSecondary: {
+    backgroundColor: 'transparent',
+    color: 'var(--text-color)',
+    border: '1px solid var(--border-color)',
+  },
+  features: {
+    padding: '2rem 0',
+  },
+  featuresGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+    gap: '2rem',
+  },
+  featureCard: {
+    background: 'var(--card-bg-color)',
+    border: '1px solid var(--border-color)',
+    borderRadius: '12px',
+    padding: '2rem',
+    textAlign: 'left',
+  },
+  cardIcon: {
+    marginBottom: '1.5rem',
+  },
+  cardTitle: {
+    fontSize: '1.5rem',
+    marginBottom: '0.5rem',
+  },
+  cardDescription: {
+    color: 'var(--text-muted-color)',
+  },
+};
+
+export default App;

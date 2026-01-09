@@ -1,0 +1,162 @@
+import React from 'react';
+
+const App = () => {
+  // In-component styles for encapsulation and to reflect a production-ready approach
+  // where styling might be co-located (e.g., CSS-in-JS, styled-components).
+  const styles = {
+    app: {
+      textAlign: 'center',
+      backgroundColor: '#0c0c1e',
+      minHeight: '100vh',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      color: 'white',
+      fontFamily: "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+      overflow: 'hidden',
+      position: 'relative',
+    },
+    header: {
+      position: 'absolute',
+      top: 0,
+      width: '100%',
+      padding: '20px 50px',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      boxSizing: 'border-box',
+    },
+    logo: {
+      height: '30px',
+      userSelect: 'none',
+    },
+    nav: {
+      display: 'flex',
+      gap: '30px',
+    },
+    navLink: {
+      color: '#a9a9b3',
+      textDecoration: 'none',
+      fontSize: '16px',
+      transition: 'color 0.3s ease',
+    },
+    navLinkHover: {
+      color: '#ffffff',
+    },
+    hero: {
+      padding: '20px',
+      maxWidth: '800px',
+      zIndex: 1,
+    },
+    headline: {
+      fontSize: 'clamp(2.5rem, 6vw, 4rem)',
+      fontWeight: 700,
+      margin: '0 0 16px 0',
+      lineHeight: 1.2,
+    },
+    subheadline: {
+      fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
+      color: '#a9a9b3',
+      maxWidth: '600px',
+      margin: '0 auto 32px auto',
+      lineHeight: 1.6,
+    },
+    ctaContainer: {
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: '16px',
+      flexWrap: 'wrap',
+    },
+    ctaButton: {
+      padding: '14px 32px',
+      fontSize: '16px',
+      fontWeight: 600,
+      borderRadius: '8px',
+      border: '2px solid transparent',
+      textDecoration: 'none',
+      cursor: 'pointer',
+      transition: 'transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease',
+      display: 'inline-block',
+    },
+    primaryCta: {
+      backgroundColor: '#5865F2',
+      color: '#FFFFFF',
+    },
+    primaryCtaHover: {
+      transform: 'translateY(-2px)',
+      backgroundColor: '#4752c4',
+    },
+    secondaryCta: {
+      backgroundColor: 'transparent',
+      color: '#FFFFFF',
+      border: '2px solid #3c3c54',
+    },
+    secondaryCtaHover: {
+      transform: 'translateY(-2px)',
+      backgroundColor: '#3c3c54',
+    },
+    backgroundGlow: {
+      position: 'absolute',
+      width: '600px',
+      height: '600px',
+      background: 'radial-gradient(circle, rgba(88, 101, 242, 0.3) 0%, rgba(88, 101, 242, 0) 70%)',
+      top: '50%',
+      left: '50%',
+      transform: 'translate(-50%, -50%)',
+      zIndex: 0,
+    }
+  };
+
+  // Simple hover effect handler for inline styles
+  const handleMouseOver = (e, style, hoverStyle) => {
+    Object.assign(e.target.style, hoverStyle);
+  };
+
+  const handleMouseOut = (e, style) => {
+    Object.assign(e.target.style, style);
+  };
+  
+  return (
+    <div style={styles.app}>
+      <div style={styles.backgroundGlow}></div>
+      <header style={styles.header}>
+        <img src="https://aifi.systems/logo.svg" alt="AIFI Systems Logo" style={styles.logo} />
+        <nav style={styles.nav}>
+          {/* Placeholder nav links */}
+        </nav>
+      </header>
+      <main style={styles.hero}>
+        <h1 style={styles.headline}>DeFi's Operating System, Reimagined</h1>
+        <p style={styles.subheadline}>
+          AIFI is a suite of next-generation financial products, protocols, and primitives, designed to accelerate the evolution of decentralized finance.
+        </p>
+        <div style={styles.ctaContainer}>
+          <a
+            href="https://app.aifi.systems"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ ...styles.ctaButton, ...styles.primaryCta }}
+            onMouseOver={(e) => handleMouseOver(e, styles.primaryCta, styles.primaryCtaHover)}
+            onMouseOut={(e) => handleMouseOut(e, styles.primaryCta)}
+          >
+            Enter The Ecosystem
+          </a>
+          <a
+            href="https://docs.aifi.systems"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ ...styles.ctaButton, ...styles.secondaryCta }}
+            onMouseOver={(e) => handleMouseOver(e, styles.secondaryCta, styles.secondaryCtaHover)}
+            onMouseOut={(e) => handleMouseOut(e, styles.secondaryCta)}
+          >
+            Read the Docs
+          </a>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default App;

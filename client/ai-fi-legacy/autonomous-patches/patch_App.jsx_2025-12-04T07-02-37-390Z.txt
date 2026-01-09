@@ -1,0 +1,151 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T07:02:37.390Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+// --- Helper Components (in a real app, these would be in separate files) ---
+
+const StatCard = ({ title, value, change, icon }) => (
+  <div className="stat-card">
+    <div className="stat-header">
+      <span className="stat-title">{title}</span>
+      {icon}
+    </div>
+    <div className="stat-value">{value}</div>
+    {change && <div className={`stat-change ${change.startsWith('+') ? 'positive' : 'negative'}`}>{change}</div>}
+  </div>
+);
+
+const Loader = () => (
+  <div className="loader-container">
+    <style>
+      {`
+        .loader-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          width: 100%;
+          background-color: #101014;
+        }
+        .spinner {
+          border: 5px solid rgba(255, 255, 255, 0.2);
+          border-top-color: #007bff;
+          border-radius: 50%;
+          width: 50px;
+          height: 50px;
+          animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+      `}
+    </style>
+    <div className="spinner"></div>
+  </div>
+);
+
+
+function App() {
+  const [loading, setLoading] = useState(true);
+  const [stats, setStats] = useState(null);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      // In a real app, this would be an API call, e.g., fetch('/api/stats')
+      // We simulate a network delay here for demonstration.
+      try {
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // Mock data similar to the target website
+        const mockData = {
+          marketCap: "$1,234,567",
+          holders: "5,842",
+          price: "$0.001234",
+          priceChange: "+5.21%",
+          volume: "$245,678",
+          liquidity: "$345,890"
+        };
+        setStats(mockData);
+      } catch (error) {
+        console.error("Failed to fetch statistics:", error);
+        // Optionally set an error state here
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchStats();
+  }, []);
+
+  if (loading) {
+    return <Loader />;
+  }
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <div className="logo">
+          {/* Using text instead of SVG for simplicity */}
+          <h1>AI-FI</h1>
+        </div>
+        <nav className="app-nav">
+          <a href="#about">About</a>
+          <a href="#tokenomics">Tokenomics</a>
+          <a href="#roadmap">Roadmap</a>
+        </nav>
+        <button className="connect-wallet-btn">Connect Wallet</button>
+      </header>
+      
+      <main className="app-main">
+        <section className="hero">
+          <h2>Decentralized AI Ecosystem</h2>
+          <p>Unlocking the future of AI through decentralized infrastructure.</p>
+        </section>
+
+        <section className="stats-grid">
+          {stats && (
+            <>
+              <StatCard title="Market Cap" value={stats.marketCap} />
+              <StatCard title="Holders" value={stats.holders} />
+              <StatCard title="Price" value={stats.price} change={stats.priceChange} />
+              <StatCard title="24h Volume" value={stats.volume} />
+              <StatCard title="Liquidity" value={stats.liquidity} />
+              <div className="stat-card chart-placeholder">
+                <span className="stat-title">Price Chart (Placeholder)</span>
+                <div className="chart-area"></div>
+              </div>
+            </>
+          )}
+        </section>
+        
+        <section className="info-section">
+          <h3>About AI-FI Systems</h3>
+          <p>
+            AI-FI Systems is pioneering the integration of artificial intelligence with blockchain technology to create a robust, secure, and decentralized ecosystem for AI development and deployment.
+          </p>
+        </section>
+      </main>
+
+      <footer className="app-footer">
+        <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+        <div className="social-links">
+          {/* SVGs or icons would go here */}
+          <a href="#">Twitter</a>
+          <a href="#">Telegram</a>
+          <a href="#">Discord</a>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

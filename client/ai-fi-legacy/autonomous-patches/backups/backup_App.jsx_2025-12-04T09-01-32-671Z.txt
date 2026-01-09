@@ -1,0 +1,143 @@
+import React from 'react';
+import './App.css';
+
+// Assuming image assets are in a relative 'assets' folder
+import logo from './assets/logo.svg';
+import heroImage from './assets/hero.png';
+import arrowDown from './assets/arrow.svg';
+import whatIsImage from './assets/what-is-diagram.png';
+import storeIcon from './assets/store-icon.svg';
+import connectIcon from './assets/connect-icon.svg';
+import orchestrateIcon from './assets/orchestrate-icon.svg';
+import filecoinLogo from './assets/filecoin-logo.svg';
+import ipfsLogo from './assets/ipfs-logo.svg';
+import lighthouseLogo from './assets/lighthouse-logo.svg';
+import banyanLogo from './assets/banyan-logo.svg';
+import xIcon from './assets/x-icon.svg';
+import githubIcon from './assets/github-icon.svg';
+
+const partners = [
+  { src: filecoinLogo, alt: 'Filecoin logo' },
+  { src: ipfsLogo, alt: 'IPFS logo' },
+  { src: lighthouseLogo, alt: 'Lighthouse logo' },
+  { src: banyanLogo, alt: 'Banyan logo' },
+];
+
+const socialLinks = [
+    { href: 'https://twitter.com/aifiorg', src: xIcon, alt: 'ai-fi on X' },
+    { href: 'https://github.com/aifi-systems', src: githubIcon, alt: 'ai-fi on GitHub' }
+];
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container">
+          <nav className="navbar">
+            <a href="/" className="logo">
+              <img src={logo} alt="ai-fi logo" />
+            </a>
+            <a href="https://forms.gle/5kE6S3nJ2Q8zM5xZ6" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              Join the waitlist
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="container">
+            <div className="hero-content">
+              <h1>The decentralized AI protocol</h1>
+              <p>Own your data. Control your models. Verify your compute.</p>
+              <div className="hero-image-container">
+                <img src={heroImage} alt="Abstract illustration of an AI figure with a network of connections" className="hero-image" />
+              </div>
+            </div>
+            <a href="#about" className="scroll-down">
+              <img src={arrowDown} alt="Scroll down to learn more" />
+            </a>
+          </div>
+        </section>
+
+        <section id="about" className="about">
+          <div className="container">
+            <h2>What is ai-fi?</h2>
+            <p className="subtitle">
+              ai-fi is a protocol for trustless AI. We give you the tools to store, connect, and orchestrate your data, models, and compute in a decentralized way.
+            </p>
+            <div className="about-image-container">
+              <img src={whatIsImage} alt="Diagram showing ai-fi at the center, connecting your keys, your data, and your models" />
+            </div>
+          </div>
+        </section>
+
+        <section id="how" className="how">
+          <div className="container">
+            <h2>How does it work?</h2>
+            <div className="how-steps">
+              <div className="step">
+                <img src={storeIcon} alt="Icon representing secure data storage" />
+                <h3>Store</h3>
+                <p>Securely store and manage your data and models with decentralized storage solutions.</p>
+              </div>
+              <div className="step">
+                <img src={connectIcon} alt="Icon representing connecting data and models" />
+                <h3>Connect</h3>
+                <p>Link your data and models with compute resources in a verifiable and privacy-preserving manner.</p>
+              </div>
+              <div className="step">
+                <img src={orchestrateIcon} alt="Icon representing AI model orchestration" />
+                <h3>Orchestrate</h3>
+                <p>Create, manage, and execute complex AI workflows with our powerful orchestration tools.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="powered-by">
+          <div className="container">
+            <h3>Powered by</h3>
+            <div className="logos">
+              {partners.map((partner, index) => (
+                <img key={index} src={partner.src} alt={partner.alt} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="cta">
+            <div className="container">
+                <h2>Join the waitlist</h2>
+                <p>Be the first to get access to the ai-fi protocol and start building the future of decentralized AI.</p>
+                <a href="https://forms.gle/5kE6S3nJ2Q8zM5xZ6" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                    Get early access
+                </a>
+            </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container">
+          <div className="footer-content">
+            <a href="/" className="logo">
+                <img src={logo} alt="ai-fi logo" />
+            </a>
+            <div className="social-links">
+                {socialLinks.map((social, index) => (
+                     <a key={index} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.alt}>
+                        <img src={social.src} alt="" role="presentation" />
+                     </a>
+                ))}
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} ai-fi. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

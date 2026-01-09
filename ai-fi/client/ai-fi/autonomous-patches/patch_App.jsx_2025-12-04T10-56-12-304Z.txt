@@ -1,0 +1,130 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T10:56:12.304Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import logo from './assets/images/aifi-logo.png';
+import featureOne from './assets/images/one.png';
+import featureTwo from './assets/images/two.png';
+import featureThree from './assets/images/three.png';
+import featureFour from './assets/images/four.png';
+import stackDiagram from './assets/images/stack.png';
+import nvidiaLogo from './assets/images/nvidia.png';
+import awsLogo from './assets/images/aws.png';
+import googleLogo from './assets/images/google.png';
+import microsoftLogo from './assets/images/microsoft.png';
+import xIcon from './assets/images/x.svg';
+import telegramIcon from './assets/images/telegram.svg';
+import discordIcon from './assets/images/discord.svg';
+import heroVideo from './assets/videos/hero-background.mp4';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="main-header">
+        <nav className="main-nav">
+          <a href="/" className="logo-link">
+            <img src={logo} alt="Ai-Fi Systems logo" className="logo-image" />
+          </a>
+          <ul className="nav-links">
+            <li><a href="#stack">Stack</a></li>
+            <li><a href="#ecosystem">Ecosystem</a></li>
+            <li><a href="#partners">Partners</a></li>
+            <li><a href="https://docs.aifi.systems/" target="_blank" rel="noopener noreferrer">Docs</a></li>
+          </ul>
+          <button className="launch-app-button">Launch App</button>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero-section">
+          <div className="video-background">
+            <video autoPlay loop muted playsInline preload="auto">
+              <source src={heroVideo} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div className="hero-content">
+            <h1>The AI Layer 1 for the World Computer</h1>
+            <p>A blockchain built for AI, from the ground up.</p>
+            <div className="hero-buttons">
+              <button className="primary-button">Whitepaper</button>
+              <button className="secondary-button">Build with us</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="stack" className="stack-section">
+          <h2>THE AI-FI STACK</h2>
+          <p className="section-subtitle">The first blockchain with AI at the core layer, enabling On-chain AI, AI Oracles, and AI Agents.</p>
+          <div className="features-grid">
+            <div className="feature-card">
+              <img src={featureOne} alt="Graphic illustrating a decentralized network of interconnected nodes." />
+              <h3>DECENTRALIZED AI</h3>
+              <p>On-chain AI models and inference, powered by a decentralized network of nodes running AI models directly on the blockchain.</p>
+            </div>
+            <div className="feature-card">
+              <img src={featureTwo} alt="Icon of a balanced scale representing on-chain governance and fairness." />
+              <h3>ON-CHAIN GOVERNANCE</h3>
+              <p>On-chain governance mechanisms for AI models, ensuring that AI is developed and deployed in a fair, transparent, and ethical manner.</p>
+            </div>
+            <div className="feature-card">
+              <img src={featureThree} alt="Icon of a glowing orb representing AI oracles providing data." />
+              <h3>AI ORACLES</h3>
+              <p>A decentralized network of AI oracles that can provide trusted, real-world data to smart contracts and dApps.</p>
+            </div>
+            <div className="feature-card">
+              <img src={featureFour} alt="Icon of a robot head with circuitry, representing AI agents." />
+              <h3>AI AGENTS</h3>
+              <p>Autonomous AI agents that can own assets, interact with other agents, and execute complex tasks on the blockchain.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="ecosystem" className="ecosystem-section">
+          <h2>THE AI-FI ECOSYSTEM</h2>
+          <p className="section-subtitle">The Ai-Fi Ecosystem is a suite of tools and services that enable developers to build, deploy, and manage AI-powered dApps on the Ai-Fi L1.</p>
+          <div className="ecosystem-image-container">
+            <img src={stackDiagram} alt="Diagram of the Ai-Fi Ecosystem stack, showing layers for On-chain AI, AI Oracles, AI Agents, and dApps, all built on the Ai-Fi L1 blockchain." />
+          </div>
+        </section>
+
+        <section id="partners" className="partners-section">
+          <h2>PARTNERS</h2>
+          <div className="partners-logos">
+            <img src={nvidiaLogo} alt="NVIDIA Inception logo" />
+            <img src={awsLogo} alt="AWS Activate logo" />
+            <img src={googleLogo} alt="Google for Startups Cloud Program logo" />
+            <img src={microsoftLogo} alt="Microsoft for Startups Founders Hub logo" />
+          </div>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <div className="footer-content">
+          <div className="footer-info">
+            <img src={logo} alt="Ai-Fi Systems logo" className="footer-logo-image" />
+            <p>© 2024 Ai-Fi Systems. All Rights Reserved.</p>
+          </div>
+          <div className="footer-socials">
+            <a href="https://twitter.com/aifiorg" target="_blank" rel="noopener noreferrer" aria-label="Follow Ai-Fi Systems on X">
+              <img src={xIcon} alt="X (formerly Twitter) logo" />
+            </a>
+            <a href="https://t.me/aifiorg" target="_blank" rel="noopener noreferrer" aria-label="Join Ai-Fi Systems on Telegram">
+              <img src={telegramIcon} alt="Telegram logo" />
+            </a>
+            <a href="https://discord.gg/aifi" target="_blank" rel="noopener noreferrer" aria-label="Join the Ai-Fi Systems Discord server">
+              <img src={discordIcon} alt="Discord logo" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

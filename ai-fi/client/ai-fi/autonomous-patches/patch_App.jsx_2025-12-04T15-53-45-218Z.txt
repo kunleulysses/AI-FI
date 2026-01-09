@@ -1,0 +1,185 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T15:53:45.218Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Asset paths are placeholders and should match the project structure
+import logo from './assets/logo.svg';
+import heroGraphic from './assets/hero-graphic.png';
+import unifiedCommIcon from './assets/icon-comm.svg';
+import smartWorkflowsIcon from './assets/icon-workflows.svg';
+import dataInsightsIcon from './assets/icon-insights.svg';
+import aifiCoreImg from './assets/product-core.jpg';
+import aifiEdgeImg from './assets/product-edge.jpg';
+import aifiApiImg from './assets/product-api.png';
+import retailImg from './assets/usecase-retail.jpg';
+import healthcareImg from './assets/usecase-healthcare.jpg';
+import logisticsImg from './assets/usecase-logistics.jpg';
+import manufacturingImg from './assets/usecase-manufacturing.jpg';
+import linkedinIcon from './assets/icon-linkedin.svg';
+import twitterIcon from './assets/icon-twitter.svg';
+import facebookIcon from './assets/icon-facebook.svg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container">
+          <a href="/">
+            <img src={logo} alt="AIFI Systems logo" className="logo" />
+          </a>
+          <nav>
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#use-cases">Use Cases</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <button className="cta-button">Get Started</button>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="container hero-content">
+            <div className="hero-text">
+              <h1>The Future of Intelligent Automation is Here</h1>
+              <p>AIFI Systems provides a unified platform to connect your teams, streamline your workflows, and unlock data-driven insights.</p>
+              <button className="cta-button">Learn More</button>
+            </div>
+            <div className="hero-image">
+              <img src={heroGraphic} alt="Stylized illustration of a neural network representing intelligent systems" />
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="about-section">
+          <div className="container">
+            <h2>What is AIFI?</h2>
+            <p className="subtitle">An integrated ecosystem for operational excellence.</p>
+            <div className="features-grid">
+              <div className="feature-card">
+                <img src={unifiedCommIcon} alt="Icon of interconnected nodes representing unified communication" />
+                <h3>Unified Communication</h3>
+                <p>Break down silos with seamless communication across all your devices and platforms.</p>
+              </div>
+              <div className="feature-card">
+                <img src={smartWorkflowsIcon} alt="Icon of a cog and arrow showing a smart workflow process" />
+                <h3>Smart Workflows</h3>
+                <p>Automate repetitive tasks and optimize processes with intelligent, customizable workflows.</p>
+              </div>
+              <div className="feature-card">
+                <img src={dataInsightsIcon} alt="Icon of a magnifying glass over a bar chart for data-driven insights" />
+                <h3>Data-driven Insights</h3>
+                <p>Leverage the power of AI to gain actionable insights from your operational data.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="products" className="products-section">
+          <div className="container">
+            <h2>Our Products</h2>
+            <div className="product-card">
+              <img src={aifiCoreImg} alt="Screenshot of the AIFI Core dashboard showing various data analytics charts and graphs" />
+              <div className="product-info">
+                <h3>AIFI Core</h3>
+                <p>The central hub of your operations. A powerful dashboard for monitoring, managing, and analyzing every aspect of your business in real-time.</p>
+                <a href="#core">Explore Core &rarr;</a>
+              </div>
+            </div>
+            <div className="product-card reverse">
+              <img src={aifiEdgeImg} alt="Warehouse worker using a tablet running the AIFI Edge application for inventory management" />
+              <div className="product-info">
+                <h3>AIFI Edge</h3>
+                <p>Empower your frontline workers with our intuitive mobile and wearable applications. AIFI Edge brings the power of Core to the palm of their hands.</p>
+                <a href="#edge">Explore Edge &rarr;</a>
+              </div>
+            </div>
+            <div className="product-card">
+              <img src={aifiApiImg} alt="Graphic illustrating AIFI API connecting with other software logos and code snippets" />
+              <div className="product-info">
+                <h3>AIFI API</h3>
+                <p>Integrate AIFI's capabilities into your existing systems. Our robust and well-documented API allows for seamless custom solutions.</p>
+                <a href="#api">Explore API &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="use-cases" className="use-cases-section">
+          <div className="container">
+            <h2>Powering Industries</h2>
+            <div className="use-cases-grid">
+              <div className="use-case-card">
+                <img src={retailImg} alt="A modern retail store with customers and well-organized product shelves" />
+                <div className="use-case-overlay">
+                  <h3>Retail</h3>
+                </div>
+              </div>
+              <div className="use-case-card">
+                <img src={healthcareImg} alt="A healthcare professional reviewing patient data on a digital tablet in a hospital setting" />
+                <div className="use-case-overlay">
+                  <h3>Healthcare</h3>
+                </div>
+              </div>
+              <div className="use-case-card">
+                <img src={logisticsImg} alt="A busy logistics warehouse with workers sorting packages on conveyor belts" />
+                <div className="use-case-overlay">
+                  <h3>Logistics</h3>
+                </div>
+              </div>
+              <div className="use-case-card">
+                <img src={manufacturingImg} alt="A robotic arm working on an assembly line in a high-tech manufacturing facility" />
+                <div className="use-case-overlay">
+                  <h3>Manufacturing</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section">
+          <div className="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Transform your operations with AIFI Systems. Contact us for a demo today.</p>
+            <form className="contact-form">
+              <input type="text" placeholder="Your Name" aria-label="Your Name" />
+              <input type="email" placeholder="Your Email" aria-label="Your Email" />
+              <button type="submit" className="cta-button">Request a Demo</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-content">
+          <div className="footer-left">
+            <img src={logo} alt="AIFI Systems logo" className="logo" />
+            <p>&copy; {new Date().getFullYear()} AIFI Systems. All rights reserved.</p>
+          </div>
+          <div className="footer-right">
+            <div className="footer-links">
+              <a href="#about">About</a>
+              <a href="#">Careers</a>
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Service</a>
+            </div>
+            <div className="social-media">
+              <a href="https://linkedin.com" aria-label="AIFI Systems on LinkedIn"><img src={linkedinIcon} alt="LinkedIn" /></a>
+              <a href="https://twitter.com" aria-label="AIFI Systems on Twitter"><img src={twitterIcon} alt="Twitter" /></a>
+              <a href="https://facebook.com" aria-label="AIFI Systems on Facebook"><img src={facebookIcon} alt="Facebook" /></a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

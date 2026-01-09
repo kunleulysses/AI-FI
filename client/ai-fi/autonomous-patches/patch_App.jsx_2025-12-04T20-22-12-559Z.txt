@@ -1,0 +1,119 @@
+# Autonomous Patch Draft
+# Issue: Server returned status 502
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:22:12.559Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect, useCallback } from 'react';
+import './App.css';
+
+const API_ENDPOINT = '/api/data'; // Assuming a relative path to the backend API
+
+function App() {
+  const [data, setData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const fetchData = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const response = await fetch(API_ENDPOINT);
+
+      if (!response.ok) {
+        // This will catch HTTP errors like 502, 404, etc.
+        throw {
+          status: response.status,
+          statusText: response.statusText,
+        };
+      }
+
+      const result = await response.json();
+      setData(result);
+    } catch (err) {
+      console.error("Fetch error:", err);
+      let errorMessage = "An unexpected error occurred. Please try again.";
+      if (err.status) {
+        switch (err.status) {
+          case 502:
+            errorMessage = "Bad Gateway: The server is temporarily unavailable. This is a problem on our end. Please try refreshing in a few moments.";
+            break;
+          case 503:
+            errorMessage = "Service Unavailable: The server is currently overloaded or down for maintenance. Please try again later.";
+            break;
+          case 404:
+            errorMessage = "Not Found: The requested resource could not be found.";
+            break;
+          default:
+            errorMessage = `Server Error: Received status ${err.status} (${err.statusText}). Please try again.`;
+        }
+      } else if (err.name === 'TypeError') {
+        // This often indicates a network error or CORS issue
+        errorMessage = "Network Error: Could not connect to the server. Please check your internet connection.";
+      }
+      setError(errorMessage);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  const renderContent = () => {
+    if (isLoading) {
+      return (
+        <div className="state-container">
+          <div className="loader"></div>
+          <p>Loading Data...</p>
+        </div>
+      );
+    }
+
+    if (error) {
+      return (
+        <div className="state-container error-container">
+          <div className="error-icon">!</div>
+          <h2>Connection Error</h2>
+          <p className="error-message">{error}</p>
+          <button onClick={fetchData} className="retry-button">
+            Try Again
+          </button>
+        </div>
+      );
+    }
+
+    if (data) {
+      return (
+        <div className="data-container">
+          <h1>Welcome to AI-FI Systems</h1>
+          <p>Data successfully loaded from the server.</p>
+          <pre>{JSON.stringify(data, null, 2)}</pre>
+        </div>
+      );
+    }
+
+    return null; // Should not happen in normal flow
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src="/logo.svg" className="App-logo" alt="logo" />
+        <h1>AI-FI Systems Dashboard</h1>
+      </header>
+      <main className="App-main">
+        {renderContent()}
+      </main>
+      <footer className="App-footer">
+        <p>© 2023 AI-FI Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

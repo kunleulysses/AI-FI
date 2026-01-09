@@ -1,0 +1,168 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T08:21:38.167Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import './App.css'; // Assuming a base CSS file for global styles
+
+// Helper component for navigation links to handle smooth scrolling
+const NavLink = ({ href, children }) => {
+  const handleClick = (e) => {
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if (target) {
+      window.scrollTo({
+        top: target.offsetTop,
+        behavior: 'smooth',
+      });
+    }
+  };
+  return <a href={href} onClick={handleClick}>{children}</a>;
+};
+
+function App() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  const ctaButtonStyle = {
+    display: 'inline-block',
+    marginTop: '2rem',
+    padding: '14px 32px',
+    backgroundColor: '#4A90E2',
+    color: '#ffffff',
+    textDecoration: 'none',
+    borderRadius: '8px',
+    fontWeight: '600',
+    fontSize: '1rem',
+    transition: 'background-color 0.3s ease, transform 0.2s ease',
+    boxShadow: '0 4px 14px 0 rgba(74, 144, 226, 0.39)',
+    border: 'none',
+    cursor: 'pointer',
+  };
+
+  const ctaButtonHoverStyle = {
+    backgroundColor: '#357ABD',
+    transform: 'translateY(-2px)',
+  };
+
+  return (
+    <div className="aifi-app">
+      <header className={`main-header ${isScrolled ? 'scrolled' : ''}`}>
+        <div className="header-container">
+          <div className="logo">
+            <a href="/">aifi</a>
+          </div>
+          <nav className="main-nav">
+            <ul>
+              <li><NavLink href="#about">About</NavLink></li>
+              <li><NavLink href="#products">Products</NavLink></li>
+              <li><NavLink href="#team">Team</NavLink></li>
+              <li><a href="https://blog.aifi.systems" target="_blank" rel="noopener noreferrer">Blog</a></li>
+              <li><NavLink href="#contact">Contact</NavLink></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero-section">
+          <div className="hero-content">
+            <h1>AI for Decentralized Finance</h1>
+            <p className="subtitle">
+              aifi is a research, development, and product company building at the intersection of artificial intelligence and decentralized finance.
+            </p>
+            {/* 
+              FIX: Added a primary call-to-action button below the main hero text.
+              This provides a clear, actionable next step for users, directing them to explore the company's products.
+              The button is styled to be prominent and visually appealing.
+            */}
+            <a 
+              href="#products"
+              style={ctaButtonStyle}
+              onMouseOver={(e) => {
+                e.currentTarget.style.backgroundColor = ctaButtonHoverStyle.backgroundColor;
+                e.currentTarget.style.transform = ctaButtonHoverStyle.transform;
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.backgroundColor = ctaButtonStyle.backgroundColor;
+                e.currentTarget.style.transform = 'none';
+              }}
+              onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector('#products').scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              Explore Our Products
+            </a>
+          </div>
+        </section>
+
+        <section id="about" className="content-section">
+          <h2>About aifi</h2>
+          <p>We believe that the intersection of AI and DeFi will unlock the next wave of financial innovation. Our mission is to build intelligent, autonomous, and decentralized financial products that are accessible to everyone. We are a team of experienced researchers, engineers, and entrepreneurs passionate about building the future of finance.</p>
+        </section>
+
+        <section id="products" className="content-section">
+          <h2>Our Products</h2>
+          <div className="products-grid">
+            <div className="product-card">
+              <h3>Intelligent Vaults</h3>
+              <p>Automated yield-optimizing vaults powered by reinforcement learning models to maximize returns while managing risk.</p>
+            </div>
+            <div className="product-card">
+              <h3>DeFi Analytics Platform</h3>
+              <p>A comprehensive data and analytics platform providing deep insights into the DeFi ecosystem using advanced AI.</p>
+            </div>
+            <div className="product-card">
+              <h3>Autonomous Trading</h3>
+              <p>Decentralized trading agents that execute complex strategies on-chain, leveraging predictive modeling.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="content-section">
+          <h2>Our Team</h2>
+          <p>We are a distributed team of experts in machine learning, quantitative finance, and blockchain engineering.</p>
+          {/* Placeholder for team members */}
+        </section>
+      </main>
+
+      <footer id="contact" className="main-footer">
+        <div className="footer-content">
+          <h2>Get in Touch</h2>
+          <p>Have a question or want to collaborate? Reach out to us.</p>
+          <a href="mailto:contact@aifi.systems" className="email-link">contact@aifi.systems</a>
+          <div className="social-links">
+            {/* Placeholder for social icons */}
+            <a href="https://twitter.com/aifisystems" target="_blank" rel="noopener noreferrer">Twitter</a>
+            <a href="https://github.com/aifisystems" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://linkedin.com/company/aifisystems" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+          <div className="copyright">
+            &copy; {new Date().getFullYear()} aifi.systems. All rights reserved.
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

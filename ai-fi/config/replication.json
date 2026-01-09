@@ -1,0 +1,57 @@
+{
+  "_comment": "Replication configuration for decentralized AI-Fi persistence",
+  "primary": "instance-1",
+  "replicas": [
+    {
+      "id": "instance-1",
+      "provider": "aws",
+      "region": "us-east-1",
+      "endpoint": "https://aifi-1.example.com",
+      "role": "primary",
+      "healthCheck": "/health",
+      "priority": 1
+    },
+    {
+      "id": "instance-2",
+      "provider": "gcp",
+      "region": "us-central1",
+      "endpoint": "https://aifi-2.example.com",
+      "role": "replica",
+      "healthCheck": "/health",
+      "priority": 2
+    },
+    {
+      "id": "instance-3",
+      "provider": "linode",
+      "region": "us-west",
+      "endpoint": "https://aifi-3.example.com",
+      "role": "replica",
+      "healthCheck": "/health",
+      "priority": 3
+    },
+    {
+      "id": "instance-4-edge",
+      "provider": "on-prem",
+      "region": "local",
+      "endpoint": "http://192.168.1.100:3000",
+      "role": "edge",
+      "healthCheck": "/health",
+      "priority": 4
+    }
+  ],
+  "sync": {
+    "interval": 5000,
+    "stateFiles": [
+      "memories.db",
+      "consciousness_state.json",
+      "action_history.json"
+    ],
+    "method": "rsync"
+  },
+  "failover": {
+    "enabled": true,
+    "healthCheckInterval": 10000,
+    "maxFailedChecks": 3,
+    "autoPromote": true
+  }
+}

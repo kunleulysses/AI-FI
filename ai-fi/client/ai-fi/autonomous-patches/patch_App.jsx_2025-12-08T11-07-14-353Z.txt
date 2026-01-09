@@ -1,0 +1,106 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-08T11:07:14.354Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+import logo from './assets/logo.svg';
+
+function App() {
+  const handlePrimaryCtaClick = () => {
+    // Navigate to sign-up page or open sign-up modal
+    console.log('Redirecting to sign-up...');
+    window.location.href = '/signup';
+  };
+
+  const handleSecondaryCtaClick = () => {
+    // Scroll to contact form or open demo request modal
+    console.log('Navigating to demo request...');
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <div className="container nav-container">
+          <a href="/" className="logo-link">
+            <img src={logo} alt="AI-FI Logo" className="App-logo" />
+            <span className="logo-text">AI-FI</span>
+          </a>
+          <nav className="App-nav">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div className="header-actions">
+            <button className="login-button">Log In</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="container hero-content">
+            <h1 className="hero-title">Harness AI for Smarter Financial Decisions</h1>
+            <p className="hero-subtitle">
+              Leverage our advanced platform to analyze market data, predict trends, and optimize your investment strategy with unparalleled accuracy.
+            </p>
+            
+            {/* --- FIX START --- */}
+            {/* Added a clear, specific, and prominent primary call-to-action */}
+            <div className="hero-cta-container">
+              <button 
+                className="cta-button cta-primary"
+                onClick={handlePrimaryCtaClick}
+              >
+                Start Your Free Trial
+              </button>
+              <button 
+                className="cta-button cta-secondary"
+                onClick={handleSecondaryCtaClick}
+              >
+                Request a Demo
+              </button>
+            </div>
+            <p className="cta-subtext">No credit card required. Cancel anytime.</p>
+            {/* --- FIX END --- */}
+
+          </div>
+        </section>
+
+        <section id="features" className="content-section">
+          <div className="container">
+            <h2>Features</h2>
+            <p>Content about the amazing features of AI-FI goes here.</p>
+          </div>
+        </section>
+
+        <section id="pricing" className="content-section alternate-bg">
+          <div className="container">
+            <h2>Pricing</h2>
+            <p>Information about pricing plans for AI-FI.</p>
+          </div>
+        </section>
+
+        <section id="contact" className="content-section">
+          <div className="container">
+            <h2>Contact Us</h2>
+            <p>Contact form or contact information goes here.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="App-footer">
+        <div className="container">
+          <p>&copy; 2024 AI-FI, Inc. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

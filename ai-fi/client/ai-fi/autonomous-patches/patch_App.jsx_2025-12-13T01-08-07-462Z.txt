@@ -1,0 +1,49 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-13T01:08:07.462Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import logo from './logo.svg';
+import './App.css';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src={logo} className="App-logo" alt="logo" />
+        <h1>Unlock Financial Clarity with AI-Fi</h1>
+        <p className="subtitle">
+          Your personal AI-powered financial advisor. Get insights, track spending, and plan for the future effortlessly.
+        </p>
+        <a href="/signup" className="cta-button">
+          Get Started for Free
+        </a>
+      </header>
+      <main className="App-content">
+        <section className="features">
+          <div className="feature">
+            <h3>Intelligent Insights</h3>
+            <p>Our AI analyzes your spending patterns to provide actionable advice.</p>
+          </div>
+          <div className="feature">
+            <h3>Automated Budgeting</h3>
+            <p>Set your goals and let AI-Fi handle the tracking and categorization.</p>
+          </div>
+          <div className="feature">
+            <h3>Future Projections</h3>
+            <p>Visualize your financial future with smart, data-driven forecasts.</p>
+          </div>
+        </section>
+      </main>
+      <footer className="App-footer">
+        <p>&copy; 2024 AI-Fi. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

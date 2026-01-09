@@ -1,0 +1,122 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T05:40:55.980Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import Header from './components/Header';
+import ToolCard from './components/ToolCard';
+import Footer from './components/Footer';
+import './App.css';
+
+const LoadingSpinner = () => (
+  <div className="loading-container">
+    <div className="spinner"></div>
+    <p>Loading AI tools...</p>
+  </div>
+);
+
+const ErrorDisplay = ({ message }) => (
+  <div className="error-container">
+    <p>Error: {message}</p>
+  </div>
+);
+
+function App() {
+  const [tools, setTools] = useState([]);
+  const [filteredTools, setFilteredTools] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchTools = async () => {
+      // Set initial state for the fetch operation
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        // Using a placeholder API endpoint, replace with the actual one if different
+        const response = await fetch('https://api.aifi.systems/tools/all');
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        const data = await response.json();
+        // Assuming the data is an array of tool objects
+        setTools(data);
+        setFilteredTools(data);
+      } catch (e) {
+        console.error("Failed to fetch tools:", e);
+        setError('Could not load AI tools. Please try refreshing the page.');
+      } finally {
+        // Ensure loading is set to false after the fetch completes or fails
+        setIsLoading(false);
+      }
+    };
+
+    fetchTools();
+  }, []); // Empty dependency array ensures this runs only once on mount
+
+  const handleSearchChange = (event) => {
+    const term = event.target.value.toLowerCase();
+    setSearchTerm(term);
+    if (term === '') {
+      setFilteredTools(tools);
+    } else {
+      const filtered = tools.filter(tool =>
+        tool.name.toLowerCase().includes(term) ||
+        tool.description.toLowerCase().includes(term) ||
+        (tool.tags && tool.tags.some(tag => tag.toLowerCase().includes(term)))
+      );
+      setFilteredTools(filtered);
+    }
+  };
+
+  const renderContent = () => {
+    if (isLoading) {
+      return <LoadingSpinner />;
+    }
+
+    if (error) {
+      return <ErrorDisplay message={error} />;
+    }
+    
+    if (filteredTools.length === 0 && searchTerm) {
+        return <p className="no-results">No tools found for "{searchTerm}"</p>;
+    }
+
+    return (
+      <div className="tool-grid">
+        {filteredTools.map(tool => (
+          <ToolCard key={tool.id || tool.name} tool={tool} />
+        ))}
+      </div>
+    );
+  };
+
+  return (
+    <div className="App">
+      <Header />
+      <main>
+        <div className="search-container">
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Search for AI tools by name, description, or tag..."
+            value={searchTerm}
+            onChange={handleSearchChange}
+            aria-label="Search for AI tools"
+            disabled={isLoading || error}
+          />
+        </div>
+        {renderContent()}
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

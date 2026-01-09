@@ -1,0 +1,87 @@
+import React from 'react';
+import './App.css';
+
+// Asset imports (assuming a standard project structure)
+import logo from './assets/logo.svg';
+import heroIllustration from './assets/hero-illustration.png';
+import smartContractsIcon from './assets/smart-contracts-icon.svg';
+import autonomousAgentsIcon from './assets/autonomous-agents-icon.svg';
+import decentralizedInfraIcon from './assets/decentralized-infra-icon.svg';
+import ethereumLogo from './assets/ethereum-logo.svg';
+import chainlinkLogo from './assets/chainlink-logo.svg';
+import theGraphLogo from './assets/the-graph-logo.svg';
+import ipfsLogo from './assets/ipfs-logo.svg';
+import xIcon from './assets/x-icon.svg';
+import telegramIcon from './assets/telegram-icon.svg';
+
+function App() {
+  return (
+    <div className="app-container">
+      <header className="main-header">
+        <div className="header-content">
+          <img src={logo} alt="AI-FI Systems logo" className="logo" />
+          <nav>
+            {/* Future navigation links can go here */}
+          </nav>
+          <a href="mailto:contact@aifi.systems" className="contact-button">Contact Us</a>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero-section">
+          <h1>The fabric for autonomous AI</h1>
+          <p className="subtitle">
+            An open-source, decentralized AI network that connects AI models and data with smart contracts.
+          </p>
+          <div className="hero-image-container">
+             <img src={heroIllustration} alt="Abstract visualization of a futuristic city with interconnected data streams" className="hero-image" />
+          </div>
+        </section>
+
+        <section className="features-section">
+          <div className="feature-card">
+            <img src={smartContractsIcon} alt="Icon representing smart contracts" className="feature-icon" />
+            <h2>Smart Contracts</h2>
+            <p>Integrate AI capabilities directly into your smart contracts, enabling dynamic, data-driven decentralized applications.</p>
+          </div>
+          <div className="feature-card">
+            <img src={autonomousAgentsIcon} alt="Icon representing autonomous agents" className="feature-icon" />
+            <h2>Autonomous Agents</h2>
+            <p>Build, deploy, and manage autonomous agents that can execute complex tasks and interact with the blockchain.</p>
+          </div>
+          <div className="feature-card">
+            <img src={decentralizedInfraIcon} alt="Icon representing a decentralized network" className="feature-icon" />
+            <h2>Decentralized Infrastructure</h2>
+            <p>Leverage a robust and resilient network of nodes to ensure your AI applications are always available and censorship-resistant.</p>
+          </div>
+        </section>
+
+        <section className="integrations-section">
+          <p className="integrations-subtitle">Seamlessly integrate with the leading web3 protocols.</p>
+          <div className="logo-grid">
+            <img src={ethereumLogo} alt="Ethereum logo" className="integration-logo" />
+            <img src={chainlinkLogo} alt="Chainlink logo" className="integration-logo" />
+            <img src={theGraphLogo} alt="The Graph logo" className="integration-logo" />
+            <img src={ipfsLogo} alt="IPFS logo" className="integration-logo" />
+          </div>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <div className="footer-content">
+          <p className="copyright">&copy; 2024 AI-FI Systems. All rights reserved.</p>
+          <div className="social-links">
+            <a href="https://x.com/aifiorg" target="_blank" rel="noopener noreferrer" aria-label="Follow AI-FI Systems on X">
+              <img src={xIcon} alt="X (formerly Twitter) social media icon" />
+            </a>
+            <a href="https://t.me/aifiorg" target="_blank" rel="noopener noreferrer" aria-label="Join the AI-FI Systems Telegram group">
+              <img src={telegramIcon} alt="Telegram social media icon" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

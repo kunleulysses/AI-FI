@@ -1,0 +1,147 @@
+import React from 'react';
+import './App.css';
+
+// Assuming assets are imported from a local directory
+import logo from './assets/logo.svg';
+import heroImage from './assets/hero-background.jpg';
+import noPasswordsIcon from './assets/no-passwords-icon.svg';
+import noPersonalInfoIcon from './assets/no-personal-info-icon.svg';
+import noManualSetupIcon from './assets/no-manual-setup-icon.svg';
+import noSpecialAppsIcon from './assets/no-special-apps-icon.svg';
+import howItWorksDiagram from './assets/how-it-works-diagram.png';
+import publicWifiIcon from './assets/public-wifi-icon.svg';
+import enterpriseIcon from './assets/enterprise-icon.svg';
+import smartHomeIcon from './assets/smart-home-icon.svg';
+import iotIcon from './assets/iot-icon.svg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <nav className="navbar">
+          <a href="/" className="logo-link">
+            <img src={logo} className="logo" alt="Ai-Fi company logo" />
+          </a>
+          <ul className="nav-links">
+            <li><a href="#about">What is Ai-Fi?</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#use-cases">Use Cases</a></li>
+            <li><a href="#contact" className="contact-button">Contact Us</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero" style={{ backgroundImage: `url(${heroImage})` }}>
+          <div className="hero-content">
+            <h1>The Future of Wi-Fi is Here.</h1>
+            <p>Seamless, Secure, and Simple Connectivity.</p>
+            <a href="#contact" className="cta-button">Get in Touch</a>
+          </div>
+        </section>
+
+        <section id="about" className="about-section">
+          <h2>What is Ai-Fi?</h2>
+          <p className="subtitle">Ai-Fi is a revolutionary technology that allows devices to connect to Wi-Fi networks automatically and securely, without the need for passwords or manual configuration.</p>
+          <div className="features-grid">
+            <div className="feature-card">
+              <img src={noPasswordsIcon} alt="Padlock icon with a line through it" />
+              <h3>No More Passwords</h3>
+              <p>Eliminate the hassle and security risks of traditional Wi-Fi passwords.</p>
+            </div>
+            <div className="feature-card">
+              <img src={noPersonalInfoIcon} alt="User profile icon with a checkmark" />
+              <h3>No Personal Info</h3>
+              <p>Connect to networks without sharing any personal information.</p>
+            </div>
+            <div className="feature-card">
+              <img src={noManualSetupIcon} alt="Gears and tools icon" />
+              <h3>No Manual Setup</h3>
+              <p>Your devices connect automatically to trusted Ai-Fi enabled networks.</p>
+            </div>
+            <div className="feature-card">
+              <img src={noSpecialAppsIcon} alt="Smartphone with a line through it" />
+              <h3>No Special Apps</h3>
+              <p>Works natively with your device's operating system. No app download needed.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="how-it-works-section">
+          <h2>How It Works</h2>
+          <div className="how-it-works-content">
+            <div className="how-it-works-text">
+              <ol>
+                <li>
+                  <strong>Approach:</strong> Simply bring your device within range of an Ai-Fi enabled network.
+                </li>
+                <li>
+                  <strong>Authenticate:</strong> Your device securely authenticates with the network using patented technology.
+                </li>
+                <li>
+                  <strong>Connect:</strong> You're connected! Enjoy fast, secure, and seamless Wi-Fi.
+                </li>
+              </ol>
+            </div>
+            <div className="how-it-works-image">
+              <img src={howItWorksDiagram} alt="Diagram showing a smartphone securely connecting to a Wi-Fi router via Ai-Fi" />
+            </div>
+          </div>
+        </section>
+
+        <section id="use-cases" className="use-cases-section">
+          <h2>Use Cases</h2>
+          <div className="use-cases-grid">
+            <div className="use-case-card">
+              <img src={publicWifiIcon} alt="Globe and Wi-Fi signal icon" />
+              <h3>Public Wi-Fi</h3>
+              <p>Provide seamless and secure Wi-Fi access in airports, cafes, and smart cities.</p>
+            </div>
+            <div className="use-case-card">
+              <img src={enterpriseIcon} alt="Briefcase icon" />
+              <h3>Enterprise</h3>
+              <p>Simplify network access for employees and guests while enhancing security.</p>
+            </div>
+            <div className="use-case-card">
+              <img src={smartHomeIcon} alt="House with a Wi-Fi signal icon" />
+              <h3>Smart Home</h3>
+              <p>Effortlessly connect all your smart home devices to your network.</p>
+            </div>
+            <div className="use-case-card">
+              <img src={iotIcon} alt="Connected devices and cloud icon" />
+              <h3>IoT</h3>
+              <p>Enable secure, scalable, and automatic connectivity for IoT deployments.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section">
+          <h2>Ready to revolutionize your connectivity?</h2>
+          <p>Contact us to learn more about how Ai-Fi can work for you.</p>
+          <a href="mailto:info@aifi.systems" className="cta-button">Contact Sales</a>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-logo">
+            <img src={logo} className="logo" alt="Ai-Fi company logo" />
+          </div>
+          <div className="footer-links">
+            <a href="#about">About</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#use-cases">Use Cases</a>
+          </div>
+          <div className="footer-social">
+            {/* Social media links would go here */}
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

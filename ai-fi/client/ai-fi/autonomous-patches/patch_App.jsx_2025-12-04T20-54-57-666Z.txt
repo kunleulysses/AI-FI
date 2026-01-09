@@ -1,0 +1,236 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:54:57.666Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+
+const Header = () => (
+  <header className="header">
+    <h1>ai-fi</h1>
+    <p>Decentralized AI Financial Systems</p>
+  </header>
+);
+
+const SearchForm = ({ onSearch, isLoading }) => {
+  const [query, setQuery] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!query.trim() || isLoading) return;
+    onSearch(query);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="search-form">
+      <input
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Ask anything about the future of finance..."
+        disabled={isLoading}
+        aria-busy={isLoading}
+      />
+      <button type="submit" disabled={isLoading}>
+        {isLoading ? 'Thinking...' : 'Ask'}
+      </button>
+    </form>
+  );
+};
+
+const LoadingSpinner = () => (
+  <div className="loading-container" role="status" aria-live="polite">
+    <div className="spinner"></div>
+    <p>Analyzing...</p>
+  </div>
+);
+
+const ResultsDisplay = ({ data }) => {
+  if (!data) return null;
+  return (
+    <div className="results">
+      <h2>Analysis Result</h2>
+      <pre>{JSON.stringify(data, null, 2)}</pre>
+    </div>
+  );
+};
+
+const ErrorDisplay = ({ message }) => {
+  if (!message) return null;
+  return (
+    <div className="error-display" role="alert">
+      <p>An error occurred: {message}</p>
+    </div>
+  );
+};
+
+function App() {
+  const [isLoading, setIsLoading] = useState(false);
+  const [results, setResults] = useState(null);
+  const [error, setError] = useState(null);
+
+  // Mock API call to simulate network latency and success/failure
+  const fetchAiFiData = (query) => {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (query.toLowerCase().includes('error')) {
+          reject(new Error('Failed to connect to the decentralized oracle. Please try again.'));
+        } else {
+          resolve({
+            query: query,
+            analysis: "Based on current on-chain data and predictive models, the outlook for decentralized financial assets shows a positive trend over the next quarter.",
+            confidence: 0.87,
+            sources: ["Chainlink Data Feeds", "The Graph Indexing Protocol", "Proprietary AI Model v2.1"],
+          });
+        }
+      }, 2500); // Simulate a 2.5-second delay
+    });
+  };
+
+  const handleSearch = async (query) => {
+    setIsLoading(true);
+    setResults(null);
+    setError(null);
+    try {
+      const data = await fetchAiFiData(query);
+      setResults(data);
+    } catch (err) {
+      setError(err.message || 'An unknown error occurred.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="App">
+      <style>{`
+        :root {
+          --primary-color: #007bff;
+          --primary-hover-color: #0056b3;
+          --text-color: #333;
+          --background-color: #f4f7f6;
+          --container-bg: #ffffff;
+          --border-color: #ccc;
+          --error-color: #d9534f;
+          --disabled-color: #aaa;
+        }
+        .App {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+          text-align: center;
+          padding: 2rem;
+          background-color: var(--background-color);
+          min-height: 100vh;
+          color: var(--text-color);
+        }
+        .header { margin-bottom: 2rem; }
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #0a0a0a;
+            margin: 0;
+        }
+        .header p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-top: 0.5rem;
+        }
+        .search-form { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+        .search-form input {
+            width: 50%;
+            max-width: 600px;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-form input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+        }
+        .search-form button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .search-form button:hover:not(:disabled) { background-color: var(--primary-hover-color); }
+        .search-form button:disabled { background-color: var(--disabled-color); cursor: not-allowed; }
+
+        .content-area {
+          margin-top: 2rem;
+          padding: 2rem;
+          background: var(--container-bg);
+          border-radius: 8px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+          min-height: 250px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          text-align: left;
+        }
+
+        .loading-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 1rem;
+          color: #555;
+        }
+        .spinner {
+          border: 4px solid rgba(0, 0, 0, 0.1);
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border-left-color: var(--primary-color);
+          animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        .results { width: 100%; }
+        .results h2 { margin-top: 0; }
+        .results pre {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            border: 1px solid #e9ecef;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .error-display { color: var(--error-color); font-weight: bold; }
+        .initial-prompt { color: #888; }
+      `}</style>
+
+      <Header />
+      <main>
+        <SearchForm onSearch={handleSearch} isLoading={isLoading} />
+        <section className="content-area" aria-live="polite">
+          {isLoading ? (
+            <LoadingSpinner />
+          ) : error ? (
+            <ErrorDisplay message={error} />
+          ) : results ? (
+            <ResultsDisplay data={results} />
+          ) : (
+            <p className="initial-prompt">Enter a query to get started.</p>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export default App;

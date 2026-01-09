@@ -1,0 +1,102 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import './App.css';
+
+// A reusable component to display while content is loading.
+const LoadingSpinner = () => (
+  <div className="container status-container">
+    <div className="spinner"></div>
+    <p>Connecting to AI-FI Systems...</p>
+  </div>
+);
+
+// A reusable component to display server-side errors to the user.
+// This is the user-facing "fix" for unrecoverable server errors like 502.
+const ServerErrorDisplay = ({ error, onRetry }) => (
+  <div className="container status-container">
+    <h1>Service Temporarily Unavailable</h1>
+    <p>
+      We're currently experiencing issues connecting to our servers.
+      This is a temporary problem (Error: {error.message || '502 Bad Gateway'}) and our team is aware of it.
+    </p>
+    <p>Please try again in a few moments.</p>
+    <button onClick={onRetry} className="retry-button">
+      Try Again
+    </button>
+  </div>
+);
+
+// Placeholder for the main application content, rendered on success.
+const MainContent = ({ data }) => (
+  <div className="container">
+    <header className="app-header">
+      <h1>AI-FI Systems Dashboard</h1>
+      <p>Connection established. System is online.</p>
+    </header>
+    <main className="app-main">
+      <h2>System Status:</h2>
+      <pre className="data-preview">
+        {JSON.stringify(data, null, 2)}
+      </pre>
+    </main>
+  </div>
+);
+
+function App() {
+  const [appState, setAppState] = useState({
+    isLoading: true,
+    error: null,
+    data: null,
+  });
+
+  const fetchData = useCallback(async () => {
+    // Reset state for a new fetch attempt, showing the loading indicator
+    setAppState({ isLoading: true, error: null, data: null });
+
+    try {
+      // The API endpoint that is returning a 502 error
+      const response = await fetch('https://aifi.systems/api/v1/status');
+
+      if (!response.ok) {
+        // This handles all non-2xx HTTP status codes, including the problematic 502.
+        // We throw an error to be handled by the catch block.
+        throw new Error(`Server Response: ${response.status}`);
+      }
+
+      const responseData = await response.json();
+      setAppState({ isLoading: false, error: null, data: responseData });
+
+    } catch (err) {
+      // This catches both network errors (e.g., DNS failure) and the thrown HTTP error from above.
+      console.error("Failed to fetch application data:", err);
+      setAppState({ isLoading: false, error: err, data: null });
+    }
+  }, []); // useCallback ensures this function has a stable identity across re-renders.
+
+  // Trigger the initial data fetch when the component mounts.
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  // The retry handler is a simple call to the memoized fetchData function.
+  const handleRetry = () => {
+    fetchData();
+  };
+
+  // Conditional rendering based on the application's current state.
+  if (appState.isLoading) {
+    return <LoadingSpinner />;
+  }
+
+  if (appState.error) {
+    return <ServerErrorDisplay error={appState.error} onRetry={handleRetry} />;
+  }
+
+  if (appState.data) {
+    return <MainContent data={appState.data} />;
+  }
+
+  // Fallback case, though it should ideally not be reached with the logic above.
+  return <div className="container">Unable to render the application.</div>;
+}
+
+export default App;

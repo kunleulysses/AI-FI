@@ -1,0 +1,126 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T02:41:17.286Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Outlet,
+  useLocation,
+  Link
+} from 'react-router-dom';
+import './App.css'; // Assuming a base CSS file for global styles
+
+// --- Loading Indicator Component ---
+// A self-contained, theme-appropriate loading spinner.
+const LoadingSpinner = () => (
+  <>
+    <style>
+      {`
+        .spinner-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 70vh; /* Adjust height to fill the main content area */
+        }
+        .spinner {
+          width: 48px;
+          height: 48px;
+          border: 4px solid rgba(255, 255, 255, 0.2);
+          border-left-color: #ffffff;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+      `}
+    </style>
+    <div className="spinner-container">
+      <div className="spinner"></div>
+    </div>
+  </>
+);
+
+
+// --- Placeholder Components (to simulate the app's structure) ---
+const Navbar = () => (
+  <header style={{ padding: '1rem 2rem', backgroundColor: '#111', borderBottom: '1px solid #333' }}>
+    <nav style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
+      <Link to="/" style={{ color: 'white', textDecoration: 'none', fontWeight: 'bold' }}>AI.FI</Link>
+      <Link to="/agents" style={{ color: '#ccc', textDecoration: 'none' }}>Agents</Link>
+      <Link to="/models" style={{ color: '#ccc', textDecoration: 'none' }}>Models</Link>
+      <Link to="/tools" style={{ color: '#ccc', textDecoration: 'none' }}>Tools</Link>
+    </nav>
+  </header>
+);
+
+const Footer = () => (
+    <footer style={{ padding: '2rem', marginTop: 'auto', backgroundColor: '#111', borderTop: '1px solid #333', textAlign: 'center', color: '#888' }}>
+      © 2024 AI.FI Systems
+    </footer>
+);
+
+const Home = () => <div style={{padding: '2rem'}}><h1>Welcome to AI.FI</h1><p>Discover and interact with various AI agents and models.</p></div>;
+const Agents = () => <div style={{padding: '2rem'}}><h1>Agents</h1><p>List of available agents will be displayed here.</p></div>;
+const Models = () => <div style={{padding: '2rem'}}><h1>Models</h1><p>List of available models will be displayed here.</p></div>;
+const Tools = () => <div style={{padding: '2rem'}}><h1>Tools</h1><p>List of available tools will be displayed here.</p></div>;
+const NotFound = () => <div style={{padding: '2rem'}}><h1>404 - Not Found</h1><p>The page you are looking for does not exist.</p></div>;
+
+
+// --- Main App Layout with Loading Logic ---
+// This component wraps pages, providing the Navbar and handling the loading state.
+const AppLayout = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    // Start loading indicator on route change
+    setIsLoading(true);
+
+    // Simulate a network request (e.g., fetching page data)
+    const timer = setTimeout(() => {
+      setIsLoading(false); // End loading after a delay
+    }, 1200); // 1.2 second delay to simulate fetching
+
+    // Cleanup timer on component unmount or if location changes again
+    return () => clearTimeout(timer);
+  }, [location.pathname]); // Re-run effect when the page route changes
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: '#1a1a1a', color: 'white' }}>
+      <Navbar />
+      <main style={{ flex: 1, padding: '0 2rem' }}>
+        {isLoading ? <LoadingSpinner /> : <Outlet />}
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+// --- App Component with Router Setup ---
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/agents" element={<Agents />} />
+          <Route path="/models" element={<Models />} />
+          <Route path="/tools" element={<Tools />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </Router>
+  );
+}
+
+export default App;

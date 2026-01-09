@@ -1,0 +1,268 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T23:41:02.896Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useRef, useEffect } from 'react';
+
+// Self-contained CSS for styling and loading indicators
+const GlobalStyles = () => (
+  <style>{`
+    :root {
+      --primary-color: #007aff;
+      --background-color: #0f0f12;
+      --text-color: #e0e0e0;
+      --card-background: #1a1a1f;
+      --border-color: #2a2a30;
+      --input-background: #25252b;
+      --button-hover-bg: #0056b3;
+      --disabled-opacity: 0.5;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--background-color);
+      color: var(--text-color);
+    }
+
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      color: #a0a0a0;
+      margin-top: 0.5rem;
+    }
+
+    .main-content {
+      width: 100%;
+      max-width: 700px;
+      background-color: var(--card-background);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .prompt-form {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .prompt-input {
+      flex-grow: 1;
+      padding: 0.75rem 1rem;
+      background-color: var(--input-background);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-color);
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .prompt-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.3);
+    }
+
+    .generate-button {
+      padding: 0.75rem 1.5rem;
+      background-color: var(--primary-color);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .generate-button:hover {
+      background-color: var(--button-hover-bg);
+    }
+    
+    .generate-button:active {
+      transform: scale(0.98);
+    }
+    
+    .generate-button:disabled {
+      background-color: var(--primary-color);
+      opacity: var(--disabled-opacity);
+      cursor: not-allowed;
+    }
+
+    .result-container {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background-color: var(--input-background);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      min-height: 100px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    
+    .placeholder-text {
+        color: #6c6c72;
+    }
+
+    .error-message {
+      color: #ff4d4d;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    
+    .loading-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(26, 26, 31, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid var(--border-color);
+      border-top-color: var(--primary-color);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  `}</style>
+);
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [result, setResult] = useState('');
+  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const resultRef = useRef(null);
+
+  useEffect(() => {
+    // Scroll to result when it updates
+    if (result && resultRef.current) {
+      resultRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [result]);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!prompt.trim() || isLoading) return;
+
+    setIsLoading(true);
+    setError(null);
+    setResult('');
+
+    try {
+      // Simulate an API call
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Mock API response
+      // In a real app, this would be:
+      // const response = await fetch('/api/generate', { ... });
+      // const data = await response.json();
+      // if (!response.ok) throw new Error(data.message || 'API Error');
+      // setResult(data.output);
+
+      const mockResponse = `Generated response for prompt: "${prompt}".\n\nThis is a simulated output demonstrating the loading state functionality. In a real application, this content would be generated by an AI model based on your input. The loading indicator provides visual feedback to the user, improving the overall experience by showing that the system is actively processing the request.`;
+      setResult(mockResponse);
+
+    } catch (err) {
+      setError(err.message || 'An unexpected error occurred. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <GlobalStyles />
+      <div className="app-container">
+        <header className="header">
+          <h1>AI.FI Systems</h1>
+          <p>Enter a prompt to get a response from our AI</p>
+        </header>
+
+        <main className="main-content">
+          {isLoading && (
+            <div className="loading-overlay">
+              <div className="spinner"></div>
+            </div>
+          )}
+          <form onSubmit={handleSubmit} className="prompt-form">
+            <input
+              type="text"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="e.g., Explain quantum computing in simple terms"
+              className="prompt-input"
+              disabled={isLoading}
+            />
+            <button type="submit" className="generate-button" disabled={isLoading}>
+              {isLoading ? 'Generating...' : 'Generate'}
+            </button>
+          </form>
+
+          <div ref={resultRef} className="result-container">
+            {result ? (
+              result
+            ) : (
+              <span className="placeholder-text">
+                Your generated response will appear here...
+              </span>
+            )}
+          </div>
+          
+          {error && <p className="error-message">{error}</p>}
+        </main>
+      </div>
+    </>
+  );
+}
+
+export default App;

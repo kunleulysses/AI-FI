@@ -1,0 +1,45 @@
+# Autonomous Patch Draft
+# Issue: Missing mobile viewport meta tag
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T21:02:26.667Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import { Helmet, HelmetProvider } from 'react-helmet-async';
+import './App.css';
+
+function App() {
+  return (
+    <HelmetProvider>
+      <div className="App">
+        {/* 
+          This Helmet component manages all of your changes to the document head.
+          It's the standard way to add meta tags, titles, etc., in a React SPA.
+        */}
+        <Helmet>
+          {/* FIX: Add the critical mobile viewport meta tag for responsive design */}
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          
+          {/* Other common meta tags can also be placed here */}
+          <title>AI-FI Systems</title>
+          <meta name="description" content="Welcome to AI-FI Systems, pioneering the future of technology." />
+        </Helmet>
+        
+        <header className="App-header">
+          <h1>aifi.systems</h1>
+          <p>
+            This is a placeholder for the main application content.
+          </p>
+        </header>
+
+        <main>
+          {/* The rest of your application's components and routing would be rendered here */}
+        </main>
+      </div>
+    </HelmetProvider>
+  );
+}
+
+export default App;

@@ -1,0 +1,104 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:02:45.037Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Assuming images are in an assets folder
+import logo from './assets/aifi-logo.svg';
+import nvidiaLogo from './assets/nvidia-logo.svg';
+import supermicroLogo from './assets/supermicro-logo.svg';
+import equinixLogo from './assets/equinix-logo.svg';
+import diagramImage from './assets/diagram.png';
+import buildingImage from './assets/building-image.png';
+
+function App() {
+  return (
+    <div className="container">
+      <header className="header">
+        <div className="header-content">
+          <a href="/">
+            <img src={logo} className="logo" alt="Ai-Fi Systems logo" />
+          </a>
+          <a href="mailto:sales@aifi.systems" className="contact-button">
+            Contact Sales
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero-section">
+          <div className="hero-content">
+            <h1>The World’s First AI-Native Operating System for Networks</h1>
+            <p className="subtitle">Self-configuring, self-healing, and self-optimizing.</p>
+            <a href="mailto:sales@aifi.systems" className="get-started-button">
+              Get Started
+            </a>
+            <div className="partners">
+              <span>Powered by</span>
+              <img src={nvidiaLogo} alt="NVIDIA logo" className="partner-logo" />
+              <img src={supermicroLogo} alt="Supermicro logo" className="partner-logo" />
+              <img src={equinixLogo} alt="Equinix logo" className="partner-logo" />
+            </div>
+          </div>
+        </section>
+
+        <section className="ai-native-section">
+          <h2>The World's First AI-Native Networking</h2>
+          <p>
+            We've built the world's first AI-native networking stack, designed to meet the demands of large-scale AI and HPC clusters. Traditional networking solutions are complex, inefficient, and costly. At Ai-Fi Systems, we are taking a fundamentally new, AI-native approach.
+          </p>
+          <img 
+            src={diagramImage} 
+            alt="Diagram of Ai-Fi's AI-native networking architecture, illustrating data sources flowing through a data pipeline to an AI engine that controls network hardware." 
+            className="diagram-image"
+          />
+        </section>
+
+        <section className="building-section">
+          <div className="building-content">
+            <h2>What We're Building</h2>
+            <p>
+              We are building the world’s first AI-native, fully-autonomous, end-to-end networking stack for AI and HPC clusters. Ai-Fi's network operating system is self-configuring, self-monitoring, self-healing, and self-optimizing, delivering unprecedented performance, reliability, and efficiency.
+            </p>
+          </div>
+          <img 
+            src={buildingImage} 
+            alt="A brightly lit server rack with network cables, symbolizing high-performance AI infrastructure." 
+            className="building-image"
+          />
+        </section>
+
+        <section className="join-us-section">
+          <h2>Join Us</h2>
+          <p>
+            We are a team of experienced entrepreneurs and engineers with a track record of building successful companies and shipping innovative products. We are backed by a top-tier venture capital firm and are looking for talented and motivated people to join us.
+          </p>
+          <a href="mailto:careers@aifi.systems" className="contact-button">
+            Contact Us
+          </a>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="footer-content">
+          <a href="/">
+            <img src={logo} className="logo" alt="Ai-Fi Systems logo" />
+          </a>
+          <p className="copyright">© 2024 Ai-Fi Systems. All rights reserved.</p>
+          <div className="social-links">
+            <a href="https://www.linkedin.com/company/aifisystems/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://x.com/aifisystems" target="_blank" rel="noopener noreferrer">X</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

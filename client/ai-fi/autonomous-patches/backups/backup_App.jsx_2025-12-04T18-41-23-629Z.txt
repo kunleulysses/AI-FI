@@ -1,0 +1,111 @@
+import React from 'react';
+import './App.css';
+
+// Assuming assets are imported like this
+import logo from './assets/logo.svg';
+import whatIsAifiDiagram from './assets/what-is-aifi-diagram.svg';
+import securityIcon from './assets/security-icon.svg';
+import costIcon from './assets/cost-icon.svg';
+import performanceIcon from './assets/performance-icon.svg';
+import howItWorksDiagram from './assets/how-it-works-diagram.svg';
+import financialIcon from './assets/financial-icon.svg';
+import healthcareIcon from './assets/healthcare-icon.svg';
+import legalIcon from './assets/legal-icon.svg';
+
+function App() {
+  return (
+    <div className="container">
+      <header className="header">
+        <a href="/">
+          <img src={logo} className="header-logo" alt="AI-FI company logo" />
+        </a>
+        <nav>
+          <a href="#contact" className="contact-button">Contact Us</a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero-section">
+          <div className="hero-content">
+            <img src={logo} className="hero-logo" alt="AI-FI logo" />
+            <h1 className="hero-title">AI on your data, without the data risk</h1>
+            <p className="hero-subtitle">
+              Securely connect your models to your private data, without the risk of data leakage, privacy breaches, or IP theft.
+            </p>
+            <a href="#contact" className="cta-button">Request a demo</a>
+          </div>
+        </section>
+
+        <section id="what-is" className="content-section">
+          <h2>What is AI-FI?</h2>
+          <p className="section-description">
+            AI-FI is a platform for running AI models on your private data without exposing the data to the model. We provide a secure API that sits between your AI model and your data, ensuring that your data is never compromised.
+          </p>
+          <img src={whatIsAifiDiagram} className="diagram" alt="Diagram showing a user's AI model securely connecting to their private data through the AI-FI platform, which prevents data exposure." />
+        </section>
+
+        <section id="why" className="content-section dark-bg">
+          <h2>Why AI-FI?</h2>
+          <div className="features-grid">
+            <div className="feature-item">
+              <img src={securityIcon} className="feature-icon" alt="Shield with a lock icon" />
+              <h3>Security & Privacy</h3>
+              <p>Your data never leaves your environment and is never exposed to the AI model, eliminating the risk of data breaches and ensuring compliance.</p>
+            </div>
+            <div className="feature-item">
+              <img src={costIcon} className="feature-icon" alt="Piggy bank icon" />
+              <h3>Cost Effective</h3>
+              <p>Reduce costs by avoiding the need for expensive data clean rooms or complex privacy-preserving infrastructure.</p>
+            </div>
+            <div className="feature-item">
+              <img src={performanceIcon} className="feature-icon" alt="Rocket ship icon" />
+              <h3>High Performance</h3>
+              <p>Our optimized architecture ensures that your AI models can run at scale with low latency, without compromising on security.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="how-it-works" className="content-section">
+          <h2>How it Works</h2>
+          <img src={howItWorksDiagram} className="diagram" alt="Flowchart explaining the AI-FI process: 1. You provide access to your data. 2. We provide a secure API. 3. You use your AI model without data risk." />
+        </section>
+
+        <section id="use-cases" className="content-section">
+          <h2>Use Cases</h2>
+          <div className="use-cases-grid">
+            <div className="use-case-item">
+              <img src={financialIcon} className="use-case-icon" alt="Bank building icon" />
+              <h4>Financial Services</h4>
+              <p>Analyze sensitive financial data for fraud detection, risk assessment, and personalized banking without compromising customer privacy.</p>
+            </div>
+            <div className="use-case-item">
+              <img src={healthcareIcon} className="use-case-icon" alt="Medical cross icon" />
+              <h4>Healthcare</h4>
+              <p>Train medical AI models on patient data for diagnostics and treatment plans while complying with HIPAA and other privacy regulations.</p>
+            </div>
+            <div className="use-case-item">
+              <img src={legalIcon} className="use-case-icon" alt="Scales of justice icon" />
+              <h4>Legal</h4>
+              <p>Leverage AI for legal research and document analysis on confidential case files without risking attorney-client privilege.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section dark-bg">
+          <h2>Ready to get started?</h2>
+          <p>Contact us to learn more about how AI-FI can help you unlock the power of your data, securely.</p>
+          <a href="mailto:contact@aifi.systems" className="cta-button">Contact Us</a>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="footer-content">
+          <img src={logo} className="footer-logo" alt="AI-FI company logo" />
+          <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Fi Demo: Marketing Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            500: '#14b8a6',
+                            900: '#134e4a',
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body
+    class="flex items-center justify-center min-h-screen bg-slate-50 overflow-hidden selection:bg-teal-100 selection:text-teal-900">
+
+    <div class="w-full max-w-6xl p-10 space-y-10">
+        <!-- Header -->
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-5">
+                <div class="p-1 rounded-xl bg-white shadow-lg shadow-slate-200 border border-slate-100">
+                    <img src="/assets/logo.png" alt="AI-Fi Logo" class="w-12 h-12 object-contain">
+                </div>
+                <div>
+                    <h1 class="text-3xl font-black tracking-tight text-slate-900">Marketing Agent</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span
+                            class="bg-indigo-50 text-indigo-700 text-xs font-bold px-2 py-0.5 rounded tracking-wide uppercase border border-indigo-100">Campaign
+                            Active</span>
+                        <span class="text-slate-500 font-medium text-sm">Q4_Growth_Scale</span>
+                    </div>
+                </div>
+            </div>
+            <div class="text-right">
+                <div class="text-4xl font-black text-slate-900 transform transition-all duration-300" id="roi-display">
+                    ROI: 0.8x</div>
+                <div class="text-red-600 text-[10px] font-bold uppercase tracking-widest mt-2 bg-red-50 inline-block px-3 py-1 rounded-full border border-red-100"
+                    id="roi-status">BURNING CASH</div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="grid grid-cols-3 gap-8 h-[500px]">
+
+            <!-- Live Chart (Left 2/3) -->
+            <div
+                class="col-span-2 bg-white rounded-2xl border border-slate-200 p-8 shadow-xl shadow-slate-200/40 relative ring-1 ring-slate-900/5">
+                <canvas id="campaignChart"></canvas>
+
+                <!-- Sniper Overlay -->
+                <div id="sniper-overlay"
+                    class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center hidden opacity-0 transition-opacity duration-500">
+                    <div
+                        class="w-32 h-32 border-[6px] border-red-500 rounded-full flex items-center justify-center animate-pulse">
+                        <div class="w-24 h-24 bg-red-500/10 rounded-full backdrop-blur-sm"></div>
+                        <div class="absolute w-full h-0.5 bg-red-500/40"></div>
+                        <div class="absolute h-full w-0.5 bg-red-500/40"></div>
+                    </div>
+                    <div
+                        class="mt-4 bg-red-600 text-white px-3 py-1 rounded text-xs font-bold tracking-widest uppercase">
+                        Target Locked</div>
+                </div>
+            </div>
+
+            <!-- Action Panel (Right 1/3) -->
+            <div
+                class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between relative overflow-hidden shadow-xl shadow-slate-200/40 ring-1 ring-slate-900/5">
+                <div class="space-y-4">
+                    <h3
+                        class="text-slate-400 text-[10px] font-bold uppercase tracking-widest border-b border-slate-100 pb-3">
+                        Active Channels</h3>
+
+                    <!-- Facebook (Bad) -->
+                    <div class="p-4 bg-white rounded-xl border border-red-100 shadow-sm flex items-center justify-between transition-all duration-500 group"
+                        id="fb-card">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2.5 h-2.5 rounded-full bg-red-500 ring-4 ring-red-50"></div>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Facebook Ads</div>
+                                <div class="text-xs text-slate-500 font-medium mt-0.5">$500/day</div>
+                            </div>
+                        </div>
+                        <div
+                            class="text-red-700 font-mono text-xs font-bold bg-red-50 px-2 py-1 rounded border border-red-100">
+                            ROI 0.4</div>
+                    </div>
+
+                    <!-- Google (Good) -->
+                    <div class="p-4 bg-slate-50 rounded-xl border border-transparent flex items-center justify-between transition-all duration-500 opacity-60"
+                        id="google-card">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-50"></div>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Google Search</div>
+                                <div class="text-xs text-slate-500 font-medium mt-0.5">$200/day</div>
+                            </div>
+                        </div>
+                        <div
+                            class="text-emerald-700 font-mono text-xs font-bold bg-emerald-50 px-2 py-1 rounded border border-emerald-100">
+                            ROI 4.2</div>
+                    </div>
+                </div>
+
+                <!-- AI Log -->
+                <div class="mt-8 font-mono text-[10px] space-y-3 text-slate-500 bg-slate-50 p-5 rounded-xl border border-slate-100"
+                    id="action-log">
+                    <div>> Monitoring active...</div>
+                </div>
+
+                <!-- Notification -->
+                <div id="success-notification"
+                    class="absolute bottom-6 left-6 right-6 bg-emerald-600 text-white p-5 rounded-2xl font-bold text-center shadow-2xl shadow-emerald-200 transform translate-y-[200%] transition-transform duration-500 z-20">
+                    <div class="flex items-center justify-center gap-2 mb-1">
+                        <svg class="w-6 h-6 text-emerald-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-lg tracking-tight">Reallocation Complete</span>
+                    </div>
+                    <div class="text-xs font-medium text-emerald-100">Budget moved to High-ROI Channel</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('campaignChart').getContext('2d');
+        const fbCard = document.getElementById('fb-card');
+        const googleCard = document.getElementById('google-card');
+        const actionLog = document.getElementById('action-log');
+        const roiDisplay = document.getElementById('roi-display');
+        const roiStatus = document.getElementById('roi-status');
+        const notification = document.getElementById('success-notification');
+        const sniper = document.getElementById('sniper-overlay');
+
+        const initialData = {
+            labels: ['10:00', '10:15', '10:30', '10:45', '11:00', '11:15'],
+            datasets: [{
+                label: 'Cost',
+                borderColor: '#ef4444',
+                backgroundColor: 'rgba(239, 68, 68, 0.05)',
+                borderWidth: 3,
+                data: [100, 120, 150, 200, 250, 300],
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#ef4444'
+            }, {
+                label: 'Revenue',
+                borderColor: '#10b981',
+                backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                borderWidth: 3,
+                data: [50, 60, 55, 60, 50, 40],
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#10b981'
+            }]
+        };
+
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: initialData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: true, labels: { usePointStyle: true, boxWidth: 6, color: '#64748b', font: { family: 'Inter', weight: '600', size: 11 } } } },
+                scales: {
+                    x: { grid: { color: '#f1f5f9', drawBorder: false }, ticks: { color: '#94a3b8', font: { family: 'Inter', size: 10 } } },
+                    y: { grid: { color: '#f1f5f9', drawBorder: false }, ticks: { color: '#94a3b8', font: { family: 'Inter', size: 10 } } }
+                },
+                elements: { point: { radius: 0, hoverRadius: 6, hoverBorderWidth: 3 } }
+            }
+        });
+
+        const log = (msg) => {
+            const d = document.createElement('div');
+            d.innerHTML = `> ${msg}`;
+            d.className = 'text-slate-600 font-medium';
+            if (msg.includes("KILL")) d.className = "text-red-600 font-bold bg-red-50 -mx-2 px-2 py-1 rounded";
+            if (msg.includes("Reallocating")) d.className = "text-emerald-600 font-bold bg-emerald-50 -mx-2 px-2 py-1 rounded";
+            actionLog.appendChild(d);
+        }
+
+        const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+        async function runDemo() {
+            await wait(1000);
+            log("Alert: Facebook Ads CPA > $150");
+
+            await wait(1000);
+            log("Decision: KILL Campaign 'FB_Retargeting'");
+
+            // Sniper Effect
+            sniper.classList.remove('hidden');
+            setTimeout(() => sniper.classList.remove('opacity-0'), 50);
+
+            await wait(1200);
+            fbCard.classList.add('opacity-30', 'grayscale', 'scale-95');
+            fbCard.classList.remove('bg-white', 'shadow-sm', 'border-red-100');
+            fbCard.classList.add('bg-slate-50', 'border-slate-100');
+
+            await wait(800);
+            sniper.classList.add('opacity-0');
+            log(`Reallocating budget to 'Google Search'`);
+
+            await wait(1000);
+            // Boost Google
+            googleCard.classList.remove('bg-slate-50', 'border-transparent', 'opacity-60');
+            googleCard.classList.add('bg-white', 'border-emerald-100', 'shadow-lg', 'scale-105', 'z-10');
+            googleCard.querySelector('.text-slate-500').textContent = "$700/day";
+            googleCard.querySelector('.text-slate-500').classList.add('text-emerald-700', 'font-bold');
+
+            await wait(1000);
+            // Update Chart
+            chart.data.labels.push('11:30', '11:45', '12:00');
+            chart.data.datasets[0].data.push(100, 100, 100); // Cost drops/stabilizes
+            chart.data.datasets[1].data.push(200, 400, 600); // Revenue explodes
+            chart.update();
+
+            roiDisplay.textContent = "ROI: 4.5x";
+            roiDisplay.className = "text-4xl font-black text-emerald-600";
+            roiStatus.textContent = "PROFITABLE";
+            roiStatus.className = "text-emerald-800 text-[10px] font-bold uppercase tracking-widest mt-2 bg-emerald-100 inline-block px-3 py-1 rounded-full border border-emerald-200";
+
+            notification.classList.remove('translate-y-[200%]');
+        }
+
+        runDemo();
+    </script>
+</body>
+
+</html>

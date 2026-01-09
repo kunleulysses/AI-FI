@@ -1,0 +1,147 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T13:54:02.860Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+// Assuming assets are imported from a central location
+import logo from './assets/logo.svg';
+import whatWeDoImage from './assets/what-we-do.png';
+import optimizationIcon from './assets/optimization-icon.svg';
+import analyticsIcon from './assets/analytics-icon.svg';
+import detectionIcon from './assets/detection-icon.svg';
+import nvidiaLogo from './assets/nvidia-logo.png';
+import intelLogo from './assets/intel-logo.png';
+import awsLogo from './assets/aws-logo.png';
+import linkedinIcon from './assets/linkedin-icon.svg';
+
+function App() {
+  return (
+    <div className="bg-gray-900 text-white font-sans">
+      {/* Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-80 backdrop-blur-md">
+        <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
+          <a href="#">
+            <img src={logo} className="h-8" alt="Ai-Fi Systems logo" />
+          </a>
+          <div className="hidden md:flex space-x-8">
+            <a href="#what-we-do" className="hover:text-blue-400 transition-colors">What we do</a>
+            <a href="#technology" className="hover:text-blue-400 transition-colors">Our Technology</a>
+            <a href="#contact" className="hover:text-blue-400 transition-colors">Contact</a>
+          </div>
+          <button className="md:hidden text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        {/* Hero Section */}
+        <section className="relative h-screen flex items-center justify-center text-center bg-cover bg-center" style={{ backgroundImage: "url('/path-to-hero-background.mp4')" }}>
+          {/* Background video/image handled by CSS, no img tag here */}
+          <div className="absolute inset-0 bg-black opacity-50"></div>
+          <div className="relative z-10 px-6">
+            <h1 className="text-5xl md:text-7xl font-bold mb-4">The Future of Network Intelligence</h1>
+            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
+              Ai-Fi Systems leverages cutting-edge AI to deliver unparalleled performance, reliability, and security for next-generation wireless networks.
+            </p>
+          </div>
+        </section>
+
+        {/* What We Do Section */}
+        <section id="what-we-do" className="py-20 bg-gray-800">
+          <div className="container mx-auto px-6">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold">Harnessing AI to Revolutionize Network Performance</h2>
+              <p className="text-lg text-gray-400 mt-4">We provide a holistic, AI-driven platform for intelligent network automation and optimization.</p>
+            </div>
+            <div className="flex flex-col md:flex-row items-center gap-12">
+              <div className="md:w-1/2">
+                <img src={whatWeDoImage} className="rounded-lg shadow-2xl" alt="Futuristic cityscape with glowing data streams connecting buildings, representing AI-driven network optimization." />
+              </div>
+              <div className="md:w-1/2 space-y-8">
+                <div className="flex items-start gap-4">
+                  <img src={optimizationIcon} className="h-10 w-10 mt-1" alt="AI-Powered Network Optimization icon" />
+                  <div>
+                    <h3 className="text-2xl font-semibold">AI-Powered Network Optimization</h3>
+                    <p className="text-gray-400 mt-2">Dynamically allocate resources and optimize network parameters in real-time for peak performance and efficiency.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <img src={analyticsIcon} className="h-10 w-10 mt-1" alt="Predictive Analytics icon" />
+                  <div>
+                    <h3 className="text-2xl font-semibold">Predictive Analytics</h3>
+                    <p className="text-gray-400 mt-2">Forecast network congestion, potential failures, and user behavior to proactively enhance quality of service.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <img src={detectionIcon} className="h-10 w-10 mt-1" alt="Automated Anomaly Detection icon" />
+                  <div>
+                    <h3 className="text-2xl font-semibold">Automated Anomaly Detection</h3>
+                    <p className="text-gray-400 mt-2">Instantly identify and mitigate security threats and performance issues with our intelligent, self-learning algorithms.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Our Technology Section */}
+        <section id="technology" className="py-20">
+          <div className="container mx-auto px-6 text-center">
+            <h2 className="text-4xl font-bold mb-4">Our Technology</h2>
+            <p className="text-lg text-gray-400 max-w-3xl mx-auto">
+              Our platform is built on a foundation of proprietary machine learning models, real-time data processing, and a scalable microservices architecture. We integrate seamlessly with existing network infrastructure to provide a powerful layer of intelligence that drives autonomous operations.
+            </p>
+          </div>
+        </section>
+
+        {/* Partners Section */}
+        <section className="py-20 bg-gray-800">
+          <div className="container mx-auto px-6 text-center">
+            <h2 className="text-3xl font-bold mb-8">Trusted by Industry Leaders</h2>
+            <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
+              <img src={nvidiaLogo} className="h-12" alt="NVIDIA Inception logo" />
+              <img src={intelLogo} className="h-16" alt="Intel Network Builders logo" />
+              <img src={awsLogo} className="h-16" alt="AWS Partner Network logo" />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer id="contact" className="bg-gray-900 py-12">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div>
+              <a href="#">
+                <img src={logo} className="h-8 mb-4 md:mb-0 mx-auto md:mx-0" alt="Ai-Fi Systems logo" />
+              </a>
+              <p className="text-gray-400 mt-4">Innovating the future of wireless connectivity.</p>
+            </div>
+            <div className="mt-8 md:mt-0">
+              <h4 className="font-semibold text-lg mb-2">Contact Us</h4>
+              <a href="mailto:info@aifi.systems" className="text-gray-400 hover:text-blue-400">info@aifi.systems</a>
+              <div className="flex justify-center md:justify-start space-x-4 mt-4">
+                <a href="https://www.linkedin.com/company/ai-fi-systems/" target="_blank" rel="noopener noreferrer">
+                  <img src={linkedinIcon} className="h-6 w-6" alt="LinkedIn" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-gray-700 mt-8 pt-6 text-center text-gray-500 text-sm">
+            <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

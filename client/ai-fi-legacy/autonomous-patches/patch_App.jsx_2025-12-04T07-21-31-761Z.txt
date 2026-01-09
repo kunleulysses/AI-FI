@@ -1,0 +1,93 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T07:21:31.761Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+// Component imports (assuming they exist in the specified paths)
+import Intro from './components/Intro/Intro';
+import Features from './components/Features/Features';
+import About from './components/About/About';
+import Contact from './components/Contact/Contact';
+import Footer from './components/Footer/Footer';
+
+/**
+ * A self-contained loading spinner component displayed during initial app load.
+ * Styled to match the dark theme of the application.
+ */
+const LoadingSpinner = () => (
+  <div style={{
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100vh',
+    width: '100%',
+    backgroundColor: '#0a0a0a', // Matching site background
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    zIndex: 9999,
+  }}>
+    <style>
+      {`
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        .app-content-fade-in {
+          animation: fadeInAnimation ease 1s;
+          animation-iteration-count: 1;
+          animation-fill-mode: forwards;
+        }
+        @keyframes fadeInAnimation {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+      `}
+    </style>
+    <div style={{
+      border: '6px solid #2a2a2a',
+      borderTop: '6px solid #4a00e0', // Accent color matching the site's theme
+      borderRadius: '50%',
+      width: '60px',
+      height: '60px',
+      animation: 'spin 1.5s linear infinite',
+    }}></div>
+  </div>
+);
+
+
+function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate network requests, asset loading, etc.
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1800); // 1.8 seconds for a smooth perceived load time
+
+    // Cleanup the timer if the component unmounts
+    return () => clearTimeout(timer);
+  }, []); // Empty dependency array ensures this runs only once on mount
+
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+
+  return (
+    <div className="App app-content-fade-in">
+      <Intro />
+      <Features />
+      <About />
+      <Contact />
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

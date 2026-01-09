@@ -1,0 +1,32 @@
+# AI-Fi Passwordless Sudo Configuration
+# This file grants the AI-Fi daemon user passwordless sudo for essential system operations
+# 
+# SECURITY WARNING: This grants extensive privileges. Only use in controlled environments.
+#
+# Installation:
+#   sudo visudo -f /etc/sudoers.d/aifi
+#   (paste this content, then save)
+#
+# Verification:
+#   sudo -u <aifi-user> sudo -n true
+#
+# User running AI-Fi daemon (replace with actual username)
+# Common usernames: macpro, aifi, ubuntu, etc.
+
+# Replace USER_RUNNING_AIFI with the actual user
+USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: ALL
+
+# More restrictive option (recommended for production):
+# Only allow specific commands
+
+# USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart *
+# USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: /usr/bin/systemctl stop *
+# USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: /usr/bin/systemctl start *
+# USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: /usr/bin/systemctl status *
+# USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: /usr/bin/apt-get update
+# USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: /usr/bin/apt-get upgrade *
+# USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: /usr/bin/apt-get install *
+# USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: /usr/bin/npm install *
+# USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: /bin/kill *
+# USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: /usr/sbin/iptables *
+# USER_RUNNING_AIFI ALL=(ALL) NOPASSWD: /usr/sbin/ufw *

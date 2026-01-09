@@ -1,0 +1,132 @@
+{
+  "version": "1.0.0",
+  "lastModified": "2025-12-14T00:35:36.565Z",
+  "clients": [
+    {
+      "sigilDna": "sigil_aifi_general_001",
+      "name": "General AI-Fi Context",
+      "industry": "General Business",
+      "location": "Global",
+      "budget": 0,
+      "mission": "Autonomous optimization of business operations across all verticals.",
+      "products": [],
+      "competitors": [],
+      "registeredAt": "2025-01-01T00:00:00Z",
+      "lastInteraction": "2025-01-01T00:00:00Z",
+      "interactions": 0,
+      "recommendations": [],
+      "outcomes": [],
+      "apiCredentials": {}
+    },
+    {
+      "sigilDna": "sigil_examplea_cannabis_001",
+      "name": "Example A Cannabis",
+      "industry": "Cannabis Retail",
+      "location": "California",
+      "budget": 50000,
+      "mission": "Provide premium cannabis products with full regulatory compliance",
+      "products": [
+        "OG Kush Flower",
+        "Blue Dream Cartridges",
+        "Wellness Tinctures",
+        "Pre-Roll Packs",
+        "Gummy Edibles"
+      ],
+      "competitors": [
+        "Green Leaf Dispensary",
+        "Canna Care",
+        "Herbal Solutions"
+      ],
+      "registeredAt": "2025-12-07T06:06:00Z",
+      "lastInteraction": "2025-12-07T06:06:00Z",
+      "interactions": 1,
+      "recommendations": [
+        {
+          "type": "scaling_roadmap",
+          "description": "Implement API integrations, feature modules, and monitoring dashboards",
+          "status": "completed",
+          "timestamp": "2025-12-07T06:06:00Z"
+        }
+      ],
+      "outcomes": [],
+      "apiCredentials": {
+        "metrc": {
+          "configured": false,
+          "envVars": [
+            "METRC_VENDOR_API_KEY",
+            "METRC_USER_API_KEY",
+            "METRC_LICENSE_NUMBER"
+          ]
+        },
+        "pos": {
+          "provider": "flowhub",
+          "configured": false,
+          "envVars": [
+            "POS_API_KEY",
+            "POS_LOCATION_ID"
+          ]
+        },
+        "finance": {
+          "provider": "quickbooks",
+          "configured": false,
+          "envVars": [
+            "FINANCE_API_KEY",
+            "FINANCE_COMPANY_ID"
+          ]
+        },
+        "marketIntel": {
+          "provider": "headset",
+          "configured": false,
+          "envVars": [
+            "MARKET_INTEL_API_KEY"
+          ]
+        }
+      }
+    },
+    {
+      "sigilDna": "sigil_eyJ2ZXJzaW9uIjoiMS4wLjQyNCIsInN5bnRheCI6Ik5lYnVsYVByb3RvY29sIiwicmVzb25hbmNlX2tleSI6ImZhZDliMjZiOTYwYzk5ZTU0MjdhNWUyMWFhY2IxZjlkIiwiZW5jb2RpbmciOiJ1dGYtOCIsImNyZWF0ZWRfYXQiOiIyMDI1LTEyLTEzVDIyOjQ2OjE5LjYwOVoifQ==",
+      "name": "FutureMotion",
+      "industry": "Construction",
+      "location": "Unknown",
+      "budget": 0,
+      "mission": "",
+      "products": [],
+      "competitors": [],
+      "registeredAt": "2025-12-13T22:46:19.609Z",
+      "lastInteraction": "2025-12-13T22:46:19.609Z",
+      "interactions": 0,
+      "recommendations": [],
+      "outcomes": []
+    },
+    {
+      "sigilDna": "sigil_eyJ2ZXJzaW9uIjoiMS4wLjk4MCIsInN5bnRheCI6IlF1YW50dW1GbHV4IiwicmVzb25hbmNlX2tleSI6ImI4N2Q4OTQwZDM0Y2M1NWU0MWI2ZTBhNzkxOTA3YTY0IiwiZW5jb2RpbmciOiJ1dGYtOCIsImNyZWF0ZWRfYXQiOiIyMDI1LTEyLTE0VDAwOjI1OjE2LjEzNFoifQ==",
+      "name": "NovaTech Solutions",
+      "industry": "saas",
+      "location": "Unknown",
+      "budget": 0,
+      "mission": "",
+      "products": [],
+      "competitors": [],
+      "registeredAt": "2025-12-14T00:25:16.134Z",
+      "lastInteraction": "2025-12-14T00:25:16.134Z",
+      "interactions": 0,
+      "recommendations": [],
+      "outcomes": []
+    },
+    {
+      "sigilDna": "sigil_eyJ2ZXJzaW9uIjoiMS4wLjYxNiIsInN5bnRheCI6IlZlbHZldFN5bnRheCIsInJlc29uYW5jZV9rZXkiOiIxYTU3ZGJhODVmZTMwZmMyYjlkZjYzNTFhZGIxNWU0NiIsImVuY29kaW5nIjoidXRmLTgiLCJjcmVhdGVkX2F0IjoiMjAyNS0xMi0xNFQwMDozNTozNi41NjVaIn0=",
+      "name": "SpiralTest Inc",
+      "industry": "technology",
+      "location": "Unknown",
+      "budget": 0,
+      "mission": "",
+      "products": [],
+      "competitors": [],
+      "registeredAt": "2025-12-14T00:35:36.565Z",
+      "lastInteraction": "2025-12-14T00:35:36.565Z",
+      "interactions": 0,
+      "recommendations": [],
+      "outcomes": []
+    }
+  ]
+}

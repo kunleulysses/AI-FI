@@ -1,0 +1,109 @@
+.quest-tracker {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    width: 300px;
+    background: rgba(10, 15, 30, 0.6);
+    backdrop-filter: blur(8px);
+    border-left: 2px solid rgba(100, 200, 255, 0.5);
+    padding: 1rem;
+    color: #e0f0ff;
+    font-family: 'Orbitron', sans-serif;
+    /* Assuming this font is available or similar tech font */
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    /* Let clicks pass through */
+    transition: opacity 0.3s ease;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.quest-tracker__header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.5rem;
+}
+
+.quest-tracker__icon {
+    color: #00d2ff;
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.7;
+        text-shadow: 0 0 5px #00d2ff;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 15px #00d2ff;
+    }
+
+    100% {
+        opacity: 0.7;
+        text-shadow: 0 0 5px #00d2ff;
+    }
+}
+
+.quest-tracker__title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.quest-tracker__objectives {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.quest-tracker__objective {
+    display: flex;
+    align-items: flex-start;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+    opacity: 0.9;
+    transition: color 0.3s ease;
+}
+
+.quest-tracker__objective.is-complete {
+    color: #88ffaa;
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.quest-tracker__checkbox {
+    margin-right: 0.5rem;
+    color: #00d2ff;
+    font-weight: bold;
+}
+
+.quest-tracker__text {
+    flex: 1;
+}
+
+.quest-tracker__count {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+}

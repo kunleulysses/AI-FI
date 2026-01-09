@@ -1,0 +1,32 @@
+{
+  "theme": "Teal/Silver/White (Strict)",
+  "components": [
+    {
+      "name": "Hero",
+      "type": "Immersive 3D Space",
+      "detail": "Use Framer Motion for scroll-linked parallax opacity. Background must remain the autonomous Imagen 3 asset."
+    },
+    {
+      "name": "Navigation",
+      "type": "Floating Dock",
+      "detail": "Mac-style dock or floating pill navbar. Blur backdrop."
+    },
+    {
+      "name": "Features",
+      "type": "Bento Grid v4",
+      "detail": "Glassmorphism (Backdrop Filter Blur). 1px Border gradients (Teal-to-Transparent). Tilt effect on hover."
+    },
+    {
+      "name": "Typography",
+      "type": "Swiss Style",
+      "detail": "Massive headings (8xl). Tight tracking. High contrast."
+    }
+  ],
+  "physics": {
+    "library": "framer-motion",
+    "spring": {
+      "stiffness": 100,
+      "damping": 20
+    }
+  }
+}

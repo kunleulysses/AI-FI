@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* --- Light Mode / Default Theme --- */
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f7f8fa;
+    --surface-panel: rgba(255, 255, 255, 0.8); /* For glassmorphism panels */
+    --border: rgba(0, 0, 0, 0.08);
+    --text: #0b0f14;
+    --muted: rgba(11, 15, 20, 0.62);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    --scrollbar-thumb: rgba(0, 0, 0, 0.2);
+    --scrollbar-thumb-hover: rgba(0, 0, 0, 0.3);
+
+    /* --- Brand & Accent Colors --- */
+    --teal-1: #27d7d3;
+    --teal-2: #089aa2;
+    --steel: #bfc7d1;
+    --graphite: #2b2f36;
+    --accent-gradient: linear-gradient(135deg, var(--teal-1), var(--teal-2));
+
+    /* Console-specific Accents */
+    --amber: #ffb020;
+    --soft-red: #ff5a6b;
+  }
+
+  body {
+    @apply bg-[var(--bg)] text-[var(--text)] font-sans antialiased;
+  }
+
+  /* --- Dark Mode / Console Theme Overrides --- */
+  /* Applied to a parent element (e.g., <body>) to switch themes */
+  .console-mode {
+    --bg: #070a0f;
+    --surface: #0b101a;
+    --surface-2: #0f1624;
+    --surface-panel: rgba(15, 22, 36, 0.8); /* For glassmorphism panels */
+    --border: rgba(255, 255, 255, 0.08);
+    --text: rgba(255, 255, 255, 0.92);
+    --muted: rgba(255, 255, 255, 0.62);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.2);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* A single, theme-aware panel utility for glassmorphism effects */
+  .ui-panel {
+    @apply bg-[var(--surface-panel)] backdrop-blur-md border border-[var(--border)];
+  }
+
+  /* Slow pulse for consciousness orb */
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  /* Cross-browser, theme-aware scrollbar styling */
+  .custom-scrollbar {
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+
+    /* WebKit (Chrome, Safari, Edge) */
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+}
+
+/* Custom Animations */
+@keyframes pulse-slow {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(34, 211, 238, 0.6);
+  }
+}

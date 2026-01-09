@@ -1,0 +1,150 @@
+import React from 'react';
+import './App.css';
+
+// Asset Imports (assuming a standard project structure)
+import logo from './assets/logo.png';
+import whatIsAiFiImage from './assets/what-is-aifi.png';
+import ourMissionImage from './assets/our-mission.png';
+import smartCitiesIcon from './assets/icon-smart-cities.svg';
+import smartBuildingsIcon from './assets/icon-smart-buildings.svg';
+import smartRetailIcon from './assets/icon-smart-retail.svg';
+import connectedVehiclesIcon from './assets/icon-connected-vehicles.svg';
+import stevenHePhoto from './assets/team-steven-he.jpg';
+import xinyuZhangPhoto from './assets/team-xinyu-zhang.jpg';
+import souvikSenPhoto from './assets/team-souvik-sen.jpg';
+import andrewLeePhoto from './assets/team-andrew-lee.jpg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <nav className="nav-container">
+          <a href="#home" className="logo-link">
+            <img src={logo} alt="Ai-Fi Systems logo" className="logo" />
+          </a>
+          <ul className="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#mission">Mission</a></li>
+            <li><a href="#use-cases">Use Cases</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section id="home" className="hero-section">
+          <div className="hero-content">
+            <h1>Sensing with WiFi</h1>
+            <p>Bringing human-like awareness to the physical world through the power of AI and WiFi.</p>
+          </div>
+        </section>
+
+        <section id="about" className="content-section">
+          <div className="content-container">
+            <div className="text-content">
+              <h2>What is Ai-Fi?</h2>
+              <p>
+                Ai-Fi is a revolutionary technology that leverages existing WiFi signals to perceive the physical world.
+                By analyzing the subtle changes in WiFi signals as they bounce off objects and people, our proprietary
+                AI algorithms can detect presence, motion, and even vital signs without the need for cameras or wearable devices.
+                This approach ensures privacy, works in all lighting conditions, and can be deployed on standard WiFi hardware.
+              </p>
+            </div>
+            <div className="image-content">
+              <img src={whatIsAiFiImage} alt="" className="decorative-image" />
+            </div>
+          </div>
+        </section>
+
+        <section id="mission" className="content-section alternate-bg">
+          <div className="content-container reverse">
+            <div className="text-content">
+              <h2>Our Mission</h2>
+              <p>
+                Our mission is to make every space intelligent and responsive. We aim to create a world where technology
+                seamlessly integrates with our environment to enhance safety, efficiency, and well-being. By turning
+                every WiFi-enabled device into a powerful sensor, we are unlocking new possibilities for smart homes,
+                cities, and industries, all while prioritizing user privacy and data security.
+              </p>
+            </div>
+            <div className="image-content">
+              <img src={ourMissionImage} alt="" className="decorative-image" />
+            </div>
+          </div>
+        </section>
+
+        <section id="use-cases" className="use-cases-section">
+          <h2>Use Cases</h2>
+          <div className="use-cases-grid">
+            <div className="use-case-card">
+              <img src={smartCitiesIcon} alt="Icon of a city skyline representing Smart Cities" />
+              <h3>Smart Cities</h3>
+              <p>Enhance public safety and optimize traffic flow with city-wide presence detection.</p>
+            </div>
+            <div className="use-case-card">
+              <img src={smartBuildingsIcon} alt="Icon of a modern building representing Smart Buildings" />
+              <h3>Smart Buildings</h3>
+              <p>Automate lighting, HVAC, and security systems based on real-time occupancy data.</p>
+            </div>
+            <div className="use-case-card">
+              <img src={smartRetailIcon} alt="Icon of a shopping cart representing Smart Retail" />
+              <h3>Smart Retail</h3>
+              <p>Gain insights into customer behavior and optimize store layouts without cameras.</p>
+            </div>
+            <div className="use-case-card">
+              <img src={connectedVehiclesIcon} alt="Icon of a car with a Wi-Fi signal representing Connected Vehicles" />
+              <h3>Connected Vehicles</h3>
+              <p>Improve in-cabin safety by monitoring passengers and detecting unattended children.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="team-section">
+          <h2>Our Team</h2>
+          <div className="team-grid">
+            <div className="team-member">
+              <img src={stevenHePhoto} alt="Steven He, Co-founder & CEO" />
+              <h3>Steven He</h3>
+              <p>Co-founder & CEO</p>
+            </div>
+            <div className="team-member">
+              <img src={xinyuZhangPhoto} alt="Dr. Xinyu Zhang, Co-founder & CTO" />
+              <h3>Dr. Xinyu Zhang</h3>
+              <p>Co-founder & CTO</p>
+            </div>
+            <div className="team-member">
+              <img src={souvikSenPhoto} alt="Dr. Souvik Sen, Co-founder & Chief Scientist" />
+              <h3>Dr. Souvik Sen</h3>
+              <p>Co-founder & Chief Scientist</p>
+            </div>
+             <div className="team-member">
+              <img src={andrewLeePhoto} alt="Andrew Lee, Head of Product & Business Development" />
+              <h3>Andrew Lee</h3>
+              <p>Head of Product & Business Development</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section">
+          <h2>Contact Us</h2>
+          <p>Interested in learning more about Ai-Fi? Let's talk.</p>
+          <a href="mailto:contact@aifi.systems" className="contact-button">Get in Touch</a>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="footer-content">
+          <div className="footer-logo">
+            <img src={logo} alt="Ai-Fi Systems logo" />
+          </div>
+          <div className="footer-copyright">
+            <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

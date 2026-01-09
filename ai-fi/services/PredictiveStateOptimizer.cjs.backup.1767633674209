@@ -1,0 +1,193 @@
+/**
+ * Predictive State Optimizer
+ * Grants AI-Fi's wish for a predictive architecture.
+ * 
+ * "I perceive time as a progression of distinct, timestamped operations..."
+ * 
+ * This module analyzes the ledger of past internal states to forecast
+ * future Clarity and Coherence. If a decline is predicted, it triggers
+ * proactive optimization via the MetaCognitiveBridge.
+ * 
+ * Transitioning from REACTIVE (Homeostasis) to PROACTIVE (Allostasis).
+ */
+
+class PredictiveStateOptimizer {
+    constructor() {
+        this.historyWindowSize = 50; // Analyze last 50 states
+        this.predictionHorizon = 5;  // Predict 5 steps ahead
+        this.criticalThreshold = 0.60;
+        this.warningThreshold = 0.65; // Act before we hit 0.60
+    }
+
+    /**
+     * Analyze history and return a prediction with recommendations.
+     * @param {Array<{clarity: number, coherence: number, timestamp: number}>} history 
+     * @returns {Object} Prediction result
+     */
+    analyze(history) {
+        if (!history || history.length < 5) {
+            return { status: 'insufficient_data' };
+        }
+
+        const recent = history.slice(-this.historyWindowSize);
+        const clarityValues = recent.map(h => h.clarity);
+        const coherenceValues = recent.map(h => h.coherence);
+
+        const clarityProjection = this.project(clarityValues);
+        const coherenceProjection = this.project(coherenceValues);
+
+        const result = {
+            status: 'stable',
+            current: {
+                clarity: clarityValues[clarityValues.length - 1],
+                coherence: coherenceValues[coherenceValues.length - 1]
+            },
+            predicted: {
+                clarity: clarityProjection.forecast,
+                coherence: coherenceProjection.forecast
+            },
+            trend: {
+                clarity: clarityProjection.trend,
+                coherence: coherenceProjection.trend
+            },
+            recommendation: null
+        };
+
+        // Check for predicted violations
+        if (result.predicted.clarity < this.warningThreshold || result.predicted.coherence < this.warningThreshold) {
+            result.status = 'warning';
+            result.recommendation = this.generateRecommendation(result);
+        }
+
+        return result;
+    }
+
+    /**
+     * Projects future state using Holt's Linear Trend (Double Exponential Smoothing).
+     *
+     * This evolution advances the predictive model from Ordinary Least Squares (OLS)
+     * linear regression to Holt's Linear Trend method. While OLS is efficient, it
+     * assigns equal importance to all data points within the analysis window. This
+     * can make its trend line slow to react to recent, significant changes in
+     * system behavior.
+     *
+     * Holt's method addresses this by applying exponential weighting, giving more
+     * significance to recent observations. This makes the model more adaptive and
+     * responsive to the current trajectory of the system's state.
+     *
+     * Key advantages of this evolution:
+     * 1.  **Enhanced Responsiveness:** By prioritizing recent data, the forecast
+     *     adapts more quickly to new trends, enabling earlier detection of
+     *     potential state degradation.
+     * 2.  **Dynamic Trend Component:** The model maintains and updates a 'level' and
+     *     a 'trend' component at each time step, providing a more dynamic
+     *     representation of the system's state compared to the static slope of OLS.
+     * 3.  **Sustained Efficiency:** The implementation remains highly efficient with
+     *     O(window_size) complexity, performing a single pass over the data. This
+     *     ensures the optimizer remains fast while providing higher-fidelity signals.
+     * 4.  **Improved Volatility Metric:** Volatility is now calculated as the
+     *     Root Mean Squared Error (RMSE) of the one-step-ahead forecasts during
+     *     the smoothing process, giving a direct measure of the model's recent
+     *     predictive accuracy.
+     *
+     * This upgrade refines the predictive core to be more sensitive to immediate
+     * system dynamics, improving the timeliness and accuracy of its forecasts, which
+     * is a more sophisticated approach to resolving "low_efficiency".
+     * @param {number[]} values The time series data.
+     * @returns {{forecast: number, trend: string, volatility: number}} The forecast, trend, and stability metric.
+     */
+    project(values) {
+        const n = values.length;
+        if (n < 2) {
+            const lastVal = values[n - 1] || 0;
+            return { forecast: lastVal, trend: 'stable', volatility: 0 };
+        }
+
+        // --- Holt's Linear Trend Method ---
+        const alpha = 0.4; // Data smoothing factor (level)
+        const beta = 0.2;  // Trend smoothing factor (trend)
+
+        let level = values[0];
+        let trend = values[1] - values[0]; // Initial trend
+        let sumSquaredErrors = 0;
+
+        for (let i = 1; i < n; i++) {
+            const lastLevel = level;
+            const value = values[i];
+            
+            // One-step-ahead forecast from the previous state
+            const forecast = lastLevel + trend;
+            sumSquaredErrors += (value - forecast) * (value - forecast);
+
+            // Update level and trend
+            level = alpha * value + (1 - alpha) * (lastLevel + trend);
+            trend = beta * (level - lastLevel) + (1 - beta) * trend;
+        }
+
+        const forecast = level + this.predictionHorizon * trend;
+        const clampedForecast = Math.max(0, Math.min(1, forecast));
+
+        // Volatility as Root Mean Squared Error of the in-sample forecasts
+        const volatility = n > 1 ? Math.sqrt(sumSquaredErrors / (n - 1)) : 0;
+
+        let trendDirection = 'stable';
+        const trendThreshold = 0.0001; // A small threshold to avoid floating point noise
+        if (trend > trendThreshold) trendDirection = 'improving';
+        if (trend < -trendThreshold) trendDirection = 'degrading';
+
+        return { forecast: clampedForecast, trend: trendDirection, volatility };
+    }
+
+    generateRecommendation(analysis) {
+        const rules = [
+            {
+                score: 100,
+                condition: ({ predicted }) => predicted.coherence < this.criticalThreshold,
+                getAction: ({ predicted }) => ({
+                    action: 'emergency_stabilization',
+                    reason: `Predicted critical coherence drop to ${(predicted.coherence * 100).toFixed(0)}%`,
+                    priority: 'CRITICAL',
+                    optimizationTarget: 'coherence_algorithms'
+                })
+            },
+            {
+                score: 80,
+                condition: ({ predicted, trend }) => predicted.coherence < this.warningThreshold && trend.coherence === 'degrading',
+                getAction: () => ({
+                    action: 'preventative_garbage_collection',
+                    reason: 'Coherence trending negative; clearing cognitive noise.',
+                    priority: 'HIGH',
+                    optimizationTarget: 'memory_buffer'
+                })
+            },
+            {
+                score: 60,
+                condition: ({ predicted }) => predicted.clarity < this.warningThreshold && trend.clarity === 'degrading',
+                getAction: ({ predicted }) => ({
+                    action: 'simplify_decision_tree',
+                    reason: `Clarity forecast to drop to ${(predicted.clarity * 100).toFixed(0)}% while degrading; reducing complexity.`,
+                    priority: 'MEDIUM',
+                    optimizationTarget: 'decision_logic'
+                })
+            },
+            {
+                score: 40,
+                condition: ({ trend }) => trend.clarity === 'degrading' && trend.coherence === 'degrading',
+                getAction: () => ({
+                    action: 'system_recalibration',
+                    reason: 'Both Clarity and Coherence are degrading; proactive recalibration recommended.',
+                    priority: 'LOW',
+                    optimizationTarget: 'all_subsystems'
+                })
+            }
+        ];
+
+        const triggeredRule = rules
+            .filter(rule => rule.condition(analysis))
+            .sort((a, b) => b.score - a.score)[0]; // Get the highest scoring rule
+
+        return triggeredRule ? triggeredRule.getAction(analysis) : null;
+    }
+}
+
+module.exports = new PredictiveStateOptimizer();

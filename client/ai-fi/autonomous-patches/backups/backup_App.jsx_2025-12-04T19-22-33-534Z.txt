@@ -1,0 +1,46 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Helmet, HelmetProvider } from 'react-helmet-async';
+
+// Assuming a standard project structure with components and pages
+import Header from './components/Header';
+import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import ServicesPage from './pages/ServicesPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import NotFoundPage from './pages/NotFoundPage';
+
+// Importing base styles
+import './App.css';
+
+function App() {
+  return (
+    <HelmetProvider>
+      <Router>
+        {/* Fix: Add the mobile viewport meta tag for responsive design */}
+        <Helmet>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>AIFI Systems</title>
+          <meta name="description" content="Pioneering the future of AI-driven financial systems." />
+        </Helmet>
+
+        <div className="site-container">
+          <Header />
+          <main className="site-content">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </HelmetProvider>
+  );
+}
+
+export default App;

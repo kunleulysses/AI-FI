@@ -1,0 +1,188 @@
+import React from 'react';
+
+function App() {
+  // In a real-world scenario, these styles would be in a separate .css file.
+  // For this self-contained fix, they are embedded using a style tag.
+  const pageStyles = `
+    :root {
+      --primary-blue: #007bff;
+      --primary-blue-hover: #0056b3;
+      --text-light: #f8f9fa;
+      --text-secondary: #ced4da;
+      --background-dark: #0d1117;
+      --font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      background-color: var(--background-dark);
+      color: var(--text-light);
+    }
+
+    .App {
+      text-align: center;
+    }
+
+    /* Header for context */
+    .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: transparent;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--text-light);
+    }
+
+    .nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .nav a:hover {
+      opacity: 0.8;
+    }
+
+    /* Hero Section - The focus of the fix */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+      box-sizing: border-box;
+      background: linear-gradient(rgba(13, 17, 23, 0.8), rgba(13, 17, 23, 0.8)), url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin-top: 50px; /* Offset for header */
+    }
+
+    .hero-headline {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0 0 1rem 0;
+      color: var(--text-light);
+    }
+
+    .hero-subheadline {
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      max-width: 700px;
+      margin: 0 auto 2.5rem auto;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .cta-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-button {
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .cta-primary {
+      background-color: var(--primary-blue);
+      color: white;
+      border-color: var(--primary-blue);
+    }
+
+    .cta-primary:hover {
+      background-color: var(--primary-blue-hover);
+      border-color: var(--primary-blue-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2);
+    }
+
+    .cta-secondary {
+      background-color: transparent;
+      color: var(--text-light);
+      border-color: var(--text-secondary);
+    }
+
+    .cta-secondary:hover {
+      background-color: var(--text-light);
+      color: var(--background-dark);
+      border-color: var(--text-light);
+    }
+    
+    /* Dummy content to show scroll */
+    .other-section {
+        padding: 100px 2rem;
+        background-color: #0c0c0c;
+    }
+  `;
+
+  return (
+    <>
+      <style>{pageStyles}</style>
+      <div className="App">
+        <header className="header">
+          <div className="logo">aifi.systems</div>
+          <nav className="nav">
+            <a href="#solutions">Solutions</a>
+            <a href="#platform">Platform</a>
+            <a href="#resources">Resources</a>
+            <a href="#contact">Contact Us</a>
+          </nav>
+        </header>
+        
+        <main>
+          <section className="hero">
+            <div className="hero-content">
+              <h1 className="hero-headline">The Operating System for Autonomous Retail</h1>
+              <p className="hero-subheadline">
+                Powering the largest and most advanced fleet of autonomous stores worldwide with our scalable, camera-first AI platform.
+              </p>
+              {/* START: Added clear, specific primary CTA */}
+              <div className="cta-container">
+                <a href="#request-demo" className="cta-button cta-primary">
+                  Request a Demo
+                </a>
+                <a href="#explore-solutions" className="cta-button cta-secondary">
+                  Explore Solutions
+                </a>
+              </div>
+              {/* END: Added clear, specific primary CTA */}
+            </div>
+          </section>
+          
+          <section className="other-section">
+            <h2>Content below the fold</h2>
+            <p>This section is here to demonstrate that the hero and CTA are visible without scrolling.</p>
+          </section>
+        </main>
+      </div>
+    </>
+  );
+}
+
+export default App;

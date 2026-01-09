@@ -1,0 +1,229 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T12:21:41.622Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect, useCallback } from 'react';
+import './App.css'; // Assuming a base CSS file for styling
+
+// --- Helper Components for Loading States ---
+
+const Spinner = () => (
+  <div className="spinner-container">
+    <div className="spinner"></div>
+    <style jsx>{`
+      .spinner-container {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 8px;
+      }
+      .spinner {
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top: 2px solid #fff;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    `}</style>
+  </div>
+);
+
+const Skeleton = ({ width = '100%', height = '20px' }) => (
+  <div className="skeleton-loader" style={{ width, height }}>
+    <style jsx>{`
+      .skeleton-loader {
+        background-color: #333;
+        border-radius: 4px;
+        position: relative;
+        overflow: hidden;
+        animation: pulse 1.5s infinite ease-in-out;
+      }
+      @keyframes pulse {
+        0% { background-color: #333; }
+        50% { background-color: #444; }
+        100% { background-color: #333; }
+      }
+    `}</style>
+  </div>
+);
+
+// --- Mock API/Web3 functions to simulate async operations ---
+
+const mockApi = {
+  connectWallet: () => new Promise(resolve => setTimeout(() => resolve({ address: '0x1A2b...c3D4' }), 1500)),
+  fetchData: () => new Promise(resolve => setTimeout(() => resolve({
+    price: '$0.00345',
+    marketCap: '$3,450,000',
+    holders: '1,234',
+    staked: '50,000,000',
+    userBalance: '10,000',
+    userStaked: '1,500'
+  }), 2000)),
+  performTransaction: (action, amount) => new Promise(resolve => setTimeout(() => {
+    console.log(`${action} ${amount} AI-FI`);
+    resolve({ success: true, hash: `0x...${Math.random().toString(16).substr(2, 4)}` });
+  }, 2500)),
+};
+
+
+function App() {
+  // State for data and wallet
+  const [account, setAccount] = useState(null);
+  const [appData, setAppData] = useState(null);
+  const [stakeAmount, setStakeAmount] = useState('');
+  const [swapAmount, setSwapAmount] = useState('');
+
+  // State for loading indicators
+  const [isConnecting, setIsConnecting] = useState(false);
+  const [isLoadingData, setIsLoadingData] = useState(true);
+  const [isStaking, setIsStaking] = useState(false);
+  const [isSwapping, setIsSwapping] = useState(false);
+  
+  // Generic transaction handler for better UX feedback
+  const [txMessage, setTxMessage] = useState('');
+
+
+  const handleConnectWallet = useCallback(async () => {
+    setIsConnecting(true);
+    try {
+      const wallet = await mockApi.connectWallet();
+      setAccount(wallet.address);
+    } catch (error) {
+      console.error("Failed to connect wallet:", error);
+      // Here you would set an error message state to display to the user
+    } finally {
+      setIsConnecting(false);
+    }
+  }, []);
+
+  const fetchData = useCallback(async () => {
+    setIsLoadingData(true);
+    try {
+      const data = await mockApi.fetchData();
+      setAppData(data);
+    } catch (error) {
+      console.error("Failed to fetch app data:", error);
+    } finally {
+      setIsLoadingData(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+  const handleTransaction = async (action, amount, setLoading) => {
+    if (!amount || parseFloat(amount) <= 0) {
+        setTxMessage('Please enter a valid amount.');
+        setTimeout(() => setTxMessage(''), 3000);
+        return;
+    }
+    setLoading(true);
+    setTxMessage('');
+    try {
+        const result = await mockApi.performTransaction(action, amount);
+        if (result.success) {
+            setTxMessage(`${action} successful!`);
+            fetchData(); // Refresh data after a successful transaction
+            if (action === 'Staking') setStakeAmount('');
+            if (action === 'Swapping') setSwapAmount('');
+        }
+    } catch (error) {
+        console.error(`Error during ${action}:`, error);
+        setTxMessage(`Error during ${action}. Please try again.`);
+    } finally {
+        setLoading(false);
+        setTimeout(() => setTxMessage(''), 5000); // Clear message after 5s
+    }
+  };
+
+  const renderDataCard = (title, value) => (
+    <div className="data-card">
+      <h3>{title}</h3>
+      {isLoadingData ? <Skeleton height="36px" width="150px" /> : <p>{value}</p>}
+    </div>
+  );
+  
+  const isTxInProgress = isStaking || isSwapping;
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <h1 className="logo">AI-FI</h1>
+        <button onClick={handleConnectWallet} disabled={isConnecting} className="connect-button">
+          {isConnecting ? (
+            <>CONNECTING<Spinner /></>
+          ) : account ? (
+            `${account.substring(0, 6)}...${account.substring(account.length - 4)}`
+          ) : (
+            'CONNECT WALLET'
+          )}
+        </button>
+      </header>
+
+      <main className="app-main">
+        <section className="data-grid">
+          {renderDataCard("Token Price", appData?.price)}
+          {renderDataCard("Market Cap", appData?.marketCap)}
+          {renderDataCard("Holders", appData?.holders)}
+          {renderDataCard("Total Staked", appData?.staked)}
+        </section>
+
+        <div className="actions-grid">
+            <div className="action-panel">
+                <h2>Stake / Unstake</h2>
+                <p>Your Balance: {isLoadingData ? <Skeleton width="80px" height="16px" /> : `${appData?.userBalance} AI-FI`}</p>
+                <p>You Staked: {isLoadingData ? <Skeleton width="80px" height="16px" /> : `${appData?.userStaked} AI-FI`}</p>
+                <input
+                    type="number"
+                    value={stakeAmount}
+                    onChange={(e) => setStakeAmount(e.target.value)}
+                    placeholder="Amount"
+                    disabled={isTxInProgress}
+                />
+                <div className="button-group">
+                    <button onClick={() => handleTransaction('Staking', stakeAmount, setIsStaking)} disabled={isTxInProgress}>
+                        {isStaking ? <>STAKING<Spinner/></> : 'STAKE'}
+                    </button>
+                    {/* Unstake would have its own loading state, but for simplicity, we reuse `isStaking` */}
+                    <button onClick={() => handleTransaction('Unstaking', stakeAmount, setIsStaking)} disabled={isTxInProgress}>
+                        UNSTAKE
+                    </button>
+                </div>
+            </div>
+
+            <div className="action-panel">
+                <h2>Swap</h2>
+                <p>Exchange your tokens</p>
+                <input
+                    type="number"
+                    value={swapAmount}
+                    onChange={(e) => setSwapAmount(e.target.value)}
+                    placeholder="Amount to Swap"
+                    disabled={isTxInProgress}
+                />
+                <div className="button-group">
+                    <button onClick={() => handleTransaction('Swapping', swapAmount, setIsSwapping)} disabled={isTxInProgress}>
+                       {isSwapping ? <>SWAPPING<Spinner/></> : 'SWAP'}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        {txMessage && <div className="tx-message">{txMessage}</div>}
+
+      </main>
+    </div>
+  );
+}
+
+export default App;

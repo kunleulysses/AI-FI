@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-Stream - AI-Fi</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            overflow: hidden;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            z-index: 10;
+            color: #0f0;
+            /* Inherits .glass-panel-dark properties */
+            padding: 1.5rem;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.1);
+        }
+
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #0f0;
+        }
+
+        a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        a:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay glass-panel-dark">
+        <h1>Live Data Visualizer</h1>
+        <div style="font-size: 0.8rem; margin-bottom: 1rem; color: #afa;">
+            <div>> CONNECTION: SECURE</div>
+            <div>> REAL-TIME DATA FLOW: ACTIVE</div>
+            <div>> PROCESSING: 402 TB/s</div>
+        </div>
+        <a href="../index.html" class="nav-back nav-back-dark">&larr; EXIT CONSTRUCT</a>
+    </div>
+
+    <canvas id="c"></canvas>
+
+    <script>
+        const c = document.getElementById('c');
+        const ctx = c.getContext('2d');
+
+        let width, height;
+        const fontHeight = 14;
+
+        // 3D Starfield-like Code
+        const streams = [];
+        const chars = "XYZ010101#@$%&AI-FI-SYSTEM";
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            c.width = width;
+            c.height = height;
+            ctx.font = fontHeight + "px monospace";
+        }
+        window.onresize = resize;
+        resize();
+
+        class Stream {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = (Math.random() - 0.5) * width * 2; // Spread wide
+                this.y = (Math.random() - 0.5) * height * 2;
+                this.z = Math.random() * 2000 + 500; // Depth
+                this.speed = Math.random() * 10 + 20;
+                this.char = chars[Math.floor(Math.random() * chars.length)];
+                this.trail = [];
+                this.maxTrail = Math.random() * 10 + 5;
+            }
+            update() {
+                this.z -= this.speed;
+                if (this.z < 1) this.reset();
+
+                // Trail update
+                if (Math.random() > 0.9) this.char = chars[Math.floor(Math.random() * chars.length)];
+                this.trail.unshift({ z: this.z, char: this.char });
+                if (this.trail.length > this.maxTrail) this.trail.pop();
+            }
+            draw() {
+                this.trail.forEach((point, i) => {
+                    // Perspective projection
+                    const scale = 300 / (point.z);
+                    const sx = (this.x) * scale + width / 2;
+                    const sy = (this.y) * scale + height / 2;
+
+                    if (sx < 0 || sx > width || sy < 0 || sy > height) return;
+
+                    const alpha = (1 - (i / this.trail.length)) * (1 - point.z / 2500);
+                    ctx.globalAlpha = alpha;
+                    ctx.fillStyle = i === 0 ? '#fff' : '#0f0';
+                    ctx.font = (fontHeight * scale) + "px monospace";
+                    ctx.fillText(point.char, sx, sy);
+                });
+            }
+        }
+
+        for (let i = 0; i < 400; i++) streams.push(new Stream());
+
+        function loop() {
+            // Motion blur fade
+            ctx.globalAlpha = 0.2;
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.globalAlpha = 1;
+            streams.forEach(s => {
+                s.update();
+                s.draw();
+            });
+
+            requestAnimationFrame(loop);
+        }
+        loop();
+    </script>
+</body>
+
+</html>

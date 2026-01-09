@@ -1,0 +1,198 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T11:42:54.045Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+// To keep this as a single-file patch, styles are included directly.
+// In a larger application, these would be in a separate CSS/SCSS file or a CSS-in-JS solution.
+const GlobalStyles = () => (
+  <style jsx global>{`
+    @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&display=swap');
+
+    body {
+      margin: 0;
+      background-color: #0d0c22;
+      color: #e0e0e0;
+      font-family: 'Exo 2', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  `}</style>
+);
+
+const styles = {
+  app: {
+    textAlign: 'center',
+  },
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: '20px 40px',
+    position: 'absolute',
+    width: '100%',
+    top: 0,
+    left: 0,
+    zIndex: 10,
+  },
+  logo: {
+    fontSize: '1.8rem',
+    fontWeight: '700',
+    letterSpacing: '1px',
+  },
+  nav: {
+    display: 'flex',
+    gap: '30px',
+  },
+  navLink: {
+    fontSize: '1rem',
+    fontWeight: '600',
+    color: '#c0c0c0',
+    transition: 'color 0.3s ease',
+  },
+  // Hover effect for navLink would be done with CSS classes or state management
+  // For this patch, we focus on the core structure.
+
+  hero: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: '100vh',
+    padding: '20px',
+    background: 'linear-gradient(-45deg, #0d0c22, #1a1a3d, #4a00e0, #8e2de2)',
+    backgroundSize: '400% 400%',
+    animation: 'gradientAnimation 15s ease infinite',
+    position: 'relative',
+    overflow: 'hidden',
+  },
+  heroContent: {
+    zIndex: 2,
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+  },
+  heroTitle: {
+    fontSize: 'clamp(3rem, 10vw, 6rem)',
+    fontWeight: '700',
+    margin: '0',
+    color: '#ffffff',
+    textShadow: '0 0 20px rgba(255, 255, 255, 0.3)',
+  },
+  heroSubtitle: {
+    fontSize: 'clamp(1rem, 4vw, 1.5rem)',
+    fontWeight: '400',
+    margin: '20px 0 0',
+    color: '#e0e0e0',
+    maxWidth: '600px',
+  },
+  ctaContainer: {
+    marginTop: '40px',
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: '20px',
+  },
+  ctaButtonPrimary: {
+    padding: '15px 35px',
+    fontSize: '1.1rem',
+    fontWeight: '600',
+    color: '#ffffff',
+    backgroundColor: '#8e2de2',
+    border: 'none',
+    borderRadius: '50px',
+    cursor: 'pointer',
+    transition: 'transform 0.3s ease, background-color 0.3s ease',
+    boxShadow: '0 4px 20px rgba(142, 45, 226, 0.5)',
+    display: 'inline-block',
+  },
+  // Primary button hover effect: transform: 'scale(1.05)'
+  ctaButtonSecondary: {
+    padding: '13px 35px',
+    fontSize: '1.1rem',
+    fontWeight: '600',
+    color: '#ffffff',
+    backgroundColor: 'transparent',
+    border: '2px solid #ffffff',
+    borderRadius: '50px',
+    cursor: 'pointer',
+    transition: 'transform 0.3s ease, background-color 0.3s ease, color 0.3s ease',
+    display: 'inline-block',
+  },
+  // Secondary button hover effect: backgroundColor: '#ffffff', color: '#0d0c22'
+  
+  // Placeholder for other sections
+  section: {
+    padding: '100px 40px',
+  }
+};
+
+function App() {
+  return (
+    <div style={styles.app}>
+      <GlobalStyles />
+      <header style={styles.header}>
+        <div style={styles.logo}>AI-FI</div>
+        <nav style={styles.nav}>
+          <a href="#technology" style={styles.navLink}>Technology</a>
+          <a href="#solutions" style={styles.navLink}>Solutions</a>
+          <a href="#company" style={styles.navLink}>Company</a>
+          <a href="#contact" style={styles.navLink}>Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section style={styles.hero}>
+          <div style={styles.heroContent}>
+            <h1 style={styles.heroTitle}>AI-Fi Systems</h1>
+            <p style={styles.heroSubtitle}>
+              The Future of Connectivity. We build intelligent, self-optimizing wireless networks for the next generation of applications.
+            </p>
+            {/* 
+              FIX: Added a clear, primary call-to-action container below the main tagline.
+              This provides users with an immediate, actionable next step.
+              The primary CTA ("Request a Demo") is visually dominant to guide user focus.
+              The secondary CTA ("Explore Technology") offers an alternative for users in an earlier discovery phase.
+            */}
+            <div style={styles.ctaContainer}>
+              <a href="#demo" style={styles.ctaButtonPrimary}>Request a Demo</a>
+              <a href="#technology" style={styles.ctaButtonSecondary}>Explore Technology</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="technology" style={styles.section}>
+          <h2>Placeholder Section: Our Technology</h2>
+          {/* Content about technology would go here */}
+        </section>
+
+        <section id="solutions" style={styles.section}>
+          <h2>Placeholder Section: Solutions</h2>
+          {/* Content about solutions would go here */}
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export default App;

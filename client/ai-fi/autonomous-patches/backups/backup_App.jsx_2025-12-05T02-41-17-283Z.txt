@@ -1,0 +1,272 @@
+import React, { useState, useEffect } from 'react';
+
+const GlobalStyles = () => (
+  <style>{`
+    :root {
+      --background-color: #0a0a0a;
+      --primary-text-color: #e0e0e0;
+      --secondary-text-color: #a0a0a0;
+      --accent-color: #00c7ff;
+      --accent-color-hover: #00a5d1;
+      --card-background: #1a1a1a;
+      --border-color: #2a2a2a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--primary-text-color);
+      font-family: 'Inter', 'Roboto', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: color 0.2s ease-in-out;
+    }
+
+    a:hover {
+      color: var(--accent-color-hover);
+    }
+
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .app-nav {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    .app-nav a {
+      color: var(--primary-text-color);
+      font-weight: 500;
+    }
+
+    .launch-button {
+      background-color: var(--accent-color);
+      color: var(--background-color);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease-in-out;
+    }
+
+    .launch-button:hover {
+      background-color: var(--accent-color-hover);
+    }
+    
+    .main-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 0;
+    }
+
+    .hero-section h2 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-section p {
+      font-size: 1.25rem;
+      color: var(--secondary-text-color);
+      max-width: 600px;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    
+    .cta-button {
+      background-color: var(--accent-color);
+      color: var(--background-color);
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cta-button:hover {
+      background-color: var(--accent-color-hover);
+      transform: translateY(-2px);
+    }
+
+    .stats-section {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 5rem;
+      width: 100%;
+    }
+
+    .stat-card {
+      background-color: var(--card-background);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .stat-card h3 {
+      font-size: 2rem;
+      color: var(--accent-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card p {
+      color: var(--secondary-text-color);
+    }
+    
+    .app-footer {
+      text-align: center;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border-color);
+      color: var(--secondary-text-color);
+      font-size: 0.9rem;
+    }
+  `}</style>
+);
+
+const LoadingSpinner = () => (
+  <div style={{
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100vh',
+    width: '100vw',
+    backgroundColor: '#0a0a0a',
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    zIndex: 9999,
+  }}>
+    <div className="spinner"></div>
+    <style>{`
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid rgba(0, 199, 255, 0.2);
+        border-top-color: #00c7ff;
+        border-radius: 50%;
+        animation: spin 1s ease-in-out infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    `}</style>
+  </div>
+);
+
+function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate fetching initial application data.
+    // In a real application, this would be an API call to fetch protocol stats,
+    // check wallet connection, etc.
+    const dataFetchTimer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2500); // Simulate a 2.5-second network request and data processing time
+
+    // Cleanup function to clear the timer if the component unmounts before
+    // the data fetch is complete, preventing potential memory leaks.
+    return () => clearTimeout(dataFetchTimer);
+  }, []); // The empty dependency array ensures this effect runs only once on mount.
+
+  // Conditionally render the loading spinner while data is being fetched.
+  if (isLoading) {
+    return <LoadingSpinner />;
+  }
+
+  // Once loading is complete, render the main application.
+  return (
+    <>
+      <GlobalStyles />
+      <div className="app-container">
+        <header className="app-header">
+          <div className="logo-container">
+            <span className="logo-text">AI-FI</span>
+          </div>
+          <nav className="app-nav">
+            <a href="#docs">Docs</a>
+            <a href="#community">Community</a>
+            <a href="#blog">Blog</a>
+          </nav>
+          <button className="launch-button">Launch App</button>
+        </header>
+
+        <main className="main-content">
+          <div className="hero-section">
+            <h2>The Decentralized AI network</h2>
+            <p>Harnessing the power of decentralized computing to train, deploy, and scale AI models.</p>
+            <button className="cta-button">Get Started</button>
+          </div>
+
+          <div className="stats-section">
+            <div className="stat-card">
+              <h3>$1.2M+</h3>
+              <p>Total Value Locked</p>
+            </div>
+            <div className="stat-card">
+              <h3>5,000+</h3>
+              <p>Active Nodes</p>
+            </div>
+            <div className="stat-card">
+              <h3>100+</h3>
+              <p>AI Models Deployed</p>
+            </div>
+          </div>
+        </main>
+
+        <footer className="app-footer">
+          <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

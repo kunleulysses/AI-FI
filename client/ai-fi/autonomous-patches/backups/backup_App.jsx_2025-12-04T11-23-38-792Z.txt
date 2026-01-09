@@ -1,0 +1,124 @@
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+// A placeholder for a loading indicator component
+const LoadingSpinner = () => (
+  <div className="centered-container">
+    <div className="spinner"></div>
+    <p>Initializing AI-Fi Systems...</p>
+  </div>
+);
+
+// A user-friendly component to display when a 500 or other fetch error occurs
+const ErrorDisplay = ({ error, onRetry }) => (
+  <div className="centered-container error-container">
+    <h2>Connection Error</h2>
+    <p>We encountered a problem while communicating with our servers.</p>
+    <p>This is often a temporary issue. Please try again.</p>
+    {error?.message && <pre className="error-details">Details: {error.message}</pre>}
+    <button onClick={onRetry} className="retry-button">
+      Retry Connection
+    </button>
+  </div>
+);
+
+// A placeholder for the main application content once data is loaded
+const MainDashboard = ({ data }) => (
+  <main className="dashboard">
+    <h1>System Dashboard</h1>
+    <p>
+      Status: <span className={`status ${data.status === 'ok' ? 'status-ok' : 'status-warn'}`}>{data.message}</span>
+    </p>
+    <div className="data-grid">
+      <div className="card">
+        <h3>Active Models</h3>
+        <p className="metric">{data.metrics.activeModels}</p>
+      </div>
+      <div className="card">
+        <h3>System Load</h3>
+        <p className="metric">{data.metrics.systemLoad}%</p>
+      </div>
+      <div className="card">
+        <h3>API Requests (24h)</h3>
+        <p className="metric">{data.metrics.requestsToday.toLocaleString()}</p>
+      </div>
+    </div>
+  </main>
+);
+
+function App() {
+  const [appState, setAppState] = useState({
+    isLoading: true,
+    error: null,
+    data: null,
+  });
+
+  // Encapsulate the data fetching logic so it can be called on mount and for retries.
+  const fetchData = async () => {
+    // Reset state for a new request (e.g., on retry)
+    setAppState({ isLoading: true, error: null, data: null });
+
+    try {
+      // The API endpoint is hypothetical, based on the target domain.
+      const response = await fetch('/api/v1/system-health');
+
+      // CRITICAL FIX: The `fetch` API does not reject on HTTP error statuses (like 500).
+      // We must manually check the response.ok property and throw an error to be caught.
+      if (!response.ok) {
+        // Construct a meaningful error message from the response status.
+        throw new Error(`Server returned status ${response.status} (${response.statusText})`);
+      }
+
+      const result = await response.json();
+      setAppState({ isLoading: false, error: null, data: result });
+    } catch (err) {
+      // This will catch both network errors (e.g., DNS, CORS) and the error thrown above.
+      console.error("Failed to fetch initial data:", err);
+      setAppState({ isLoading: false, error: err, data: null });
+    }
+  };
+
+  // useEffect with an empty dependency array runs once when the component mounts.
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const renderContent = () => {
+    const { isLoading, error, data } = appState;
+
+    if (isLoading) {
+      return <LoadingSpinner />;
+    }
+
+    // This is the core of the fix: If an error exists in the state,
+    // render a dedicated error component instead of crashing the app.
+    if (error) {
+      return <ErrorDisplay error={error} onRetry={fetchData} />;
+    }
+
+    if (data) {
+      return <MainDashboard data={data} />;
+    }
+
+    // Fallback for an unexpected state
+    return null;
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        {/* Assuming logo.svg is in the public folder */}
+        <img src="/logo.svg" className="App-logo" alt="AI-Fi Systems Logo" />
+        <h1>AI-Fi Systems</h1>
+      </header>
+      <div className="content-wrapper">
+        {renderContent()}
+      </div>
+      <footer className="App-footer">
+        <p>&copy; {new Date().getFullYear()} AI-Fi Systems Inc. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

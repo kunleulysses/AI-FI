@@ -1,0 +1,249 @@
+import React, { useState, useEffect, useRef } from 'react';
+
+const styles = {
+  appContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100vh',
+    width: '100vw',
+    backgroundColor: '#0a0a0a',
+    color: '#e0e0e0',
+    fontFamily: '"Inter", "Helvetica Neue", Helvetica, Arial, sans-serif',
+  },
+  loadingOverlay: {
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100vh',
+    width: '100%',
+    backgroundColor: '#0a0a0a',
+  },
+  spinner: {
+    border: '4px solid rgba(255, 255, 255, 0.2)',
+    borderTop: '4px solid #00aaff',
+    borderRadius: '50%',
+    width: '50px',
+    height: '50px',
+    animation: 'spin 1s linear infinite',
+  },
+  loadingText: {
+    marginTop: '20px',
+    fontSize: '1rem',
+    color: '#a0a0a0',
+  },
+  header: {
+    padding: '1rem',
+    borderBottom: '1px solid #222',
+    textAlign: 'center',
+    backgroundColor: '#121212',
+  },
+  headerTitle: {
+    margin: 0,
+    fontSize: '1.5rem',
+    fontWeight: 600,
+  },
+  chatContainer: {
+    flexGrow: 1,
+    overflowY: 'auto',
+    padding: '1.5rem',
+    display: 'flex',
+    flexDirection: 'column',
+  },
+  message: {
+    maxWidth: '75%',
+    padding: '0.75rem 1rem',
+    borderRadius: '18px',
+    marginBottom: '1rem',
+    lineHeight: 1.5,
+  },
+  userMessage: {
+    backgroundColor: '#007acc',
+    color: '#ffffff',
+    alignSelf: 'flex-end',
+    borderBottomRightRadius: '4px',
+  },
+  aiMessage: {
+    backgroundColor: '#2a2a2a',
+    color: '#e0e0e0',
+    alignSelf: 'flex-start',
+    borderBottomLeftRadius: '4px',
+  },
+  typingIndicatorContainer: {
+    display: 'flex',
+    alignItems: 'center',
+    padding: '0.75rem 1rem',
+    backgroundColor: '#2a2a2a',
+    borderRadius: '18px',
+    borderBottomLeftRadius: '4px',
+    alignSelf: 'flex-start',
+  },
+  typingDot: {
+    height: '8px',
+    width: '8px',
+    backgroundColor: '#888',
+    borderRadius: '50%',
+    margin: '0 3px',
+    animation: 'blink 1.4s infinite both',
+  },
+  inputArea: {
+    padding: '1.5rem',
+    borderTop: '1px solid #222',
+    backgroundColor: '#121212',
+  },
+  inputForm: {
+    display: 'flex',
+    gap: '1rem',
+  },
+  textInput: {
+    flexGrow: 1,
+    padding: '0.75rem 1rem',
+    backgroundColor: '#1e1e1e',
+    border: '1px solid #333',
+    borderRadius: '8px',
+    color: '#e0e0e0',
+    fontSize: '1rem',
+    outline: 'none',
+  },
+  sendButton: {
+    padding: '0.75rem 1.5rem',
+    backgroundColor: '#007acc',
+    border: 'none',
+    borderRadius: '8px',
+    color: '#ffffff',
+    fontSize: '1rem',
+    cursor: 'pointer',
+    transition: 'background-color 0.2s',
+  },
+  disabledButton: {
+    backgroundColor: '#004a75',
+    cursor: 'not-allowed',
+  }
+};
+
+const keyframes = `
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes blink {
+    0% { opacity: 0.2; }
+    20% { opacity: 1; }
+    100% { opacity: 0.2; }
+  }
+`;
+
+const LoadingSpinner = () => (
+  <div style={styles.loadingOverlay}>
+    <div style={styles.spinner}></div>
+    <p style={styles.loadingText}>Initializing AI.Fi Systems...</p>
+  </div>
+);
+
+const TypingIndicator = () => (
+    <div style={styles.typingIndicatorContainer}>
+        <div style={{...styles.typingDot, animationDelay: '0s'}}></div>
+        <div style={{...styles.typingDot, animationDelay: '0.2s'}}></div>
+        <div style={{...styles.typingDot, animationDelay: '0.4s'}}></div>
+    </div>
+);
+
+function App() {
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
+  const [isReplying, setIsReplying] = useState(false);
+  const [messages, setMessages] = useState([]);
+  const [inputValue, setInputValue] = useState('');
+  const chatEndRef = useRef(null);
+
+  useEffect(() => {
+    // Simulate initial data fetch or model loading
+    const timer = setTimeout(() => {
+      setMessages([
+        { text: 'Hello! I am an AI assistant from aifi.systems. How can I assist you with your financial analysis today?', sender: 'ai' }
+      ]);
+      setIsInitialLoading(false);
+    }, 2200); // Simulate a realistic load time
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isReplying]);
+
+  const handleSendMessage = async (e) => {
+    e.preventDefault();
+    if (!inputValue.trim() || isReplying) return;
+
+    const userMessage = { text: inputValue, sender: 'user' };
+    setMessages(prev => [...prev, userMessage]);
+    setInputValue('');
+    setIsReplying(true);
+
+    // Simulate API call to the AI model
+    setTimeout(() => {
+      const aiResponse = { text: `This is a simulated AI response to your query: "${userMessage.text}". In a real scenario, this would contain financial data or insights.`, sender: 'ai' };
+      setMessages(prev => [...prev, aiResponse]);
+      setIsReplying(false);
+    }, 1800); // Simulate AI thinking time
+  };
+
+  if (isInitialLoading) {
+    return (
+      <>
+        <style>{keyframes}</style>
+        <LoadingSpinner />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <style>{keyframes}</style>
+      <div style={styles.appContainer}>
+        <header style={styles.header}>
+          <h1 style={styles.headerTitle}>AI.Fi</h1>
+        </header>
+        <main style={styles.chatContainer}>
+          {messages.map((msg, index) => (
+            <div
+              key={index}
+              style={{
+                ...styles.message,
+                ...(msg.sender === 'user' ? styles.userMessage : styles.aiMessage)
+              }}
+            >
+              {msg.text}
+            </div>
+          ))}
+          {isReplying && <TypingIndicator />}
+          <div ref={chatEndRef} />
+        </main>
+        <footer style={styles.inputArea}>
+          <form style={styles.inputForm} onSubmit={handleSendMessage}>
+            <input
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              style={styles.textInput}
+              placeholder="Ask about markets, stocks, or strategies..."
+              disabled={isReplying}
+            />
+            <button
+              type="submit"
+              style={{
+                ...styles.sendButton,
+                ...(isReplying ? styles.disabledButton : {})
+              }}
+              disabled={isReplying}
+            >
+              Send
+            </button>
+          </form>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

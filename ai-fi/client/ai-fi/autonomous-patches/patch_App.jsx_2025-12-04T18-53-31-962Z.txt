@@ -1,0 +1,71 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T18:53:31.962Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css'; // Assuming styles are in App.css
+
+// Assuming assets are imported for use with build tools like Vite or Create React App
+import logo from './assets/aifi-logo.svg';
+import heroGraphic from './assets/hero-graphic.png';
+import xIcon from './assets/x-icon.svg';
+import linkedinIcon from './assets/linkedin-icon.svg';
+import telegramIcon from './assets/telegram-icon.svg';
+
+function App() {
+  return (
+    <div className="container">
+      <header className="header">
+        <img src={logo} alt="AIFI Systems logo" className="logo" />
+        <a href="mailto:contact@aifi.systems" className="contact-button">
+          Contact Us
+        </a>
+      </header>
+      <main className="main-content">
+        <div className="text-content">
+          <h1 className="headline">
+            THE FUTURE OF <br /> FINANCE IS HERE
+          </h1>
+          <p className="sub-headline">
+            Welcome to the new era of finance, powered by Artificial Intelligence.
+            At AIFI, we're not just predicting the future; we're building it.
+            Our cutting-edge AI models are designed to navigate the complexities
+            of financial markets, providing you with unparalleled insights and
+            strategies.
+          </p>
+          <div className="button-group">
+            <button className="action-button primary">Get started</button>
+            <button className="action-button secondary">Learn more</button>
+          </div>
+        </div>
+        <div className="image-content">
+          <img
+            src={heroGraphic}
+            alt="Abstract network of interconnected nodes and lines, representing AI and financial systems."
+            className="hero-image"
+          />
+        </div>
+      </main>
+      <footer className="footer">
+        <h2 className="footer-title">Connect with us</h2>
+        <div className="social-links">
+          <a href="https://x.com/aifisystems" target="_blank" rel="noopener noreferrer" aria-label="Follow AIFI Systems on X">
+            <img src={xIcon} alt="X (formerly Twitter) logo" />
+          </a>
+          <a href="https://linkedin.com/company/aifisystems" target="_blank" rel="noopener noreferrer" aria-label="Connect with AIFI Systems on LinkedIn">
+            <img src={linkedinIcon} alt="LinkedIn logo" />
+          </a>
+          <a href="https://t.me/aifisystems" target="_blank" rel="noopener noreferrer" aria-label="Join the AIFI Systems Telegram channel">
+            <img src={telegramIcon} alt="Telegram logo" />
+          </a>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

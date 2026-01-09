@@ -1,0 +1,181 @@
+import React from 'react';
+import './App.css';
+
+// Assume image assets are imported from a local directory
+import logo from './assets/logo.svg';
+import heroBackground from './assets/hero-background.mp4';
+import whatIsAifiImage from './assets/what-is-aifi.png';
+import howItWorks1 from './assets/how-it-works-1.svg';
+import howItWorks2 from './assets/how-it-works-2.svg';
+import howItWorks3 from './assets/how-it-works-3.svg';
+import featureIcon1 from './assets/feature-decentralized.svg';
+import featureIcon2 from './assets/feature-secure.svg';
+import featureIcon3 from './assets/feature-scalable.svg';
+import featureIcon4 from './assets/feature-governed.svg';
+import joinRevolutionImage from './assets/join-revolution.png';
+import twitterIcon from './assets/twitter.svg';
+import discordIcon from './assets/discord.svg';
+import telegramIcon from './assets/telegram.svg';
+
+
+function App() {
+  return (
+    <div className="bg-gray-900 text-white font-sans">
+      {/* Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-80 backdrop-blur-md">
+        <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+          <div className="flex items-center">
+            <img src={logo} className="h-8 w-auto" alt="AI-FI Logo" />
+          </div>
+          <nav className="hidden md:flex space-x-8">
+            <a href="#about" className="hover:text-cyan-400 transition-colors">About</a>
+            <a href="#features" className="hover:text-cyan-400 transition-colors">Features</a>
+            <a href="#community" className="hover:text-cyan-400 transition-colors">Community</a>
+            <a href="#docs" className="hover:text-cyan-400 transition-colors">Docs</a>
+          </nav>
+          <button className="hidden md:block bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-2 px-6 rounded-full transition-colors">
+            Launch App
+          </button>
+        </div>
+      </header>
+
+      <main>
+        {/* Hero Section */}
+        <section className="relative h-screen flex items-center justify-center text-center overflow-hidden">
+          <video autoPlay loop muted playsInline className="absolute z-0 w-auto min-w-full min-h-full max-w-none">
+            <source src={heroBackground} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div className="absolute inset-0 bg-black opacity-60"></div>
+          <div className="relative z-10 px-6">
+            <h1 className="text-5xl md:text-7xl font-bold mb-4 animate-fade-in-up">
+              The Future of Decentralized AI
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-300 mb-8 animate-fade-in-up" style={{ animationDelay: '0.5s' }}>
+              Powering the next generation of intelligent applications on a secure, scalable, and community-owned network.
+            </p>
+            <div className="animate-fade-in-up" style={{ animationDelay: '1s' }}>
+              <a href="#about" className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:opacity-90 text-white font-bold py-3 px-8 rounded-full transition-opacity text-lg">
+                Discover More
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* What is AI-FI Section */}
+        <section id="about" className="py-20 bg-gray-900">
+          <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div className="wow slideInLeft">
+              <img src={whatIsAifiImage} alt="Stylized representation of an artificial intelligence brain with network connections" className="rounded-lg shadow-xl" />
+            </div>
+            <div className="wow slideInRight">
+              <h2 className="text-4xl font-bold mb-4">What is AI-FI?</h2>
+              <p className="text-gray-400 leading-relaxed">
+                AI-FI is a decentralized network designed to facilitate the creation, sharing, and monetization of artificial intelligence services. By leveraging blockchain technology, we provide a transparent and censorship-resistant platform for developers and users to collaborate without intermediaries. Our mission is to democratize access to AI, making it more accessible, efficient, and equitable for everyone.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works Section */}
+        <section className="py-20 bg-gray-800">
+          <div className="container mx-auto px-6 text-center">
+            <h2 className="text-4xl font-bold mb-12">How It Works</h2>
+            <div className="grid md:grid-cols-3 gap-10">
+              <div className="p-8 bg-gray-900 rounded-lg shadow-lg">
+                <img src={howItWorks1} alt="Developer working on a laptop with code displayed on the screen" className="h-16 w-16 mx-auto mb-4" />
+                <h3 className="text-2xl font-semibold mb-2">1. Develop & Deploy</h3>
+                <p className="text-gray-400">Create your AI models and deploy them as autonomous services on the AI-FI network with our easy-to-use SDKs.</p>
+              </div>
+              <div className="p-8 bg-gray-900 rounded-lg shadow-lg">
+                <img src={howItWorks2} alt="Diagram illustrating the AI-FI network architecture" className="h-16 w-16 mx-auto mb-4" />
+                <h3 className="text-2xl font-semibold mb-2">2. Network Interaction</h3>
+                <p className="text-gray-400">Users and applications interact with AI services through a decentralized network of nodes, ensuring high availability and resilience.</p>
+              </div>
+              <div className="p-8 bg-gray-900 rounded-lg shadow-lg">
+                <img src={howItWorks3} alt="Data visualization showing analytics and performance graphs" className="h-16 w-16 mx-auto mb-4" />
+                <h3 className="text-2xl font-semibold mb-2">3. Earn Rewards</h3>
+                <p className="text-gray-400">Node operators and AI developers earn rewards in our native token for providing computational resources and valuable services.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Features Section */}
+        <section id="features" className="py-20 bg-gray-900">
+          <div className="container mx-auto px-6">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold">Core Features</h2>
+              <p className="text-gray-400 mt-2">The pillars of the AI-FI ecosystem.</p>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="feature-card">
+                <img src={featureIcon1} alt="Icon representing a decentralized network" className="h-12 w-12 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Decentralized AI</h3>
+                <p>No central point of failure. A network run by its community.</p>
+              </div>
+              <div className="feature-card">
+                <img src={featureIcon2} alt="Icon of a shield representing security and privacy" className="h-12 w-12 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Secure & Private</h3>
+                <p>Cryptographically secure interactions and privacy-preserving computations.</p>
+              </div>
+              <div className="feature-card">
+                <img src={featureIcon3} alt="Icon showing upward scaling graphs" className="h-12 w-12 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Infinitely Scalable</h3>
+                <p>Designed to scale horizontally as more nodes join the network.</p>
+              </div>
+              <div className="feature-card">
+                <img src={featureIcon4} alt="Icon of a group of people representing community governance" className="h-12 w-12 mb-4" />
+                <h3 className="text-xl font-bold mb-2">Community Governed</h3>
+                <p>Token holders vote on proposals to shape the future of the protocol.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Join the Revolution Section */}
+        <section id="community" className="py-20 bg-gray-800">
+          <div className="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-4xl font-bold mb-4">Join the Revolution</h2>
+              <p className="text-gray-400 leading-relaxed mb-6">
+                Become a part of a growing ecosystem of developers, researchers, and enthusiasts building the future of decentralized AI. Whether you want to build, contribute, or simply stay informed, there's a place for you in the AI-FI community.
+              </p>
+              <a href="#" className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:opacity-90 text-white font-bold py-3 px-8 rounded-full transition-opacity text-lg">
+                Join our Discord
+              </a>
+            </div>
+            <div>
+              <img src={joinRevolutionImage} alt="A glowing globe with interconnected nodes symbolizing the global AI-FI network" className="w-full h-auto rounded-lg" />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 border-t border-gray-800">
+        <div className="container mx-auto px-6 py-8">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="flex items-center mb-4 md:mb-0">
+              <img src={logo} className="h-6 mr-3" alt="AI-FI Logo" />
+              <p className="text-sm text-gray-500">&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+            </div>
+            <div className="flex space-x-6">
+              <a href="#" aria-label="Follow us on Twitter">
+                <img src={twitterIcon} alt="Twitter logo" className="h-6 w-6 hover:opacity-80 transition-opacity" />
+              </a>
+              <a href="#" aria-label="Join our Discord">
+                <img src={discordIcon} alt="Discord logo" className="h-6 w-6 hover:opacity-80 transition-opacity" />
+              </a>
+              <a href="#" aria-label="Join our Telegram">
+                <img src={telegramIcon} alt="Telegram logo" className="h-6 w-6 hover:opacity-80 transition-opacity" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

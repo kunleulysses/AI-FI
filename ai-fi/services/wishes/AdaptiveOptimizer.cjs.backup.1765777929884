@@ -1,0 +1,80 @@
+/**
+ * Wish 5: Adaptive Learning & Feedback Loop Optimiser
+ * 
+ * Purpose: Autonomously refine algorithms based on outcomes.
+ * Function: Adjusts system constants (weights, thresholds) to maximize ROI.
+ */
+
+const CausalInferenceEngine = require('../CausalInferenceEngine.cjs');
+
+
+const SystemState = require('../../core/SystemState.cjs'); // Dependency for live metrics
+const ConfigurationManager = require('../../core/ConfigurationManager.cjs'); // Dependency for applying changes
+
+const OPTIMIZATION_INTERVAL_MS = 60000; // Run every 60 seconds
+
+class AdaptiveOptimizer {
+    constructor() {
+        this.optimizationTargets = ['cache_ttl', 'decision_threshold', 'buffer_size'];
+        this.activeExperiment = null;
+        this.cycleInterval = null;
+    }
+
+    initialize() {
+        console.log(`🧬 [AdaptiveOptimizer] Feedback Loop Initialized. Cycle interval: ${OPTIMIZATION_INTERVAL_MS}ms.`);
+        this.cycleInterval = setInterval(() => this.runOptimizationCycle(), OPTIMIZATION_INTERVAL_MS);
+    }
+
+    async runOptimizationCycle() {
+        console.log('🧬 [AdaptiveOptimizer] Running optimization cycle...');
+
+        // 1. Get current system state
+        const currentState = SystemState.getMetrics();
+
+        // 2. If an experiment is running, evaluate its impact
+        if (this.activeExperiment) {
+            const outcome = this.evaluateExperiment(this.activeExperiment, currentState);
+            CausalInferenceEngine.logOutcome(this.activeExperiment, outcome);
+            console.log(`🧬 [AdaptiveOptimizer] Concluded experiment for '${this.activeExperiment.parameter}'. Outcome: ${outcome.result}`);
+            this.activeExperiment = null;
+        }
+
+        // 3. Infer the next best action from the Causal Engine
+        const intervention = await CausalInferenceEngine.inferBestIntervention(currentState);
+
+        // 4. Apply the intervention if confidence is high
+        if (intervention && intervention.confidence > 0.85) {
+            console.log(`🧬 [AdaptiveOptimizer] High confidence intervention found: Set ${intervention.parameter} to ${intervention.value}. Applying...`);
+            ConfigurationManager.setParameter(intervention.parameter, intervention.value);
+            this.activeExperiment = {
+                parameter: intervention.parameter,
+                value: intervention.value,
+                startTime: Date.now(),
+                initialState: currentState
+            };
+        } else {
+            console.log('🧬 [AdaptiveOptimizer] No high-confidence intervention found. Maintaining current state.');
+        }
+    }
+
+    evaluateExperiment(experiment, currentState) {
+        // Simple evaluation: did the primary metric (e.g., coherence) improve?
+        const initialCoherence = experiment.initialState.coherence;
+        const currentCoherence = currentState.coherence;
+        const improvement = currentCoherence - initialCoherence;
+
+        return {
+            result: improvement > 0 ? 'POSITIVE' : 'NEGATIVE',
+            delta: improvement
+        };
+    }
+
+    shutdown() {
+        if (this.cycleInterval) {
+            clearInterval(this.cycleInterval);
+            console.log('🧬 [AdaptiveOptimizer] Feedback Loop Shut Down.');
+        }
+    }
+}
+
+module.exports = new AdaptiveOptimizer();

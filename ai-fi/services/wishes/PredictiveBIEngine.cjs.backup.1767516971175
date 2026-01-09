@@ -1,0 +1,194 @@
+/**
+ * Wish 2: Predictive Business Intelligence Engine
+ * 
+ * Purpose: Advanced sales forecasting and ROI optimization.
+ * Function: Analyze historical sales data to predict future revenue.
+ */
+
+class PredictiveBIEngine {
+    constructor() {
+        this.models = ['sales_forecast', 'demand_prediction', 'roi_optimizer'];
+        this.historicalData = this._generateHistoricalData(365); // Generate 1 year of historical data
+    }
+
+    /**
+     * Generates a simulated historical sales dataset with trend, seasonality, and noise.
+     * @param {number} dataPoints - The number of days of data to generate.
+     * @returns {Array<number>} An array of daily sales figures.
+     */
+    _generateHistoricalData(dataPoints) {
+        const data = [];
+        const baseSales = 1200; // Base daily sales
+        const growthFactor = 0.75; // Daily growth
+        const seasonalityAmplitude = 300; // Fluctuation due to seasonality
+        const noiseLevel = 150; // Random daily noise
+
+        for (let i = 0; i < dataPoints; i++) {
+            const trend = baseSales + (i * growthFactor);
+            // Simulate annual seasonality
+            const seasonality = seasonalityAmplitude * Math.sin((i / 365) * 2 * Math.PI);
+            const noise = (Math.random() - 0.5) * noiseLevel;
+            data.push(Math.max(0, trend + seasonality + noise));
+        }
+        return data;
+    }
+
+    initialize() {
+        console.log('📊 [PredictiveBI] Engine Initialized.');
+    }
+
+    async generateForecast(days = 30) {
+        console.log(`📊 [PredictiveBI] Optimizing Holt-Winters parameters and generating ${days}-day forecast...`);
+
+        // EVOLUTION: Instead of using static parameters, this version finds the optimal
+        // alpha, beta, and gamma by performing a grid search. This makes the model
+        // self-tuning and significantly more accurate as it adapts to the data's specific characteristics.
+        const data = this.historicalData;
+        const n = data.length;
+        const period = 7; // Assume weekly seasonality
+
+        if (n < 2 * period) {
+            console.warn('⚠️ [PredictiveBI] Not enough historical data for a seasonal forecast.');
+            return { projectedRevenue: 0, confidence: 0.1, trend: 'undetermined' };
+        }
+
+        // --- Parameter Optimization Phase (Nelder-Mead) ---
+        // EVOLUTION: The optimization algorithm has been upgraded from a custom Coordinate Descent
+        // to the Nelder-Mead method. Nelder-Mead is a standard, powerful derivative-free optimization
+        // algorithm that converges significantly faster and more reliably to the optimal parameters.
+        // It explores the parameter space more intelligently using a simplex, drastically reducing the
+        // number of expensive SSE calculations required to find the best model fit.
+        const nelderMeadOptimize = (objectiveFn, initialGuess, maxIterations = 100, tolerance = 1e-7) => {
+            const n = initialGuess.length;
+            const alpha = 1, gamma = 2, rho = 0.5, sigma = 0.5; // Standard coefficients
+            const vec = { add: (a, b) => a.map((x, i) => x + b[i]), sub: (a, b) => a.map((x, i) => x - b[i]), mul: (a, s) => a.map(x => x * s) };
+
+            let simplex = new Array(n + 1).fill(0).map(() => ({ point: [], value: 0 }));
+            simplex[0] = { point: initialGuess, value: objectiveFn(initialGuess) };
+            for (let i = 0; i < n; i++) {
+                const point = [...initialGuess];
+                point[i] = point[i] !== 0 ? point[i] * 1.05 : 0.001;
+                simplex[i + 1] = { point, value: objectiveFn(point) };
+            }
+
+            for (let iter = 0; iter < maxIterations; iter++) {
+                simplex.sort((a, b) => a.value - b.value);
+                if (simplex[n].value - simplex[0].value < tolerance) break;
+
+                let centroid = new Array(n).fill(0);
+                for (let i = 0; i < n; i++) centroid = vec.add(centroid, simplex[i].point);
+                centroid = vec.mul(centroid, 1 / n);
+
+                const reflectedPoint = vec.add(centroid, vec.mul(vec.sub(centroid, simplex[n].point), alpha));
+                const reflectedValue = objectiveFn(reflectedPoint);
+
+                if (reflectedValue >= simplex[0].value && reflectedValue < simplex[n - 1].value) {
+                    simplex[n] = { point: reflectedPoint, value: reflectedValue };
+                    continue;
+                }
+                if (reflectedValue < simplex[0].value) {
+                    const expandedPoint = vec.add(centroid, vec.mul(vec.sub(reflectedPoint, centroid), gamma));
+                    const expandedValue = objectiveFn(expandedPoint);
+                    simplex[n] = expandedValue < reflectedValue ? { point: expandedPoint, value: expandedValue } : { point: reflectedPoint, value: reflectedValue };
+                    continue;
+                }
+                const contractedPoint = vec.add(centroid, vec.mul(vec.sub(simplex[n].point, centroid), rho));
+                const contractedValue = objectiveFn(contractedPoint);
+                if (contractedValue < simplex[n].value) {
+                    simplex[n] = { point: contractedPoint, value: contractedValue };
+                    continue;
+                }
+                for (let i = 1; i <= n; i++) {
+                    simplex[i].point = vec.add(simplex[0].point, vec.mul(vec.sub(simplex[i].point, simplex[0].point), sigma));
+                    simplex[i].value = objectiveFn(simplex[i].point);
+                }
+            }
+            return simplex[0].point;
+        };
+
+        const calculateSSE = (paramsArr) => {
+            const params = { alpha: paramsArr[0], beta: paramsArr[1], gamma: paramsArr[2] };
+            if (params.alpha < 0 || params.alpha > 1 || params.beta < 0 || params.beta > 1 || params.gamma < 0 || params.gamma > 1) return Infinity;
+
+            // EVOLUTION: Replaced the computationally expensive initialization (full-series decomposition)
+            // with a standard, much faster method that only uses the first two seasons. This dramatically
+            // speeds up the SSE calculation, which is the hot path for the optimization algorithm.
+            const firstSeason = data.slice(0, period);
+
+            // Initialize level with the average of the first season
+            let level = firstSeason.reduce((a, b) => a + b, 0) / period;
+
+            // Initialize trend based on the average difference between the first two seasons
+            let trend = 0;
+            const secondSeason = data.slice(period, 2 * period);
+            for (let i = 0; i < period; i++) {
+                trend += (secondSeason[i] - firstSeason[i]);
+            }
+            trend /= (period * period);
+
+            // Initialize seasonal components by de-trending the first season (for additive model)
+            const seasonal = firstSeason.map(val => val - level);
+
+            let sse = 0;
+            for (let i = period; i < n; i++) {
+                const lastLevel = level, lastTrend = trend, seasonalIndex = i % period;
+                const forecast = lastLevel + lastTrend + seasonal[seasonalIndex];
+                sse += Math.pow(data[i] - forecast, 2);
+                level = params.alpha * (data[i] - seasonal[seasonalIndex]) + (1 - params.alpha) * (lastLevel + lastTrend);
+                trend = params.beta * (level - lastLevel) + (1 - params.beta) * lastTrend;
+                seasonal[seasonalIndex] = params.gamma * (data[i] - level) + (1 - params.gamma) * seasonal[seasonalIndex];
+            }
+            return sse;
+        };
+
+        const initialGuess = [0.3, 0.1, 0.1];
+        const optimalParamsArr = nelderMeadOptimize(calculateSSE, initialGuess);
+        const bestParams = { alpha: optimalParamsArr[0], beta: optimalParamsArr[1], gamma: optimalParamsArr[2] };
+
+        console.log(`📊 [PredictiveBI] Optimal parameters found: alpha=${bestParams.alpha.toFixed(4)}, beta=${bestParams.beta.toFixed(4)}, gamma=${bestParams.gamma.toFixed(4)}`);
+
+        // --- Final Training Phase with Optimal Parameters ---
+        let level = data[0];
+        let trend = (data[period] - data[0]) / period;
+        const seasonal = [];
+        for(let i = 0; i < period; i++) {
+            seasonal.push(data[i] - level);
+        }
+        let sumOfAbsErrors = 0;
+
+        for (let i = period; i < n; i++) {
+            const lastLevel = level;
+            const lastTrend = trend;
+            const seasonalIndex = i % period;
+            
+            const forecastForThisPoint = lastLevel + lastTrend + seasonal[seasonalIndex];
+            sumOfAbsErrors += Math.abs(data[i] - forecastForThisPoint);
+
+            level = bestParams.alpha * (data[i] - seasonal[seasonalIndex]) + (1 - bestParams.alpha) * (lastLevel + lastTrend);
+            trend = bestParams.beta * (level - lastLevel) + (1 - bestParams.beta) * lastTrend;
+            seasonal[seasonalIndex] = bestParams.gamma * (data[i] - level) + (1 - bestParams.gamma) * seasonal[seasonalIndex];
+        }
+
+        // --- Forecasting Phase ---
+        let projectedRevenue = 0;
+        for (let i = 0; i < days; i++) {
+            const seasonalIndex = (n + i) % period;
+            const forecastValue = level + (i + 1) * trend + seasonal[seasonalIndex];
+            projectedRevenue += Math.max(0, forecastValue);
+        }
+
+        // --- Confidence and Trend Calculation ---
+        const meanAbsoluteError = sumOfAbsErrors / (n - period);
+        const meanValue = this.historicalData.reduce((a, b) => a + b, 0) / n;
+        const confidence = Math.max(0.1, 1 - (meanAbsoluteError / meanValue));
+        const finalTrend = trend;
+
+        return {
+            projectedRevenue: Math.round(projectedRevenue),
+            confidence: parseFloat(confidence.toFixed(2)),
+            trend: finalTrend > 0.1 ? 'upward' : finalTrend < -0.1 ? 'downward' : 'stable'
+        };
+    }
+}
+
+module.exports = new PredictiveBIEngine();

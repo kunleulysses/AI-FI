@@ -1,0 +1,106 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T18:01:39.906Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useRef, useEffect } from 'react';
+import './App.css';
+
+const App = () => {
+  const [prompt, setPrompt] = useState('');
+  const [response, setResponse] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const responseEndRef = useRef(null);
+
+  const scrollToBottom = () => {
+    responseEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [response, isLoading, error]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (isLoading || !prompt.trim()) return;
+
+    setIsLoading(true);
+    setResponse('');
+    setError(null);
+
+    try {
+      const res = await fetch('https://aifi.systems/api', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain',
+        },
+        body: prompt,
+      });
+
+      if (!res.ok) {
+        const errorText = await res.text();
+        throw new Error(errorText || `Network response was not ok. Status: ${res.status}`);
+      }
+
+      const data = await res.text();
+      setResponse(data);
+
+    } catch (err) {
+      console.error('Fetch error:', err);
+      setError(err.message || 'An unknown error occurred. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const LoadingIndicator = () => (
+    <div className="loading-container">
+      <div className="spinner"></div>
+      <p>Generating response...</p>
+    </div>
+  );
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>AI-FI Systems</h1>
+        <p>A simple, fast, and free-to-use AI interface.</p>
+      </header>
+      <main>
+        <div className="form-container">
+          <form onSubmit={handleSubmit}>
+            <textarea
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="Enter your prompt here..."
+              rows="4"
+              disabled={isLoading}
+            />
+            <button type="submit" disabled={isLoading}>
+              {isLoading ? 'Processing...' : 'Generate'}
+            </button>
+          </form>
+        </div>
+        <div className="response-area">
+          {isLoading && <LoadingIndicator />}
+          {error && <div className="error-message"><strong>Error:</strong> {error}</div>}
+          {response && (
+            <pre className="response-content">
+              {response}
+            </pre>
+          )}
+          <div ref={responseEndRef} />
+        </div>
+      </main>
+      <footer>
+        <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;

@@ -1,0 +1,125 @@
+.quest-journal {
+  pointer-events: auto;
+  background: rgba(6, 10, 20, 0.72);
+  border: 1px solid rgba(111, 255, 213, 0.2);
+  border-radius: 16px;
+  padding: 16px;
+  width: 320px;
+  font-size: 0.85rem;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+}
+
+.quest-journal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.quest-journal__eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.quest-journal__toggle {
+  pointer-events: auto;
+  cursor: pointer;
+  border: 1px solid rgba(127, 255, 212, 0.4);
+  background: rgba(127, 255, 212, 0.1);
+  color: #aefce0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.quest-journal__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 360px;
+  overflow: hidden;
+}
+
+.quest-journal--expanded .quest-journal__list {
+  max-height: 520px;
+}
+
+.quest-journal__card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.quest-journal__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.quest-journal__card-head h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #e9f7ff;
+}
+
+.quest-journal__status {
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.12em;
+}
+
+.quest-journal__status--active,
+.quest-journal__status--unlocked {
+  background: rgba(111, 255, 213, 0.15);
+  border: 1px solid rgba(111, 255, 213, 0.4);
+  color: #9ef9de;
+}
+
+.quest-journal__status--completed {
+  background: rgba(134, 217, 255, 0.15);
+  border: 1px solid rgba(134, 217, 255, 0.3);
+  color: #a8e4ff;
+}
+
+.quest-journal__status--locked {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.quest-journal__card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quest-journal__card li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.quest-journal__card li small {
+  display: block;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.08em;
+  font-size: 0.65rem;
+}
+
+.quest-journal__stamp {
+  margin-top: 6px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.45);
+}

@@ -1,0 +1,1 @@
+{"eventId":"4387c01d-70b3-4602-a407-82edf814cccf","timestamp":"2025-12-19T03:36:55.432Z","category":"AUDIT_SYSTEM","action":"INITIALIZED","userId":null,"sessionId":null,"details":{"logDir":"/opt/featherweight/FlappyJournal/ai-fi/logs/audit","retentionDays":2555,"encryptionEnabled":false},"source":{"ip":"unknown","userAgent":"unknown","service":"spiral-memory"},"integrity":null}

@@ -1,0 +1,130 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T22:41:04.227Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Helper component for Nav Links for cleaner code
+const NavLink = ({ href, children }) => (
+  <a href={href} className="text-gray-300 hover:text-white transition-colors duration-200">
+    {children}
+  </a>
+);
+
+// Placeholder for a potential Logo component
+const Logo = () => (
+    <div className="flex items-center space-x-2">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+        <span className="text-2xl font-bold text-white">AI-Fi</span>
+    </div>
+);
+
+
+function App() {
+  return (
+    <div className="bg-gray-900 text-white min-h-screen font-sans">
+      {/* Background elements to mimic the original site's feel */}
+      <div className="absolute top-0 left-0 w-full h-full bg-grid-pattern opacity-10 z-0"></div>
+      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-gray-900 via-black to-blue-900/30 z-0"></div>
+      
+      <div className="relative z-10">
+        {/* Header */}
+        <header className="container mx-auto px-6 py-4 flex justify-between items-center">
+          <Logo />
+          <nav className="hidden md:flex items-center space-x-8">
+            <NavLink href="#about">About</NavLink>
+            <NavLink href="#technology">Technology</NavLink>
+            <NavLink href="#roadmap">Roadmap</NavLink>
+            <NavLink href="#community">Community</NavLink>
+          </nav>
+          <button className="hidden md:block px-5 py-2 text-sm font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-colors">
+            Launch App
+          </button>
+          <button className="md:hidden text-white">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+          </button>
+        </header>
+
+        {/* Hero Section */}
+        <main className="container mx-auto px-6 text-center pt-24 pb-32">
+          <h1 className="text-5xl md:text-7xl font-extrabold leading-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+            The decentralized future of AI
+          </h1>
+          <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10">
+            AI-Fi provides the framework for decentralized AI model training and inferencing.
+          </p>
+          
+          {/* 
+            FIX: Replaced weak "Learn More" with a strong primary "Get Started" CTA.
+            - "Get Started" is a clear, action-oriented primary call-to-action.
+            - It uses a prominent, solid gradient style to draw the user's attention.
+            - "View Whitepaper" is retained as a secondary action with a less prominent outline style.
+            - This creates a clear visual hierarchy and guides the user toward the most important action.
+          */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+            <a
+              href="/get-started"
+              className="w-full sm:w-auto px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-blue-500 to-purple-600 rounded-full shadow-lg hover:scale-105 transform transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 focus:ring-blue-500/50"
+            >
+              Get Started
+            </a>
+            <a
+              href="https://aifi.systems/AI-Fi_White_Paper.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-8 py-3.5 text-lg font-semibold text-gray-300 bg-transparent border-2 border-gray-600 rounded-full hover:bg-gray-800 hover:text-white hover:border-gray-500 transition-colors duration-300"
+            >
+              View Whitepaper
+            </a>
+          </div>
+        </main>
+
+        {/* Placeholder for the rest of the page content */}
+        <div id="about" className="container mx-auto px-6 py-20">
+          <h2 className="text-3xl font-bold text-center mb-8">About AI-Fi</h2>
+          <p className="text-center max-w-3xl mx-auto text-gray-400">
+            Content about the AI-Fi framework, its mission, and vision would go here. This section explains the "what" and "why" behind the project.
+          </p>
+        </div>
+
+        <div id="technology" className="container mx-auto px-6 py-20 bg-gray-900/50 rounded-lg">
+          <h2 className="text-3xl font-bold text-center mb-8">Technology</h2>
+          <p className="text-center max-w-3xl mx-auto text-gray-400">
+            Details about the technology stack, architecture, and how the decentralized training and inferencing works.
+          </p>
+        </div>
+        
+        <div id="roadmap" className="container mx-auto px-6 py-20">
+            <h2 className="text-3xl font-bold text-center mb-8">Roadmap</h2>
+            <p className="text-center max-w-3xl mx-auto text-gray-400">
+                A visual timeline of project milestones, including testnet launch, mainnet, and future feature development.
+            </p>
+        </div>
+
+        {/* Footer */}
+        <footer className="border-t border-gray-800 mt-20">
+            <div className="container mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center">
+                <p className="text-gray-400">&copy; {new Date().getFullYear()} AI-Fi Systems. All rights reserved.</p>
+                <div className="flex space-x-6 mt-4 md:mt-0">
+                    <NavLink href="#">Twitter</NavLink>
+                    <NavLink href="#">Discord</NavLink>
+                    <NavLink href="#">Telegram</NavLink>
+                    <NavLink href="#">GitHub</NavLink>
+                </div>
+            </div>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
+export default App;

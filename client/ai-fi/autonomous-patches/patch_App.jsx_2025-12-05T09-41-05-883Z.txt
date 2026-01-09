@@ -1,0 +1,218 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T09:41:05.883Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css'; // Assuming a base CSS file for global styles exists
+
+function App() {
+  // The styles for the fix are included here for a self-contained, single-file patch.
+  // In a larger application, these would typically go into a corresponding CSS/SCSS file.
+  const pageStyles = `
+    .App {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: #0a0f1f;
+      color: #ffffff;
+    }
+
+    .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: transparent;
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      margin-left: 2.5rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav a:hover {
+      color: #fff;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 0 2rem;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      z-index: 10;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+      background: linear-gradient(45deg, #a7b2ff, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2.5rem;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #c0c8d4;
+      line-height: 1.6;
+    }
+
+    /* --- FIX STARTS HERE --- */
+
+    .cta-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-button {
+      padding: 0.875rem 2.25rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.3s ease-in-out;
+      display: inline-block;
+    }
+
+    .cta-primary {
+      background-color: #5A67D8; /* A strong, clear blue */
+      color: #ffffff;
+      box-shadow: 0 5px 15px rgba(90, 103, 216, 0.4);
+    }
+
+    .cta-primary:hover {
+      background-color: #4C58B8;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(90, 103, 216, 0.5);
+    }
+
+    .cta-secondary {
+      background-color: transparent;
+      color: #ffffff;
+      border-color: #4A5568;
+    }
+
+    .cta-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: #718096;
+      transform: translateY(-3px);
+    }
+
+    /* --- FIX ENDS HERE --- */
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 1rem 1.5rem;
+      }
+      .nav {
+        display: none; /* Simple mobile approach for example */
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .cta-container {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+      .cta-button {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  `;
+
+  return (
+    <div className="App">
+      <style>{pageStyles}</style>
+      
+      <header className="header">
+        <a href="#home" className="logo">ai.fi</a>
+        <nav className="nav">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="home" className="hero">
+          <div className="hero-content">
+            <h1>Artificial Intelligence for Financial Systems</h1>
+            <p>
+              We leverage cutting-edge AI to revolutionize financial analysis,
+              trading, and risk management.
+            </p>
+            
+            {/* FIX: Added a clear, specific, and prominent primary call-to-action */}
+            <div className="cta-container">
+              <a href="#services" className="cta-button cta-primary">Explore Our Solutions</a>
+              <a href="#contact" className="cta-button cta-secondary">Request a Demo</a>
+            </div>
+            
+          </div>
+        </section>
+
+        {/* Placeholder for other page sections to make the file complete */}
+        <section id="about" style={{ padding: '100px 20px', minHeight: '50vh', textAlign: 'center' }}>
+          <h2>About Us</h2>
+        </section>
+        <section id="services" style={{ padding: '100px 20px', minHeight: '50vh', background: '#101626', textAlign: 'center' }}>
+          <h2>Our Services</h2>
+        </section>
+        <section id="contact" style={{ padding: '100px 20px', minHeight: '50vh', textAlign: 'center' }}>
+          <h2>Contact Us</h2>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export default App;

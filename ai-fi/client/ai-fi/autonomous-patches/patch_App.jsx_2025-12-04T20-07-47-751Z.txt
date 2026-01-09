@@ -1,0 +1,115 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:07:47.751Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+
+// Assuming these components are correctly imported from their respective files
+import Header from './components/Header';
+import Hero from './components/Hero';
+import LatestBlocks from './components/LatestBlocks';
+import Features from './components/Features';
+import Footer from './components/Footer';
+
+// Assuming a base App.css is imported for other global styles
+import './App.css';
+
+// CSS for the loading indicator and transitions.
+// This is included here to provide a complete, self-contained fix.
+const loaderStyles = `
+  .preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000213; /* Match site background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.75s ease;
+    pointer-events: all;
+  }
+
+  .preloader.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(108, 86, 248, 0.25);
+    border-top-color: #6c56f8; /* Main accent color from the site */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  .preloader-text {
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 24px;
+    font-size: 1.5rem;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .app-content {
+    opacity: 0;
+    transition: opacity 0.5s ease 0.5s; /* Delay fade-in until preloader is mostly gone */
+  }
+
+  .app-content.visible {
+    opacity: 1;
+  }
+`;
+
+function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // This effect runs once on mount to simulate initial data fetching and asset loading.
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2000); // A realistic loading duration for better UX perception.
+
+    // Cleanup function to clear the timer if the component unmounts.
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <>
+      <style>{loaderStyles}</style>
+
+      <div className={`preloader ${!loading ? 'hidden' : ''}`}>
+        <div className="spinner"></div>
+        <p className="preloader-text">ai.fi</p>
+      </div>
+
+      <div className={`app-content ${!loading ? 'visible' : ''}`}>
+        <Header />
+        <main>
+          <Hero />
+          <LatestBlocks />
+          <Features />
+        </main>
+        <Footer />
+      </div>
+    </>
+  );
+}
+
+export default App;

@@ -1,0 +1,137 @@
+import React, { useState, useRef, useEffect } from 'react';
+import './App.css';
+import logo from './logo.svg';
+
+const LoadingSpinner = () => (
+  <div className="spinner-container">
+    <style>
+      {`
+        .spinner-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 40px 20px;
+          width: 100%;
+        }
+        .spinner {
+          border: 4px solid rgba(255, 255, 255, 0.2);
+          border-radius: 50%;
+          border-top: 4px solid #fff;
+          width: 50px;
+          height: 50px;
+          animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      `}
+    </style>
+    <div className="spinner"></div>
+  </div>
+);
+
+function App() {
+  const [inputValue, setInputValue] = useState('');
+  const [result, setResult] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const outputSectionRef = useRef(null);
+
+  useEffect(() => {
+    if (isLoading || result || error) {
+      outputSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [isLoading, result, error]);
+
+  const handleAction = async (action) => {
+    if (!inputValue.trim()) {
+      setError('Please enter text or a URL to process.');
+      setResult('');
+      return;
+    }
+
+    setIsLoading(true);
+    setResult('');
+    setError('');
+
+    try {
+      // This is a mock API call structure. The actual endpoint may differ.
+      const response = await fetch('https://api.aifi.systems/v1/process', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          content: inputValue,
+          action: action,
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({ message: 'An unknown error occurred.' }));
+        throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      setResult(data.result || 'Received an empty response from the server.');
+
+    } catch (err) {
+      console.error("API call failed:", err);
+      setError(`Sorry, we encountered an error: ${err.message}. Please try again later.`);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleInputChange = (e) => {
+    setInputValue(e.target.value);
+    if (error) {
+      setError('');
+    }
+  };
+
+  return (
+    <div className="container">
+      <header className="header">
+        <img src={logo} alt="AI-FI Systems Logo" className="logo" />
+        <h1>AI-FI</h1>
+        <p className="subtitle">Intelligent analysis for Web3 and beyond.</p>
+      </header>
+
+      <main className="main-content">
+        <div className="input-section">
+          <textarea
+            className="input-textarea"
+            value={inputValue}
+            onChange={handleInputChange}
+            placeholder="Paste text, article, or URL here..."
+            disabled={isLoading}
+          />
+          <div className="button-group">
+            <button onClick={() => handleAction('summarize')} disabled={isLoading}>Summarize</button>
+            <button onClick={() => handleAction('explain')} disabled={isLoading}>Explain</button>
+            <button onClick={() => handleAction('analyze')} disabled={isLoading}>Analyze</button>
+            <button onClick={() => handleAction('generate')} disabled={isLoading}>Generate</button>
+          </div>
+        </div>
+
+        <div className="output-section" ref={outputSectionRef}>
+          {isLoading && <LoadingSpinner />}
+          {error && !isLoading && <div className="error-message">{error}</div>}
+          {result && !isLoading && (
+            <div className="result-card">
+              <pre className="result-text">{result}</pre>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <footer className="footer">
+        <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,39 @@
+/**
+ * Wish 4: Real-time Anomaly Detection System
+ * 
+ * Purpose: Proactively identify operational irregularities.
+ * Function: Statistical analysis of real-time metrics stream.
+ */
+
+class AnomalyDetectionSystem {
+    constructor() {
+        this.baseline = {
+            cpuMean: 40,
+            cpuStdDev: 10,
+            latencyMean: 200,
+            latencyStdDev: 50
+        };
+    }
+
+    initialize() {
+        console.log('🚨 [AnomalyDetection] System Initialized.');
+    }
+
+    analyzeMetric(name, value) {
+        // Simple Z-score check
+        let zScore = 0;
+        if (name === 'cpu' && this.baseline.cpuStdDev > 0) {
+            zScore = (value - this.baseline.cpuMean) / this.baseline.cpuStdDev;
+        } else if (name === 'latency' && this.baseline.latencyStdDev > 0) {
+            zScore = (value - this.baseline.latencyMean) / this.baseline.latencyStdDev;
+        }
+
+        if (Math.abs(zScore) > 3) {
+            console.warn(`🚨 [AnomalyDetection] ANOMALY DETECTED: ${name} = ${value} (Z=${zScore.toFixed(2)})`);
+            return { isAnomaly: true, severity: 'high', metric: name };
+        }
+        return { isAnomaly: false };
+    }
+}
+
+module.exports = new AnomalyDetectionSystem();

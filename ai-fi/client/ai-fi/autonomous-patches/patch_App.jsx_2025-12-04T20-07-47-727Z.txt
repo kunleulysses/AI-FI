@@ -1,0 +1,206 @@
+# Autonomous Patch Draft
+# Issue: Server returned status 502
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:07:47.727Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect, useCallback } from 'react';
+
+// The target endpoint from the issue description
+const API_ENDPOINT = 'https://aifi.systems';
+
+/**
+ * This component provides a robust root for the application, handling API
+ * connectivity states including loading, success, and specifically, server-side
+ * errors like the 502 Bad Gateway. Instead of crashing or showing a blank page,
+ * it presents a user-friendly error message with a retry mechanism.
+ */
+function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  // Memoize the data fetching function to prevent re-creation on every render.
+  const checkServerStatus = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
+    setIsSuccess(false);
+
+    try {
+      // In a real application, you might configure a proxy to avoid CORS issues.
+      // For this demonstration, we'll assume the environment is set up correctly.
+      const response = await fetch(API_ENDPOINT);
+
+      // This is the core of the fix. It checks for any non-successful HTTP status code.
+      // A 502 Bad Gateway will be caught here because response.ok will be false.
+      if (!response.ok) {
+        throw new Error(`Server returned status ${response.status} (${response.statusText})`);
+      }
+
+      // If the request was successful, update the state.
+      setIsSuccess(true);
+    } catch (err) {
+      console.error("Failed to connect to the server:", err);
+      // Set the error state to display a user-friendly message.
+      // This handles both HTTP errors and network failures (e.g., DNS, no internet).
+      setError(err);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  // Run the server status check on initial component mount.
+  useEffect(() => {
+    checkServerStatus();
+  }, [checkServerStatus]);
+
+  const renderContent = () => {
+    if (isLoading) {
+      return (
+        <div className="status-view">
+          <div className="spinner" />
+          <p>Connecting to AI-FI Systems...</p>
+        </div>
+      );
+    }
+
+    // The fix: Render a dedicated error component when a server error (like 502) occurs.
+    if (error) {
+      return (
+        <div className="status-view error-view">
+          <h2>Service Temporarily Unavailable</h2>
+          <p>We are currently experiencing technical difficulties. This is usually a temporary problem.</p>
+          <pre className="error-details">
+            Details: {error.message}
+          </pre>
+          <button onClick={checkServerStatus} className="retry-button">
+            Try Again
+          </button>
+        </div>
+      );
+    }
+
+    if (isSuccess) {
+      return (
+        <div className="app-content">
+          <h1>Welcome to AI-FI Systems</h1>
+          <p className="success-message">Connection to services is stable.</p>
+          {/* The rest of your application components would go here */}
+        </div>
+      );
+    }
+
+    return null; // Should not be reached in a normal flow
+  };
+
+  return (
+    <>
+      {/* Self-contained styles for a production-ready, single-file component */}
+      <style>{`
+        :root {
+          --primary-color: #0a0a23;
+          --secondary-color: #f0f0f5;
+          --accent-color: #4f46e5;
+          --error-color: #d32f2f;
+          --success-color: #388e3c;
+          --text-color: #333;
+          --light-text-color: #fff;
+          --border-radius: 8px;
+        }
+        .App {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+          text-align: center;
+          background-color: var(--secondary-color);
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          color: var(--text-color);
+        }
+        .App-header {
+          background-color: var(--primary-color);
+          padding: 20px;
+          color: var(--light-text-color);
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .App-main {
+          flex-grow: 1;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 2rem;
+        }
+        .status-view, .app-content {
+          background-color: #fff;
+          padding: 40px;
+          border-radius: var(--border-radius);
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+          max-width: 600px;
+          width: 100%;
+        }
+        .status-view h2 {
+          margin-top: 0;
+          color: var(--error-color);
+        }
+        .status-view p {
+          color: #666;
+          line-height: 1.6;
+        }
+        .error-details {
+          background-color: #fef2f2;
+          border: 1px solid #fecaca;
+          color: #991b1b;
+          padding: 10px;
+          border-radius: 4px;
+          font-family: 'Courier New', Courier, monospace;
+          font-size: 0.9em;
+          text-align: left;
+          word-break: break-all;
+          margin: 20px 0;
+        }
+        .retry-button {
+          background-color: var(--accent-color);
+          color: var(--light-text-color);
+          border: none;
+          padding: 12px 24px;
+          font-size: 16px;
+          font-weight: bold;
+          border-radius: var(--border-radius);
+          cursor: pointer;
+          transition: background-color 0.2s ease-in-out;
+        }
+        .retry-button:hover {
+          background-color: #4338ca;
+        }
+        .spinner {
+          border: 4px solid rgba(0, 0, 0, 0.1);
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border-left-color: var(--accent-color);
+          animation: spin 1s ease infinite;
+          margin: 0 auto 20px;
+        }
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        .success-message {
+          color: var(--success-color);
+          font-weight: bold;
+        }
+      `}</style>
+      <div className="App">
+        <header className="App-header">
+          <h1>AI-FI Application Status</h1>
+        </header>
+        <main className="App-main">
+          {renderContent()}
+        </main>
+      </div>
+    </>
+  );
+}
+
+export default App;

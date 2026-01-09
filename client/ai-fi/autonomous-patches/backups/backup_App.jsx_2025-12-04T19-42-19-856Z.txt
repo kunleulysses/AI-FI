@@ -1,0 +1,233 @@
+import React, { useEffect, useRef } from 'react';
+
+// SVG icon for external links
+const ArrowIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginLeft: '4px', verticalAlign: 'middle' }}>
+    <path d="M1 11L11 1M11 1H1M11 1V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+function App() {
+  const vantaRef = useRef(null);
+  const contentRef = useRef(null);
+
+  // This useEffect hook is a placeholder to simulate the dynamic background effect.
+  // The actual site uses vanta.js for a WebGL globe animation.
+  // In a real production environment, you would integrate the library here.
+  useEffect(() => {
+    // Example:
+    // const vantaEffect = VANTA.GLOBE({ el: vantaRef.current, ...options });
+    // return () => vantaEffect.destroy();
+  }, []);
+
+  const handleScrollToContent = () => {
+    contentRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      <style>{`
+        :root {
+          --background-color: #000000;
+          --text-color: #ffffff;
+          --text-secondary-color: #a0a0a0;
+          --primary-button-bg: #ffffff;
+          --primary-button-text: #000000;
+          --secondary-button-border: #ffffff;
+          --secondary-button-text: #ffffff;
+          --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        }
+        body {
+          background-color: var(--background-color);
+          color: var(--text-color);
+          font-family: var(--font-family);
+          margin: 0;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          overflow-x: hidden;
+        }
+        a {
+          color: inherit;
+          text-decoration: none;
+        }
+        .app-container {
+          position: relative;
+          width: 100%;
+          min-height: 100vh;
+        }
+        .vanta-background {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100vh;
+          z-index: 0;
+          background: #000; /* Fallback background */
+        }
+        .header {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1.25rem 2.5rem;
+          z-index: 100;
+          background: rgba(0, 0, 0, 0.5);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .logo {
+          font-size: 1.5rem;
+          font-weight: 600;
+        }
+        .nav-links {
+          display: flex;
+          gap: 2rem;
+        }
+        .nav-links a {
+          font-size: 0.9rem;
+          transition: opacity 0.2s ease;
+          display: inline-flex;
+          align-items: center;
+        }
+        .nav-links a:hover {
+          opacity: 0.7;
+        }
+        .header-cta a {
+          border: 1px solid var(--text-color);
+          padding: 0.6rem 1.2rem;
+          border-radius: 6px;
+          font-size: 0.9rem;
+          transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .header-cta a:hover {
+          background-color: var(--text-color);
+          color: var(--background-color);
+        }
+        .page-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-section {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          text-align: center;
+          padding: 0 1.5rem;
+        }
+        .hero-title {
+          font-size: clamp(3rem, 8vw, 6.5rem);
+          font-weight: 700;
+          margin: 0;
+          line-height: 1.1;
+          background: linear-gradient(180deg, #FFFFFF 50%, rgba(255, 255, 255, 0.7) 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          text-fill-color: transparent;
+          max-width: 1200px;
+        }
+        .hero-subtitle {
+          font-size: clamp(1.1rem, 2.5vw, 1.25rem);
+          color: var(--text-secondary-color);
+          max-width: 650px;
+          margin: 2rem 0;
+          line-height: 1.6;
+        }
+        .hero-cta-container {
+          margin-top: 1.5rem;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 1rem;
+          align-items: center;
+          justify-content: center;
+        }
+        .cta-button {
+          padding: 1rem 2.5rem;
+          font-size: 1rem;
+          font-weight: 600;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.2s ease;
+          border: none;
+        }
+        .cta-button:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+        }
+        .cta-primary {
+          background-color: var(--primary-button-bg);
+          color: var(--primary-button-text);
+        }
+        .cta-secondary {
+          background-color: transparent;
+          color: var(--secondary-button-text);
+          border: 1px solid var(--secondary-button-border);
+        }
+        .main-content {
+          padding: 6rem 2rem;
+          background-color: var(--background-color);
+        }
+      `}</style>
+      <div className="app-container">
+        <div ref={vantaRef} className="vanta-background"></div>
+
+        <header className="header">
+          <div className="logo">AiFi</div>
+          <nav className="nav-links">
+            <a href="https://docs.aifi.systems" target="_blank" rel="noopener noreferrer">Docs <ArrowIcon /></a>
+            <a href="https://discord.gg/aifi" target="_blank" rel="noopener noreferrer">Community <ArrowIcon /></a>
+          </nav>
+          <div className="header-cta">
+            <a href="https://app.aifi.systems" target="_blank" rel="noopener noreferrer">Launch App</a>
+          </div>
+        </header>
+
+        <div className="page-content">
+          <main>
+            <section className="hero-section">
+              <h1 className="hero-title">The World Computer</h1>
+              <p className="hero-subtitle">
+                A permissionless, decentralized AI network for creating, sharing, and monetizing AI services at scale.
+              </p>
+              {/* START: FIX - Added clear primary and secondary CTAs */}
+              <div className="hero-cta-container">
+                <a
+                  href="https://app.aifi.systems"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cta-button cta-primary"
+                  aria-label="Launch the AiFi Application"
+                >
+                  Launch App
+                </a>
+                <button onClick={handleScrollToContent} className="cta-button cta-secondary">
+                  Learn More
+                </button>
+              </div>
+              {/* END: FIX */}
+            </section>
+
+            <section ref={contentRef} className="main-content">
+              {/* Placeholder for the rest of the page content */}
+              <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
+                <h2 style={{ fontSize: '2.5rem', marginBottom: '1.5rem' }}>Decentralized AI for Everyone</h2>
+                <p style={{ color: 'var(--text-secondary-color)', lineHeight: '1.7' }}>
+                  AiFi provides the infrastructure for a new generation of AI applications that are open, censorship-resistant, and community-owned.
+                  Our network allows developers to deploy and monetize models, while users can access a vast marketplace of AI services without intermediaries. Join us in building the world computer.
+                </p>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default App;

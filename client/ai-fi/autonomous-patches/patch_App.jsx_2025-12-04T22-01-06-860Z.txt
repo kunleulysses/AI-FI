@@ -1,0 +1,287 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T22:01:06.860Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect, useRef } from 'react';
+import './App.css';
+
+// Using a separate CSS file is best practice, but for a single file component,
+// this approach is also viable. Let's assume App.css exists and is imported.
+// We will define the necessary styles here as if they were in App.css for clarity.
+
+const styles = `
+:root {
+  --background-color: #0a0a0a;
+  --text-color: #e0e0e0;
+  --primary-color: #00ff99;
+  --secondary-color: #1a1a1a;
+  --border-color: #2a2a2a;
+  --placeholder-color: #555;
+  --error-color: #ff4d4d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  overscroll-behavior: none;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+}
+
+header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  letter-spacing: 1px;
+}
+
+.chat-window {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.message {
+  max-width: 85%;
+  padding: 0.75rem 1.25rem;
+  border-radius: 18px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.message.user {
+  background-color: var(--primary-color);
+  color: var(--background-color);
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.message.ai {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.input-form-container {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.input-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.input-form input {
+  flex-grow: 1;
+  padding: 0.75rem 1rem;
+  background-color: var(--secondary-color);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  color: var(--text-color);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-form input:focus {
+  border-color: var(--primary-color);
+}
+
+.input-form input::placeholder {
+    color: var(--placeholder-color);
+}
+
+.input-form button {
+  padding: 0.75rem 1.25rem;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 20px;
+  color: var(--background-color);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.input-form button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.input-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error-message {
+    color: var(--error-color);
+    text-align: center;
+    padding: 0.5rem;
+}
+
+/* Loading Indicator Styles */
+.loading-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  padding: 0.75rem 1.25rem;
+}
+
+.loading-indicator .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--placeholder-color);
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.loading-indicator .dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.loading-indicator .dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1.0);
+  }
+}
+`;
+
+function App() {
+  const [messages, setMessages] = useState([
+    { role: 'ai', content: "Hello! I'm AI-Fi. How can I assist you today?" }
+  ]);
+  const [prompt, setPrompt] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const chatEndRef = useRef(null);
+
+  // Auto-scroll to the bottom of the chat on new messages
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, loading]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || loading) return;
+
+    const newUserMessage = { role: 'user', content: prompt };
+    setMessages(prev => [...prev, newUserMessage]);
+    setPrompt('');
+    setLoading(true);
+    setError('');
+
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      const aiMessage = { role: 'ai', content: data.response };
+      setMessages(prev => [...prev, aiMessage]);
+
+    } catch (err) {
+      console.error("Failed to fetch AI response:", err);
+      setError('Sorry, something went wrong. Please try again later.');
+      // Optionally remove the user's message on failure, or indicate failure differently
+      // setMessages(prev => prev.slice(0, -1));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <style>{styles}</style>
+      <div className="app-container">
+        <header>
+          <h1>AI-Fi Systems</h1>
+        </header>
+
+        <div className="chat-window">
+          {messages.map((msg, index) => (
+            <div key={index} className={`message ${msg.role}`}>
+              {msg.content}
+            </div>
+          ))}
+
+          {loading && (
+            <div className="loading-indicator">
+              <div className="dot"></div>
+              <div className="dot"></div>
+              <div className="dot"></div>
+            </div>
+          )}
+
+          {error && <div className="error-message">{error}</div>}
+
+          <div ref={chatEndRef} />
+        </div>
+
+        <div className="input-form-container">
+          <form onSubmit={handleSubmit} className="input-form">
+            <input
+              type="text"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="Ask AI-Fi anything..."
+              disabled={loading}
+            />
+            <button type="submit" disabled={loading || !prompt.trim()}>
+              Send
+            </button>
+          </form>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default App;

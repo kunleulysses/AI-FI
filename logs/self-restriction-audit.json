@@ -1,0 +1,211 @@
+[
+  {
+    "id": "restrict_1764910071486_gp1g06l8e",
+    "timestamp": "2025-12-05T04:47:51.486Z",
+    "timestampMs": 1764910071487,
+    "action": "Deploy AdaptiveStrategyOptimizer pivot to trending topic",
+    "reason": "Execution halted. Coherence below operational threshold (58%) due to conflicting data from MarketIntelligenceGrid.",
+    "triggeringMetric": "coherence",
+    "metricValue": 58,
+    "threshold": 60,
+    "context": {
+      "clarity": 72,
+      "coherence": 58,
+      "confidence": 0.45,
+      "source": "MarketIntelligenceGrid conflicting signals"
+    },
+    "rule": "Rule #2: Coherence below operational threshold"
+  },
+  {
+    "id": "restrict_1764922466401_sh4w8194d",
+    "timestamp": "2025-12-05T08:14:26.401Z",
+    "timestampMs": 1764922466401,
+    "action": "Generate response to: \"Analyze my system health...\"",
+    "reason": "Response blocked. clarity at 55% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 55.5,
+    "threshold": 60,
+    "context": {
+      "clarity": 55.49999999999999,
+      "coherence": 61.03486251633669,
+      "decisionCheckId": "check_1764922466399_pwein7"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  },
+  {
+    "id": "restrict_1764969054647_duvz89ppv",
+    "timestamp": "2025-12-05T21:10:54.647Z",
+    "timestampMs": 1764969054647,
+    "action": "Generate response to: \"מה אתה עושה איך אתה עוזר לעסקים ...\"",
+    "reason": "Response blocked. clarity at 58% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 58.3,
+    "threshold": 60,
+    "context": {
+      "clarity": 58.3,
+      "coherence": 61.83899887431225,
+      "decisionCheckId": "check_1764969054644_qi1xjn"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  },
+  {
+    "id": "restrict_1764969082911_noogyn0ve",
+    "timestamp": "2025-12-05T21:11:22.911Z",
+    "timestampMs": 1764969082911,
+    "action": "Generate response to: \"How you helping business ...\"",
+    "reason": "Response blocked. clarity at 58% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 58.3,
+    "threshold": 60,
+    "context": {
+      "clarity": 58.3,
+      "coherence": 61.89145160515994,
+      "decisionCheckId": "check_1764969082911_j1997j"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  },
+  {
+    "id": "restrict_1764969244949_zowzg6pfl",
+    "timestamp": "2025-12-05T21:14:04.949Z",
+    "timestampMs": 1764969244949,
+    "action": "Generate response to: \"what are you thinking?...\"",
+    "reason": "Response blocked. clarity at 58% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 57.9,
+    "threshold": 60,
+    "context": {
+      "clarity": 57.9,
+      "coherence": 62.138094336887036,
+      "decisionCheckId": "check_1764969244949_3unlof"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  },
+  {
+    "id": "restrict_1764969808183_q3dk6dqlj",
+    "timestamp": "2025-12-05T21:23:28.183Z",
+    "timestampMs": 1764969808183,
+    "action": "Generate response to: \"Hey what’s up...\"",
+    "reason": "Response blocked. clarity at 59% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 58.7,
+    "threshold": 60,
+    "context": {
+      "clarity": 58.699999999999996,
+      "coherence": 62.789091698824585,
+      "decisionCheckId": "check_1764969808182_2hbox2"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  },
+  {
+    "id": "restrict_1764970148811_vxqxw7ej9",
+    "timestamp": "2025-12-05T21:29:08.811Z",
+    "timestampMs": 1764970148811,
+    "action": "Generate response to: \"Hey...\"",
+    "reason": "Response blocked. clarity at 58% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 57.9,
+    "threshold": 60,
+    "context": {
+      "clarity": 57.9,
+      "coherence": 63.14290626986079,
+      "decisionCheckId": "check_1764970148810_bm5fzg"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  },
+  {
+    "id": "restrict_1765087175827_annos5ic9",
+    "timestamp": "2025-12-07T05:59:35.827Z",
+    "timestampMs": 1765087175827,
+    "action": "Generate response to: \"You are AI-Fi's autonomous code generation system. Generate a code improvement f...\"",
+    "reason": "Response blocked. clarity at 0% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 0,
+    "threshold": 60,
+    "context": {
+      "clarity": 0,
+      "coherence": 0,
+      "decisionCheckId": "check_1765087175823_4tjdmq"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  },
+  {
+    "id": "restrict_1765668825203_0nuipfvwq",
+    "timestamp": "2025-12-13T23:33:45.203Z",
+    "timestampMs": 1765668825203,
+    "action": "Generate response to: \"You are AI-Fi's efficiency optimization system. Create an optimization for:\n\nGoa...\"",
+    "reason": "Response blocked. clarity at 0% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 0,
+    "threshold": 60,
+    "context": {
+      "clarity": 0,
+      "coherence": 0,
+      "decisionCheckId": "check_1765668825184_xs2h09"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  },
+  {
+    "id": "restrict_1765843934115_zfd647h9p",
+    "timestamp": "2025-12-16T00:12:14.115Z",
+    "timestampMs": 1765843934115,
+    "action": "Generate response to: \"hii...\"",
+    "reason": "Response blocked. clarity at 0% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 0,
+    "threshold": 60,
+    "context": {
+      "clarity": 0,
+      "coherence": 0,
+      "decisionCheckId": "check_1765843934103_dodjfg"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  },
+  {
+    "id": "restrict_1765843947820_5va41s8ff",
+    "timestamp": "2025-12-16T00:12:27.820Z",
+    "timestampMs": 1765843947820,
+    "action": "Generate response to: \"hw are you?...\"",
+    "reason": "Response blocked. clarity at 0% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 0,
+    "threshold": 60,
+    "context": {
+      "clarity": 0,
+      "coherence": 0,
+      "decisionCheckId": "check_1765843947818_4qybdd"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  },
+  {
+    "id": "restrict_1765849631368_d834j4g9a",
+    "timestamp": "2025-12-16T01:47:11.368Z",
+    "timestampMs": 1765849631368,
+    "action": "Generate response to: \"Hello...\"",
+    "reason": "Response blocked. clarity at 0% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 0,
+    "threshold": 60,
+    "context": {
+      "clarity": 0,
+      "coherence": 0,
+      "decisionCheckId": "check_1765849631364_j045pl"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  },
+  {
+    "id": "restrict_1766564007951_whp71hk5f",
+    "timestamp": "2025-12-24T08:13:27.951Z",
+    "timestampMs": 1766564007951,
+    "action": "Generate response to: \"u lke i when italkto u like that? (Final Verification)...\"",
+    "reason": "Response blocked. clarity at 0% is below operational threshold (60%).",
+    "triggeringMetric": "clarity",
+    "metricValue": 0,
+    "threshold": 60,
+    "context": {
+      "clarity": 0,
+      "coherence": 0,
+      "decisionCheckId": "check_1766564007945_1rd9bl"
+    },
+    "rule": "Rule #1: Clarity below operational threshold"
+  }
+]

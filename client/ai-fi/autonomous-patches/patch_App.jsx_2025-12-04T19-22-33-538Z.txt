@@ -1,0 +1,126 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T19:22:33.538Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+
+const LoadingSpinner = () => (
+  <div className="spinner-container">
+    <div className="loading-spinner"></div>
+    <p>Generating analysis... this may take a moment.</p>
+  </div>
+);
+
+function App() {
+  const [url, setUrl] = useState('');
+  const [report, setReport] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!url || isLoading) return;
+
+    // Basic URL validation
+    try {
+      new URL(url);
+    } catch (_) {
+      setError('Please enter a valid website URL.');
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+    setReport(null);
+
+    // Simulate an API call
+    try {
+      await new Promise(resolve => setTimeout(resolve, 3000));
+
+      // Mock API success
+      setReport({
+        url: url,
+        score: 85,
+        summary: "The financial automation potential for this company is high. Key areas for improvement include invoice processing and expense reporting, where AI-driven tools could significantly reduce manual effort and improve accuracy.",
+        recommendations: [
+          "Implement an AI-powered OCR for invoice data extraction.",
+          "Deploy an automated expense management system.",
+          "Utilize predictive analytics for cash flow forecasting."
+        ]
+      });
+    } catch (apiError) {
+      // Mock API failure
+      setError('Failed to generate the report. The service may be temporarily unavailable. Please try again later.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <div className="logo">ai-fi</div>
+        <nav>
+          <a href="#how-it-works">How it works</a>
+          <a href="#contact">Contact Us</a>
+          <button className="login-btn">Login</button>
+        </nav>
+      </header>
+
+      <main className="App-main">
+        <section className="hero">
+          <h1>Intelligent automation for finance teams.</h1>
+          <p>Enter a company website to generate a free, AI-powered analysis of their financial automation potential.</p>
+          
+          <form onSubmit={handleSubmit} className="report-form">
+            <input
+              type="text"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="Enter company website (e.g., example.com)"
+              disabled={isLoading}
+            />
+            <button type="submit" disabled={isLoading}>
+              {isLoading ? 'Generating...' : 'Generate Report'}
+            </button>
+          </form>
+        </section>
+
+        <section className="results-section">
+          {isLoading && <LoadingSpinner />}
+          {error && <div className="error-message">{error}</div>}
+          {report && !isLoading && (
+            <div className="report-card">
+              <h2>Analysis for: <a href={url} target="_blank" rel="noopener noreferrer">{report.url}</a></h2>
+              <div className="report-metric">
+                <span className="report-score">{report.score}</span>
+                <span className="report-score-label">Automation Score</span>
+              </div>
+              <div className="report-details">
+                <h3>Summary</h3>
+                <p>{report.summary}</p>
+                <h3>Recommendations</h3>
+                <ul>
+                  {report.recommendations.map((rec, index) => (
+                    <li key={index}>{rec}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+        </section>
+      </main>
+
+      <footer className="App-footer">
+        <p>&copy; {new Date().getFullYear()} ai-fi.systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

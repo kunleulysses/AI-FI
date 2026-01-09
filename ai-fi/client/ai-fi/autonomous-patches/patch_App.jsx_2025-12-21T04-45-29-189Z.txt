@@ -1,0 +1,155 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-21T04:45:29.189Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [response, setResponse] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt || isLoading) return;
+
+    setIsLoading(true);
+    setError(null);
+    setResponse('');
+
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({ message: 'An unknown error occurred.' }));
+        throw new Error(errorData.message || `Server responded with status: ${res.status}`);
+      }
+
+      const data = await res.json();
+      setResponse(data.response);
+    } catch (err) {
+      console.error(err);
+      setError(err.message || 'Failed to get a response. Please check the console and try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const LoadingSpinner = () => (
+    <div className="spinner-container">
+      <div className="spinner"></div>
+      <p>Generating response...</p>
+    </div>
+  );
+
+  const renderResponseArea = () => {
+    if (isLoading) {
+      return <LoadingSpinner />;
+    }
+    if (error) {
+      return <div className="error-message"><strong>Error:</strong> {error}</div>;
+    }
+    if (response) {
+      return <pre className="response-text">{response}</pre>;
+    }
+    return (
+      <div className="placeholder-text">
+        <p>Your AI-generated response will appear here.</p>
+        <p>Ask about budgeting, investments, or market trends.</p>
+      </div>
+    );
+  };
+
+  return (
+    <>
+      <style>{`
+        .spinner-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 40px;
+          color: #9ca3af;
+        }
+
+        .spinner {
+          width: 48px;
+          height: 48px;
+          border: 5px solid #d1d5db;
+          border-bottom-color: #4f46e5;
+          border-radius: 50%;
+          display: inline-block;
+          box-sizing: border-box;
+          animation: rotation 1s linear infinite;
+          margin-bottom: 16px;
+        }
+
+        @keyframes rotation {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+        
+        .error-message {
+          color: #ef4444;
+          background-color: #fef2f2;
+          border: 1px solid #fecaca;
+          border-radius: 8px;
+          padding: 16px;
+          text-align: center;
+        }
+
+        .response-text {
+          white-space: pre-wrap;
+          word-wrap: break-word;
+        }
+
+        .placeholder-text {
+            color: #6b7280;
+            text-align: center;
+            padding: 40px;
+        }
+      `}</style>
+      <div className="app-container">
+        <header className="app-header">
+          <h1>AI-Fi</h1>
+          <p>Your friendly AI-powered financial assistant</p>
+        </header>
+        <main className="main-content">
+          <form onSubmit={handleSubmit} className="prompt-form">
+            <textarea
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="Ask a financial question..."
+              rows="4"
+              disabled={isLoading}
+            />
+            <button type="submit" disabled={isLoading || !prompt}>
+              {isLoading ? 'Generating...' : 'Generate'}
+            </button>
+          </form>
+          <div className="response-area">
+            {renderResponseArea()}
+          </div>
+        </main>
+      </div>
+    </>
+  );
+}
+
+export default App;

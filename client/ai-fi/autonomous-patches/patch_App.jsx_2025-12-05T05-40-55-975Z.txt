@@ -1,0 +1,158 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T05:40:55.975Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+
+function App() {
+  const [isCtaHovered, setIsCtaHovered] = useState(false);
+
+  const styles = {
+    app: {
+      backgroundColor: '#0F0F1A',
+      color: '#FFFFFF',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"',
+      minHeight: '100vh',
+    },
+    header: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      padding: '20px 5%',
+      borderBottom: '1px solid #2a2a3a',
+    },
+    logo: {
+      fontSize: '24px',
+      fontWeight: 'bold',
+      color: '#FFFFFF',
+    },
+    nav: {
+      display: 'flex',
+      gap: '30px',
+    },
+    navLink: {
+      color: '#a0a0b0',
+      textDecoration: 'none',
+      fontSize: '16px',
+      transition: 'color 0.2s ease-in-out',
+    },
+    hero: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: 'calc(100vh - 85px)',
+      textAlign: 'center',
+      padding: '0 20px',
+      background: 'radial-gradient(ellipse at center, rgba(38, 38, 72, 0.5) 0%, rgba(15, 15, 26, 0) 70%)',
+    },
+    heroContent: {
+      maxWidth: '800px',
+    },
+    heroTitle: {
+      fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
+      fontWeight: '700',
+      lineHeight: '1.1',
+      marginBottom: '20px',
+      background: 'linear-gradient(90deg, #FFFFFF, #B0B0D0)',
+      WebkitBackgroundClip: 'text',
+      WebkitTextFillColor: 'transparent',
+    },
+    heroSubtitle: {
+      fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
+      color: '#c0c0d0',
+      maxWidth: '650px',
+      margin: '0 auto 40px auto',
+      lineHeight: '1.6',
+    },
+    // --- FIX START ---
+    ctaContainer: {
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    ctaButton: {
+      padding: '16px 32px',
+      fontSize: '18px',
+      fontWeight: '600',
+      color: '#FFFFFF',
+      backgroundColor: '#4A4AFF',
+      border: 'none',
+      borderRadius: '8px',
+      cursor: 'pointer',
+      transition: 'background-color 0.3s ease, transform 0.2s ease',
+      boxShadow: '0 4px 20px rgba(74, 74, 255, 0.3)',
+    },
+    ctaButtonHover: {
+      backgroundColor: '#5A5AFF',
+      transform: 'translateY(-2px)',
+    },
+    // --- FIX END ---
+    placeholderSection: {
+      padding: '100px 5%',
+      textAlign: 'center',
+      backgroundColor: '#11111B',
+    },
+    footer: {
+      textAlign: 'center',
+      padding: '40px 5%',
+      borderTop: '1px solid #2a2a3a',
+      color: '#a0a0b0',
+    },
+  };
+
+  const ctaButtonStyle = {
+    ...styles.ctaButton,
+    ...(isCtaHovered ? styles.ctaButtonHover : {}),
+  };
+
+  return (
+    <div style={styles.app}>
+      <header style={styles.header}>
+        <div style={styles.logo}>AI-FI</div>
+        <nav style={styles.nav}>
+          <a href="#product" style={styles.navLink}>Product</a>
+          <a href="#solutions" style={styles.navLink}>Solutions</a>
+          <a href="#developers" style={styles.navLink}>Developers</a>
+          <a href="#company" style={styles.navLink}>Company</a>
+          <a href="#contact" style={styles.navLink}>Contact Us</a>
+        </nav>
+      </header>
+
+      <main>
+        <section style={styles.hero}>
+          <div style={styles.heroContent}>
+            <h1 style={styles.heroTitle}>The OS for AI in Finance</h1>
+            <p style={styles.heroSubtitle}>
+              A full-stack platform for financial institutions to build, deploy, and manage AI-powered applications at scale.
+            </p>
+            <div style={styles.ctaContainer}>
+              <button
+                style={ctaButtonStyle}
+                onMouseEnter={() => setIsCtaHovered(true)}
+                onMouseLeave={() => setIsCtaHovered(false)}
+                onClick={() => console.log('CTA Clicked: Request a Demo')}
+              >
+                Request a Demo
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section style={styles.placeholderSection}>
+          <h2>Trusted by Leading Financial Institutions</h2>
+        </section>
+      </main>
+
+      <footer style={styles.footer}>
+        <p>&copy; 2024 AI-FI Systems. All Rights Reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

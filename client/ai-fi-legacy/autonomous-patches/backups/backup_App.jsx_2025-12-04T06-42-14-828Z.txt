@@ -1,0 +1,159 @@
+import React from 'react';
+
+// NOTE: This component uses inline styles for demonstration purposes.
+// In a production environment, these would typically be moved to a separate CSS/SCSS file or a CSS-in-JS solution.
+
+function App() {
+  const styles = {
+    app: {
+      backgroundColor: '#050608',
+      color: 'white',
+      minHeight: '100vh',
+      fontFamily: '"Satoshi", "Helvetica Neue", Arial, sans-serif',
+      textAlign: 'center',
+    },
+    header: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      padding: '1.5rem 3rem',
+      borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+      position: 'sticky',
+      top: 0,
+      backgroundColor: 'rgba(5, 6, 8, 0.8)',
+      backdropFilter: 'blur(10px)',
+      zIndex: 100,
+    },
+    logo: {
+      fontSize: '1.5rem',
+      fontWeight: '700',
+      textDecoration: 'none',
+      color: 'white',
+    },
+    nav: {
+      display: 'flex',
+      gap: '2.5rem',
+    },
+    navLink: {
+      color: '#a0a0a0',
+      textDecoration: 'none',
+      fontSize: '1rem',
+      transition: 'color 0.2s ease',
+    },
+    main: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    heroSection: {
+      padding: '8rem 1.5rem 4rem',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      maxWidth: '1200px',
+      margin: '0 auto',
+    },
+    heroTitle: {
+      fontSize: 'clamp(3rem, 10vw, 5rem)',
+      fontWeight: 900,
+      margin: 0,
+      lineHeight: 1.1,
+      background: 'linear-gradient(90deg, #ffffff 60%, #a0a0a0 100%)',
+      WebkitBackgroundClip: 'text',
+      WebkitTextFillColor: 'transparent',
+    },
+    heroSubtitle: {
+      fontSize: 'clamp(1.1rem, 4vw, 1.5rem)',
+      color: '#a0a0a0',
+      marginTop: '1.5rem',
+      marginBottom: '2.5rem',
+      maxWidth: '650px',
+      lineHeight: 1.5,
+    },
+    ctaContainer: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      gap: '1.5rem',
+      marginBottom: '4rem',
+    },
+    primaryCta: {
+      padding: '1rem 2rem',
+      fontSize: '1rem',
+      fontWeight: '500',
+      color: 'white',
+      background: 'linear-gradient(94.46deg, #4F43D9 1.63%, #7A4AFF 103.34%)',
+      border: 'none',
+      borderRadius: '8px',
+      cursor: 'pointer',
+      textDecoration: 'none',
+      transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+      boxShadow: '0 4px 20px rgba(100, 77, 255, 0.3)',
+    },
+    secondaryCta: {
+      padding: '1rem 2rem',
+      fontSize: '1rem',
+      fontWeight: '500',
+      color: 'white',
+      backgroundColor: 'transparent',
+      border: '1px solid rgba(255, 255, 255, 0.3)',
+      borderRadius: '8px',
+      cursor: 'pointer',
+      textDecoration: 'none',
+      transition: 'background-color 0.2s ease, border-color 0.2s ease',
+    },
+    heroImageContainer: {
+      position: 'relative',
+      width: '100%',
+      maxWidth: '700px',
+    },
+    heroImage: {
+      width: '100%',
+      height: 'auto',
+    },
+  };
+
+  return (
+    <div style={styles.app}>
+      <header style={styles.header}>
+        <a href="/" style={styles.logo}>AI-Fi</a>
+        <nav style={styles.nav}>
+          <a href="/docs" style={styles.navLink}>Docs</a>
+          <a href="/ecosystem" style={styles.navLink}>Ecosystem</a>
+          <a href="/blog" style={styles.navLink}>Blog</a>
+        </nav>
+      </header>
+
+      <main style={styles.main}>
+        <section style={styles.heroSection}>
+          <h1 style={styles.heroTitle}>AI-Fi</h1>
+          <p style={styles.heroSubtitle}>
+            Unlocking the power of decentralized AI
+          </p>
+          
+          <div style={styles.ctaContainer}>
+            <a href="/ecosystem" style={styles.primaryCta}>
+              Explore Ecosystem
+            </a>
+            <a href="/docs" style={styles.secondaryCta}>
+              Read the Docs
+            </a>
+          </div>
+
+          <div style={styles.heroImageContainer}>
+            <img 
+              src="https://aifi.systems/hero-image.svg" // Using absolute URL as a placeholder
+              alt="Decentralized AI network visualization" 
+              style={styles.heroImage} 
+            />
+          </div>
+        </section>
+
+        {/* Other sections of the website would follow here */}
+      </main>
+    </div>
+  );
+}
+
+export default App;

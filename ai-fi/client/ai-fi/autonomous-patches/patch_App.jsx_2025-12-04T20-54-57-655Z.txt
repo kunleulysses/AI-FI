@@ -1,0 +1,207 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:54:57.655Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useEffect, useRef } from 'react';
+import './App.css'; // Assuming a base CSS file for global styles
+
+// Helper component for SVG Icons for simplicity
+const Icon = ({ id, className }) => (
+  <svg className={className} width="24" height="24" fill="currentColor">
+    <use href={`#${id}`} />
+  </svg>
+);
+
+// Main App Component
+function App() {
+  const globeRef = useRef(null);
+
+  useEffect(() => {
+    // A mock effect to simulate the globe/background animation initialization
+    // In a real scenario, this would import and run a library like three.js or particles.js
+    const canvas = globeRef.current;
+    if (canvas) {
+      // Placeholder for background animation logic
+      console.log("Initializing background animation on canvas.");
+      const ctx = canvas.getContext('2d');
+      // Simple animated starfield as a placeholder
+      let stars = [];
+      for(let i = 0; i < 200; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.5,
+          vx: Math.floor(Math.random() * 50) - 25,
+          vy: Math.floor(Math.random() * 50) - 25
+        });
+      }
+
+      const draw = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = "#ffffff";
+        for(let i = 0, x = stars.length; i < x; i++) {
+          let s = stars[i];
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+      }
+      draw(); // Initial draw
+    }
+  }, []);
+
+  return (
+    <>
+      {/* Embedded styles for the specific fix as requested */}
+      <style>{`
+        .hero-cta-container {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 1rem;
+          margin-top: 2rem;
+          flex-wrap: wrap;
+        }
+
+        .btn {
+          display: inline-block;
+          padding: 0.8rem 1.8rem;
+          font-size: 1rem;
+          font-weight: 600;
+          text-align: center;
+          text-decoration: none;
+          border-radius: 50px;
+          cursor: pointer;
+          transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+          border: 2px solid;
+          min-width: 180px;
+        }
+
+        .btn:hover {
+          transform: translateY(-2px);
+        }
+
+        /* Primary Call-to-Action: Clear, specific, and visually dominant */
+        .btn-primary {
+          background-color: #00bfff; /* Bright cyan/blue accent */
+          color: #0a0a1a; /* Dark background color for text */
+          border-color: #00bfff;
+        }
+
+        .btn-primary:hover {
+          background-color: #00aadd;
+          border-color: #00aadd;
+        }
+
+        /* Secondary Call-to-Action: Less prominent, for users seeking more info */
+        .btn-secondary {
+          background-color: transparent;
+          color: #ffffff;
+          border-color: #555;
+        }
+
+        .btn-secondary:hover {
+          background-color: rgba(255, 255, 255, 0.1);
+          border-color: #fff;
+        }
+      `}</style>
+
+      {/* SVG Definitions for Icons */}
+      <svg width="0" height="0" style={{ position: 'absolute' }}>
+        <defs>
+          <symbol id="logo-x" viewBox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+          </symbol>
+          <symbol id="logo-github" viewBox="0 0 24 24">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.578.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" />
+          </symbol>
+        </defs>
+      </svg>
+      
+      <div className="app">
+        <header className="app-header">
+          <div className="container">
+            <div className="logo">AI-FI</div>
+            <nav className="app-nav">
+              <a href="#network">Network</a>
+              <a href="#users">Users</a>
+              <a href="#miners">Miners</a>
+              <a href="https://github.com/aifi-systems" target="_blank" rel="noopener noreferrer">
+                <Icon id="logo-github" className="social-icon" />
+              </a>
+            </nav>
+          </div>
+        </header>
+
+        <main>
+          <section className="hero">
+            <canvas ref={globeRef} className="hero-background"></canvas>
+            <div className="hero-content">
+              <h1>AI-FI Systems</h1>
+              <p className="subtitle">Decentralized AI Infrastructure</p>
+              <p className="description">
+                Our mission is to build a decentralized, censorship-resistant, and community-owned network for AI computation and data.
+              </p>
+              {/* 
+                FIX: Replaced weak CTAs with a clear, specific primary CTA ("Launch App")
+                and a secondary option ("Read Whitepaper"). This creates a strong visual
+                hierarchy and guides the user toward the most important action.
+              */}
+              <div className="hero-cta-container">
+                <a href="https://app.aifi.systems" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  Launch App
+                </a>
+                <a href="/whitepaper.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                  Read Whitepaper
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* Dummy sections to represent the full page structure */}
+          <section id="network" className="content-section">
+            <div className="container">
+              <h2>The Network</h2>
+              <p>Discover the architecture of our robust, decentralized network for AI.</p>
+            </div>
+          </section>
+
+          <section id="users" className="content-section alt-bg">
+            <div className="container">
+              <h2>For Users</h2>
+              <p>Leverage the network to run your AI models and applications affordably and securely.</p>
+            </div>
+          </section>
+
+          <section id="miners" className="content-section">
+            <div className="container">
+              <h2>For Miners</h2>
+              <p>Contribute your computational resources to the network and earn rewards.</p>
+            </div>
+          </section>
+        </main>
+
+        <footer className="app-footer">
+          <div className="container">
+            <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+            <div className="footer-socials">
+              <a href="https://x.com/aifiorg" target="_blank" rel="noopener noreferrer" aria-label="Follow on X">
+                <Icon id="logo-x" className="social-icon" />
+              </a>
+              <a href="https://github.com/aifi-systems" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub">
+                <Icon id="logo-github" className="social-icon" />
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

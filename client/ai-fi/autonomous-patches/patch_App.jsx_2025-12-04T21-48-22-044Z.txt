@@ -1,0 +1,166 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T21:48:22.044Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Replicated Header component for context
+const Header = () => (
+  <header style={styles.header}>
+    <div style={styles.logo}>ai-fi</div>
+    <nav style={styles.nav}>
+      <a href="https://docs.ai-fi.net/" target="_blank" rel="noopener noreferrer" style={styles.navLink}>Docs</a>
+      <a href="#about" style={styles.navLink}>About</a>
+      <a href="#contact" style={styles.navLink}>Contact</a>
+    </nav>
+  </header>
+);
+
+function App() {
+  return (
+    <div style={styles.App}>
+      <div style={styles.backgroundContainer}></div>
+      <Header />
+      <main>
+        <section style={styles.heroSection}>
+          <h1 style={styles.h1}>Decentralized AI Network</h1>
+          <p style={styles.p}>
+            ai-fi is a decentralized network for AI compute. It connects compute providers
+            with AI developers, creating a vast marketplace for AI models and applications.
+          </p>
+          {/* 
+            FIX: Replaced the single, weak CTA with a clear primary and secondary CTA.
+            The primary "Get Started" button is visually prominent, providing a clear
+            action for users. The original "Read the docs" is now a secondary option.
+            This strengthens the user's next step and improves conversion.
+          */}
+          <div style={styles.heroButtons}>
+            <a
+              href="https://docs.ai-fi.net/getting-started/quick-start"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ ...styles.ctaButton, ...styles.primaryCta }}
+              onMouseOver={e => {
+                e.currentTarget.style.backgroundColor = '#f0f0f0';
+                e.currentTarget.style.color = '#000';
+              }}
+              onMouseOut={e => {
+                e.currentTarget.style.backgroundColor = '#fff';
+                e.currentTarget.style.color = '#0c0c0c';
+              }}
+            >
+              Get Started
+            </a>
+            <a
+              href="https://docs.ai-fi.net/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ ...styles.ctaButton, ...styles.secondaryCta }}
+              onMouseOver={e => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)'}
+              onMouseOut={e => e.currentTarget.style.backgroundColor = 'transparent'}
+            >
+              Read the docs
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+// In a real application, these styles would be in a separate CSS file.
+// They are included here to make the component self-contained and visually accurate.
+const styles = {
+  App: {
+    textAlign: 'center',
+    fontFamily: '"Space Grotesk", sans-serif',
+    color: 'white',
+  },
+  backgroundContainer: {
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    zIndex: -1,
+    backgroundImage: 'url(/background.jpg)', // Assuming background image is in public folder
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundColor: '#0c0c0c',
+  },
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: '20px 40px',
+    position: 'sticky',
+    top: 0,
+    zIndex: 1000,
+  },
+  logo: {
+    fontSize: '24px',
+    fontWeight: 'bold',
+  },
+  nav: {
+    display: 'flex',
+    gap: '30px',
+  },
+  navLink: {
+    color: 'white',
+    textDecoration: 'none',
+    fontSize: '16px',
+  },
+  heroSection: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 'calc(100vh - 80px)', // Adjust for header height
+    padding: '0 20px',
+  },
+  h1: {
+    fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
+    margin: '0 0 20px 0',
+  },
+  p: {
+    fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+    maxWidth: '700px',
+    lineHeight: 1.6,
+    marginBottom: '30px',
+    opacity: 0.9,
+  },
+  heroButtons: {
+    display: 'flex',
+    gap: '20px',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+  },
+  ctaButton: {
+    display: 'inline-block',
+    padding: '12px 28px',
+    borderRadius: '50px',
+    textDecoration: 'none',
+    fontWeight: 'bold',
+    fontSize: '16px',
+    transition: 'background-color 0.3s ease, color 0.3s ease',
+    border: '2px solid white',
+    cursor: 'pointer',
+    textAlign: 'center',
+  },
+  primaryCta: {
+    backgroundColor: 'white',
+    color: '#0c0c0c',
+  },
+  secondaryCta: {
+    backgroundColor: 'transparent',
+    color: 'white',
+  },
+};
+
+
+export default App;

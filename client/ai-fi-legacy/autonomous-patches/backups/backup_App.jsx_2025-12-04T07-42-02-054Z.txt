@@ -1,0 +1,185 @@
+import React from 'react';
+
+// This component now includes a prominent Call-to-Action (CTA) in the hero section.
+// The styling is self-contained within this file for portability.
+
+function App() {
+  return (
+    <>
+      <style>{`
+        :root {
+          --primary-color: #007BFF;
+          --primary-hover-color: #0056b3;
+          --text-color: #333;
+          --background-color: #FFFFFF;
+          --light-gray: #f8f9fa;
+          --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+          margin: 0;
+          font-family: var(--font-family);
+          color: var(--text-color);
+          background-color: var(--background-color);
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+        }
+
+        .header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 20px 0;
+        }
+
+        .logo {
+          font-size: 1.8rem;
+          font-weight: 700;
+          color: var(--text-color);
+        }
+
+        .nav a {
+          margin-left: 25px;
+          text-decoration: none;
+          color: var(--text-color);
+          font-weight: 500;
+          transition: color 0.3s ease;
+        }
+
+        .nav a:hover {
+          color: var(--primary-color);
+        }
+
+        .hero {
+          text-align: center;
+          padding: 100px 20px;
+          background-color: var(--light-gray);
+          min-height: 60vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-bottom: 1px solid #dee2e6;
+        }
+
+        .hero-content {
+          max-width: 800px;
+        }
+
+        .hero h1 {
+          font-size: 3.5rem;
+          font-weight: 800;
+          margin: 0 0 20px 0;
+          line-height: 1.2;
+        }
+
+        .hero p {
+          font-size: 1.25rem;
+          color: #555;
+          margin: 0 0 40px 0;
+          line-height: 1.6;
+        }
+        
+        /* --- FIX STARTS HERE --- */
+        /* Primary Call-to-Action Button Style */
+        .cta-button {
+          background-color: var(--primary-color);
+          color: white;
+          border: none;
+          padding: 18px 36px;
+          font-size: 1.1rem;
+          font-weight: 600;
+          border-radius: 50px;
+          cursor: pointer;
+          transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+          box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+          text-decoration: none; /* For use as an anchor tag */
+          display: inline-block;
+        }
+
+        .cta-button:hover {
+          background-color: var(--primary-hover-color);
+          transform: translateY(-3px);
+          box-shadow: 0 7px 20px rgba(0, 123, 255, 0.3);
+        }
+        /* --- FIX ENDS HERE --- */
+
+        .placeholder-section {
+          padding: 80px 20px;
+          text-align: center;
+        }
+        
+        .placeholder-section h2 {
+          font-size: 2.5rem;
+          margin-bottom: 40px;
+        }
+
+        .footer {
+          background-color: #333;
+          color: white;
+          text-align: center;
+          padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+          .hero h1 {
+            font-size: 2.5rem;
+          }
+          .hero p {
+            font-size: 1rem;
+          }
+        }
+      `}</style>
+
+      <div className="app-wrapper">
+        <header className="header container">
+          <div className="logo">ai.fi</div>
+          <nav className="nav">
+            <a href="#solutions">Solutions</a>
+            <a href="#platform">Platform</a>
+            <a href="#company">Company</a>
+            <a href="#contact">Contact Us</a>
+          </nav>
+        </header>
+
+        <main>
+          <section className="hero">
+            <div className="hero-content">
+              <h1>The Operating System for Autonomous Finance</h1>
+              <p>Leverage our AI-powered platform to automate your financial operations, enhance decision-making, and unlock unprecedented efficiency.</p>
+              {/* This is the new, clear, and specific primary Call-to-Action */}
+              <a href="#demo" className="cta-button">
+                Request a Demo
+              </a>
+            </div>
+          </section>
+
+          <section id="solutions" className="placeholder-section">
+            <div className="container">
+              <h2>Our Solutions</h2>
+              <p>Placeholder for solutions content.</p>
+            </div>
+          </section>
+
+          <section id="platform" className="placeholder-section" style={{backgroundColor: "var(--light-gray)"}}>
+            <div className="container">
+              <h2>The AiFi Platform</h2>
+              <p>Placeholder for platform features.</p>
+            </div>
+          </section>
+        </main>
+
+        <footer className="footer">
+          <p>&copy; {new Date().getFullYear()} AiFi Systems. All Rights Reserved.</p>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

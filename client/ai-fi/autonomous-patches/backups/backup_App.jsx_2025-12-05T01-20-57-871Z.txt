@@ -1,0 +1,237 @@
+import React, { useState, useEffect } from 'react';
+
+// A self-contained, centered loading spinner component.
+const LoadingSpinner = () => (
+  <div className="loading-overlay">
+    <div className="spinner"></div>
+  </div>
+);
+
+// Placeholder Header component mimicking the target site's structure.
+const Header = () => (
+  <header className="app-header">
+    <div className="logo">AI•FI</div>
+    <nav>
+      <a href="#models">Models</a>
+      <a href="#compute">Compute</a>
+      <a href="#staking">Staking</a>
+      <button className="connect-wallet">Connect Wallet</button>
+    </nav>
+  </header>
+);
+
+// Placeholder MainContent component mimicking the target site's structure.
+const MainContent = () => (
+  <main className="main-content">
+    <h1>Decentralized AI Network</h1>
+    <p>Access and contribute to a global network of AI models and compute resources, powered by a decentralized infrastructure.</p>
+    <div className="card-grid">
+      <div className="card">
+        <h2>Explore Models</h2>
+        <p>Discover a wide range of community-driven AI models for any task.</p>
+      </div>
+      <div className="card">
+        <h2>Provide Compute</h2>
+        <p>Earn rewards by contributing your compute power to the network.</p>
+      </div>
+      <div className="card">
+        <h2>Stake AIFI</h2>
+        <p>Secure the network and earn staking rewards with AIFI tokens.</p>
+      </div>
+    </div>
+  </main>
+);
+
+function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate a network request or initial asset loading.
+    // In a real application, this would be where you fetch data from an API.
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2200); // A realistic loading time for demonstration
+
+    // Cleanup function to clear the timer if the component unmounts
+    return () => clearTimeout(timer);
+  }, []); // The empty dependency array ensures this effect runs only once on mount
+
+  return (
+    <>
+      <style>{`
+        /* Global Styles & Dark Theme */
+        body {
+          margin: 0;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+          background-color: #0a0a14;
+          color: #e0e0e0;
+          overflow-x: hidden;
+        }
+
+        /* Loading Spinner Styles */
+        .loading-overlay {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          position: fixed;
+          inset: 0;
+          background-color: #0a0a14;
+          z-index: 100;
+          transition: opacity 0.5s ease-out;
+        }
+
+        .spinner {
+          width: 50px;
+          height: 50px;
+          border: 4px solid rgba(74, 74, 252, 0.3);
+          border-top-color: #88a4ff;
+          border-radius: 50%;
+          animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        
+        /* App Container */
+        .app-container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 2rem;
+        }
+
+        /* Fade-in Animation for Loaded Content */
+        .app-content-loaded {
+          animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header Styles */
+        .app-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1.5rem 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+          font-size: 1.8rem;
+          font-weight: bold;
+          color: #fff;
+          letter-spacing: 1px;
+        }
+
+        nav {
+          display: flex;
+          align-items: center;
+          gap: 1.5rem;
+        }
+
+        nav a {
+          color: #a0a0c0;
+          text-decoration: none;
+          font-weight: 500;
+          transition: color 0.3s;
+        }
+
+        nav a:hover {
+          color: #fff;
+        }
+
+        .connect-wallet {
+          background-image: linear-gradient(to right, #4a4afc, #6b4aff);
+          color: white;
+          border: none;
+          padding: 0.7rem 1.4rem;
+          border-radius: 20px;
+          cursor: pointer;
+          font-weight: bold;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 15px rgba(74, 74, 252, 0.4);
+        }
+
+        .connect-wallet:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(74, 74, 252, 0.6);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+          text-align: center;
+          padding: 5rem 1rem;
+        }
+
+        .main-content h1 {
+          font-size: 3.5rem;
+          margin-bottom: 1rem;
+          background: -webkit-linear-gradient(45deg, #eee, #aaa);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+
+        .main-content p {
+          font-size: 1.2rem;
+          color: #a0a0c0;
+          max-width: 650px;
+          line-height: 1.6;
+          margin: 0 auto 3.5rem auto;
+        }
+
+        .card-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 2rem;
+        }
+
+        .card {
+          background-color: rgba(26, 26, 54, 0.5);
+          backdrop-filter: blur(10px);
+          padding: 2.5rem 2rem;
+          border-radius: 16px;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          text-align: left;
+          transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+          border-color: rgba(74, 74, 252, 0.5);
+        }
+
+        .card h2 {
+          margin-top: 0;
+          font-size: 1.5rem;
+          color: #fff;
+        }
+        .card p {
+          font-size: 1rem;
+          line-height: 1.5;
+          margin: 0.5rem 0 0 0;
+          color: #a0a0c0;
+        }
+      `}</style>
+      
+      {loading ? (
+        <LoadingSpinner />
+      ) : (
+        <div className="app-container app-content-loaded">
+          <Header />
+          <MainContent />
+        </div>
+      )}
+    </>
+  );
+}
+
+export default App;

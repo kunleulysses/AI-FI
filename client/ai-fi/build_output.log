@@ -1,0 +1,52 @@
+
+> ai-fi@0.1.0 build
+> next build
+
+ ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of /opt/featherweight/package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * /opt/featherweight/FlappyJournal/client/ai-fi/package-lock.json
+   * /opt/featherweight/FlappyJournal/package-lock.json
+
+   ▲ Next.js 16.0.7 (Turbopack)
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 22.3s
+   Running TypeScript ...
+   Collecting page data using 3 workers ...
+   Generating static pages using 3 workers (0/22) ...
+   Generating static pages using 3 workers (5/22) 
+   Generating static pages using 3 workers (10/22) 
+   Generating static pages using 3 workers (16/22) 
+ ✓ Generating static pages using 3 workers (22/22) in 1950.1ms
+   Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /activity-log
+├ ○ /ai-fi-chat
+├ ○ /auth-verify
+├ ○ /capabilities
+├ ● /capabilities/[slug]
+│ ├ /capabilities/autonomous-dev-bridge
+│ ├ /capabilities/external-site-analyzer
+│ ├ /capabilities/market-intelligence-grid
+│ └ [+2 more paths]
+├ ○ /dashboard
+├ ○ /dashboards/compliance
+├ ○ /dashboards/executive
+├ ○ /dashboards/internals
+├ ƒ /health
+├ ○ /interact
+├ ○ /login
+└ ○ /signup
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

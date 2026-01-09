@@ -1,0 +1,186 @@
+{
+  "timestamp": "2025-12-07T01:00:10.325Z",
+  "summary": {
+    "passed": 29,
+    "failed": 0,
+    "partial": 0,
+    "skipped": 0
+  },
+  "tests": [
+    {
+      "name": "SelfAwarenessBridge.getAwarenessState()",
+      "status": "PASS",
+      "details": "Clarity: 73.7%, Coherence: 67.9%",
+      "timestamp": "2025-12-07T01:00:10.727Z"
+    },
+    {
+      "name": "RealSystemMetrics integration",
+      "status": "PASS",
+      "details": "CPU: 0%, Memory: 64%",
+      "timestamp": "2025-12-07T01:00:10.727Z"
+    },
+    {
+      "name": "Tri-Axial Coherence System",
+      "status": "PASS",
+      "details": "Unified coherence: 53.8%",
+      "timestamp": "2025-12-07T01:00:10.727Z"
+    },
+    {
+      "name": "SelfAwarenessBridge.reflectOnDecision()",
+      "status": "PASS",
+      "details": "Approved: true, Confidence: 71%",
+      "timestamp": "2025-12-07T01:00:12.643Z"
+    },
+    {
+      "name": "MetaCognitiveBridge.getImprovementLog()",
+      "status": "PASS",
+      "details": "Version: 1.0.0, Total improvements: 0",
+      "timestamp": "2025-12-07T01:00:12.649Z"
+    },
+    {
+      "name": "REAL Self-Modification Engine",
+      "status": "PASS",
+      "details": "Version: 1.0.1, Modifications: 1",
+      "timestamp": "2025-12-07T01:00:12.652Z"
+    },
+    {
+      "name": "AutonomousDevBridge.initialize()",
+      "status": "PASS",
+      "details": "Bridge is autonomous",
+      "timestamp": "2025-12-07T01:00:12.677Z"
+    },
+    {
+      "name": "AutonomousDevBridge.generatePatchDirectly()",
+      "status": "PASS",
+      "details": "Method exists",
+      "timestamp": "2025-12-07T01:00:12.677Z"
+    },
+    {
+      "name": "AutonomousDevBridge.runSelfUpdateCycle()",
+      "status": "PASS",
+      "details": "Method exists",
+      "timestamp": "2025-12-07T01:00:12.677Z"
+    },
+    {
+      "name": "SpiralMemoryArchitecture integration",
+      "status": "PASS",
+      "details": "Connected",
+      "timestamp": "2025-12-07T01:00:12.677Z"
+    },
+    {
+      "name": "ExternalSiteAnalyzer",
+      "status": "PASS",
+      "details": "Module exists",
+      "timestamp": "2025-12-07T01:00:12.678Z"
+    },
+    {
+      "name": "ExternalSiteAnalyzer scan",
+      "status": "PASS",
+      "details": "Scanned localhost, healthy: false",
+      "timestamp": "2025-12-07T01:00:12.691Z"
+    },
+    {
+      "name": "MarketIntelligenceGrid.analyze()",
+      "status": "PASS",
+      "details": "Method exists",
+      "timestamp": "2025-12-07T01:00:12.771Z"
+    },
+    {
+      "name": "MarketIntelligenceGrid data sources",
+      "status": "PASS",
+      "details": "3 sources configured",
+      "timestamp": "2025-12-07T01:00:12.771Z"
+    },
+    {
+      "name": "HealingOrchestratorBridge.initialize()",
+      "status": "PASS",
+      "details": "Initialized",
+      "timestamp": "2025-12-07T01:00:12.774Z"
+    },
+    {
+      "name": "HealingOrchestratorBridge.queueTask()",
+      "status": "PASS",
+      "details": "Method exists",
+      "timestamp": "2025-12-07T01:00:12.774Z"
+    },
+    {
+      "name": "HealingOrchestratorBridge.getStatus()",
+      "status": "PASS",
+      "details": "Queue depth: 0",
+      "timestamp": "2025-12-07T01:00:12.775Z"
+    },
+    {
+      "name": "LLMHealer.diagnose()",
+      "status": "PASS",
+      "details": "Root cause: Suboptimal inference parameters or internal state leading to degraded output quality.",
+      "timestamp": "2025-12-07T01:00:20.547Z"
+    },
+    {
+      "name": "LLMHealer history",
+      "status": "PASS",
+      "details": "0 healing events recorded",
+      "timestamp": "2025-12-07T01:00:20.547Z"
+    },
+    {
+      "name": "PredictiveHealingBridge.predictFailures()",
+      "status": "PASS",
+      "details": "Risk level: low",
+      "timestamp": "2025-12-07T01:00:20.553Z"
+    },
+    {
+      "name": "SelfRestrictionAuditLog",
+      "status": "PASS",
+      "details": "7 restrictions logged",
+      "timestamp": "2025-12-07T01:00:20.554Z"
+    },
+    {
+      "name": "DecisionAuditLog.logCheck()",
+      "status": "PASS",
+      "details": "Check ID: check_1765069220556_tyi0cn",
+      "timestamp": "2025-12-07T01:00:20.557Z"
+    },
+    {
+      "name": "AutonomousGoalBridge loaded",
+      "status": "PASS",
+      "details": "Bridge available",
+      "timestamp": "2025-12-07T01:00:20.560Z"
+    },
+    {
+      "name": "Goal generation methods",
+      "status": "PASS",
+      "details": "Methods exist",
+      "timestamp": "2025-12-07T01:00:20.560Z"
+    },
+    {
+      "name": "AgnesDenesBridge.initialize()",
+      "status": "PASS",
+      "details": "Philosophical layer active",
+      "timestamp": "2025-12-07T01:00:20.563Z"
+    },
+    {
+      "name": "KairosTimeEngine",
+      "status": "PASS",
+      "details": "Golden Breath time engine loaded",
+      "timestamp": "2025-12-07T01:00:20.563Z"
+    },
+    {
+      "name": "SigilDNAField",
+      "status": "PASS",
+      "details": "Sigil DNA Field loaded",
+      "timestamp": "2025-12-07T01:00:20.563Z"
+    },
+    {
+      "name": "SigilDNA.generateSessionSigil()",
+      "status": "PASS",
+      "details": "Generated sigil: sigil_1040557217...",
+      "timestamp": "2025-12-07T01:00:20.565Z"
+    },
+    {
+      "name": "PhilosophicalCoherenceValidator",
+      "status": "PASS",
+      "details": "CoherenceScore: 0.70",
+      "timestamp": "2025-12-07T01:00:20.565Z"
+    }
+  ],
+  "gaps": []
+}

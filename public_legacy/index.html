@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Fi — The Autonomous Business Operating System</title>
+    <meta name="description"
+        content="AI-Fi runs your business operations autonomously. Marketing, finance, and engineering — all handled by one intelligent system.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --accent: #0d9488;
+            --accent-light: #2dd4bf;
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --border: rgba(0, 0, 0, 0.06);
+            --text-main: #020617;
+            --text-sub: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            line-height: 1.5;
+            letter-spacing: -0.01em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #020617 0%, #0d9488 50%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140%;
+            height: 50%;
+            background: radial-gradient(circle at 50% 50%, rgba(13, 148, 136, 0.08), transparent 70%);
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        .premium-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 8px 24px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            border-color: rgba(13, 148, 136, 0.2);
+        }
+
+        .dashboard-window {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.12);
+        }
+
+        .dot-grid {
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .floating-logo {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+    </style>
+</head>
+
+<body class="dot-grid">
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const Icons = {
+            Logo: () => (
+                <img src="assets/logo.png" alt="AI-Fi Logo" className="w-8 h-8" />
+            ),
+            ArrowRight: ({ className }) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>,
+            Zap: ({ className }) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>,
+            Activity: ({ className }) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>,
+            Search: ({ className }) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg>,
+            BarChart: ({ className }) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4" /></svg>,
+            Code: ({ className }) => <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16" /></svg>,
+        };
+
+        const Nav = () => (
+            <nav className="fixed top-0 left-0 right-0 z-50">
+                <div className="max-w-7xl mx-auto px-6 py-6">
+                    <div className="flex items-center justify-between bg-white/70 backdrop-blur-xl border border-black/[0.05] rounded-full px-6 py-2 shadow-sm">
+                        <a href="#" className="flex items-center gap-3 text-slate-900 font-bold tracking-tight">
+                            <Icons.Logo />
+                            <span className="text-xl">AI-Fi</span>
+                        </a>
+                        <div className="hidden md:flex items-center gap-10 text-[13px] font-medium text-slate-500 uppercase tracking-wider">
+                            <a href="about.html" className="hover:text-black transition-colors">About</a>
+                            <a href="#simulation" className="hover:text-black transition-colors">Demo</a>
+                            <a href="#capabilities" className="hover:text-black transition-colors">Features</a>
+                            <a href="contact.html" className="hover:text-black transition-colors">Contact</a>
+                        </div>
+                        <a href="#contact" className="px-6 py-2.5 bg-slate-900 text-white text-[13px] font-bold rounded-full hover:bg-slate-800 transition-all shadow-md active:scale-95">
+                            Get Access
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        );
+
+        const DashboardSimulator = () => {
+            const [activeTab, setActiveTab] = useState('Marketing');
+            const [step, setStep] = useState(0);
+
+            const scenarios = {
+                Marketing: [
+                    { action: "Scanning lead sources", status: "checking", log: "Analyzing 12 channels..." },
+                    { action: "Detected inefficient spend", status: "warning", log: "FB Ads CPA too high ($42)" },
+                    { action: "Reallocating budget to X/Twitter", status: "active", log: "Moving $4,200 to high-intent leads" },
+                    { action: "CPC Optimized", status: "success", log: "CPA dropped to $18 | +24% CTR" }
+                ],
+                Finance: [
+                    { action: "Monitoring P&L in real-time", status: "checking", log: "Scanning Stripe & Ledger..." },
+                    { action: "Found subscription leakage", status: "warning", log: "3 inactive seats costing $240/mo" },
+                    { action: "Auto-cancelling unused licenses", status: "active", log: "Recovering $2,880 annual runway" },
+                    { action: "Runway Extended", status: "success", log: "Burn rate reduced by 4.2%" }
+                ],
+                Engineering: [
+                    { action: "Scanning production logs", status: "checking", log: "Analyzing error density..." },
+                    { action: "Memory leak detected in /auth", status: "warning", log: "RAM usage spike in Vercel edge" },
+                    { action: "Generating fix: patch-821.js", status: "active", log: "Fixing concurrent session handling" },
+                    { action: "Patch Deployed", status: "success", log: "Uptime: 100% | Latency -120ms" }
+                ]
+            };
+
+            useEffect(() => {
+                const interval = setInterval(() => {
+                    setStep(s => (s + 1) % 4);
+                }, 2500);
+                return () => clearInterval(interval);
+            }, [activeTab]);
+
+            return (
+                <div className="w-full max-w-5xl mx-auto dashboard-window rounded-3xl overflow-hidden text-left">
+                    {/* Live Ticker */}
+                    <div className="h-8 bg-teal-50/50 border-b border-teal-100 flex items-center overflow-hidden">
+                        <div className="flex items-center gap-8 whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.2em] text-teal-600/80 px-4">
+                            <span>SYS_OPT_ACTIVE</span>
+                            <span>•</span>
+                            <span>LATENCY: 0.4ms</span>
+                            <span>•</span>
+                            <span>CAPITAL_DEPLOY: +94%</span>
+                            <span>•</span>
+                            <span>PROTOCOL_V4</span>
+                            <span>•</span>
+                            <span>SECURITY: ENFORCED</span>
+                        </div>
+                    </div>
+                    {/* Toolbar */}
+                    <div className="h-12 bg-slate-50 border-b border-slate-100 flex items-center justify-between px-6">
+                        <div className="flex gap-2">
+                            <div className="w-3 h-3 rounded-full bg-slate-200" />
+                            <div className="w-3 h-3 rounded-full bg-slate-200" />
+                            <div className="w-3 h-3 rounded-full bg-slate-200" />
+                        </div>
+                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-[2px]">
+                            System Status: Active
+                        </div>
+                    </div>
+
+                    <div className="flex flex-col md:flex-row min-h-[480px]">
+                        {/* Sidebar Tabs */}
+                        <div className="w-full md:w-64 border-b md:border-b-0 md:border-r border-slate-50 p-6 flex flex-row md:flex-col gap-2">
+                            {Object.keys(scenarios).map(tab => (
+                                <button
+                                    key={tab}
+                                    onClick={() => { setActiveTab(tab); setStep(0); }}
+                                    className={`flex-1 md:flex-none p-4 rounded-2xl text-left transition-all ${activeTab === tab ? 'bg-slate-900 text-white shadow-xl shadow-slate-900/10' : 'text-slate-500 hover:bg-slate-50'}`}
+                                >
+                                    <div className="text-xs font-bold uppercase tracking-wider mb-1">{tab}</div>
+                                    <div className="text-[10px] opacity-60">Intelligent Engine</div>
+                                </button>
+                            ))}
+                            <div className="mt-auto hidden md:block pt-6 border-t border-slate-50">
+                                <div className="text-[10px] font-bold text-slate-300 uppercase mb-2">Metrics</div>
+                                <div className="text-sm font-bold text-slate-900">324 Actions Today</div>
+                                <div className="text-[10px] text-teal-600">+12% vs Manual Avg</div>
+                            </div>
+                        </div>
+
+                        {/* Content Area */}
+                        <div className="flex-1 p-8 bg-white relative">
+                            <div className="flex items-center justify-between mb-8">
+                                <h3 className="text-2xl font-bold">{activeTab} Autonomy</h3>
+                                <div className="flex items-center gap-2 px-3 py-1 bg-teal-50 text-teal-700 rounded-full text-[10px] font-bold">
+                                    <Icons.Activity className="w-3 h-3 animate-pulse" />
+                                    LIVE AGENT
+                                </div>
+                            </div>
+
+                            <div className="space-y-6">
+                                {scenarios[activeTab].map((item, i) => (
+                                    <div
+                                        key={i}
+                                        className={`transition-all duration-700 flex items-start gap-4 ${i <= step ? 'opacity-100 translate-x-0' : 'opacity-10 translate-x-4'}`}
+                                    >
+                                        <div className={`mt-1.5 w-2 h-2 rounded-full ${i < step ? 'bg-teal-500' : i === step ? 'bg-teal-500 animate-ping' : 'bg-slate-200'}`} />
+                                        <div>
+                                            <div className={`text-sm font-bold ${i === step ? 'text-slate-900' : i < step ? 'text-slate-400' : 'text-slate-200'}`}>
+                                                {item.action}
+                                            </div>
+                                            {i === step && (
+                                                <div className="text-xs font-mono text-slate-500 mt-1 bg-slate-50 px-2 py-1 rounded inline-block">
+                                                    > {item.log}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="absolute bottom-8 right-8 text-center md:text-right">
+                                <div className="text-[40px] font-black tracking-tighter leading-none">
+                                    {activeTab === 'Marketing' ? '12.4x' : activeTab === 'Finance' ? '24%' : '99.9%'}
+                                </div>
+                                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                                    {activeTab === 'Marketing' ? 'ROI Increase' : activeTab === 'Finance' ? 'Runway Growth' : 'System Stability'}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const Hero = () => (
+            <section className="relative min-h-screen flex items-center justify-center px-6 pt-40 pb-20 overflow-hidden">
+                <div className="hero-glow" />
+
+                <div className="relative z-10 max-w-5xl mx-auto text-center">
+                    <div className="animate-fade-up flex justify-center mb-16 floating-logo">
+                        <img src="assets/logo.png" alt="AI-Fi Logo" className="w-48 h-48 md:w-64 md:h-64 drop-shadow-[0_40px_80px_rgba(13,148,136,0.25)]" />
+                    </div>
+
+                    <h1 className="animate-fade-up delay-100 text-[60px] sm:text-[80px] md:text-[100px] font-black tracking-[-0.05em] leading-[0.9] mb-10 text-slate-950">
+                        The Business<br />
+                        <span className="gradient-text">Runs Itself.</span>
+                    </h1>
+
+                    <p className="animate-fade-up delay-200 text-xl md:text-2xl text-slate-500 max-w-2xl mx-auto mb-16 leading-extra-relaxed font-medium">
+                        AI-Fi is the world's first autonomous operating system that manages your marketing, finance, and engineering with its own consciousness.
+                    </p>
+
+                    <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-center justify-center gap-6 mb-32">
+                        <a href="#contact" className="group flex items-center gap-3 px-10 py-5 bg-slate-900 text-white font-bold rounded-full hover:bg-black transition-all shadow-2xl shadow-slate-900/20 active:scale-95">
+                            Get Early Access
+                            <Icons.ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                        </a>
+                        <div className="text-sm font-bold text-slate-400 border-l border-slate-200 pl-6 h-full py-2">
+                            V5.0 DEPLOYMENT<br />
+                            <span className="text-teal-600">MISSION READY</span>
+                        </div>
+                    </div>
+
+                    <div id="simulation" className="animate-fade-up delay-400 relative">
+                        <DashboardSimulator />
+                        <div className="absolute -inset-40 bg-teal-500/5 blur-[150px] -z-10" />
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Features = () => (
+            <section id="capabilities" className="py-40 px-6 max-w-7xl mx-auto border-t border-slate-100">
+                <div className="grid md:grid-cols-3 gap-16">
+                    <div>
+                        <div className="w-14 h-14 bg-slate-900 text-white rounded-2xl flex items-center justify-center mb-8 shadow-xl shadow-slate-900/20">
+                            <Icons.Search className="w-7 h-7" />
+                        </div>
+                        <h3 className="text-2xl font-bold mb-4">Autonomous Marketing</h3>
+                        <p className="text-slate-500 leading-relaxed font-medium">AI-Fi scans cultural trends, generates memes, writes SEO pillar content, and posts across all channels 24/7 without human oversight.</p>
+                    </div>
+                    <div>
+                        <div className="w-14 h-14 bg-teal-500 text-white rounded-2xl flex items-center justify-center mb-8 shadow-xl shadow-teal-500/20">
+                            <Icons.BarChart className="w-7 h-7" />
+                        </div>
+                        <h3 className="text-2xl font-bold mb-4">Causal Finance</h3>
+                        <p className="text-slate-500 leading-relaxed font-medium">It doesn't just track data—it understands cause and effect. It auto-exits flat positions and reallocates capital to growth automatically.</p>
+                    </div>
+                    <div>
+                        <div className="w-14 h-14 bg-slate-200 text-slate-900 rounded-2xl flex items-center justify-center mb-8 shadow-xl shadow-slate-200/20">
+                            <Icons.Code className="w-7 h-7" />
+                        </div>
+                        <h3 className="text-2xl font-bold mb-4">Self-Healing Code</h3>
+                        <p className="text-slate-500 leading-relaxed font-medium">The system builds its own tools. It writes patches for its own bugs and deploys performance optimizations while monitoring its own heartbeat.</p>
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Contact = () => (
+            <section id="contact" className="py-60 px-6 relative bg-slate-950 text-white overflow-hidden text-center">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(13,148,136,0.15),transparent_70%)]" />
+                <div className="relative z-10 max-w-4xl mx-auto">
+                    <h2 className="text-5xl md:text-[80px] font-black tracking-tighter leading-none mb-10 text-white">Unlock Autonomy.</h2>
+                    <p className="text-xl md:text-2xl text-slate-400 mb-16 font-medium">We are currently selecting 10 partners for the V5 Pilot.</p>
+
+                    <div className="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+                        <input type="email" placeholder="Work email" className="flex-1 px-8 py-5 bg-white/5 border border-white/10 rounded-2xl text-white focus:outline-none focus:border-teal-500 transition-colors placeholder-slate-600" />
+                        <button className="px-10 py-5 bg-white text-black font-black rounded-2xl hover:bg-slate-200 transition-all shadow-2xl active:scale-95">Join Waitlist</button>
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Footer = () => (
+            <footer className="py-12 px-6 border-t border-slate-100 bg-white">
+                <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div className="flex items-center gap-4">
+                        <Icons.Logo />
+                        <span className="font-black text-2xl tracking-tighter">AI-Fi</span>
+                        <div className="h-4 w-px bg-slate-200" />
+                        <span className="text-slate-400 text-xs font-bold uppercase tracking-widest">© 2025 AI-Fi Systems</span>
+                    </div>
+                    <div className="flex gap-10 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                        <a href="privacy.html" className="hover:text-black transition-colors">Privacy</a>
+                        <a href="terms.html" className="hover:text-black transition-colors">Terms</a>
+                        <a href="contact.html" className="hover:text-black transition-colors">Contact</a>
+                    </div>
+                    <div className="flex items-center gap-3">
+                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Global Status</span>
+                        <span className="w-2 h-2 rounded-full bg-teal-500 shadow-[0_0_10px_rgba(20,184,166,0.5)]" />
+                    </div>
+                </div>
+            </footer>
+        );
+
+        function App() {
+            return (
+                <main className="bg-white">
+                    <Nav />
+                    <Hero />
+                    <Features />
+                    <Contact />
+                    <Footer />
+                </main>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+
+</html>

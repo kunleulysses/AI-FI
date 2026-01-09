@@ -1,0 +1,41 @@
+{
+    "extends": "./tsconfig.json",
+    "include": [
+        "routes.ts",
+        "index.ts",
+        "storage.ts",
+        "auth.ts",
+        "db.ts",
+        "vite.ts",
+        "webhook-sendgrid.ts",
+        "game/**/*.ts",
+        "services/**/*.ts",
+        "middleware/**/*.ts",
+        "types/**/*.ts",
+        "utils/**/*.ts"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist",
+        "legacy",
+        "**/*.test.ts",
+        "**/*.spec.ts",
+        "test-*.ts",
+        "advanced-*.ts",
+        "architect-*.ts",
+        "autonomous-*.ts",
+        "consciousness-*.ts",
+        "enhanced-*.ts",
+        "tiktok-auth.ts",
+        "venice-*.ts",
+        "oversoul-*.ts",
+        "openai-*.ts",
+        "harmonic-*.ts",
+        "unified-*.ts",
+        "memory-service.ts",
+        "email.ts",
+        "oidcService.ts",
+        "chatService.ts",
+        "authService.ts"
+    ]
+}

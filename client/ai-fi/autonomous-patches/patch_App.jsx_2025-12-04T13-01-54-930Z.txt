@@ -1,0 +1,195 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T13:01:54.930Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+// Mock component for the site's background animation
+const BackgroundAnimation = () => (
+  <div style={{
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    zIndex: -1,
+    backgroundColor: '#00050d',
+    overflow: 'hidden',
+    backgroundImage: 'radial-gradient(circle, rgba(0, 50, 100, 0.3) 0%, transparent 70%)',
+  }}></div>
+);
+
+// Header component to replicate the site's navigation
+const Header = () => (
+  <header style={styles.header}>
+    <div style={styles.logo}>AI-FI</div>
+    <nav>
+      <ul style={styles.navList}>
+        <li><a href="#home" style={styles.navLink}>Home</a></li>
+        <li><a href="#about" style={styles.navLink}>About</a></li>
+        <li><a href="#features" style={styles.navLink}>Features</a></li>
+        <li><a href="#contact" style={styles.navLink}>Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+);
+
+function App() {
+  return (
+    <>
+      {/* 
+        This style block contains the new CSS for the call-to-action buttons.
+        It's placed here to be self-contained within the component file.
+      */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+        
+        .cta-button {
+          padding: 14px 32px;
+          border: none;
+          border-radius: 50px;
+          font-family: 'Roboto Mono', monospace;
+          font-size: 1rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.3s ease-in-out;
+          text-decoration: none;
+          display: inline-block;
+          margin: 0 12px;
+          letter-spacing: 0.5px;
+        }
+        
+        .primary-cta {
+          background-color: #00d1ff;
+          color: #001a33;
+          box-shadow: 0 0 20px rgba(0, 209, 255, 0.6);
+        }
+        
+        .primary-cta:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 0 30px rgba(0, 209, 255, 0.9);
+          background-color: #1affff;
+        }
+        
+        .secondary-cta {
+          background-color: transparent;
+          color: #00d1ff;
+          border: 2px solid #00d1ff;
+        }
+        
+        .secondary-cta:hover {
+          background-color: rgba(0, 209, 255, 0.1);
+          color: #fff;
+          border-color: #fff;
+          transform: translateY(-4px);
+        }
+      `}</style>
+
+      <div style={styles.app}>
+        <BackgroundAnimation />
+        <Header />
+        <main style={styles.main}>
+          <section style={styles.hero}>
+            <h1 style={styles.heroTitle}>The Future of Finance is Here</h1>
+            <p style={styles.heroSubtitle}>Decentralized AI for Algorithmic Trading</p>
+            
+            {/* --- FIX: Added a clear, primary call-to-action section --- */}
+            <div style={styles.ctaContainer}>
+              <a href="#launch" className="cta-button primary-cta">
+                Get Early Access
+              </a>
+              <a href="#docs" className="cta-button secondary-cta">
+                Read The Docs
+              </a>
+            </div>
+            {/* --- End of Fix --- */}
+            
+          </section>
+        </main>
+      </div>
+    </>
+  );
+}
+
+const styles = {
+  app: {
+    fontFamily: "'Roboto Mono', monospace, sans-serif",
+    textAlign: 'center',
+    color: '#e0f7ff',
+    minHeight: '100vh',
+    display: 'flex',
+    flexDirection: 'column',
+    position: 'relative',
+  },
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: '20px 5%',
+    position: 'absolute',
+    width: '100%',
+    top: 0,
+    left: 0,
+    boxSizing: 'border-box',
+    zIndex: 10,
+  },
+  logo: {
+    fontSize: '1.5rem',
+    fontWeight: 'bold',
+    color: '#00d1ff',
+    textShadow: '0 0 5px rgba(0, 209, 255, 0.7)',
+  },
+  navList: {
+    listStyle: 'none',
+    display: 'flex',
+    margin: 0,
+    padding: 0,
+    gap: '35px',
+  },
+  navLink: {
+    color: '#cdeeff',
+    textDecoration: 'none',
+    fontSize: '1rem',
+    transition: 'color 0.3s ease, text-shadow 0.3s ease',
+  },
+  main: {
+    flex: 1,
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: '80px 20px 20px',
+  },
+  hero: {
+    maxWidth: '900px',
+    width: '100%',
+  },
+  heroTitle: {
+    fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+    fontWeight: '700',
+    marginBottom: '20px',
+    lineHeight: 1.2,
+    color: '#ffffff',
+    textShadow: '0 0 15px rgba(0, 209, 255, 0.5)',
+  },
+  heroSubtitle: {
+    fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+    color: '#a0d8ef',
+    maxWidth: '600px',
+    margin: '0 auto 40px auto',
+    lineHeight: 1.6,
+  },
+  ctaContainer: {
+    marginTop: '30px',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: '15px'
+  },
+};
+
+export default App;

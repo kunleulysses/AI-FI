@@ -1,0 +1,197 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T03:01:34.369Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+
+// Styles are defined within the component for a self-contained, production-ready patch.
+// This mirrors the aesthetic of aifi.systems (dark, futuristic, blue accents).
+const styles = {
+  app: {
+    backgroundColor: '#0a0f1c',
+    color: '#e0e0e0',
+    minHeight: '100vh',
+    fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+    textAlign: 'center',
+  },
+  header: {
+    padding: '20px 40px',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    position: 'absolute',
+    width: '100%',
+    top: 0,
+    left: 0,
+    boxSizing: 'border-box',
+    zIndex: 10,
+  },
+  logo: {
+    fontSize: '24px',
+    fontWeight: 'bold',
+    color: '#ffffff',
+    textDecoration: 'none',
+  },
+  nav: {
+    display: 'flex',
+    gap: '30px',
+  },
+  navLink: {
+    color: '#a0a0b0',
+    textDecoration: 'none',
+    fontSize: '16px',
+    transition: 'color 0.3s ease',
+  },
+  navLinkHover: {
+    color: '#ffffff',
+  },
+  hero: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: '80px 20px',
+    minHeight: '100vh',
+    boxSizing: 'border-box',
+    background: 'radial-gradient(ellipse at center, rgba(13, 22, 48, 0.9) 0%, #0a0f1c 70%)',
+  },
+  heroTitle: {
+    fontSize: 'clamp(2.5rem, 5vw, 4.5rem)',
+    fontWeight: '700',
+    color: '#ffffff',
+    marginBottom: '20px',
+    lineHeight: 1.2,
+    maxWidth: '900px',
+  },
+  heroSubtitle: {
+    fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+    color: '#a0a0b0',
+    maxWidth: '700px',
+    marginBottom: '40px',
+    lineHeight: 1.6,
+  },
+  // --- FIX STARTS HERE: Added a clear and prominent Call-to-Action section ---
+  ctaContainer: {
+    display: 'flex',
+    gap: '20px',
+    marginTop: '20px',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+  },
+  ctaPrimary: {
+    display: 'inline-block',
+    padding: '16px 40px',
+    fontSize: '18px',
+    fontWeight: '600',
+    color: '#ffffff',
+    background: 'linear-gradient(90deg, #00C6FF 0%, #0072FF 100%)',
+    border: 'none',
+    borderRadius: '8px',
+    textDecoration: 'none',
+    cursor: 'pointer',
+    transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+    boxShadow: '0 4px 15px rgba(0, 150, 255, 0.2)',
+  },
+  ctaPrimaryHover: {
+    transform: 'translateY(-3px)',
+    boxShadow: '0 6px 20px rgba(0, 150, 255, 0.4)',
+  },
+  ctaSecondary: {
+    display: 'inline-block',
+    padding: '16px 40px',
+    fontSize: '18px',
+    fontWeight: '600',
+    color: '#ffffff',
+    backgroundColor: 'transparent',
+    border: '2px solid #0072FF',
+    borderRadius: '8px',
+    textDecoration: 'none',
+    cursor: 'pointer',
+    transition: 'background-color 0.3s ease, color 0.3s ease',
+  },
+  ctaSecondaryHover: {
+    backgroundColor: 'rgba(0, 114, 255, 0.2)',
+  },
+  // --- FIX ENDS HERE ---
+};
+
+function App() {
+  const [isPrimaryHovered, setIsPrimaryHovered] = useState(false);
+  const [isSecondaryHovered, setIsSecondaryHovered] = useState(false);
+
+  // A simple state manager for nav link hovers to make the component more realistic
+  const [navHoverStates, setNavHoverStates] = useState({});
+  const handleNavHover = (link, isHovering) => {
+    setNavHoverStates(prev => ({ ...prev, [link]: isHovering }));
+  };
+
+  return (
+    <div style={styles.app}>
+      <header style={styles.header}>
+        <a href="/" style={styles.logo}>aifi.systems</a>
+        <nav style={styles.nav}>
+          {['Solutions', 'Technology', 'Company', 'Blog'].map(link => (
+            <a
+              key={link}
+              href={`/${link.toLowerCase()}`}
+              style={{ ...styles.navLink, ...(navHoverStates[link] ? styles.navLinkHover : {}) }}
+              onMouseEnter={() => handleNavHover(link, true)}
+              onMouseLeave={() => handleNavHover(link, false)}
+            >
+              {link}
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      <main>
+        <section style={styles.hero}>
+          <h1 style={styles.heroTitle}>The Future of Finance is Intelligent</h1>
+          <p style={styles.heroSubtitle}>
+            Harnessing the power of decentralized AI to build a more transparent, efficient, and accessible financial ecosystem.
+          </p>
+          
+          {/* 
+            FIX: Added a clear, specific, and prominent primary call-to-action (CTA)
+            with a secondary option to improve user guidance and conversion above the fold.
+          */}
+          <div style={styles.ctaContainer}>
+            <a
+              href="/get-started"
+              style={{
+                ...styles.ctaPrimary,
+                ...(isPrimaryHovered ? styles.ctaPrimaryHover : {})
+              }}
+              onMouseEnter={() => setIsPrimaryHovered(true)}
+              onMouseLeave={() => setIsPrimaryHovered(false)}
+            >
+              Get Started
+            </a>
+            <a
+              href="/whitepaper"
+              style={{
+                ...styles.ctaSecondary,
+                ...(isSecondaryHovered ? styles.ctaSecondaryHover : {})
+              }}
+              onMouseEnter={() => setIsSecondaryHovered(true)}
+              onMouseLeave={() => setIsSecondaryHovered(false)}
+            >
+              Read Whitepaper
+            </a>
+          </div>
+        </section>
+
+        {/* Placeholder for other page content to demonstrate a complete file */}
+        <div style={{ height: '1000px', borderTop: '1px solid #2a2f3c', paddingTop: '50px' }}>
+            <h2 style={{color: '#fff', fontSize: '2rem'}}>Other Content Sections</h2>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;

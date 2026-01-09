@@ -1,0 +1,244 @@
+import React, { useState, useRef, useEffect } from 'react';
+
+const LoadingSpinner = () => (
+  <div className="spinner-container">
+    <div className="spinner"></div>
+    <p>Generating insights...</p>
+  </div>
+);
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [result, setResult] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || isLoading) return;
+
+    setIsLoading(true);
+    setResult(null);
+    setError('');
+
+    try {
+      // Mock API call to simulate network delay and data fetching.
+      // In a real application, this would be a fetch() call to the backend API.
+      await new Promise(resolve => setTimeout(resolve, 3500));
+
+      // Mocking a potential error for demonstration
+      if (prompt.trim().toLowerCase() === 'error') {
+        throw new Error("Failed to fetch analysis from the server.");
+      }
+      
+      const mockResponse = {
+        title: `Analysis for "${prompt}"`,
+        summary: "Based on the input, we've identified several key trends and potential strategies. The primary opportunity lies in leveraging emerging technologies to disrupt the current market leaders. The financial models suggest a significant upside with a manageable risk profile over the next 3-5 years.",
+        imageUrl: `https://source.unsplash.com/random/800x600?${encodeURIComponent(prompt)}&sig=${Math.random()}`
+      };
+
+      setResult(mockResponse);
+
+    } catch (err) {
+      console.error("API call failed:", err);
+      setError('Failed to generate insights. Please check your connection and try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const renderContent = () => {
+    if (isLoading) {
+      return <LoadingSpinner />;
+    }
+    if (error) {
+      return <div className="error-message">{error}</div>;
+    }
+    if (result) {
+      return (
+        <div className="result-card">
+          <img src={result.imageUrl} alt={result.title} className="result-image" />
+          <div className="result-text">
+            <h2>{result.title}</h2>
+            <p>{result.summary}</p>
+          </div>
+        </div>
+      );
+    }
+    return (
+      <div className="initial-state">
+        <h2>Welcome to AI-FI Systems</h2>
+        <p>Enter a concept, company, or idea to begin analysis.</p>
+      </div>
+    );
+  };
+
+  return (
+    <>
+      <style>{`
+        :root {
+          --primary-color: #0a0a0a;
+          --secondary-color: #f5f5f5;
+          --accent-color: #007bff;
+          --border-color: #333;
+          --text-color: #e0e0e0;
+          --card-bg: #1a1a1a;
+        }
+        .app-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 2rem;
+          min-height: 100vh;
+          background-color: var(--primary-color);
+          color: var(--text-color);
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        .header {
+          width: 100%;
+          max-width: 800px;
+          text-align: center;
+          margin-bottom: 2rem;
+        }
+        .header h1 {
+          font-size: 2.5rem;
+          margin-bottom: 0.5rem;
+        }
+        .input-form {
+          display: flex;
+          width: 100%;
+          max-width: 600px;
+          margin-bottom: 2rem;
+        }
+        .prompt-input {
+          flex-grow: 1;
+          padding: 0.75rem 1rem;
+          font-size: 1rem;
+          border: 1px solid var(--border-color);
+          border-radius: 8px 0 0 8px;
+          background-color: var(--card-bg);
+          color: var(--text-color);
+          outline: none;
+          transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .prompt-input:focus {
+          border-color: var(--accent-color);
+          box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+        .prompt-input:disabled {
+          background-color: #2a2a2a;
+          cursor: not-allowed;
+        }
+        .submit-button {
+          padding: 0.75rem 1.5rem;
+          font-size: 1rem;
+          font-weight: bold;
+          border: none;
+          border-radius: 0 8px 8px 0;
+          background-color: var(--accent-color);
+          color: white;
+          cursor: pointer;
+          transition: background-color 0.2s;
+          white-space: nowrap;
+        }
+        .submit-button:hover:not(:disabled) {
+          background-color: #0056b3;
+        }
+        .submit-button:disabled {
+          background-color: #555;
+          cursor: not-allowed;
+        }
+        .content-area {
+          width: 100%;
+          max-width: 800px;
+          min-height: 400px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background-color: var(--card-bg);
+          border: 1px solid var(--border-color);
+          border-radius: 8px;
+          padding: 2rem;
+          transition: min-height 0.3s ease;
+        }
+        .initial-state {
+          text-align: center;
+          color: #888;
+        }
+        .result-card {
+          width: 100%;
+          animation: fadeIn 0.5s ease-in-out;
+        }
+        .result-image {
+          width: 100%;
+          height: 400px;
+          object-fit: cover;
+          border-radius: 8px;
+          margin-bottom: 1.5rem;
+          background-color: #333;
+        }
+        .result-text h2 {
+          margin-bottom: 1rem;
+        }
+        .error-message {
+          color: #ff4d4d;
+          font-weight: bold;
+          text-align: center;
+        }
+        .spinner-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 1rem;
+          color: #888;
+        }
+        .spinner {
+          border: 4px solid rgba(255, 255, 255, 0.3);
+          border-radius: 50%;
+          border-top: 4px solid var(--accent-color);
+          width: 50px;
+          height: 50px;
+          animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
+      <div className="app-container">
+        <header className="header">
+          <h1>AI-FI Systems</h1>
+          <p>Next-Generation Financial Intelligence</p>
+        </header>
+        <form className="input-form" onSubmit={handleSubmit}>
+          <input
+            ref={inputRef}
+            type="text"
+            className="prompt-input"
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="Enter a topic to analyze..."
+            disabled={isLoading}
+          />
+          <button type="submit" className="submit-button" disabled={isLoading || !prompt.trim()}>
+            {isLoading ? 'Generating...' : 'Go'}
+          </button>
+        </form>
+        <main className="content-area">
+          {renderContent()}
+        </main>
+      </div>
+    </>
+  );
+}
+
+export default App;

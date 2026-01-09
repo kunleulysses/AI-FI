@@ -1,0 +1,16 @@
+ai-fi-backend-error.log
+ai-fi-backend-out.log
+ai-fi-client-error-5.log
+ai-fi-client-out-5.log
+ai-fi-daemon-error.log
+ai-fi-daemon-out.log
+ai-fi-frontend-error.log
+ai-fi-frontend-out.log
+ai-fi-server-error-4.log
+ai-fi-server-out-4.log
+ai-fi-strategy-error-3.log
+ai-fi-strategy-out-3.log
+sandbox-autonomous-agent-error.log
+sandbox-autonomous-agent-out.log
+sigil-dna-error.log
+sigil-dna-out.log

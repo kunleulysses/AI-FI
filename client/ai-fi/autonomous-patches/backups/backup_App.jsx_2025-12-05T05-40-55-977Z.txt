@@ -1,0 +1,205 @@
+import React, { useState, useEffect } from 'react';
+import './App.css'; // Assuming a base CSS file exists
+import logo from './logo.svg'; // Assuming a logo file exists
+
+const LoadingSpinner = () => (
+  <div className="loading-container">
+    <div className="spinner"></div>
+    <p>Analyzing your Wi-Fi connection...</p>
+    <p>This may take a few moments.</p>
+  </div>
+);
+
+const Gauge = ({ score }) => {
+  const getScoreColor = (s) => {
+    if (s > 80) return '#4caf50'; // Green
+    if (s > 50) return '#ffc107'; // Yellow
+    return '#f44336'; // Red
+  };
+
+  const circumference = 2 * Math.PI * 45; // 45 is the radius
+  const offset = circumference - (score / 100) * circumference;
+
+  return (
+    <div className="gauge-container">
+      <svg className="gauge" viewBox="0 0 100 100">
+        <circle
+          className="gauge-base"
+          cx="50"
+          cy="50"
+          r="45"
+        />
+        <circle
+          className="gauge-arc"
+          cx="50"
+          cy="50"
+          r="45"
+          stroke={getScoreColor(score)}
+          strokeDasharray={circumference}
+          strokeDashoffset={offset}
+        />
+      </svg>
+      <div className="gauge-text">
+        <span className="score">{score}</span>
+        <span className="score-label">AI-Fi Score</span>
+      </div>
+    </div>
+  );
+};
+
+function App() {
+  const [wifiData, setWifiData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const analyzeConnection = async () => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        // In a real application, this would be a fetch() call to a backend API.
+        // We simulate a network delay here for demonstration.
+        await new Promise(resolve => setTimeout(resolve, 2500));
+
+        // Mock API response
+        const mockResponse = {
+          ok: true,
+          json: () => Promise.resolve({
+            score: 88,
+            quality: "Excellent",
+            latency: { value: 12, unit: "ms" },
+            jitter: { value: 2, unit: "ms" },
+            speed: { value: 250, unit: "Mbps" },
+            recommendation: "Your Wi-Fi is performing well for streaming, gaming, and video calls."
+          }),
+        };
+        
+        // Mocking a potential error for demonstration
+        // const mockResponse = { ok: false, statusText: "Internal Server Error" };
+
+        if (!mockResponse.ok) {
+          throw new Error(`Failed to fetch analysis: ${mockResponse.statusText}`);
+        }
+
+        const data = await mockResponse.json();
+        setWifiData(data);
+      } catch (err) {
+        console.error("Analysis failed:", err);
+        setError("We couldn't analyze your connection. Please check your network and try again.");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    analyzeConnection();
+  }, []);
+
+  const renderContent = () => {
+    if (isLoading) {
+      return <LoadingSpinner />;
+    }
+
+    if (error) {
+      return <div className="error-message">{error}</div>;
+    }
+
+    if (wifiData) {
+      return (
+        <div className="results-container">
+          <Gauge score={wifiData.score} />
+          <h2 className="quality-text">Connection Quality: <span>{wifiData.quality}</span></h2>
+          <div className="metrics-grid">
+            <div className="metric-card">
+              <h3>Latency</h3>
+              <p>{wifiData.latency.value}<span>{wifiData.latency.unit}</span></p>
+            </div>
+            <div className="metric-card">
+              <h3>Jitter</h3>
+              <p>{wifiData.jitter.value}<span>{wifiData.jitter.unit}</span></p>
+            </div>
+            <div className="metric-card">
+              <h3>Speed</h3>
+              <p>{wifiData.speed.value}<span>{wifiData.speed.unit}</span></p>
+            </div>
+          </div>
+          <div className="recommendation-card">
+            <h3>Recommendation</h3>
+            <p>{wifiData.recommendation}</p>
+          </div>
+        </div>
+      );
+    }
+
+    return null; // Should not be reached in normal flow
+  };
+
+
+  return (
+    <>
+      <style>{`
+        .loading-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          min-height: 40vh;
+          text-align: center;
+          color: #ccc;
+        }
+        .spinner {
+          border: 4px solid rgba(255, 255, 255, 0.2);
+          border-left-color: #00bfff;
+          border-radius: 50%;
+          width: 50px;
+          height: 50px;
+          animation: spin 1s linear infinite;
+          margin-bottom: 20px;
+        }
+        .loading-container p {
+          margin: 5px 0;
+        }
+        .loading-container p:last-child {
+          font-size: 0.9em;
+          color: #999;
+        }
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+        .error-message {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 40vh;
+          text-align: center;
+          color: #ff6b6b;
+          background-color: rgba(255, 107, 107, 0.1);
+          border: 1px solid #ff6b6b;
+          border-radius: 8px;
+          padding: 20px;
+        }
+        .results-container, .error-message, .loading-container {
+          animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
+      <div className="App">
+        <header className="App-header">
+          <img src={logo} className="App-logo" alt="logo" />
+          <h1>AI-Fi Systems</h1>
+          <p>Intelligent Wi-Fi Analysis</p>
+        </header>
+        <main className="App-main">
+          {renderContent()}
+        </main>
+        <footer className="App-footer">
+          <p>&copy; {new Date().getFullYear()} AI-Fi Systems. All Rights Reserved.</p>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

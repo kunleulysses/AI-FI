@@ -1,0 +1,175 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T08:21:08.735Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+// --- Loading Spinner Component ---
+// A simple, self-contained CSS spinner to be used as the loading indicator.
+const LoadingSpinner = () => (
+  <div className="spinner-container">
+    <div className="spinner"></div>
+    <style>{`
+      .spinner-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80vh;
+        width: 100%;
+      }
+      .spinner {
+        border: 4px solid rgba(255, 255, 255, 0.2);
+        border-top: 4px solid #00d1b2; /* Teal color to match theme */
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    `}</style>
+  </div>
+);
+
+
+// --- Main App Component ---
+function App() {
+  const [dashboardData, setDashboardData] = useState({
+    tvl: 0,
+    volume: 0,
+    apy: 0,
+    pools: [],
+  });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // Function to format numbers for display
+  const formatNumber = (num) => {
+    if (num >= 1_000_000) {
+      return `$${(num / 1_000_000).toFixed(2)}M`;
+    }
+    if (num >= 1_000) {
+      return `$${(num / 1_000).toFixed(2)}K`;
+    }
+    return `$${num}`;
+  };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      // Start loading state before the fetch
+      setLoading(true);
+      setError(null);
+
+      try {
+        // Simulate a network request to fetch dashboard data
+        // In a real app, this would be an API call, e.g., fetch('/api/dashboard')
+        await new Promise(resolve => setTimeout(resolve, 1500));
+
+        // Mock data similar to what's on the production site
+        const mockData = {
+          tvl: 1254321,
+          volume: 789456,
+          apy: 12.34,
+          pools: [
+            { id: 1, name: 'ETH/USDC', tvl: 450123, apy: 15.5 },
+            { id: 2, name: 'BTC/USDT', tvl: 320456, apy: 10.2 },
+            { id: 3, name: 'AIFI/ETH', tvl: 150789, apy: 25.8 },
+            { id: 4, name: 'SOL/USDC', tvl: 98765, apy: 18.1 },
+          ],
+        };
+
+        setDashboardData(mockData);
+
+      } catch (err) {
+        console.error("Failed to fetch dashboard data:", err);
+        setError("Could not load data. Please try refreshing the page.");
+      } finally {
+        // End loading state after the fetch is complete (success or fail)
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []); // Empty dependency array ensures this runs only once on mount
+
+  const renderContent = () => {
+    if (loading) {
+      return <LoadingSpinner />;
+    }
+
+    if (error) {
+      return <div className="error-message">{error}</div>;
+    }
+
+    return (
+      <>
+        <div className="stats-container">
+          <div className="stat-card">
+            <h3>Total Value Locked</h3>
+            <p>{formatNumber(dashboardData.tvl)}</p>
+          </div>
+          <div className="stat-card">
+            <h3>24h Volume</h3>
+            <p>{formatNumber(dashboardData.volume)}</p>
+          </div>
+          <div className="stat-card">
+            <h3>Average APY</h3>
+            <p>{dashboardData.apy.toFixed(2)}%</p>
+          </div>
+        </div>
+
+        <div className="pools-container">
+          <h2>Top Pools</h2>
+          <table className="pools-table">
+            <thead>
+              <tr>
+                <th>Pool</th>
+                <th>TVL</th>
+                <th>APY</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dashboardData.pools.map((pool) => (
+                <tr key={pool.id}>
+                  <td>{pool.name}</td>
+                  <td>{formatNumber(pool.tvl)}</td>
+                  <td>{pool.apy.toFixed(2)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    );
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>AI.FI Systems</h1>
+        <nav>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#pools">Pools</a>
+          <a href="#stake">Stake</a>
+          <a href="#docs">Docs</a>
+        </nav>
+        <button className="connect-wallet">Connect Wallet</button>
+      </header>
+      <main>
+        {renderContent()}
+      </main>
+      <footer className="App-footer">
+        <p>&copy; 2024 AI.FI Systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

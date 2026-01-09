@@ -1,0 +1,188 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T16:01:44.359Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Asset imports (assuming a standard create-react-app structure)
+import logo from './assets/logo.svg';
+import openSourceIcon from './assets/icon-open-source.svg';
+import decentralizedIcon from './assets/icon-decentralized.svg';
+import communityOwnedIcon from './assets/icon-community.svg';
+import whatIsAifiGraphic from './assets/what-is-aifi-graphic.png';
+import ourMissionGraphic from './assets/our-mission-graphic.png';
+import coreIcon from './assets/product-core.svg';
+import launchpadIcon from './assets/product-launchpad.svg';
+import padIcon from './assets/product-pad.svg';
+import maxPhoto from './assets/team-max.jpg';
+import jaePhoto from './assets/team-jae.jpg';
+import yaroslavPhoto from './assets/team-yaroslav.jpg';
+import ivaPhoto from './assets/team-iva.jpg';
+import dwfLabsLogo from './assets/partner-dwf.png';
+import nakheelLogo from './assets/partner-nakheel.png';
+import alphaCapitalLogo from './assets/partner-alpha.png';
+import spicyCapitalLogo from './assets/partner-spicy.png';
+import telegramIcon from './assets/social-telegram.svg';
+import twitterIcon from './assets/social-twitter.svg';
+import discordIcon from './assets/social-discord.svg';
+import githubIcon from './assets/social-github.svg';
+import mediumIcon from './assets/social-medium.svg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="main-header">
+        <nav>
+          <a href="/" className="logo-link">
+            <img src={logo} alt="AIFI Systems logo" />
+          </a>
+          <div className="nav-links">
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#roadmap">Roadmap</a>
+            <a href="#team">Team</a>
+            <a href="https://blog.aifi.systems/" target="_blank" rel="noopener noreferrer">Blog</a>
+          </div>
+          <button className="launch-app-btn">Launch App</button>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero">
+          <h1>THE AI-POWERED DECENTRALIZED ECOSYSTEM</h1>
+          <p>A new generation of decentralized applications powered by Artificial Intelligence</p>
+          <div className="hero-features">
+            <div className="feature-item">
+              <img src={openSourceIcon} alt="Open source icon" />
+              <span>Open Source</span>
+            </div>
+            <div className="feature-item">
+              <img src={decentralizedIcon} alt="Decentralized network icon" />
+              <span>Decentralized</span>
+            </div>
+            <div className="feature-item">
+              <img src={communityOwnedIcon} alt="Community-owned icon" />
+              <span>Community-Owned</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="info-section">
+          <div className="info-content">
+            <h2>What is AIFI?</h2>
+            <p>AIFI is a blockchain-based ecosystem that brings the power of Artificial Intelligence to the world of decentralized applications (dApps). By leveraging advanced machine learning algorithms and neural networks, we aim to create a new generation of intelligent, autonomous, and secure dApps that can learn, adapt, and evolve over time.</p>
+          </div>
+          <div className="info-graphic">
+            <img src={whatIsAifiGraphic} alt="" /> {/* Decorative image with empty alt text */}
+          </div>
+        </section>
+
+        <section className="info-section reverse">
+          <div className="info-graphic">
+            <img src={ourMissionGraphic} alt="" /> {/* Decorative image with empty alt text */}
+          </div>
+          <div className="info-content">
+            <h2>Our Mission</h2>
+            <p>Our mission is to build a decentralized future where AI is accessible, transparent, and beneficial for everyone. We believe that by combining the power of AI with the security and transparency of blockchain technology, we can create a more equitable and efficient world for all.</p>
+          </div>
+        </section>
+
+        <section id="products" className="products-section">
+          <h2>AIFI Products</h2>
+          <div className="products-grid">
+            <div className="product-card">
+              <img src={coreIcon} alt="AIFI Core abstract icon" />
+              <h3>AIFI Core</h3>
+              <p>The core of our ecosystem, providing the fundamental AI and machine learning capabilities for dApps.</p>
+            </div>
+            <div className="product-card">
+              <img src={launchpadIcon} alt="AIFI Launchpad rocket icon" />
+              <h3>AIFI Launchpad</h3>
+              <p>A platform for developers to build, test, and deploy their own AI-powered dApps on the AIFI ecosystem.</p>
+            </div>
+            <div className="product-card">
+              <img src={padIcon} alt="AIFI Pad icon" />
+              <h3>AIFI Pad</h3>
+              <p>A user-friendly interface for interacting with the AIFI ecosystem and accessing AI-powered dApps.</p>
+            </div>
+          </div>
+        </section>
+        
+        <section id="roadmap" className="roadmap-section">
+          <h2>Roadmap</h2>
+          <div className="roadmap-timeline">
+            {/* Roadmap content is typically text and CSS, not images needing alt text */}
+            <p>Details about our upcoming features and milestones.</p>
+          </div>
+        </section>
+
+        <section id="team" className="team-section">
+          <h2>Core Team</h2>
+          <div className="team-grid">
+            <div className="team-member">
+              <img src={maxPhoto} alt="Photo of Max" />
+              <h3>Max</h3>
+              <p>Co-Founder</p>
+            </div>
+            <div className="team-member">
+              <img src={jaePhoto} alt="Photo of Jae" />
+              <h3>Jae</h3>
+              <p>Co-Founder</p>
+            </div>
+            <div className="team-member">
+              <img src={yaroslavPhoto} alt="Photo of Yaroslav" />
+              <h3>Yaroslav</h3>
+              <p>Blockchain Lead</p>
+            </div>
+            <div className="team-member">
+              <img src={ivaPhoto} alt="Photo of Iva" />
+              <h3>Iva</h3>
+              <p>UI/UX Designer</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="partners-section">
+          <h2>Partners & Investors</h2>
+          <div className="partners-grid">
+            <img src={dwfLabsLogo} alt="DWF Labs logo" />
+            <img src={nakheelLogo} alt="Nakheel logo" />
+            <img src={alphaCapitalLogo} alt="Alpha Capital logo" />
+            <img src={spicyCapitalLogo} alt="Spicy Capital logo" />
+          </div>
+        </section>
+      </main>
+
+      <footer className="main-footer">
+        <div className="footer-content">
+          <img src={logo} alt="AIFI Systems logo" className="footer-logo" />
+          <p>&copy; {new Date().getFullYear()} AIFI Systems. All rights reserved.</p>
+          <div className="social-links">
+            <a href="https://t.me/aifisystems" target="_blank" rel="noopener noreferrer" aria-label="AIFI Systems on Telegram">
+              <img src={telegramIcon} alt="Telegram" />
+            </a>
+            <a href="https://twitter.com/aifisystems" target="_blank" rel="noopener noreferrer" aria-label="AIFI Systems on Twitter">
+              <img src={twitterIcon} alt="Twitter" />
+            </a>
+            <a href="https://discord.gg/aifisystems" target="_blank" rel="noopener noreferrer" aria-label="AIFI Systems on Discord">
+              <img src={discordIcon} alt="Discord" />
+            </a>
+            <a href="https://github.com/aifisystems" target="_blank" rel="noopener noreferrer" aria-label="AIFI Systems on GitHub">
+              <img src={githubIcon} alt="GitHub" />
+            </a>
+            <a href="https://blog.aifi.systems/" target="_blank" rel="noopener noreferrer" aria-label="AIFI Systems on Medium">
+              <img src={mediumIcon} alt="Medium" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

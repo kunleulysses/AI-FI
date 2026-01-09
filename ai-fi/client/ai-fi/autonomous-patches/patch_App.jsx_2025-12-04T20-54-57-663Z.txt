@@ -1,0 +1,216 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T20:54:57.663Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Placeholder imports for images. In a real application, these paths would be correct.
+import logo from './assets/logo.svg';
+import phoneImage from './assets/phone-graph.png';
+import automationIcon from './assets/icon-automation.svg';
+import analyticsIcon from './assets/icon-analytics.svg';
+import securityIcon from './assets/icon-security.svg';
+import insightsIcon from './assets/icon-insights.svg';
+import dataIntegrationIcon from './assets/icon-integration.svg';
+import aiAnalysisIcon from './assets/icon-analysis.svg';
+import actionableInsightsIcon from './assets/icon-actionable.svg';
+import janeDoeAvatar from './assets/avatar-jane.jpg';
+import johnSmithAvatar from './assets/avatar-john.jpg';
+import emilyWhiteAvatar from './assets/avatar-emily.jpg';
+import facebookIcon from './assets/social-facebook.svg';
+import twitterIcon from './assets/social-twitter.svg';
+import linkedinIcon from './assets/social-linkedin.svg';
+
+function App() {
+  return (
+    <div className="App">
+      <Header />
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <FeaturesSection />
+        <HowItWorksSection />
+        <TestimonialsSection />
+        <CTASection />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+const Header = () => (
+  <header className="site-header">
+    <div className="container">
+      <nav className="main-nav">
+        <a href="/" className="logo">
+          <img src={logo} alt="Ai-Fi company logo" />
+        </a>
+        <ul className="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button className="button-primary">Get Started</button>
+      </nav>
+    </div>
+  </header>
+);
+
+const HeroSection = () => (
+  <section className="hero">
+    <div className="container text-center">
+      <h1>The Future of Finance is Here.</h1>
+      <p>Harness the power of Artificial Intelligence to make smarter, faster, and more profitable financial decisions.</p>
+      <button className="button-secondary">Discover Ai-Fi</button>
+      {/* Note: The interactive 3D graphic on the live site is a <canvas> element, 
+          which cannot have alt text. Accessibility for canvas is handled via other means 
+          like fallback content or ARIA attributes, which is outside the scope of fixing <img> alt text. */}
+    </div>
+  </section>
+);
+
+const AboutSection = () => (
+  <section id="about" className="about-section">
+    <div className="container grid-two-col">
+      <div className="about-text">
+        <h2>What is Ai-Fi?</h2>
+        <p>Ai-Fi is a revolutionary platform that integrates cutting-edge AI with your financial data. We provide predictive analytics, automated trading strategies, and personalized insights to give you a competitive edge in the market.</p>
+      </div>
+      <div className="about-image">
+        <img src={phoneImage} alt="Smartphone displaying a financial data graph, representing Ai-Fi's capabilities" />
+      </div>
+    </div>
+  </section>
+);
+
+const FeaturesSection = () => (
+  <section id="features" className="features-section">
+    <div className="container">
+      <h2 className="text-center">Core Features</h2>
+      <div className="features-grid">
+        <div className="feature-card">
+          <img src={automationIcon} alt="Intelligent automation icon" />
+          <h3>Intelligent Automation</h3>
+          <p>Execute trades and manage portfolios automatically based on AI-driven signals.</p>
+        </div>
+        <div className="feature-card">
+          <img src={analyticsIcon} alt="Predictive analytics icon" />
+          <h3>Predictive Analytics</h3>
+          <p>Forecast market trends with high accuracy using our proprietary machine learning models.</p>
+        </div>
+        <div className="feature-card">
+          <img src={securityIcon} alt="Enhanced security icon" />
+          <h3>Enhanced Security</h3>
+          <p>Your data and assets are protected with multi-layered, institutional-grade security.</p>
+        </div>
+        <div className="feature-card">
+          <img src={insightsIcon} alt="Personalized insights icon" />
+          <h3>Personalized Insights</h3>
+          <p>Receive custom-tailored advice and reports that align with your financial goals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const HowItWorksSection = () => (
+    <section id="how-it-works" className="how-it-works-section">
+        <div className="container">
+            <h2 className="text-center">How It Works</h2>
+            <div className="steps-container">
+                <div className="step-card">
+                    <img src={dataIntegrationIcon} alt="Data integration icon showing interconnected nodes" />
+                    <h3>1. Data Integration</h3>
+                    <p>Securely connect your brokerage accounts and financial data sources.</p>
+                </div>
+                <div className="step-card">
+                    <img src={aiAnalysisIcon} alt="AI analysis icon showing a brain with circuitry" />
+                    <h3>2. AI Analysis</h3>
+                    <p>Our algorithms analyze your data in real-time to identify opportunities.</p>
+                </div>
+                <div className="step-card">
+                    <img src={actionableInsightsIcon} alt="Actionable insights icon represented by a lightbulb" />
+                    <h3>3. Actionable Insights</h3>
+                    <p>Get clear, actionable recommendations and automated strategies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+);
+
+const TestimonialsSection = () => (
+  <section id="testimonials" className="testimonials-section">
+    <div className="container">
+      <h2 className="text-center">What Our Users Say</h2>
+      <div className="testimonials-grid">
+        <div className="testimonial-card">
+          <img src={janeDoeAvatar} alt="Jane Doe, CEO of TechCorp" className="testimonial-avatar" />
+          <blockquote>"Ai-Fi has completely transformed our investment strategy. The predictive power is uncanny."</blockquote>
+          <cite>- Jane Doe, CEO, TechCorp</cite>
+        </div>
+        <div className="testimonial-card">
+          <img src={johnSmithAvatar} alt="John Smith, CFO of FinanceInc" className="testimonial-avatar" />
+          <blockquote>"The automation features have saved us countless hours, and the returns speak for themselves."</blockquote>
+          <cite>- John Smith, CFO, FinanceInc</cite>
+        </div>
+        <div className="testimonial-card">
+          <img src={emilyWhiteAvatar} alt="Emily White, Independent Trader" className="testimonial-avatar" />
+          <blockquote>"As an independent trader, Ai-Fi gives me the edge I need to compete with the big firms."</blockquote>
+          <cite>- Emily White, Independent Trader</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const CTASection = () => (
+    <section id="contact" className="cta-section">
+        <div className="container text-center">
+            <h2>Ready to Get Started?</h2>
+            <p>Join the financial revolution today and unlock your true potential.</p>
+            <button className="button-secondary">Sign Up for Free</button>
+        </div>
+    </section>
+);
+
+const Footer = () => (
+  <footer className="site-footer">
+    <div className="container footer-layout">
+      <div className="footer-info">
+        <img src={logo} alt="Ai-Fi company logo" className="footer-logo" />
+        <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All Rights Reserved.</p>
+      </div>
+      <div className="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div className="footer-social">
+        <h4>Follow Us</h4>
+        <div className="social-icon-links">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <img src={facebookIcon} alt="Follow Ai-Fi on Facebook" />
+          </a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <img src={twitterIcon} alt="Follow Ai-Fi on Twitter" />
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <img src={linkedinIcon} alt="Follow Ai-Fi on LinkedIn" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+);
+
+export default App;

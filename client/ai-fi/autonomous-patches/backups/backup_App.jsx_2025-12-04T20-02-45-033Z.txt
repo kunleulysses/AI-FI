@@ -1,0 +1,192 @@
+import React, { useState } from 'react';
+import './App.css'; // Assuming a base CSS file for global styles
+
+function App() {
+  const [email, setEmail] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // This is a placeholder for the actual form submission logic (e.g., API call)
+    if (email && /\S+@\S+\.\S+/.test(email)) {
+      console.log('Email submitted for early access:', email);
+      alert(`Thank you! We've added ${email} to our early access list.`);
+      setEmail('');
+    } else {
+      alert('Please enter a valid email address.');
+    }
+  };
+
+  const styles = {
+    app: {
+      backgroundColor: '#0a0a0a',
+      color: '#f0f0f0',
+      fontFamily: '"Inter", "Helvetica Neue", Helvetica, Arial, sans-serif',
+      textAlign: 'center',
+      minHeight: '100vh',
+    },
+    header: {
+      padding: '2rem 1rem',
+      borderBottom: '1px solid #222',
+    },
+    logo: {
+      fontSize: '1.75rem',
+      fontWeight: '600',
+      margin: 0,
+      color: '#fff',
+    },
+    main: {
+      padding: 'clamp(4rem, 15vh, 8rem) 1rem',
+      maxWidth: '800px',
+      margin: '0 auto',
+    },
+    headline: {
+      fontSize: 'clamp(2.5rem, 6vw, 4rem)',
+      fontWeight: 'bold',
+      lineHeight: 1.1,
+      marginBottom: '1rem',
+      background: 'linear-gradient(90deg, #b388ff, #8c9eff)',
+      WebkitBackgroundClip: 'text',
+      WebkitTextFillColor: 'transparent',
+    },
+    subheadline: {
+      fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
+      color: '#a0a0a0',
+      maxWidth: '650px',
+      margin: '0 auto 2.5rem auto',
+      lineHeight: 1.6,
+    },
+    form: {
+      display: 'flex',
+      justifyContent: 'center',
+      gap: '0.75rem',
+      flexDirection: 'column',
+      alignItems: 'center',
+    },
+    input: {
+      padding: '1rem',
+      fontSize: '1rem',
+      width: '100%',
+      maxWidth: '400px',
+      border: '1px solid #444',
+      borderRadius: '8px',
+      backgroundColor: '#1a1a1a',
+      color: '#ffffff',
+      boxSizing: 'border-box',
+    },
+    ctaButton: {
+      padding: '1rem 2rem',
+      fontSize: '1rem',
+      fontWeight: 'bold',
+      color: '#ffffff',
+      background: 'linear-gradient(90deg, #8A2BE2, #4169E1)',
+      border: 'none',
+      borderRadius: '8px',
+      cursor: 'pointer',
+      transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+      width: '100%',
+      maxWidth: '400px',
+      boxSizing: 'border-box',
+    },
+    featuresSection: {
+      padding: '4rem 1rem',
+      borderTop: '1px solid #222',
+      backgroundColor: '#101010',
+    },
+    featuresGrid: {
+      maxWidth: '1200px',
+      margin: '0 auto',
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+      gap: '2rem',
+    },
+    featureCard: {
+      padding: '2rem',
+      backgroundColor: '#1a1a1a',
+      borderRadius: '12px',
+      border: '1px solid #2a2a2a',
+    },
+    featureTitle: {
+      fontSize: '1.5rem',
+      marginBottom: '0.5rem',
+      color: '#fff',
+    },
+    featureText: {
+      color: '#a0a0a0',
+      lineHeight: 1.6,
+    },
+    footer: {
+      padding: '3rem 1rem',
+      marginTop: '4rem',
+      borderTop: '1px solid #222',
+      color: '#777',
+    },
+  };
+
+  // Media query for form layout on larger screens
+  if (window.innerWidth > 500) {
+    styles.form.flexDirection = 'row';
+    styles.input.width = 'auto';
+    styles.input.minWidth = '300px';
+    styles.ctaButton.width = 'auto';
+  }
+
+  return (
+    <div style={styles.app}>
+      <header style={styles.header}>
+        <h1 style={styles.logo}>ai-fi</h1>
+      </header>
+
+      <main style={styles.main}>
+        <h2 style={styles.headline}>
+          DeFi for the Rest of Us
+        </h2>
+        <p style={styles.subheadline}>
+          ai-fi is building intelligent financial tools that empower everyone to participate in the digital economy.
+        </p>
+
+        <form onSubmit={handleSubmit} style={styles.form}>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email address"
+            required
+            style={styles.input}
+            aria-label="Email for early access"
+          />
+          <button
+            type="submit"
+            style={styles.ctaButton}
+            onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
+            onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+          >
+            Get Early Access
+          </button>
+        </form>
+      </main>
+
+      <section style={styles.featuresSection}>
+        <div style={styles.featuresGrid}>
+          <div style={styles.featureCard}>
+            <h3 style={styles.featureTitle}>Intelligent Investing</h3>
+            <p style={styles.featureText}>Leverage AI-powered strategies to optimize your portfolio and maximize returns.</p>
+          </div>
+          <div style={styles.featureCard}>
+            <h3 style={styles.featureTitle}>Decentralized & Secure</h3>
+            <p style={styles.featureText}>Built on secure, decentralized protocols to ensure your assets are always in your control.</p>
+          </div>
+          <div style={styles.featureCard}>
+            <h3 style={styles.featureTitle}>Accessible to All</h3>
+            <p style={styles.featureText}>A user-friendly experience designed to break down the barriers to decentralized finance.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer style={styles.footer}>
+        <p>&copy; {new Date().getFullYear()} aifi.systems. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

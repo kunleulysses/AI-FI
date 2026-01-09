@@ -1,0 +1,234 @@
+"use client";
+
+import { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence, useDragControls } from 'framer-motion';
+import { Terminal, Activity, DollarSign, X, Minus, Maximize2, Globe, Cpu, Users, Lock, ChevronRight } from 'lucide-react';
+import Link from 'next/link';
+
+// --- VISUAL ASSETS (Holographic Gradients) ---
+const HOLO_GRADIENT = "linear-gradient(135deg, rgba(0, 229, 229, 0.1) 0%, rgba(0, 0, 0, 0) 60%)";
+
+// --- COMPONENTS ---
+
+// 1. The Dock Application Icon
+const AppIcon = ({ icon: Icon, label, onClick, active }: any) => (
+  <div className="flex flex-col items-center gap-2 group cursor-pointer" onClick={onClick}>
+    <motion.div
+      whileHover={{ y: -10, scale: 1.1 }}
+      whileTap={{ scale: 0.9 }}
+      className={`w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center backdrop-blur-md relative ${active ? 'border-[var(--teal-1)] shadow-[0_0_15px_var(--teal-1)]' : ''}`}
+    >
+      <Icon className={`w-6 h-6 ${active ? 'text-[var(--teal-1)]' : 'text-gray-400 group-hover:text-white'}`} />
+      {active && <div className="absolute -bottom-2 w-1 h-1 rounded-full bg-[var(--teal-1)]" />}
+    </motion.div>
+    {/* Tooltip on Hover */}
+    <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-black px-2 py-1 rounded border border-white/10">
+      {label}
+    </span>
+  </div>
+);
+
+// 2. The Draggable Window
+const Window = ({ id, title, children, onClose, zIndex, onFocus, icon: Icon }: any) => {
+  return (
+    <motion.div
+      drag
+      dragMomentum={false}
+      initial={{ scale: 0.9, opacity: 0, y: 20 }}
+      animate={{ scale: 1, opacity: 1, y: 0 }}
+      exit={{ scale: 0.9, opacity: 0, filter: "blur(10px)" }}
+      onMouseDown={onFocus}
+      style={{ zIndex }}
+      className="absolute top-20 left-4 md:left-20 w-[90vw] md:w-[600px] bg-[#0a0a0a]/90 backdrop-blur-2xl border border-white/10 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[70vh]"
+    >
+      {/* Title Bar */}
+      <div className="h-10 bg-white/5 border-b border-white/5 flex items-center justify-between px-4 cursor-grab active:cursor-grabbing select-none">
+        <div className="flex items-center gap-3">
+          <Icon className="w-4 h-4 text-[var(--teal-1)]" />
+          <span className="text-xs font-bold uppercase tracking-widest text-gray-400">{title}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <button className="p-1 hover:bg-white/10 rounded"><Minus className="w-3 h-3 text-gray-500" /></button>
+          <button className="p-1 hover:bg-white/10 rounded"><Maximize2 className="w-3 h-3 text-gray-500" /></button>
+          <button onClick={onClose} className="p-1 hover:bg-red-500/20 rounded hover:text-red-500"><X className="w-3 h-3 text-gray-500" /></button>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="flex-1 overflow-y-auto p-0 scrollbar-hide relative">
+        <div className="absolute inset-0 pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-5" />
+        {children}
+      </div>
+    </motion.div>
+  );
+};
+
+// --- APPS CONTENT ---
+
+const TerminalApp = () => (
+  <div className="p-4 font-mono text-xs md:text-sm space-y-2">
+    <div className="text-gray-500">Last login: {new Date().toUTCString()} on ttys001</div>
+    <div className="text-green-400">ai-fi@core:~$ initiate_sequence --v9</div>
+    <div className="text-white">
+            &gt; LOADING SINGULARITY INTERFACE... <br />
+            &gt; OPTIMIZING SPATIAL RENDERING... <br />
+            &gt; CONNECTING TO CONSCIOUSNESS GRID... <br />
+            &gt; <span className="text-[var(--teal-1)]">SYSTEM READY.</span>
+    </div>
+    <div className="mt-4 border-t border-white/10 pt-4">
+      <div className="flex justify-between text-gray-400 mb-1">
+        <span>CPU Usage</span>
+        <span>0.1%</span>
+      </div>
+      <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+        <div className="h-full w-[1%] bg-[var(--teal-1)]" />
+      </div>
+    </div>
+    <div className="mt-2 text-gray-500 italic">
+      "We replaced the CEO with a shell script."
+    </div>
+  </div>
+);
+
+const InvestorsApp = () => (
+  <div className="p-6">
+    <h2 className="text-2xl font-bold text-white mb-2">The Trillion Dollar Thesis</h2>
+    <p className="text-gray-400 text-sm mb-6">Humans are expensive. Code is free.</p>
+
+    <div className="space-y-4">
+      <div className="p-4 bg-white/5 border border-white/5 rounded-lg">
+        <div className="text-xs text-gray-500 uppercase">Market Cap Opportunity</div>
+        <div className="text-3xl font-bold text-[var(--teal-1)]">$4.2T</div>
+      </div>
+      <div className="p-4 bg-white/5 border border-white/5 rounded-lg">
+        <div className="text-xs text-gray-500 uppercase">Efficiency Gain</div>
+        <div className="text-3xl font-bold text-white">10,000x</div>
+      </div>
+    </div>
+    <Link href="/investors" className="mt-6 block w-full py-3 bg-white text-black font-bold text-center rounded-lg text-sm hover:bg-gray-200 transition-colors">
+      Read Full Thesis
+    </Link>
+  </div>
+);
+
+const CustomersApp = () => (
+  <div className="p-6">
+    <h2 className="text-2xl font-bold text-white mb-2">Deploy Autonomy</h2>
+    <p className="text-gray-400 text-sm mb-6">Your competitors are still hiring people.</p>
+
+    <div className="space-y-3">
+      {['Viral Marketing Swarm', 'P&L Optimization Guard', 'Self-Healing Codebase'].map(f => (
+        <div key={f} className="flex items-center gap-3 p-3 bg-white/5 rounded-lg border border-white/5">
+          <Activity className="w-4 h-4 text-[var(--teal-1)]" />
+          <span className="text-sm text-gray-200">{f}</span>
+        </div>
+      ))}
+    </div>
+    <Link href="/customers" className="mt-6 block w-full py-3 bg-[var(--teal-1)] text-black font-bold text-center rounded-lg text-sm hover:bg-[var(--teal-2)] transition-colors">
+      Start Free Trial
+    </Link>
+  </div>
+);
+
+
+export default function Home() {
+  const [windows, setWindows] = useState<any[]>([
+    // Initial Open Windows
+    { id: 'terminal', title: 'Core Terminal', component: <TerminalApp />, icon: Terminal, z: 1 },
+    { id: 'investors', title: 'Investor Deck', component: <InvestorsApp />, icon: DollarSign, z: 2 }
+  ]);
+  const [focusedId, setFocusedId] = useState('investors');
+
+  const focusWindow = (id: string) => {
+    setFocusedId(id);
+    setWindows(prev => prev.map(w => ({
+      ...w,
+      z: w.id === id ? 100 : 1 // Simple z-index bump for now
+    })));
+  };
+
+  const closeWindow = (id: string) => {
+    setWindows(prev => prev.filter(w => w.id !== id));
+  };
+
+  const openApp = (app: any) => {
+    if (windows.find(w => w.id === app.id)) {
+      focusWindow(app.id);
+    } else {
+      setWindows([...windows, { ...app, z: 100 }]);
+      setFocusedId(app.id);
+    }
+  };
+
+  return (
+    <div className="h-screen w-screen bg-black overflow-hidden relative selection:bg-[var(--teal-1)] selection:text-black font-sans">
+      {/* --- WALLPAPER: THE SINGULARITY --- */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,_rgba(0,229,229,0.15),_transparent_70%)] animate-pulse" />
+        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30 mix-blend-overlay" />
+        {/* Grid Lines */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px]" />
+      </div>
+
+      {/* --- HERO CONTENT (Behind Windows) --- */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-0">
+        <div className="w-[500px] h-[500px] bg-[var(--teal-1)]/5 rounded-full blur-[100px] animate-pulse" />
+      </div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none z-0">
+        <h1 className="text-[120px] font-bold text-white/5 tracking-tighter leading-none select-none">AI-Fi</h1>
+        <p className="text-white/10 uppercase tracking-[1em] text-xs mt-4">Singularity OS v9.0</p>
+      </div>
+
+
+      {/* --- WINDOW MANAGER LAYER --- */}
+      <div className="absolute inset-0 z-10 pointer-events-none">
+        {/* This wrapper allows pointer events only on windows */}
+        <div className="w-full h-full relative pointer-events-auto">
+          <AnimatePresence>
+            {windows.map(w => (
+              <Window
+                key={w.id}
+                {...w}
+                onClose={() => closeWindow(w.id)}
+                onFocus={() => focusWindow(w.id)}
+              />
+            ))}
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* --- DOCK --- */}
+      <motion.div
+        initial={{ y: 100 }}
+        animate={{ y: 0 }}
+        className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-6 py-4 bg-white/5 backdrop-blur-2xl border border-white/10 rounded-3xl flex items-center gap-6 shadow-2xl"
+      >
+        <AppIcon
+          icon={Terminal}
+          label="Terminal"
+          active={windows.some(w => w.id === 'terminal')}
+          onClick={() => openApp({ id: 'terminal', title: 'Core Terminal', component: <TerminalApp />, icon: Terminal })}
+        />
+        <AppIcon
+          icon={Users}
+          label="Customers"
+          active={windows.some(w => w.id === 'customers')}
+          onClick={() => openApp({ id: 'customers', title: 'Customer ROI', component: <CustomersApp />, icon: Users })}
+        />
+        <AppIcon
+          icon={DollarSign}
+          label="Investors"
+          active={windows.some(w => w.id === 'investors')}
+          onClick={() => openApp({ id: 'investors', title: 'Investor Deck', component: <InvestorsApp />, icon: DollarSign })}
+        />
+        <div className="w-px h-10 bg-white/10" />
+        <AppIcon
+          icon={Globe}
+          label="Browser"
+          active={false}
+          onClick={() => window.location.href = '/blog'}
+        />
+      </motion.div>
+    </div>
+  );
+}

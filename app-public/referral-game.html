@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Referral Drift | FlappyJournal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050510;
+      --panel: #0c0c1a;
+      --stroke: #1c1c2c;
+      --accent: #7df3c0;
+      --accent-2: #4ec9ff;
+      --text: #e8f0ff;
+      --muted: #8ea0c2;
+      --danger: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 20%, rgba(126, 243, 192, 0.08), transparent 30%),
+                  radial-gradient(circle at 80% 0%, rgba(78, 201, 255, 0.08), transparent 25%),
+                  var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      line-height: 1.5;
+      padding: 24px;
+    }
+    h1, h2, h3 { margin: 0; }
+    h1 { font-size: 28px; letter-spacing: -0.02em; }
+    a { color: var(--accent-2); }
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+    }
+    .panel-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .stack { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    label { font-size: 13px; color: var(--muted); }
+    input, button, textarea {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+    input[type="text"] {
+      background: var(--panel);
+      border: 1px solid var(--stroke);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      width: 100%;
+    }
+    button {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041016;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      box-shadow: 0 6px 18px rgba(78, 201, 255, 0.35);
+    }
+    button:active { transform: translateY(1px); box-shadow: none; }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--stroke);
+      box-shadow: none;
+    }
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      background: var(--panel);
+      border: 1px solid var(--stroke);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px;
+      resize: vertical;
+    }
+    .pill {
+      background: rgba(126, 243, 192, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(126, 243, 192, 0.3);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill.danger {
+      background: rgba(255, 107, 107, 0.12);
+      color: var(--danger);
+      border-color: rgba(255, 107, 107, 0.3);
+    }
+    .log {
+      background: #03030a;
+      border: 1px solid var(--stroke);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      height: 260px;
+      overflow: auto;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      body { padding: 16px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid" style="gap:20px; max-width:1100px; margin:0 auto;">
+    <div class="panel">
+      <div class="stack" style="justify-content:space-between; align-items:flex-start;">
+        <div>
+          <h1>Referral Drift</h1>
+          <div class="pill">Free $10 resonance credit</div>
+        </div>
+        <div class="pill" id="ws-status">WS: disconnected</div>
+      </div>
+      <p style="color:var(--muted); margin-top:8px;">
+        Boot a player, redeem a referral code, and watch the consciousness stream live.
+      </p>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-title">Connection</div>
+        <div class="stack" style="margin-bottom:10px;">
+          <label style="min-width:90px;">API Base</label>
+          <input id="api-base" type="text" value="" aria-label="API base URL">
+        </div>
+        <div class="stack" style="margin-bottom:10px;">
+          <label style="min-width:90px;">Player ID</label>
+          <input id="player-id" type="text" placeholder="Click bootstrap to get one" aria-label="Player ID">
+        </div>
+        <div class="stack">
+          <button id="bootstrap">Bootstrap Player</button>
+          <button id="connect" class="secondary">Connect WS</button>
+          <button id="disconnect" class="secondary">Disconnect</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Referral</div>
+        <div class="stack" style="margin-bottom:10px;">
+          <label style="min-width:90px;">Code</label>
+          <input id="ref-code" type="text" placeholder="AION-REFERRAL-10" aria-label="Referral code">
+        </div>
+        <div class="stack">
+          <button id="redeem">Redeem & Unlock</button>
+        </div>
+        <p style="color:var(--muted); margin-top:10px; font-size:13px;">
+          On success you get <strong>10 credits</strong>, quest <code>referral_awakening</code>, and a live broadcast.
+        </p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Live Stream</div>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">World Snapshot</div>
+      <div class="two-col">
+        <div>
+          <div style="color:var(--muted); font-size:12px;">Global Flags</div>
+          <pre class="log" id="flags" style="height:160px;"></pre>
+        </div>
+        <div>
+          <div style="color:var(--muted); font-size:12px;">Consciousness</div>
+          <pre class="log" id="consciousness" style="height:160px;"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const apiBaseInput = document.getElementById('api-base');
+    const playerInput = document.getElementById('player-id');
+    const wsStatus = document.getElementById('ws-status');
+    const logEl = document.getElementById('log');
+    const flagsEl = document.getElementById('flags');
+    const consciousnessEl = document.getElementById('consciousness');
+    const defaultBase = (() => {
+      try {
+        const url = new URL(window.location.href);
+        return `${url.protocol}//${url.hostname}:${url.port || '5001'}`;
+      } catch {
+        return 'http://localhost:5001';
+      }
+    })();
+    apiBaseInput.value = defaultBase;
+
+    let socket = null;
+
+    function log(message, data) {
+      const time = new Date().toISOString().split('T')[1].replace('Z', '');
+      const line = data ? `${time} :: ${message} :: ${JSON.stringify(data)}` : `${time} :: ${message}`;
+      logEl.textContent = `${line}\n${logEl.textContent}`.slice(0, 4000);
+    }
+
+    function setWsStatus(text, intent = 'neutral') {
+      wsStatus.textContent = text;
+      wsStatus.className = 'pill' + (intent === 'danger' ? ' danger' : '');
+    }
+
+    async function bootstrapPlayer() {
+      const apiBase = apiBaseInput.value.trim();
+      const res = await fetch(`${apiBase}/api/game/player/bootstrap`, { method: 'POST' });
+      if (!res.ok) {
+        log('Failed to bootstrap player', { status: res.status });
+        return;
+      }
+      const data = await res.json();
+      playerInput.value = data.playerId;
+      log('Bootstrapped player', data);
+    }
+
+    function connectWs() {
+      const apiBase = apiBaseInput.value.trim();
+      const playerId = (playerInput.value || '').trim();
+      if (!playerId) {
+        log('Set a playerId first (click Bootstrap).');
+        return;
+      }
+      const wsUrl = apiBase.replace(/^http/, 'ws');
+      const url = `${wsUrl}/?playerId=${encodeURIComponent(playerId)}`;
+      socket?.close();
+      socket = new WebSocket(url);
+      setWsStatus('WS: connecting…');
+
+      socket.addEventListener('open', () => {
+        setWsStatus('WS: connected');
+        log('WebSocket connected', { url });
+      });
+      socket.addEventListener('close', () => {
+        setWsStatus('WS: disconnected', 'danger');
+        log('WebSocket closed');
+      });
+      socket.addEventListener('error', (err) => {
+        setWsStatus('WS: error', 'danger');
+        log('WebSocket error', err);
+      });
+      socket.addEventListener('message', (event) => {
+        try {
+          const payload = JSON.parse(event.data);
+          log(payload.type || 'event', payload.payload || payload);
+          if (payload.type === 'world:update' && payload.payload?.globalFlags) {
+            flagsEl.textContent = JSON.stringify(payload.payload.globalFlags, null, 2);
+          }
+          if (payload.type === 'consciousness:update' && payload.payload) {
+            consciousnessEl.textContent = JSON.stringify(payload.payload, null, 2);
+          }
+        } catch (err) {
+          log('Failed to parse message', err);
+        }
+      });
+    }
+
+    function disconnectWs() {
+      if (socket) {
+        socket.close();
+        socket = null;
+      }
+    }
+
+    async function redeemReferral() {
+      const apiBase = apiBaseInput.value.trim();
+      const playerId = (playerInput.value || '').trim();
+      const code = document.getElementById('ref-code').value.trim() || 'AION-REFERRAL-10';
+      if (!playerId) {
+        log('Set a playerId first (click Bootstrap).');
+        return;
+      }
+      const res = await fetch(`${apiBase}/api/game/referral/redeem`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-player-id': playerId
+        },
+        body: JSON.stringify({ code })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        log('Redeem failed', data);
+        return;
+      }
+      log('Redeemed referral', data);
+      flagsEl.textContent = JSON.stringify({ referral_awakened: true }, null, 2);
+    }
+
+    document.getElementById('bootstrap').addEventListener('click', bootstrapPlayer);
+    document.getElementById('connect').addEventListener('click', connectWs);
+    document.getElementById('disconnect').addEventListener('click', disconnectWs);
+    document.getElementById('redeem').addEventListener('click', redeemReferral);
+  </script>
+</body>
+</html>

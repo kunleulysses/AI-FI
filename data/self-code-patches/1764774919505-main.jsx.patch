@@ -1,0 +1,6 @@
+*** Begin Patch
+*** Update File: client/ai-fi/src/main.jsx
+@@
+-console.log('main.jsx: starting render (noop-change v2)');
++console.log('main.jsx: starting render (capability-test)');
+*** End Patch

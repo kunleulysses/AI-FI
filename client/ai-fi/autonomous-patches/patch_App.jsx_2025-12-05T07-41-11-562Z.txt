@@ -1,0 +1,116 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T07:41:11.563Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css'; // Assuming a base CSS file with styles and/or TailwindCSS imports
+
+// A simplified SVG icon for the GitHub link in the header
+const GitHubIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="feather feather-github"
+  >
+    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+  </svg>
+);
+
+
+// Reusable Header component mimicking the site's navigation
+const Header = () => (
+  <header className="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md">
+    <nav className="container mx-auto px-6 py-4 flex justify-between items-center">
+      <div className="text-xl font-bold text-white tracking-wider">ai-fi</div>
+      <div className="flex items-center space-x-6 text-sm">
+        <a href="/docs" className="text-gray-300 hover:text-white transition-colors">Docs</a>
+        <a href="mailto:contact@aifi.systems" className="text-gray-300 hover:text-white transition-colors">Contact</a>
+        <a href="https://github.com/aifi-systems" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-white transition-colors">
+          <GitHubIcon />
+        </a>
+      </div>
+    </nav>
+  </header>
+);
+
+// Hero section with the implemented fix
+const Hero = () => (
+  <section className="relative h-screen flex items-center justify-center text-center overflow-hidden">
+    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vh] bg-purple-900/40 rounded-full blur-[150px] animate-pulse" />
+    <div className="relative z-10 container mx-auto px-6">
+      <div className="inline-block bg-gray-800/50 border border-gray-700 rounded-full px-4 py-1.5 text-sm text-gray-300 mb-6 shadow-md">
+        <span className="font-bold text-purple-400">New</span> Now in Private Beta
+      </div>
+      <h1 className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-400 leading-tight mb-4">
+        The First AI Native <br /> Finance Infrastructure
+      </h1>
+      <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mt-6">
+        Ai-Fi provides developers with unified APIs to build financial applications that are powered by AI agents.
+      </p>
+      <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        {/*
+          FIX: Added a clear, specific primary call-to-action ("Request Early Access")
+          to guide users. The primary CTA is visually distinct with a solid background,
+          while the secondary action ("Read Docs") has an outline style.
+        */}
+        <a
+          href="#request-access"
+          className="bg-white text-black font-semibold py-3 px-8 rounded-lg hover:bg-gray-200 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-purple-500/20 w-full sm:w-auto"
+        >
+          Request Early Access
+        </a>
+        <a
+          href="/docs"
+          className="bg-transparent border border-gray-600 text-white font-semibold py-3 px-8 rounded-lg hover:bg-gray-800/50 hover:border-gray-500 transition-all duration-300 w-full sm:w-auto"
+        >
+          Read Docs
+        </a>
+      </div>
+    </div>
+  </section>
+);
+
+// Placeholder component for subsequent page sections to ensure a complete file structure
+const PageSection = ({ title, children }) => (
+    <div className="container mx-auto px-6 py-20 text-center border-t border-gray-900">
+        <h2 className="text-4xl font-bold text-white mb-4">{title}</h2>
+        <div className="text-gray-400 max-w-2xl mx-auto">{children}</div>
+    </div>
+);
+
+
+function App() {
+  return (
+    <div className="bg-black text-white min-h-screen font-sans">
+      <Header />
+      <main>
+        <Hero />
+        {/* The following are placeholders to represent a full landing page */}
+        <PageSection title="Built for the Future of Finance">
+            <p>Our infrastructure allows AI agents to interact with financial protocols autonomously, unlocking new possibilities in DeFi, trading, and asset management.</p>
+        </PageSection>
+        <PageSection title="Unified API for Developers">
+            <p>Integrate complex financial operations with a few lines of code. Abstract away the complexities of blockchain and financial protocols, and focus on building your application.</p>
+        </PageSection>
+      </main>
+      <footer className="border-t border-gray-900">
+        <div className="container mx-auto px-6 py-8 text-center text-gray-500">
+            <p>&copy; {new Date().getFullYear()} Ai-Fi Systems. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,118 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T21:40:28.481Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState, useEffect, useRef } from 'react';
+import './App.css';
+
+// Simple SVG for the send icon
+const SendIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 14L21 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M21 3L14.5 21L10 14L3 9.5L21 3Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+);
+
+// Loading indicator component
+const LoadingDots = () => (
+  <div className="loading-dots">
+    <div className="dot"></div>
+    <div className="dot"></div>
+    <div className="dot"></div>
+  </div>
+);
+
+function App() {
+  const [messages, setMessages] = useState([]);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, isLoading]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!input.trim() || isLoading) return;
+
+    const userMessage = { role: 'user', content: input };
+    setMessages(prev => [...prev, userMessage]);
+    setInput('');
+    setIsLoading(true);
+
+    try {
+      // This is a mock API call to simulate network latency and response.
+      // In a real application, you would replace this with your actual fetch call.
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      const aiResponse = { 
+        role: 'assistant', 
+        content: `This is a simulated response to your message: "${userMessage.content}". Adding loading indicators provides crucial feedback to the user, improving the overall experience by showing that the system is processing their request.`
+      };
+      
+      setMessages(prev => [...prev, aiResponse]);
+
+    } catch (error) {
+      console.error("Error fetching response:", error);
+      const errorMessage = { 
+        role: 'assistant', 
+        content: 'Sorry, I encountered an error. Please try again.' 
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <h1>AI-FI</h1>
+        <p>Your Intelligent Assistant</p>
+      </header>
+      <main className="chat-container">
+        <div className="messages-list">
+          {messages.map((msg, index) => (
+            <div key={index} className={`message ${msg.role}`}>
+              <div className="message-bubble">
+                {msg.content}
+              </div>
+            </div>
+          ))}
+          {isLoading && (
+            <div className="message assistant">
+              <div className="message-bubble">
+                <LoadingDots />
+              </div>
+            </div>
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+        <form onSubmit={handleSubmit} className="message-form">
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask anything..."
+            disabled={isLoading}
+            aria-label="Chat input"
+          />
+          <button type="submit" disabled={isLoading || !input.trim()} aria-label="Send message">
+            <SendIcon />
+          </button>
+        </form>
+      </main>
+    </div>
+  );
+}
+
+export default App;

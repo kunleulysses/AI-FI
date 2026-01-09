@@ -1,0 +1,250 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-05T08:21:08.727Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+
+// This component represents the full application structure for aifi.systems
+// The fix is applied directly within the hero section.
+
+function App() {
+  return (
+    <div className="App">
+      {/* 
+        Embedded CSS for the fix. In a real-world scenario, this would be in a separate App.css file.
+        This ensures the component is self-contained and renders correctly as a patch.
+      */}
+      <style>{`
+        :root {
+          --primary-color: #4A90E2;
+          --secondary-color: #8A2BE2;
+          --background-color: #0c0c1e;
+          --text-color: #ffffff;
+          --text-secondary-color: #b0b0c0;
+          --border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+          background-color: var(--background-color);
+          color: var(--text-color);
+          font-family: 'Inter', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+          margin: 0;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 2rem;
+        }
+
+        /* Header & Navigation */
+        .header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1.5rem 0;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+          font-size: 1.8rem;
+          font-weight: bold;
+          text-decoration: none;
+          color: var(--text-color);
+        }
+        
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav {
+          display: flex;
+          gap: 2rem;
+          align-items: center;
+        }
+
+        .nav-link {
+          text-decoration: none;
+          color: var(--text-secondary-color);
+          font-size: 1rem;
+          transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+          color: var(--text-color);
+        }
+        
+        .nav-link.contact-btn {
+            border: 1px solid var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            color: var(--primary-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .nav-link.contact-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+        }
+
+        /* Hero Section */
+        .hero {
+          text-align: center;
+          padding: 8rem 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          min-height: calc(100vh - 100px); /* Adjust for header height */
+          justify-content: center;
+        }
+
+        .hero-title {
+          font-size: 4.5rem;
+          font-weight: 800;
+          margin: 0;
+          background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          max-width: 850px;
+          line-height: 1.2;
+        }
+
+        .hero-subtitle {
+          font-size: 1.5rem;
+          color: var(--text-secondary-color);
+          margin: 1.5rem 0 2.5rem 0;
+          max-width: 650px;
+          line-height: 1.6;
+        }
+        
+        /* --- FIX STARTS HERE: CTA Button Styles --- */
+
+        .cta-container {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 1rem;
+          margin-top: 1rem;
+        }
+
+        .cta-button {
+          padding: 1rem 2rem;
+          font-size: 1.1rem;
+          font-weight: 600;
+          text-decoration: none;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+          border: 2px solid transparent;
+          display: inline-block;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button.primary {
+          background-image: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+          color: white;
+        }
+        
+        .cta-button.primary:hover {
+          box-shadow: 0 10px 20px rgba(74, 144, 226, 0.3);
+        }
+
+        .cta-button.secondary {
+          background-color: transparent;
+          color: var(--text-color);
+          border: 2px solid var(--primary-color);
+        }
+        
+        .cta-button.secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* --- FIX ENDS HERE --- */
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav {
+                display: none; /* Simplification for example */
+            }
+            .hero {
+                padding: 6rem 1rem;
+            }
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            .cta-container {
+                flex-direction: column;
+                width: 90%;
+            }
+            .cta-button {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+      `}</style>
+      
+      <header className="header container">
+        <a href="/" className="logo">AiFi<span>.</span>Systems</a>
+        <nav className="nav">
+          <a href="/solutions" className="nav-link">Solutions</a>
+          <a href="/technology" className="nav-link">Technology</a>
+          <a href="/company" className="nav-link">Company</a>
+          <a href="/contact" className="nav-link contact-btn">Contact Us</a>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero container">
+          <h1 className="hero-title">
+            AI-enhanced WiFi
+          </h1>
+          <p className="hero-subtitle">
+            Smarter, faster, and more secure wireless networks for your business.
+          </p>
+          
+          {/* --- FIX: Added clear primary and secondary call-to-action buttons --- */}
+          <div className="cta-container">
+            <a href="/request-demo" className="cta-button primary">
+              Request a Demo
+            </a>
+            <a href="/technology" className="cta-button secondary">
+              Explore Our Technology
+            </a>
+          </div>
+          {/* --- END FIX --- */}
+        </section>
+
+        {/* Placeholder for the rest of the page content to show context */}
+        <section style={{ padding: '50px 0', textAlign: 'center', color: '#888' }}>
+          <div className="container">
+            <h2>Why AiFi?</h2>
+            <p>Placeholder for features and benefits...</p>
+          </div>
+        </section>
+      </main>
+      
+      <footer style={{ padding: '40px 0', textAlign: 'center', color: '#888', borderTop: '1px solid var(--border-color)', marginTop: '50px' }}>
+        <div className="container">
+            <p>&copy; {new Date().getFullYear()} AiFi Systems. All Rights Reserved.</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

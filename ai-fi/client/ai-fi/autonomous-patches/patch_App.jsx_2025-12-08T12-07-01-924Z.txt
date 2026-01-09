@@ -1,0 +1,111 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-08T12:07:01.924Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [style, setStyle] = useState('pixel-art');
+  const [imageUrl, setImageUrl] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const generateImage = async (event) => {
+    event.preventDefault();
+    if (!prompt.trim()) {
+      setError('Please enter a prompt to generate an image.');
+      return;
+    }
+    setError('');
+    setImageUrl('');
+    setIsLoading(true);
+
+    try {
+      // NOTE: Using a placeholder API for demonstration.
+      // Replace with your actual backend endpoint.
+      const response = await fetch('http://localhost:3001/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt, style }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({ message: 'An unknown error occurred.' }));
+        throw new Error(errorData.message || 'Failed to generate image. Please try again.');
+      }
+
+      const data = await response.json();
+      setImageUrl(data.imageUrl);
+    } catch (err) {
+      setError(err.message);
+      console.error(err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>AI-Fi</h1>
+        <p>Generate otherworldly images with AI</p>
+      </header>
+      <main>
+        <form className="generation-form" onSubmit={generateImage}>
+          <div className="form-group">
+            <label htmlFor="prompt">Describe your vision</label>
+            <textarea
+              id="prompt"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="e.g., A synthwave sunset over a retro-futuristic city"
+              required
+              disabled={isLoading}
+            />
+          </div>
+          <div className="form-group">
+            <label htmlFor="style">Choose a style</label>
+            <select id="style" value={style} onChange={(e) => setStyle(e.target.value)} disabled={isLoading}>
+              <option value="pixel-art">Pixel Art</option>
+              <option value="cyberpunk">Cyberpunk</option>
+              <option value="fantasy">Fantasy</option>
+              <option value="sci-fi">Sci-Fi</option>
+              <option value="steampunk">Steampunk</option>
+              <option value="vaporwave">Vaporwave</option>
+            </select>
+          </div>
+          <button type="submit" disabled={isLoading}>
+            {isLoading ? 'Generating...' : 'Generate'}
+          </button>
+        </form>
+        
+        {error && <p className="error-message">{error}</p>}
+
+        <div className="image-display">
+          {isLoading ? (
+            <div className="spinner-container">
+              <div className="spinner"></div>
+              <p>Conjuring your masterpiece...</p>
+            </div>
+          ) : imageUrl ? (
+            <img src={imageUrl} alt={prompt} className="generated-image" />
+          ) : (
+            <div className="placeholder-image">
+              <p>Your generated image will appear here.</p>
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;

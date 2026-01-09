@@ -1,0 +1,285 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T14:41:51.187Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import { useState, useEffect } from "react";
+import styled, { keyframes, createGlobalStyle } from "styled-components";
+import logo from "./assets/logo.svg";
+import whatIsAifiImage from "./assets/what-is-aifi-image.png";
+import visionImage from "./assets/vision-image.png";
+import tokenomicsImage from "./assets/tokenomics-image.png";
+import roadmapImage from "./assets/roadmap-image.png";
+import teamPfp1 from "./assets/pfp.png";
+import teamPfp2 from "./assets/pfp-1.png";
+import teamPfp3 from "./assets/pfp-2.png";
+import bittensorLogo from "./assets/bittensor-logo.svg";
+import synapseLogo from "./assets/synapse-logo.svg";
+import foundryLogo from "./assets/foundry-logo.svg";
+import openKaitoLogo from "./assets/open-kaito-logo.svg";
+import corcelLogo from "./assets/corcel-logo.svg";
+
+const GlobalStyle = createGlobalStyle`
+  body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #000;
+    color: #fff;
+  }
+`;
+
+const AppContainer = styled.div`
+  text-align: center;
+`;
+
+const Header = styled.header`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  position: fixed;
+  width: calc(100% - 80px);
+  top: 0;
+  z-index: 100;
+  background: rgba(0,0,0,0.5);
+`;
+
+const Logo = styled.img`
+  height: 40px;
+`;
+
+const Nav = styled.nav`
+  display: flex;
+  gap: 20px;
+  a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+  }
+`;
+
+const Main = styled.main`
+  padding-top: 80px;
+`;
+
+const Section = styled.section`
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+`;
+
+const HeroSection = styled(Section)`
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+  }
+  p {
+    font-size: 1.5rem;
+  }
+`;
+
+const ContentSection = styled(Section)`
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  &:nth-child(odd) {
+    flex-direction: row-reverse;
+  }
+`;
+
+const TextBlock = styled.div`
+  flex: 1;
+  text-align: left;
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+  }
+  p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+`;
+
+const ImageBlock = styled.img`
+  flex: 1;
+  max-width: 50%;
+  height: auto;
+  border-radius: 10px;
+`;
+
+const TeamSection = styled(Section)`
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+  }
+`;
+
+const TeamGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+`;
+
+const TeamMember = styled.div`
+  img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+  }
+  h3 {
+    font-size: 1.5rem;
+    margin: 10px 0 5px;
+  }
+  p {
+    font-size: 1rem;
+    color: #ccc;
+  }
+`;
+
+const PartnersSection = styled(Section)`
+    h2 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+    }
+`;
+
+const PartnersGrid = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+  img {
+    height: 50px;
+    filter: grayscale(1) brightness(1.5);
+    transition: filter 0.3s ease;
+    &:hover {
+        filter: none;
+    }
+  }
+`;
+
+const Footer = styled.footer`
+    padding: 40px;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+`;
+
+function App() {
+  return (
+    <>
+      <GlobalStyle />
+      <AppContainer>
+        <Header>
+          <a href="#">
+            <Logo src={logo} alt="ai.fi logo" />
+          </a>
+          <Nav>
+            <a href="#what-is-aifi">What is ai.fi</a>
+            <a href="#vision">Vision</a>
+            <a href="#tokenomics">Tokenomics</a>
+            <a href="#roadmap">Roadmap</a>
+            <a href="#team">Team</a>
+          </Nav>
+        </Header>
+
+        <Main>
+          <HeroSection id="home">
+            <h1>The AI-Native Internet</h1>
+            <p>A decentralized protocol to power the next generation of AI applications.</p>
+          </HeroSection>
+
+          <ContentSection id="what-is-aifi">
+            <TextBlock>
+              <h2>What is ai.fi?</h2>
+              <p>
+                ai.fi is a decentralized protocol designed to serve as the foundational layer for AI agents, models and applications. It provides the necessary infrastructure for a new, intelligent internet, enabling seamless communication, data sharing, and computation across a distributed network. By leveraging blockchain technology, ai.fi ensures trust, security, and transparency, empowering developers to build sophisticated AI systems without centralized points of failure.
+              </p>
+            </TextBlock>
+            <ImageBlock src={whatIsAifiImage} alt="Abstract network diagram illustrating the interconnected, decentralized nature of the ai.fi protocol" />
+          </ContentSection>
+
+          <ContentSection id="vision">
+            <TextBlock>
+              <h2>Vision</h2>
+              <p>
+                Our vision is to create an open and permissionless ecosystem where AI can flourish. We believe that the future of artificial intelligence should not be controlled by a handful of large corporations. ai.fi aims to democratize access to AI by providing a decentralized alternative that is owned and governed by its community. We envision a world where AI-powered applications are more accessible, transparent, and aligned with human values.
+              </p>
+            </TextBlock>
+            <ImageBlock src={visionImage} alt="Stylized illustration of a person interacting with a futuristic data interface, representing the forward-thinking vision of ai.fi" />
+          </ContentSection>
+
+          <ContentSection id="tokenomics">
+            <TextBlock>
+              <h2>Tokenomics</h2>
+              <p>
+                The AI.FI token is the native utility token of the protocol, designed to incentivize participation and facilitate economic activity within the ecosystem. It is used for staking, governance, and as a medium of exchange for services on the network. The token distribution is structured to ensure long-term sustainability and community-driven growth.
+              </p>
+            </TextBlock>
+            <ImageBlock src={tokenomicsImage} alt="Pie chart detailing the ai.fi token distribution for incentives, team, public sale, and foundation" />
+          </ContentSection>
+
+          <Section id="roadmap">
+             <h2>Roadmap</h2>
+             <img src={roadmapImage} alt="A multi-stage roadmap diagram outlining key milestones for ai.fi from Q2 2024 to Q1 2025 and beyond" style={{width: '100%', maxWidth: '1000px', marginTop: '20px'}} />
+          </Section>
+
+          <TeamSection id="team">
+            <h2>Team</h2>
+            <TeamGrid>
+              <TeamMember>
+                <img src={teamPfp1} alt="Profile picture of D M, Co-Founder" />
+                <h3>D M</h3>
+                <p>Co-Founder</p>
+              </TeamMember>
+              <TeamMember>
+                <img src={teamPfp2} alt="Profile picture of Pouria, Co-Founder" />
+                <h3>Pouria</h3>
+                <p>Co-Founder</p>
+              </TeamMember>
+              <TeamMember>
+                <img src={teamPfp3} alt="Profile picture of D M, Co-Founder" />
+                <h3>D M</h3>
+                <p>Co-Founder</p>
+              </TeamMember>
+            </TeamGrid>
+          </TeamSection>
+
+          <PartnersSection id="partners">
+            <h2>Partners</h2>
+            <PartnersGrid>
+                <img src={bittensorLogo} alt="Bittensor logo" />
+                <img src={synapseLogo} alt="Synapse logo" />
+                <img src={foundryLogo} alt="Foundry logo" />
+                <img src={openKaitoLogo} alt="Open Kaito logo" />
+                <img src={corcelLogo} alt="Corcel logo" />
+            </PartnersGrid>
+          </PartnersSection>
+
+        </Main>
+
+        <Footer>
+            <a href="#">
+                <Logo src={logo} alt="ai.fi logo" />
+            </a>
+            <p>&copy; 2024 ai.fi. All rights reserved.</p>
+        </Footer>
+      </AppContainer>
+    </>
+  );
+}
+
+export default App;

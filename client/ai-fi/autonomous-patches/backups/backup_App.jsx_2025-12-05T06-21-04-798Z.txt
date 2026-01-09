@@ -1,0 +1,188 @@
+import React, { useState, useEffect } from 'react';
+
+/**
+ * Injects global styles into the document head.
+ * This approach keeps the component self-contained without needing a separate CSS file,
+ * which is ideal for a single-file patch.
+ */
+const AppStyles = () => (
+  <style>
+    {`
+      @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+
+      :root {
+        --background-color: #000000;
+        --text-color: #ffffff;
+        --primary-color: #00c2ff;
+        --secondary-color: #888;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Roboto Mono', monospace;
+        background-color: var(--background-color);
+        color: var(--text-color);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Main App Layout */
+      .app-container {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background: radial-gradient(circle at 50% 50%, rgba(0, 194, 255, 0.1), transparent 50%);
+        opacity: 0;
+        animation: fadeIn 0.5s ease-in-out forwards;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+      
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      /* Loading State Styles */
+      .loading-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        width: 100%;
+        background-color: var(--background-color);
+      }
+
+      .spinner {
+        border: 5px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        border-top-color: var(--primary-color);
+        width: 60px;
+        height: 60px;
+        animation: spin 1s ease-in-out infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Placeholder Component Styles (to mimic the original site) */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .header .logo {
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+      .header nav a {
+        color: var(--secondary-color);
+        text-decoration: none;
+        margin-left: 1.5rem;
+        transition: color 0.3s ease;
+      }
+      .header nav a:hover {
+        color: var(--primary-color);
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 0.5rem;
+        letter-spacing: -2px;
+      }
+      .hero p {
+        font-size: 1.25rem;
+        color: var(--secondary-color);
+        margin-bottom: 2rem;
+      }
+      .connect-wallet-btn {
+        background-color: var(--primary-color);
+        color: var(--background-color);
+        border: none;
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .connect-wallet-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 194, 255, 0.3);
+      }
+    `}
+  </style>
+);
+
+// Placeholder components to reconstruct the app's structure for a complete file.
+const Header = () => (
+  <header className="header">
+    <div className="logo">AI-FI</div>
+    <nav>
+      <a href="#models">Models</a>
+      <a href="#build">Build</a>
+      <a href="#community">Community</a>
+    </nav>
+  </header>
+);
+
+const HeroSection = () => (
+  <div className="hero">
+    <h1>AI-FI</h1>
+    <p>Decentralizing AI for a new generation of open intelligence.</p>
+    <button className="connect-wallet-btn">Connect Wallet</button>
+  </div>
+);
+
+// A dedicated component for the loading screen for better readability.
+const LoadingScreen = () => (
+  <div className="loading-container">
+    <div className="spinner"></div>
+  </div>
+);
+
+function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate fetching initial application data, checking wallet status, etc.
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2500); // A realistic delay to demonstrate the loading indicator's UX benefit.
+
+    // Cleanup function to clear the timer if the component unmounts before the timer fires.
+    return () => clearTimeout(timer);
+  }, []); // The empty dependency array ensures this effect runs only once on mount.
+
+  return (
+    <>
+      <AppStyles />
+      {loading ? (
+        <LoadingScreen />
+      ) : (
+        <div className="app-container">
+          <Header />
+          <main className="main-content">
+            <HeroSection />
+          </main>
+        </div>
+      )}
+    </>
+  );
+}
+
+export default App;

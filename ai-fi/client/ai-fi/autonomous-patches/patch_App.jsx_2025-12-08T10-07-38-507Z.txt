@@ -1,0 +1,110 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-08T10:07:38.507Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React, { useState } from 'react';
+import './App.css';
+
+const Loader = () => (
+  <div className="loader-container" aria-label="Loading playlist">
+    <div className="spinner"></div>
+    <p>Crafting your perfect playlist...</p>
+  </div>
+);
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [playlist, setPlaylist] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleGeneratePlaylist = async (e) => {
+    e.preventDefault();
+    if (!prompt.trim() || isLoading) {
+      return;
+    }
+
+    setIsLoading(true);
+    setError(null);
+    setPlaylist(null);
+
+    try {
+      const response = await fetch('/api/generate-playlist', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({})); // Try to parse error, but don't fail if body is empty
+        throw new Error(errorData.message || `Server error: ${response.status}`);
+      }
+
+      const data = await response.json();
+      setPlaylist(data);
+    } catch (err) {
+      console.error('Playlist generation failed:', err);
+      setError(err.message || 'An unexpected error occurred. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="App">
+      <header className="App-header">
+        <h1>AI-FI</h1>
+        <p>Your Personal AI-Powered DJ</p>
+      </header>
+      <main>
+        <div className="form-container">
+          <p className="form-description">
+            Describe a mood, a setting, or an activity, and we'll craft the perfect playlist for you.
+          </p>
+          <form onSubmit={handleGeneratePlaylist}>
+            <textarea
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="e.g., 'a rainy day in a cozy coffee shop'"
+              rows="3"
+              disabled={isLoading}
+              aria-label="Playlist prompt"
+            />
+            <button type="submit" disabled={isLoading || !prompt.trim()}>
+              {isLoading ? 'Generating...' : 'Generate Playlist'}
+            </button>
+          </form>
+        </div>
+
+        <div className="results-container" aria-live="polite">
+          {isLoading && <Loader />}
+          
+          {error && !isLoading && <div className="error-message">{error}</div>}
+
+          {playlist && !isLoading && (
+            <div className="playlist">
+              <h2>{playlist.playlist_name || 'Your Playlist'}</h2>
+              {playlist.description && <p className="playlist-description">{playlist.description}</p>}
+              <ul>
+                {playlist.tracks?.map((track, index) => (
+                  <li key={track.id || index}>
+                    <span className="track-title">{track.title}</span>
+                    <span className="track-artist">{track.artist}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default App;

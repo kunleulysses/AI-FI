@@ -1,0 +1,156 @@
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
+// Assuming these components exist in the project structure
+import Header from './components/Header';
+import Footer from './components/Footer';
+import HomePage from './pages/HomePage';
+import Dashboard from './pages/Dashboard';
+import AboutPage from './pages/AboutPage';
+
+import './App.css';
+
+// A self-contained, lightweight loading indicator component
+const LoadingIndicator = () => (
+  <div style={{
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100vh',
+    width: '100%',
+    backgroundColor: '#0a0a0a', // Matching a dark theme
+    color: '#e0e0e0',
+    fontFamily: 'sans-serif'
+  }}>
+    <svg 
+      width="58" 
+      height="58" 
+      viewBox="0 0 58 58" 
+      xmlns="http://www.w3.org/2000/svg" 
+      stroke="#00bfff" // A modern, techy blue
+    >
+      <g fill="none" fillRule="evenodd">
+        <g transform="translate(2 2)" strokeWidth="4">
+          <circle strokeOpacity=".5" cx="27" cy="27" r="27" />
+          <path d="M54 27c0-14.912-12.088-27-27-27">
+            <animateTransform
+              attributeName="transform"
+              type="rotate"
+              from="0 27 27"
+              to="360 27 27"
+              dur="1s"
+              repeatCount="indefinite"
+            />
+          </path>
+        </g>
+      </g>
+    </svg>
+    <p style={{ marginTop: '20px', fontSize: '1.2em' }}>Initializing AI-FI Systems...</p>
+  </div>
+);
+
+// A self-contained, user-friendly error display component
+const ErrorDisplay = ({ message }) => (
+    <div style={{
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      height: '100vh',
+      backgroundColor: '#0a0a0a',
+      color: '#ff6b6b',
+      fontFamily: 'sans-serif',
+      padding: '2rem',
+      textAlign: 'center'
+    }}>
+      <div>
+        <h2>Something went wrong</h2>
+        <p>{message}</p>
+        <button 
+            onClick={() => window.location.reload()}
+            style={{ 
+                marginTop: '1rem', 
+                padding: '0.5rem 1rem', 
+                backgroundColor: '#00bfff', 
+                color: 'white', 
+                border: 'none', 
+                borderRadius: '4px', 
+                cursor: 'pointer' 
+            }}
+        >
+            Try Again
+        </button>
+      </div>
+    </div>
+);
+
+
+function App() {
+  const [appData, setAppData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    constinitializeApp = async () => {
+      // Set initial loading state
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        // Simulate fetching critical initial data (e.g., user session, market status)
+        // In a real app, this would be an actual API endpoint.
+        // const response = await fetch('https://api.aifi.systems/v1/init');
+        // if (!response.ok) {
+        //   throw new Error(`API Error: ${response.statusText} (Status: ${response.status})`);
+        // }
+        // const data = await response.json();
+        
+        // Simulating a successful API response after a delay
+        await new Promise(resolve => setTimeout(resolve, 1500)); 
+        const mockData = {
+            user: { name: 'Alex', isLoggedIn: true },
+            marketData: { status: 'open', indices: [/* ... */] },
+            portfolio: { totalValue: 125034.56, assets: [/* ... */] }
+        };
+
+        setAppData(mockData);
+      } catch (e) {
+        console.error("Application initialization failed:", e);
+        setError(e.message || "Could not connect to AI-FI services. Please check your connection and try again.");
+      } finally {
+        // We set loading to false after the whole process is complete
+        setIsLoading(false);
+      }
+    };
+
+    initializeApp();
+  }, []); // The empty dependency array ensures this effect runs only once on mount.
+
+  if (isLoading) {
+    return <LoadingIndicator />;
+  }
+
+  if (error) {
+    return <ErrorDisplay message={error} />;
+  }
+
+  // Once loading is complete and there are no errors, render the main application.
+  return (
+    <Router>
+      <div className="app-layout">
+        <Header user={appData?.user} />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<HomePage marketData={appData?.marketData} />} />
+            <Route path="/dashboard" element={<Dashboard portfolio={appData?.portfolio} />} />
+            <Route path="/about" element={<AboutPage />} />
+            {/* Define other application routes here */}
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
+  );
+}
+
+export default App;

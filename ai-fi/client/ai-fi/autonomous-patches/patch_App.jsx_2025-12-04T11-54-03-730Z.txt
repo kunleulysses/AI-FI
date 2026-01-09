@@ -1,0 +1,156 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T11:54:03.730Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Asset imports are placeholders for the actual paths in the project
+import logo from './assets/logo.svg';
+import gartnerLogo from './assets/gartner.png';
+import nvidiaLogo from './assets/nvidia.png';
+import intelLogo from './assets/intel.png';
+import whatIsAiFiDiagram from './assets/what-is-aifi.png';
+import sensingIcon from './assets/sensing-icon.svg';
+import reasoningIcon from './assets/reasoning-icon.svg';
+import actuatingIcon from './assets/actuating-icon.svg';
+import smartSpacesImage from './assets/use-case-smart-spaces.jpg';
+import mspImage from './assets/use-case-msp.jpg';
+import mduImage from './assets/use-case-mdu.jpg';
+import alexPhoto from './assets/team-alex.jpg';
+import stevenPhoto from './assets/team-steven.jpg';
+import jinohPhoto from './assets/team-jinoh.jpg';
+import linkedinIcon from './assets/linkedin.svg';
+import twitterIcon from './assets/twitter.svg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <nav className="navbar">
+          <a href="/" className="logo-link">
+            <img src={logo} className="logo" alt="Ai-Fi Systems logo" />
+          </a>
+          <ul className="nav-links">
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#use-cases">Use Cases</a></li>
+            <li><a href="#company">Company</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="hero-content">
+            <h1>Pioneering AI-driven network management</h1>
+            <p>We leverage cutting-edge research in artificial intelligence to build the world's most advanced, autonomous Wi-Fi solutions.</p>
+            <div className="partner-logos">
+              <img src={gartnerLogo} alt="Gartner Cool Vendor 2021 logo" />
+              <img src={nvidiaLogo} alt="NVIDIA Inception program partner logo" />
+              <img src={intelLogo} alt="Intel Network Builders program partner logo" />
+            </div>
+          </div>
+        </section>
+
+        <section id="what-is-aifi" className="content-section">
+          <h2>What is Ai-Fi?</h2>
+          <div className="content-container">
+            <div className="text-content">
+              <p>Ai-Fi is a novel, data-driven approach to network management that replaces brittle, handcrafted heuristics with principled, AI-based algorithms that learn from experience to optimize network performance. Our technology offers unprecedented visibility into the wireless spectrum and provides fine-grained control over the network to ensure a seamless, high-performance user experience.</p>
+            </div>
+            <div className="image-content">
+              <img src={whatIsAiFiDiagram} alt="Diagram illustrating the Ai-Fi intelligent network core connecting and optimizing performance for devices like laptops, phones, and smart home appliances." />
+            </div>
+          </div>
+        </section>
+
+        <section id="technology" className="technology-section">
+          <h2>Our Technology</h2>
+          <div className="technology-cards">
+            <div className="card">
+              <img src={sensingIcon} alt="Sensing technology icon showing network waves" />
+              <h3>Sensing</h3>
+              <p>Our distributed sensor network provides a real-time, high-fidelity view of the wireless environment.</p>
+            </div>
+            <div className="card">
+              <img src={reasoningIcon} alt="Reasoning technology icon showing a brain with network connections" />
+              <h3>Reasoning</h3>
+              <p>A centralized AI engine processes sensor data to predict, diagnose, and resolve network issues.</p>
+            </div>
+            <div className="card">
+              <img src={actuatingIcon} alt="Actuating technology icon showing a settings gear" />
+              <h3>Actuating</h3>
+              <p>The system autonomously adjusts network parameters to optimize performance and ensure reliability.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="use-cases" className="use-cases-section">
+          <h2>Use Cases</h2>
+          <div className="use-case-cards">
+            <div className="use-case-card">
+              <img src={smartSpacesImage} alt="Modern, connected office interior representing a smart space." />
+              <h3>Smart Spaces</h3>
+              <p>Deploy high-density, high-performance Wi-Fi in offices, campuses, and public venues.</p>
+            </div>
+            <div className="use-case-card">
+              <img src={mspImage} alt="Network operations center dashboard for a managed service provider." />
+              <h3>Managed Service Providers</h3>
+              <p>Offer proactive, AI-powered network management services to your customers.</p>
+            </div>
+            <div className="use-case-card">
+              <img src={mduImage} alt="Exterior of a modern multi-dwelling unit building with excellent connectivity." />
+              <h3>Multi-Dwelling Units</h3>
+              <p>Provide reliable, building-wide Wi-Fi coverage for residents in apartments and dormitories.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="company" className="team-section">
+          <h2>Meet the Team</h2>
+          <div className="team-members">
+            <div className="team-member">
+              <img src={alexPhoto} alt="Photo of Alex C. Snoeren, Co-founder & Chief Scientist." />
+              <h3>Alex C. Snoeren</h3>
+              <p>Co-founder & Chief Scientist</p>
+            </div>
+            <div className="team-member">
+              <img src={stevenPhoto} alt="Photo of Steven Y. Hong, Co-founder & CEO." />
+              <h3>Steven Y. Hong</h3>
+              <p>Co-founder & CEO</p>
+            </div>
+            <div className="team-member">
+              <img src={jinohPhoto} alt="Photo of Jinoh Kim, Co-founder & CTO." />
+              <h3>Jinoh Kim</h3>
+              <p>Co-founder & CTO</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" className="footer">
+        <div className="footer-content">
+          <div className="footer-info">
+            <img src={logo} className="footer-logo" alt="Ai-Fi Systems logo" />
+            <p>&copy; {new Date().getFullYear()} Ai-Fi, Inc. All rights reserved.</p>
+          </div>
+          <div className="footer-social">
+            <a href="https://www.linkedin.com/company/aifisystems/" target="_blank" rel="noopener noreferrer" aria-label="Ai-Fi Systems on LinkedIn">
+              <img src={linkedinIcon} alt="LinkedIn logo" />
+            </a>
+            <a href="https://twitter.com/aifisystems" target="_blank" rel="noopener noreferrer" aria-label="Ai-Fi Systems on X">
+              <img src={twitterIcon} alt="X (formerly Twitter) logo" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

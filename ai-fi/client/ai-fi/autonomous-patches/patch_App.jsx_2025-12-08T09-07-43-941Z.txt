@@ -1,0 +1,130 @@
+# Autonomous Patch Draft
+# Issue: No loading states detected
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-08T09:07:43.941Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import { useState } from 'react';
+import './App.css';
+
+function App() {
+  const [prompt, setPrompt] = useState('');
+  const [response, setResponse] =useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (isLoading || !prompt.trim()) {
+      return;
+    }
+
+    setIsLoading(true);
+    setError('');
+    setResponse('');
+
+    try {
+      // Replace with your actual API endpoint
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ prompt }),
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({ message: 'An unknown error occurred.' }));
+        throw new Error(errorData.message || `Server responded with status: ${res.status}`);
+      }
+
+      const data = await res.json();
+      setResponse(data.completion);
+    } catch (err) {
+      setError(err.message);
+      console.error("Failed to generate response:", err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Inlined styles for the loader to keep the component self-contained
+  const loaderStyles = `
+    .loader-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      color: #888;
+    }
+    .loader {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #5533ff;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1.5s linear infinite;
+      margin-bottom: 1rem;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  `;
+
+  return (
+    <>
+      <style>{loaderStyles}</style>
+      <div className="app-container">
+        <header className="app-header">
+          <h1>AI-FI</h1>
+          <p>Your Creative AI Partner</p>
+        </header>
+
+        <main className="app-main">
+          <form onSubmit={handleSubmit} className="prompt-form">
+            <textarea
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="Describe what you want to generate..."
+              className="prompt-textarea"
+              disabled={isLoading}
+              rows="4"
+            />
+            <button type="submit" className="generate-button" disabled={isLoading}>
+              {isLoading ? 'Generating...' : 'Generate'}
+            </button>
+          </form>
+
+          <section className="response-section">
+            <div className="response-header">Result</div>
+            <div className="response-content">
+              {isLoading && (
+                <div className="loader-container">
+                  <div className="loader"></div>
+                  <span>Thinking...</span>
+                </div>
+              )}
+              {error && <p className="error-message">Error: {error}</p>}
+              {!isLoading && !error && response && (
+                <p className="response-text">{response}</p>
+              )}
+              {!isLoading && !error && !response && (
+                <p className="placeholder-text">Your generated content will appear here.</p>
+              )}
+            </div>
+          </section>
+        </main>
+
+        <footer className="app-footer">
+          <p>&copy; 2024 AI-FI. All rights reserved.</p>
+        </footer>
+      </div>
+    </>
+  );
+}
+
+export default App;

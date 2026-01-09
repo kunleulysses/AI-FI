@@ -1,0 +1,205 @@
+# Autonomous Patch Draft
+# Issue: Images may be missing alt text
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-04T13:22:07.222Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+
+// Asset Imports (assuming these paths)
+import logo from './assets/logo.svg';
+import heroGraphic from './assets/hero-graphic.png';
+import aiIcon from './assets/icon-ai.svg';
+import blockchainIcon from './assets/icon-blockchain.svg';
+import depinIcon from './assets/icon-depin.svg';
+import ridesharingImg from './assets/usecase-ridesharing.jpg';
+import smartCityImg from './assets/usecase-smartcity.jpg';
+import cdnImg from './assets/usecase-cdn.jpg';
+import logisticsImg from './assets/usecase-logistics.jpg';
+import visionImg from './assets/vision-cityscape.jpg';
+import teamMember1 from './assets/team-john.jpg';
+import teamMember2 from './assets/team-jane.jpg';
+import teamMember3 from './assets/team-emily.jpg';
+import teamMember4 from './assets/team-michael.jpg';
+import twitterIcon from './assets/social-twitter.svg';
+import linkedinIcon from './assets/social-linkedin.svg';
+import githubIcon from './assets/social-github.svg';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="header">
+        <div className="container">
+          <a href="/">
+            <img src={logo} className="logo" alt="AI-FI Systems logo" />
+          </a>
+          <nav>
+            <ul>
+              <li><a href="#stack">Stack</a></li>
+              <li><a href="#use-cases">Use Cases</a></li>
+              <li><a href="#vision">Vision</a></li>
+              <li><a href="#team">Team</a></li>
+            </ul>
+          </nav>
+          <button className="cta-button">Get Started</button>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="container">
+            <div className="hero-content">
+              <h1>The Future of Decentralized Intelligent Infrastructure</h1>
+              <p>AI-FI Systems is building the foundational layer for autonomous systems to communicate, collaborate, and transact value.</p>
+              <button className="cta-button">Read Whitepaper</button>
+            </div>
+            <div className="hero-image">
+              <img src={heroGraphic} alt="Abstract graphic representing a decentralized physical infrastructure network" />
+            </div>
+          </div>
+        </section>
+
+        <section id="stack" className="stack">
+          <div className="container">
+            <h2>The AI-FI Stack</h2>
+            <div className="stack-grid">
+              <div className="stack-item">
+                <img src={aiIcon} alt="AI Agents icon" />
+                <h3>AI Agents</h3>
+                <p>Autonomous agents that manage and operate physical infrastructure.</p>
+              </div>
+              <div className="stack-item">
+                <img src={blockchainIcon} alt="Blockchain icon" />
+                <h3>Blockchain</h3>
+                <p>A secure, transparent ledger for all transactions and communications.</p>
+              </div>
+              <div className="stack-item">
+                <img src={depinIcon} alt="DePIN icon" />
+                <h3>DePIN</h3>
+                <p>A decentralized physical infrastructure network for a resilient and scalable future.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="use-cases" className="use-cases">
+          <div className="container">
+            <h2>Use Cases</h2>
+            <div className="use-cases-grid">
+              <div className="card">
+                <img src={ridesharingImg} alt="Autonomous vehicle navigating a futuristic city street" />
+                <div className="card-content">
+                  <h3>Autonomous Ride-Sharing</h3>
+                  <p>Enabling fleets of self-driving cars to operate as a decentralized, user-owned network.</p>
+                </div>
+              </div>
+              <div className="card">
+                <img src={smartCityImg} alt="Smart city with glowing data streams connecting buildings" />
+                <div className="card-content">
+                  <h3>Smart City Infrastructure</h3>
+                  <p>Connecting IoT devices, traffic systems, and public utilities for optimized urban living.</p>
+                </div>
+              </div>
+              <div className="card">
+                <img src={cdnImg} alt="Globe showing a decentralized content delivery network" />
+                <div className="card-content">
+                  <h3>Decentralized Content Delivery</h3>
+                  <p>A peer-to-peer network for faster, cheaper, and censorship-resistant content streaming.</p>
+                </div>
+              </div>
+              <div className="card">
+                <img src={logisticsImg} alt="Automated drones managing packages in a modern warehouse" />
+                <div className="card-content">
+                  <h3>AI-Powered Logistics</h3>
+                  <p>Automating supply chains with intelligent agents managing drones, robots, and fleets.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="vision" className="vision">
+          <div className="container">
+            <div className="vision-image">
+              <img src={visionImg} alt="Futuristic cityscape illustrating a connected, intelligent world" />
+            </div>
+            <div className="vision-content">
+              <h2>Our Vision</h2>
+              <p>We envision a world where physical and digital systems are seamlessly integrated, creating an efficient, equitable, and intelligent global infrastructure. By decentralizing control and leveraging AI, we unlock unprecedented potential for innovation and human progress.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="team" className="team">
+          <div className="container">
+            <h2>Meet the Team</h2>
+            <div className="team-grid">
+              <div className="team-member">
+                <img src={teamMember1} alt="Photo of John Smith, CEO & Founder" />
+                <h3>John Smith</h3>
+                <p>CEO & Founder</p>
+              </div>
+              <div className="team-member">
+                <img src={teamMember2} alt="Photo of Jane Doe, CTO" />
+                <h3>Jane Doe</h3>
+                <p>CTO</p>
+              </div>
+              <div className="team-member">
+                <img src={teamMember3} alt="Photo of Emily White, Lead Blockchain Developer" />
+                <h3>Emily White</h3>
+                <p>Lead Blockchain Dev</p>
+              </div>
+              <div className="team-member">
+                <img src={teamMember4} alt="Photo of Michael Brown, Head of AI" />
+                <h3>Michael Brown</h3>
+                <p>Head of AI</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container">
+          <div className="footer-top">
+            <div className="footer-logo">
+              <img src={logo} alt="AI-FI Systems logo" />
+              <p>Building the future, today.</p>
+            </div>
+            <div className="footer-links">
+              <h4>Quick Links</h4>
+              <ul>
+                <li><a href="#stack">Stack</a></li>
+                <li><a href="#use-cases">Use Cases</a></li>
+                <li><a href="#vision">Vision</a></li>
+                <li><a href="#">Whitepaper</a></li>
+              </ul>
+            </div>
+            <div className="footer-socials">
+              <h4>Connect</h4>
+              <div className="social-icons">
+                <a href="https://twitter.com/aifisystems" target="_blank" rel="noopener noreferrer">
+                  <img src={twitterIcon} alt="AI-FI Systems on Twitter" />
+                </a>
+                <a href="https://linkedin.com/company/aifisystems" target="_blank" rel="noopener noreferrer">
+                  <img src={linkedinIcon} alt="AI-FI Systems on LinkedIn" />
+                </a>
+                <a href="https://github.com/aifisystems" target="_blank" rel="noopener noreferrer">
+                  <img src={githubIcon} alt="AI-FI Systems on GitHub" />
+                </a>
+              </div>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} AI-FI Systems. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

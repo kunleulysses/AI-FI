@@ -1,0 +1,11 @@
+diff --git a/client/ai-fi/src/main.jsx b/client/ai-fi/src/main.jsx
+--- a/client/ai-fi/src/main.jsx
++++ b/client/ai-fi/src/main.jsx
+@@ -4,7 +4,7 @@ import App from './App.jsx'
+ import './index.css'
+ 
+-console.log('main.jsx: starting render (noop-change v2)');
++console.log('main.jsx: starting render (capability-test)');
+ try {
+     const root = ReactDOM.createRoot(document.getElementById('root'));
+     console.log('main.jsx: root created', root);

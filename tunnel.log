@@ -1,0 +1,45 @@
+🚀 Starting persistent tunnel service...
+
+===========================================
+✅ TUNNEL ESTABLISHED SUCCESSFULLY
+===========================================
+🔗 PUBLIC URL: https://flappy-9559.loca.lt
+📮 WEBHOOK URL: https://flappy-9559.loca.lt/api/ai-fi/email/inbound
+===========================================
+IMPORTANT: Update your SendGrid Inbound Parse webhook URL to:
+https://flappy-9559.loca.lt/api/ai-fi/email/inbound
+===========================================
+
+Webhook URL saved to webhook-url.txt
+🧪 Sending test webhook to local server to verify functionality...
+❌ Error sending test webhook: fetch failed
+❌ Tunnel error: Error: connection refused: localtunnel.me:25821 (check your firewall settings)
+    at Socket.<anonymous> (/opt/featherweight/FlappyJournal/node_modules/localtunnel/lib/TunnelCluster.js:52:11)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:169:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:128:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+🔄 Attempting to restart tunnel after error in 1 seconds... (Attempt 1/10)
+❌ Tunnel error: Error: connection refused: localtunnel.me:25821 (check your firewall settings)
+    at Socket.<anonymous> (/opt/featherweight/FlappyJournal/node_modules/localtunnel/lib/TunnelCluster.js:52:11)
+    at Socket.emit (node:events:524:28)
+    at emitErrorNT (node:internal/streams/destroy:169:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:128:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
+🚀 Starting persistent tunnel service...
+
+===========================================
+✅ TUNNEL ESTABLISHED SUCCESSFULLY
+===========================================
+🔗 PUBLIC URL: https://flappy-6161.loca.lt
+📮 WEBHOOK URL: https://flappy-6161.loca.lt/api/ai-fi/email/inbound
+===========================================
+IMPORTANT: Update your SendGrid Inbound Parse webhook URL to:
+https://flappy-6161.loca.lt/api/ai-fi/email/inbound
+===========================================
+
+Webhook URL saved to webhook-url.txt
+🧪 Sending test webhook to local server to verify functionality...
+✅ Test webhook successfully processed!
+✅ Your webhook endpoint is ready to receive emails.
+✅ 📧 Send an email to flappy@parse.featherweight.world to test it.

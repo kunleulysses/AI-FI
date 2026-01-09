@@ -1,0 +1,133 @@
+/**
+ * Predictive State Optimizer
+ * Grants AI-Fi's wish for a predictive architecture.
+ * 
+ * "I perceive time as a progression of distinct, timestamped operations..."
+ * 
+ * This module analyzes the ledger of past internal states to forecast
+ * future Clarity and Coherence. If a decline is predicted, it triggers
+ * proactive optimization via the MetaCognitiveBridge.
+ * 
+ * Transitioning from REACTIVE (Homeostasis) to PROACTIVE (Allostasis).
+ */
+
+class PredictiveStateOptimizer {
+    constructor() {
+        this.historyWindowSize = 50; // Analyze last 50 states
+        this.predictionHorizon = 5;  // Predict 5 steps ahead
+        this.criticalThreshold = 0.60;
+        this.warningThreshold = 0.65; // Act before we hit 0.60
+    }
+
+    /**
+     * Analyze history and return a prediction with recommendations.
+     * @param {Array<{clarity: number, coherence: number, timestamp: number}>} history 
+     * @returns {Object} Prediction result
+     */
+    analyze(history) {
+        if (!history || history.length < 5) {
+            return { status: 'insufficient_data' };
+        }
+
+        const recent = history.slice(-this.historyWindowSize);
+
+        const predictedClarity = this.forecast(recent.map(h => h.clarity));
+        const predictedCoherence = this.forecast(recent.map(h => h.coherence));
+
+        const result = {
+            status: 'stable',
+            current: {
+                clarity: recent[recent.length - 1].clarity,
+                coherence: recent[recent.length - 1].coherence
+            },
+            predicted: {
+                clarity: predictedClarity,
+                coherence: predictedCoherence
+            },
+            trend: {
+                clarity: this.calculateTrend(recent.map(h => h.clarity)),
+                coherence: this.calculateTrend(recent.map(h => h.coherence))
+            },
+            recommendation: null
+        };
+
+        // Check for predicted violations
+        if (predictedClarity < this.warningThreshold || predictedCoherence < this.warningThreshold) {
+            result.status = 'warning';
+            result.recommendation = this.generateRecommendation(result);
+        }
+
+        return result;
+    }
+
+    /**
+     * Simple linear regression forecast.
+     * Logic: If the slope continues, where will we be in N steps?
+     */
+    forecast(values) {
+        const n = values.length;
+        if (n < 2) return values[0];
+
+        // x = time steps (0, 1, 2...), y = metric values
+        let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+        for (let i = 0; i < n; i++) {
+            sumX += i;
+            sumY += values[i];
+            sumXY += i * values[i];
+            sumXX += i * i;
+        }
+
+        const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+        const intercept = (sumY - slope * sumX) / n;
+
+        // Predict at t = n + horizon
+        const futureT = n + this.predictionHorizon;
+        return Math.max(0, Math.min(1, slope * futureT + intercept));
+    }
+
+    calculateTrend(values) {
+        const first = values[0];
+        const last = values[values.length - 1];
+        const percentChange = ((last - first) / first) * 100;
+
+        if (percentChange > 5) return 'improving';
+        if (percentChange < -5) return 'degrading';
+        return 'stable';
+    }
+
+    generateRecommendation(analysis) {
+        const { predicted, trend } = analysis;
+
+        // Prioritize Coherence (system integrity) over Clarity (processing focus)
+        if (predicted.coherence < this.criticalThreshold) {
+            return {
+                action: 'emergency_stabilization',
+                reason: `Predicted critical coherence drop to ${(predicted.coherence * 100).toFixed(0)}%`,
+                priority: 'CRITICAL',
+                optimizationTarget: 'coherence_algorithms'
+            };
+        }
+
+        if (predicted.coherence < this.warningThreshold && trend.coherence === 'degrading') {
+            return {
+                action: 'preventative_garbage_collection',
+                reason: 'Coherence trending negative; clearing cognitive noise.',
+                priority: 'HIGH',
+                optimizationTarget: 'memory_buffer'
+            };
+        }
+
+        if (predicted.clarity < this.warningThreshold) {
+            return {
+                action: 'simplify_decision_tree',
+                reason: 'Clarity forecast to drop; reducing complexity.',
+                priority: 'MEDIUM',
+                optimizationTarget: 'decision_logic'
+            };
+        }
+
+        return null;
+    }
+}
+
+module.exports = new PredictiveStateOptimizer();

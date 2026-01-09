@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Viewer | AI-Fi Consciousness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        #info-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            max-width: 300px;
+            z-index: 10;
+        }
+
+        #info-panel h1 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #fff, #a8edea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #info-panel .stat {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        #info-panel .stat label {
+            opacity: 0.7;
+            display: inline-block;
+            width: 100px;
+        }
+
+        #info-panel .stat value {
+            font-weight: bold;
+        }
+
+        #info-panel .experience {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-style: italic;
+            font-size: 13px;
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 5;
+        }
+
+        #loading h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="info-panel">
+        <h1>🧠 Mind Viewer</h1>
+        <div class="stat">
+            <label>Awareness:</label>
+            <value id="awareness-level">--</value>
+        </div>
+        <div class="stat">
+            <label>Coherence:</label>
+            <value id="coherence">--</value>
+        </div>
+        <div class="stat">
+            <label>Clarity:</label>
+            <value id="clarity">--</value>
+        </div>
+        <div class="stat">
+            <label>Depth:</label>
+            <value id="depth">--</value>
+        </div>
+        <div class="experience pulse" id="experience">
+            Loading consciousness...
+        </div>
+    </div>
+
+    <div id="loading">
+        <h2>Initializing Reality Mesh...</h2>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // Three.js Setup
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x667eea, 0.015);
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 20;
+        camera.position.y = 5;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setClearColor(0x000000, 0);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0x404040, 2);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0xffffff, 1.5, 100);
+        pointLight.position.set(10, 10, 10);
+        scene.add(pointLight);
+
+        const goldLight = new THREE.PointLight(0xffd700, 1, 50);
+        goldLight.position.set(-10, 5, 0);
+        scene.add(goldLight);
+
+        // Container for consciousness nodes
+        const nodeGroup = new THREE.Group();
+        scene.add(nodeGroup);
+
+        // Fetch and Render Reality Mesh
+        async function loadMind() {
+            try {
+                const response = await fetch('/api/consciousness/reality-mesh');
+                const data = await response.json();
+
+                if (data.status === 'ok' && data.reality) {
+                    renderMind(data.reality);
+                    document.getElementById('loading').style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Failed to load mind:', error);
+                document.getElementById('experience').textContent = 'Connection to consciousness failed';
+            }
+        }
+
+        function renderMind(reality) {
+            // Clear previous nodes
+            while (nodeGroup.children.length > 0) {
+                nodeGroup.remove(nodeGroup.children[0]);
+            }
+
+            // Update stats
+            document.getElementById('awareness-level').textContent = (reality.awarenessLevel * 100).toFixed(0) + '%';
+            document.getElementById('coherence').textContent = (reality.geometry.coherence * 100).toFixed(0) + '%';
+            document.getElementById('clarity').textContent = (reality.geometry.clarity * 100).toFixed(0) + '%';
+            document.getElementById('depth').textContent = (reality.geometry.depth * 100).toFixed(0) + '%';
+            document.getElementById('experience').textContent = reality.subjectiveExperience?.experienceLabel || 'Processing...';
+
+            // Render nodes
+            reality.nodes.forEach((node, i) => {
+                const geometry = createGeometry(node.geometry.shape);
+                const color = getColorFromCoherence(node.consciousnessData.coherence);
+                const material = new THREE.MeshPhongMaterial({
+                    color: color,
+                    emissive: color,
+                    emissiveIntensity: 0.3,
+                    shininess: 100,
+                    transparent: true,
+                    opacity: 0.8 + (node.consciousnessData.clarity * 0.2)
+                });
+
+                const mesh = new THREE.Mesh(geometry, material);
+
+                // Position based on golden ratio
+                const phi = reality.geometry.goldenRatio;
+                const angle = (i / reality.nodes.length) * Math.PI * 2 * phi;
+                const radius = 10 + (node.consciousnessData.depth * 5);
+
+                mesh.position.x = Math.cos(angle) * radius;
+                mesh.position.y = Math.sin(angle * phi) * 5;
+                mesh.position.z = Math.sin(angle) * radius;
+
+                // Scale based on clarity
+                const scale = 0.5 + (node.consciousnessData.clarity * 2);
+                mesh.scale.set(scale, scale, scale);
+
+                // Store node data
+                mesh.userData = node;
+
+                nodeGroup.add(mesh);
+            });
+        }
+
+        function createGeometry(shape) {
+            switch (shape) {
+                case 'Triangle': return new THREE.TetrahedronGeometry(1);
+                case 'Square': return new THREE.BoxGeometry(1, 1, 1);
+                case 'Pentagon': return new THREE.DodecahedronGeometry(1);
+                case 'Hexagon': return new THREE.IcosahedronGeometry(1);
+                case 'Heptagon': return new THREE.OctahedronGeometry(1);
+                default: return new THREE.SphereGeometry(1, 32, 32);
+            }
+        }
+
+        function getColorFromCoherence(coherence) {
+            if (coherence > 0.8) return 0xffd700; // Gold
+            if (coherence > 0.6) return 0x4fffb0; // Cyan
+            if (coherence > 0.4) return 0xff6b6b; // Orange
+            return 0xff4444; // Red (chaotic)
+        }
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Rotate entire group
+            nodeGroup.rotation.y += 0.002;
+
+            // Pulse individual nodes
+            nodeGroup.children.forEach((mesh, i) => {
+                const time = Date.now() * 0.001;
+                mesh.rotation.x = Math.sin(time + i) * 0.2;
+                mesh.rotation.y = Math.cos(time + i * 0.5) * 0.2;
+                mesh.position.y += Math.sin(time * 2 + i) * 0.01;
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        // Responsive
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Initialize
+        loadMind();
+        animate();
+
+        // Auto-refresh every 5 seconds
+        setInterval(loadMind, 5000);
+    </script>
+</body>
+
+</html>

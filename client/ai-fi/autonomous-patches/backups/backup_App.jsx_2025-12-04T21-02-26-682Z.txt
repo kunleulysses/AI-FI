@@ -1,0 +1,146 @@
+import React from 'react';
+import './App.css';
+
+// Assuming assets are in an 'assets' folder relative to src
+import logo from './assets/logo.svg';
+import twitterIcon from './assets/twitter.svg';
+import telegramIcon from './assets/telegram.svg';
+import dexscreenerIcon from './assets/dexscreener.svg';
+import dextoolsIcon from './assets/dextools.svg';
+import heroGraphic from './assets/hero-graphic.png';
+import aboutGraphic from './assets/about-graphic.png';
+import step1Icon from './assets/step1-icon.svg';
+import step2Icon from './assets/step2-icon.svg';
+import step3Icon from './assets/step3-icon.svg';
+import tokenomicsChart from './assets/tokenomics-chart.png';
+
+
+function App() {
+  const socialLinks = [
+    { href: "https://twitter.com/aifisol", src: twitterIcon, alt: "Twitter logo" },
+    { href: "https://t.me/aifisol", src: telegramIcon, alt: "Telegram logo" },
+    { href: "https://dexscreener.com/solana/h4qfruagtw6f6n3dwxywqgpn4fpiwqp5jpwzrvvaxbwx", src: dexscreenerIcon, alt: "Dexscreener logo" },
+    { href: "https://www.dextools.io/app/en/solana/pair-explorer/h4qfruagtw6f6n3dwxywqgpn4fpiwqp5jpwzrvvaxbwx", src: dextoolsIcon, alt: "Dextools logo" },
+  ];
+
+  return (
+    <div className="app-container">
+      <header className="header">
+        <div className="container">
+          <a href="/">
+            <img src={logo} className="logo" alt="ai.fi logo" />
+          </a>
+          <nav className="nav-socials">
+            {socialLinks.map((link, index) => (
+              <a key={index} href={link.href} target="_blank" rel="noopener noreferrer">
+                <img src={link.src} alt={link.alt} />
+              </a>
+            ))}
+          </nav>
+          <a href="https://raydium.io/swap/?inputCurrency=sol&outputCurrency=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xmir97Ax10G5gAG" className="buy-now-btn" target="_blank" rel="noopener noreferrer">
+            Buy Now
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section id="hero" className="hero-section">
+          <div className="container hero-content">
+            <h1>The convergence of artificial intelligence and decentralized finance.</h1>
+            <p>ai.fi is the first AI-powered yield aggregator on Solana.</p>
+            <div className="hero-image-container">
+                <img src={heroGraphic} alt="Abstract AI neural network graphic" className="hero-graphic" />
+            </div>
+            <a href="https://raydium.io/swap/?inputCurrency=sol&outputCurrency=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xmir97Ax10G5gAG" className="buy-now-btn" target="_blank" rel="noopener noreferrer">
+              Buy Now
+            </a>
+          </div>
+        </section>
+
+        <section id="about" className="about-section">
+            <div className="container about-content">
+                <div className="about-text">
+                    <h2>Unlocking the Future of Finance</h2>
+                    <p>ai.fi utilizes advanced AI algorithms to scan and analyze the entire DeFi landscape, identifying the most promising yield opportunities in real-time. By dynamically allocating assets to the highest-yielding protocols, ai.fi maximizes returns for its users while minimizing risk.</p>
+                </div>
+                <div className="about-image-container">
+                    <img src={aboutGraphic} alt="Stylized representation of AI financial technology" className="about-graphic" />
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" className="how-it-works-section">
+            <div className="container">
+                <h2>How It Works</h2>
+                <div className="steps-container">
+                    <div className="step-card">
+                        <img src={step1Icon} alt="Icon of a hand holding a coin" className="step-icon" />
+                        <h3>Step 1: Stake your ETH</h3>
+                        <p>Deposit your ETH into our secure, audited smart contracts.</p>
+                    </div>
+                    <div className="step-card">
+                        <img src={step2Icon} alt="Icon of a growing plant with a coin" className="step-icon" />
+                        <h3>Step 2: Earn Real Yield</h3>
+                        <p>Our AI goes to work, generating yield from a diversified portfolio of DeFi protocols.</p>
+                    </div>
+                    <div className="step-card">
+                        <img src={step3Icon} alt="Icon of a piggy bank" className="step-icon" />
+                        <h3>Step 3: Build your Wealth</h3>
+                        <p>Watch your assets grow as you earn compounded returns, automatically.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tokenomics" className="tokenomics-section">
+            <div className="container">
+                <h2>Tokenomics</h2>
+                <div className="tokenomics-content">
+                    <div className="tokenomics-chart-container">
+                         <img src={tokenomicsChart} alt="Tokenomics pie chart showing 90% liquidity, 5% CEX listing, and 5% marketing" />
+                    </div>
+                    <div className="tokenomics-details">
+                        <ul>
+                            <li><strong>Total Supply:</strong> 1,000,000,000</li>
+                            <li><strong>Liquidity:</strong> 90%</li>
+                            <li><strong>CEX Listing:</strong> 5%</li>
+                            <li><strong>Marketing:</strong> 5%</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" className="roadmap-section">
+            <div className="container">
+                <h2>Roadmap</h2>
+                <ul className="roadmap-list">
+                    <li><span>Phase 1:</span> Launch and Community Building</li>
+                    <li><span>Phase 2:</span> AI Algorithm Optimization</li>
+                    <li><span>Phase 3:</span> Cross-Chain Expansion</li>
+                    <li><span>Phase 4:</span> Governance and DAO</li>
+                </ul>
+            </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-content">
+            <a href="/">
+                <img src={logo} className="logo" alt="ai.fi logo" />
+            </a>
+            <p>&copy; {new Date().getFullYear()} ai.fi. All rights reserved.</p>
+            <div className="nav-socials">
+                {socialLinks.map((link, index) => (
+                <a key={index} href={link.href} target="_blank" rel="noopener noreferrer">
+                    <img src={link.src} alt={link.alt} />
+                </a>
+                ))}
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

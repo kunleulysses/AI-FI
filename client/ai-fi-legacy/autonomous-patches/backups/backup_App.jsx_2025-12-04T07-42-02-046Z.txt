@@ -1,0 +1,113 @@
+import React, { useState, useEffect } from 'react';
+import { ThemeProvider } from 'styled-components';
+import './index.css';
+import GlobalStyles from './components/GlobalStyles';
+import { useAIFiOptimization } from './hooks/useAIFiOptimization';
+
+// Component imports (assuming they exist in the specified paths)
+import Concierge from './components/Concierge';
+import Atrium from './components/Atrium';
+import IntegrationHub from './components/IntegrationHub';
+import PackageSelector from './components/PackageSelector';
+import BookConsultation from './components/BookConsultation';
+import Workshop from './components/Workshop';
+
+/**
+ * A self-contained loading spinner component displayed during initial app load.
+ * Styled to match the dark theme of the application.
+ */
+const LoadingSpinner = () => (
+  <div style={{
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100vh',
+    width: '100%',
+    backgroundColor: '#0a0a0a', // Matching site background
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    zIndex: 9999,
+  }}>
+    <style>
+      {`
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        .app-content-fade-in {
+          animation: fadeInAnimation ease 1s;
+          animation-iteration-count: 1;
+          animation-fill-mode: forwards;
+        }
+        @keyframes fadeInAnimation {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+      `}
+    </style>
+    <div style={{
+      border: '6px solid #2a2a2a',
+      borderTop: '6px solid #4a00e0', // Accent color matching the site's theme
+      borderRadius: '50%',
+      width: '60px',
+      height: '60px',
+      animation: 'spin 1.5s linear infinite',
+    }}></div>
+  </div>
+);
+
+
+const defaultTheme = {
+  primary: '#10b981',
+  secondary: '#000000',
+  accent: '#fbbf24',
+  background: '#000000',
+  text: '#ffffff',
+  fontFamily: '"Inter", "Soehne", system-ui, -apple-system, sans-serif'
+};
+
+function App() {
+  const [loading, setLoading] = useState(true);
+  const { theme, loading: themeLoading } = useAIFiOptimization();
+
+  useEffect(() => {
+    // Simulate network requests, asset loading, etc.
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1800); // 1.8 seconds for a smooth perceived load time
+
+    // Cleanup the timer if the component unmounts
+    return () => clearTimeout(timer);
+  }, []); // Empty dependency array ensures this runs only once on mount
+
+  const resolvedTheme = { ...defaultTheme, ...(theme || {}) };
+  const showSpinner = loading || themeLoading;
+
+  if (showSpinner) {
+    return (
+      <ThemeProvider theme={resolvedTheme}>
+        <GlobalStyles />
+        <LoadingSpinner />
+      </ThemeProvider>
+    );
+  }
+
+  return (
+    <ThemeProvider theme={resolvedTheme}>
+      <GlobalStyles />
+      <div className="App app-content-fade-in">
+        <Shell>
+          <Concierge />
+          <Atrium />
+          <IntegrationHub />
+          <PackageSelector />
+          <Workshop />
+          <BookConsultation />
+        </Shell>
+      </div>
+    </ThemeProvider>
+  );
+}
+
+export default App;

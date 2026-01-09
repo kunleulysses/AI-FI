@@ -1,0 +1,110 @@
+import React, { useState, useEffect } from 'react';
+import './App.css';
+
+// Mocking asset imports as they would be in a real project
+const logo = '/logo.svg';
+const heroBackground = '/hero-background.mp4'; // The site uses a video background
+
+// Helper component for navigation links for cleaner code
+const NavLink = ({ href, children, ...props }) => (
+  <a href={href} className="nav-link" {...props}>{children}</a>
+);
+
+// Main App Component
+function App() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <div className="app-container">
+      <header className={`main-header ${scrolled ? 'scrolled' : ''}`}>
+        <nav className="navbar">
+          <a href="/" className="logo">
+            <img src={logo} alt="AiFi Systems Logo" />
+            <span>AiFi Systems</span>
+          </a>
+          <div className="nav-links">
+            <NavLink href="#about">About</NavLink>
+            <NavLink href="https://aifi.systems/whitepaper.pdf" target="_blank" rel="noopener noreferrer">Whitepaper</NavLink>
+            <NavLink href="#tokenomics">Tokenomics</NavLink>
+            <NavLink href="#roadmap">Roadmap</NavLink>
+            <NavLink href="#community">Community</NavLink>
+          </div>
+          <a href="https://app.aifi.systems" target="_blank" rel="noopener noreferrer" className="launch-app-btn">Launch App</a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="hero" className="hero-section">
+          <div className="video-background">
+            <video autoPlay loop muted playsInline>
+              <source src={heroBackground} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+            <div className="video-overlay"></div>
+          </div>
+          <div className="hero-content">
+            <h1 className="hero-title">The World's First AI Financial System</h1>
+            <p className="hero-subtitle">
+              An autonomous financial system, powered by AI, that offers a more efficient, transparent, and accessible financial future for everyone.
+            </p>
+            <div className="hero-cta-group">
+              <a 
+                href="https://aifi.systems/whitepaper.pdf" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="cta-button cta-primary"
+              >
+                Read the Whitepaper
+              </a>
+              <a 
+                href="https://discord.gg/aifisystems" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="cta-button cta-secondary"
+              >
+                Join Community
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Placeholder for other sections of the page */}
+        <section id="about" className="content-section">
+          <h2>About AiFi</h2>
+          <p>AiFi is pioneering the integration of artificial intelligence with decentralized finance to create a fully autonomous financial ecosystem. Our mission is to enhance market efficiency, reduce transaction costs, and provide unprecedented access to financial services on a global scale.</p>
+        </section>
+
+        <section id="tokenomics" className="content-section">
+          <h2>Tokenomics</h2>
+          <p>The AIFI token is the native utility token of the ecosystem, used for governance, staking, and transaction fees. Discover the token distribution, vesting schedules, and economic model designed for long-term sustainability and growth.</p>
+        </section>
+        
+        <section id="roadmap" className="content-section">
+          <h2>Roadmap</h2>
+          <p>Our roadmap outlines the phased development of the AiFi protocol, from the initial testnet launch to the full deployment of our autonomous banking services and AI-powered asset management tools.</p>
+        </section>
+      </main>
+
+      <footer id="community" className="main-footer">
+        <div className="footer-content">
+          <p>&copy; {new Date().getFullYear()} AiFi Systems. All rights reserved.</p>
+          <div className="social-links">
+            <a href="https://twitter.com/aifisystems" target="_blank" rel="noopener noreferrer">Twitter</a>
+            <a href="https://t.me/aifisystems" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a href="https://discord.gg/aifisystems" target="_blank" rel="noopener noreferrer">Discord</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

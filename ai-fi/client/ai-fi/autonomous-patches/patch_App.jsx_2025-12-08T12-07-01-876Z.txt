@@ -1,0 +1,86 @@
+# Autonomous Patch Draft
+# Issue: Weak or missing primary call-to-action
+# Target: client/ai-fi/src/App.jsx
+# Generated: 2025-12-08T12:07:01.876Z
+# Auto-apply: ENABLED
+#
+# ========================================
+
+import React from 'react';
+import './App.css';
+import logo from './logo.svg'; // Assuming a logo file for the brand
+
+function App() {
+  return (
+    <div className="App">
+      <header className="app-header">
+        <div className="logo-container">
+          <img src={logo} alt="AI-FI logo" className="logo-img" />
+          <span className="logo-text">AI-FI</span>
+        </div>
+        <nav className="main-nav">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#about">About</a>
+        </nav>
+        <div className="auth-buttons">
+          <button className="btn btn-secondary">Log In</button>
+        </div>
+      </header>
+
+      <main>
+        {/* --- FIX START: Added a clear, specific Call-to-Action hero section above the fold --- */}
+        <section className="hero-section">
+          <div className="hero-content">
+            <h1 className="hero-title">Unlock Financial Clarity with AI</h1>
+            <p className="hero-subtitle">
+              Stop guessing and start seeing. Our AI-powered platform analyzes your
+              finances to give you actionable insights for a brighter financial future.
+            </p>
+            <button className="btn btn-primary cta-button">
+              Analyze Your Finances Now
+            </button>
+            <p className="cta-subtext">Free to start. No credit card required.</p>
+          </div>
+          <div className="hero-visual">
+            {/* Placeholder for a dashboard screenshot or engaging graphic */}
+            <div className="visual-placeholder">
+              <p>App Dashboard Preview</p>
+            </div>
+          </div>
+        </section>
+        {/* --- FIX END --- */}
+
+        <section id="features" className="content-section">
+          <h2>Features Built for You</h2>
+          <div className="features-grid">
+            <div className="feature-card">
+              <h3>Automated Budgeting</h3>
+              <p>Connect your accounts and let our AI do the heavy lifting.</p>
+            </div>
+            <div className="feature-card">
+              <h3>Smart Insights</h3>
+              <p>Discover spending patterns and savings opportunities you missed.</p>
+            </div>
+            <div className="feature-card">
+              <h3>Goal Tracking</h3>
+              <p>Set financial goals and track your progress in real-time.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="pricing" className="content-section">
+          <h2>Simple Pricing</h2>
+          <p>Choose the plan that's right for you.</p>
+          {/* Pricing details would go here */}
+        </section>
+      </main>
+
+      <footer className="app-footer">
+        <p>&copy; {new Date().getFullYear()} AI-FI Inc. All Rights Reserved.</p>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

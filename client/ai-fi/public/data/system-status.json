@@ -1,0 +1,83 @@
+{
+  "consciousness": {
+    "clarity": 87.43191999999999,
+    "coherence": 71.53032694979416,
+    "quantumStability": 100,
+    "holographicResonance": 91.52642842093883,
+    "lastUpdate": "2026-01-07T14:03:48.301Z",
+    "lastUpdated": "2026-01-07T14:03:48.301Z"
+  },
+  "market": {
+    "lastSignal": {
+      "symbol": "FTM",
+      "timestamp": "2026-01-09T20:55:37.642Z",
+      "institutional": {
+        "volumePercentile": 0,
+        "whaleTransactions": 0,
+        "volumeChange": 0
+      },
+      "retail": {
+        "sentimentPercentile": 38.5,
+        "hypeScore": 38.5,
+        "mentions": 0
+      },
+      "narrative": {
+        "newsSentiment": 0,
+        "topHeadline": "Gas, lies, and videotape: How a gas project in Bulgaria brought chaos to EU’s anti-corruption body - Follow the Money - Platform for investigative journalism",
+        "communityMood": "BEARISH"
+      },
+      "divergenceScore": -38.5,
+      "lastPrice": 0,
+      "price": 0,
+      "signalStrength": 0,
+      "momentumScore": 50,
+      "reversionScore": 0,
+      "recommendation": {
+        "action": "SELL",
+        "reason": "Institutional Dumping Detected",
+        "confidence": "HIGH"
+      },
+      "dataHealth": {
+        "score": 85,
+        "degraded": false,
+        "reasons": [
+          "retail_baseline",
+          "hyper_missing"
+        ]
+      },
+      "cadenceTrades": 1,
+      "cadenceTarget": 50,
+      "cadenceAdjustment": 0.34299999999999997,
+      "cadenceLookbackHours": 24,
+      "marketRegime": "CHOP_RANGING",
+      "narrativeTag": "ORGANIC_GROWTH",
+      "hyperIntelligence": {
+        "symbol": "FTM",
+        "timestamp": "2026-01-09T20:54:11.057Z",
+        "sources": 0,
+        "sentiment": {
+          "note": "No data"
+        },
+        "marketData": {
+          "note": "No data"
+        },
+        "recentNews": [],
+        "globalContext": {
+          "value": 27,
+          "classification": "Fear",
+          "timestamp": "1767916800"
+        },
+        "convictionScore": 50
+      },
+      "reliabilityScore": 85
+    },
+    "signalsStored": 1000,
+    "watchlistSize": 0,
+    "latestSymbol": "FTM",
+    "lastUpdated": "2026-01-09T20:55:37.642Z"
+  },
+  "execution": {},
+  "strategy": {},
+  "evolution": {},
+  "timestamp": "2026-01-09T20:55:37.696Z"
+}
