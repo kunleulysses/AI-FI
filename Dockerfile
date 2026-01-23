@@ -1,5 +1,5 @@
 # Stage 1: Build the Mind (Frontend)
-FROM node:20-alpine AS frontend-builder
+FROM node:25-alpine AS frontend-builder
 WORKDIR /app/client/ai-fi
 
 # Install dependencies
@@ -11,7 +11,7 @@ COPY client/ai-fi ./
 RUN npm run build
 
 # Stage 2: Awaken the Body (Backend Runtime)
-FROM node:20-alpine
+FROM node:25-alpine
 WORKDIR /app
 
 # Install system dependencies (for potential native modules)
