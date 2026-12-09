@@ -14,11 +14,8 @@ test-*
 simple-*
 comprehensive-*
 
-# Development files
-.env
-.env.local
-.env.development
-.env.test
+# Keep environment files out of every image build context.
+**/.env*
 
 # Logs
 *.log
@@ -50,8 +47,6 @@ jspm_packages/
 # Yarn Integrity file
 .yarn-integrity
 
-# dotenv environment variables file
-.env
 
 # IDE files
 .vscode/

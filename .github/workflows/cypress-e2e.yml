@@ -40,8 +40,8 @@ jobs:
     - name: Run Cypress E2E tests
       uses: cypress-io/github-action@v6
       with:
-        config-file: cypress.junit.config.js
-        spec: cypress/e2e/comprehensive-e2e-suite.cy.js
+        config-file: cypress.junit.config.cjs
+        spec: cypress/e2e/comprehensive-e2e-suite.cy.cjs
         wait-on: 'http://localhost:4000'
         wait-on-timeout: 120
         browser: chrome
