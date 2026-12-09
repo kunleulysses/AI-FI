@@ -1,7 +1,7 @@
+const { waitForDatasetProcessing } = require('../support/dataset-processing.cjs')
+
 describe('Comprehensive E2E Test Suite: Login → Dataset Upload → Processing Poll → Chat UI → WebSocket Stream → Logout', () => {
   let authToken
-  let uploadedDatasetId
-  let processingJobId
   
   const DEMO_USERNAME = Cypress.env('demoUsername') || 'demo@featherweight.ai'
   const DEMO_PASSWORD = Cypress.env('demoPassword') || 'demo123'
@@ -148,68 +148,12 @@ describe('Comprehensive E2E Test Suite: Login → Dataset Upload → Processing 
     cy.get('[data-cy=upload-success], .success, .uploaded, .upload-complete', { timeout: 30000 })
       .should('be.visible')
     
-    // Extract dataset ID for processing polling
-    cy.get('[data-cy=dataset-id], .dataset-id').then(($el) => {
-      if ($el.length > 0) {
-        uploadedDatasetId = $el.text() || $el.attr('data-id')
-        cy.log(`✅ Dataset uploaded with ID: ${uploadedDatasetId}`)
-      }
+    // Step 3 runs after the UI exposes the uploaded dataset ID. Cypress waits
+    // for the returned processing chain before it opens chat.
+    cy.get('[data-cy=dataset-id], .dataset-id').then((receipt) => {
+      const headers = authToken ? { 'Authorization': `Bearer ${authToken}` } : {}
+      return waitForDatasetProcessing(cy, API_URL, receipt, headers)
     })
-
-    // ========================================
-    // STEP 3: PROCESSING POLL
-    // ========================================
-    cy.log('⏳ Step 3: Poll dataset processing status')
-    
-    if (uploadedDatasetId) {
-      // Poll processing status via API
-      cy.request({
-        method: 'GET',
-        url: `${API_URL}/datasets/${uploadedDatasetId}/status`,
-        headers: authToken ? { 'Authorization': `Bearer ${authToken}` } : {},
-        failOnStatusCode: false
-      }).then((response) => {
-        if (response.status === 200) {
-          cy.log('✅ Dataset processing status retrieved')
-          if (response.body.jobId) {
-            processingJobId = response.body.jobId
-          }
-        }
-      })
-      
-      // Wait for processing completion (poll every 2 seconds for up to 60 seconds)
-      let pollAttempts = 0
-      const maxPollAttempts = 30
-      
-      function pollProcessing() {
-        if (pollAttempts >= maxPollAttempts) {
-          cy.log('⚠️ Processing polling timed out')
-          return
-        }
-        
-        cy.request({
-          method: 'GET',
-          url: `${API_URL}/datasets/${uploadedDatasetId}/processing`,
-          headers: authToken ? { 'Authorization': `Bearer ${authToken}` } : {},
-          failOnStatusCode: false
-        }).then((response) => {
-          pollAttempts++
-          
-          if (response.status === 200 && response.body.status === 'completed') {
-            cy.log('✅ Dataset processing completed')
-          } else if (response.body.status === 'processing') {
-            cy.log(`⏳ Processing... (attempt ${pollAttempts}/${maxPollAttempts})`)
-            cy.wait(2000).then(() => pollProcessing())
-          } else if (response.body.status === 'failed') {
-            cy.log('❌ Dataset processing failed')
-          } else {
-            cy.wait(2000).then(() => pollProcessing())
-          }
-        })
-      }
-      
-      pollProcessing()
-    }
 
     // ========================================
     // STEP 4: OPEN CHAT UI
