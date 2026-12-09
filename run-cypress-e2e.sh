@@ -61,7 +61,7 @@ docker run --rm \
       --reporter mocha-junit-reporter \
       --reporter-options 'mochaFile=/artifacts/junit/test-results-[hash].xml' \
       --config video=true,videosFolder=/artifacts/cypress/videos,screenshotsFolder=/artifacts/cypress/screenshots,defaultCommandTimeout=60000,requestTimeout=60000,responseTimeout=60000,pageLoadTimeout=60000,retries.runMode=3,retries.openMode=1 \
-      --spec 'cypress/e2e/comprehensive-e2e-suite.cy.js' \
+      --spec 'cypress/e2e/comprehensive-e2e-suite.cy.cjs' \
       --headless
   "
 

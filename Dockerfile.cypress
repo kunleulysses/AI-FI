@@ -16,7 +16,7 @@ COPY package*.json ./
 RUN npm ci
 
 # Copy Cypress configuration and tests
-COPY cypress.config.js ./
+COPY cypress.config.cjs ./
 COPY cypress/ ./cypress/
 
 # Set environment variables

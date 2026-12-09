@@ -67,21 +67,21 @@ cypress-setup:
 test-e2e: cypress-setup
 	@echo "🧪 Running Cypress E2E tests locally..."
 	npx cypress run \
-		--config-file cypress.junit.config.js \
-		--spec "cypress/e2e/comprehensive-e2e-suite.cy.js" \
+		--config-file cypress.junit.config.cjs \
+		--spec "cypress/e2e/comprehensive-e2e-suite.cy.cjs" \
 		--reporter mocha-junit-reporter \
 		--reporter-options "mochaFile=./artifacts/junit/test-results-[hash].xml"
 
 # Run Cypress E2E tests with Docker (recommended)
 test-e2e-docker: 
 	@echo "🐳 Running Cypress E2E tests with Docker..."
-	./run-cypress-e2e.sh
+	bash ./run-cypress-e2e.sh
 
 # Run comprehensive E2E validation
 test-e2e-comprehensive: cypress-setup
 	@echo "🎯 Running comprehensive E2E validation..."
 	npx cypress run \
-		--config-file cypress.junit.config.js \
+		--config-file cypress.junit.config.cjs \
 		--reporter mocha-junit-reporter \
 		--reporter-options "mochaFile=./artifacts/junit/comprehensive-results-[hash].xml"
 
