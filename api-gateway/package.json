@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "scripts": {
     "dev": "NODE_ENV=development tsx src/index.ts",
-    "build": "esbuild src/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
+    "build": "esbuild src/index.ts --platform=node --packages=external --bundle --format=esm --log-override:import-is-undefined=error --outdir=dist",
     "start": "NODE_ENV=production node dist/index.js",
     "test": "jest",
     "lint": "eslint src --ext .ts,.js",
