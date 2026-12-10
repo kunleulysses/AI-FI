@@ -43,3 +43,5 @@ npm --prefix journal-workspace run test:browser
 If Chrome is installed, set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome` instead of installing a browser. The browser test starts an isolated service group on ports 16431–16436, which can be moved with `JOURNAL_TEST_PORT`. It checks the actual socket frames, an invalid dataset response, sign-out, and account and dataset recovery after restarting all services.
 
 Run `bash run-cypress-e2e.sh` from the repository root for the original Cypress journal workflow with JUnit output. That runner installs each package from its lockfile, uses a temporary account database and runs the pinned Cypress release in Chrome. The first run downloads the Cypress binary. Set `CYPRESS_BROWSER=electron` to use its bundled browser.
+
+If the Cypress runner fails, it writes a JSON report under `artifacts/cypress/diagnostics/` before removing its temporary state. The report records the failed stage, exit status and time, plus up to 20 classified server-side registration errors.
