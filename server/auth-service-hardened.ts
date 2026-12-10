@@ -9,6 +9,7 @@ import { createPublicKey, createHash } from 'node:crypto';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import { memoryAuthStorage, User, CreateUserData } from './memory-auth-storage';
+import { registrationDiagnostic } from './registration-diagnostic.mjs';
 
 // Validation schemas
 const registerSchema = z.object({
@@ -271,10 +272,12 @@ export class HardenedAuthService {
      *         description: Internal server error
      */
     app.post('/auth/register', async (req: Request, res: Response) => {
+      let stage = 'internal';
       try {
         const userData = registerSchema.parse(req.body);
 
         // Check if user already exists
+        stage = 'storage_read';
         const existingUser = await memoryAuthStorage.getUserByEmail(userData.email);
         if (existingUser) {
           return res.status(400).json({
@@ -284,9 +287,11 @@ export class HardenedAuthService {
         }
 
         // Hash password with argon2id
+        stage = 'password_hash';
         const hashedPassword = await this.hashPassword(userData.password);
 
         // Create user
+        stage = 'storage_write';
         const newUser = await memoryAuthStorage.createUser({
           username: userData.username,
           email: userData.email,
@@ -295,6 +300,7 @@ export class HardenedAuthService {
           lastName: userData.lastName,
         });
 
+        stage = 'internal';
         res.status(201).json({
           message: 'User registered successfully',
           user: {
@@ -306,8 +312,6 @@ export class HardenedAuthService {
           },
         });
       } catch (error: any) {
-        console.error('Registration error:', error);
-        
         if (error instanceof z.ZodError) {
           return res.status(400).json({
             error: 'Validation error',
@@ -315,6 +319,7 @@ export class HardenedAuthService {
           });
         }
 
+        console.error(registrationDiagnostic(stage, error));
         res.status(500).json({
           error: 'Registration failed',
           message: 'An unexpected error occurred',

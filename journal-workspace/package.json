@@ -9,7 +9,7 @@
   "scripts": {
     "build": "tsc -p chat-types.json && node build.mjs",
     "start": "node run.mjs",
-    "test": "node --test test/processing.test.mjs test/auth.test.mjs",
+    "test": "node --test test/processing.test.mjs test/auth.test.mjs test/runner-diagnostics.test.mjs",
     "test:browser": "node --test test/journey.test.mjs"
   },
   "dependencies": {

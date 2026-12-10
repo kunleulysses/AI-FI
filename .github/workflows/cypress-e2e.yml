@@ -35,6 +35,7 @@ jobs:
         path: |
           artifacts/cypress/videos/
           artifacts/cypress/screenshots/
+          artifacts/cypress/diagnostics/
           artifacts/junit/
         retention-days: 30
         
