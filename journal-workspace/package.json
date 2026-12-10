@@ -1,0 +1,38 @@
+{
+  "name": "aifi-journal-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc -p chat-types.json && node build.mjs",
+    "start": "node run.mjs",
+    "test": "node --test test/processing.test.mjs test/auth.test.mjs",
+    "test:browser": "node --test test/journey.test.mjs"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "1.13.4",
+    "@grpc/proto-loader": "0.7.15",
+    "argon2": "0.41.1",
+    "cookie-parser": "1.4.7",
+    "cors": "2.8.5",
+    "express": "4.21.2",
+    "helmet": "8.1.0",
+    "jsonwebtoken": "9.0.2",
+    "swagger-jsdoc": "6.2.8",
+    "swagger-ui-express": "5.0.1",
+    "ws": "8.18.3",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/cors": "2.8.17",
+    "@types/express": "4.17.21",
+    "@types/node": "22.15.29",
+    "@types/ws": "8.18.1",
+    "esbuild": "0.25.5",
+    "playwright": "1.58.2",
+    "typescript": "5.8.3"
+  }
+}

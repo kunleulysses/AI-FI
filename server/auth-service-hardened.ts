@@ -5,6 +5,7 @@ import argon2 from 'argon2';
 import { z } from 'zod';
 import fs from 'fs';
 import path from 'path';
+import { createPublicKey, createHash } from 'node:crypto';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import { memoryAuthStorage, User, CreateUserData } from './memory-auth-storage';
@@ -60,6 +61,7 @@ interface JWTPayload {
 export class HardenedAuthService {
   private privateKey: string;
   private publicKey: string;
+  private keyId: string;
   private jwtExpiry: string;
   private refreshTokenExpiry: string;
   private issuer: string;
@@ -70,10 +72,12 @@ export class HardenedAuthService {
 
   constructor() {
     // Load RSA keys
-    const keysPath = path.join(process.cwd(), 'keys');
+    const keysPath = process.env.AUTH_KEYS_DIR || path.join(process.cwd(), 'keys');
     this.privateKey = fs.readFileSync(path.join(keysPath, 'jwt-private.pem'), 'utf8');
     this.publicKey = fs.readFileSync(path.join(keysPath, 'jwt-public.pem'), 'utf8');
     
+    this.keyId = createHash('sha256').update(this.publicKey).digest('base64url');
+
     // JWT configuration
     this.jwtExpiry = process.env.JWT_EXPIRY || '15m';
     this.refreshTokenExpiry = process.env.REFRESH_TOKEN_EXPIRY || '7d';
@@ -81,7 +85,9 @@ export class HardenedAuthService {
     this.audience = process.env.JWT_AUDIENCE || 'featherweight-app';
     
     // Seed demo credentials
-    this.seedDemoCredentials();
+    if (process.env.NODE_ENV !== 'production' && process.env.AUTH_SEED_DEMO !== 'false') {
+      this.seedDemoCredentials();
+    }
   }
 
   private async seedDemoCredentials(): Promise<void> {
@@ -105,7 +111,7 @@ export class HardenedAuthService {
           lastName: 'User',
         });
         
-        console.log('Demo credentials seeded: demo@featherweight.world / demo123');
+        console.log('Demo account created');
       }
     } catch (error) {
       console.error('Failed to seed demo credentials:', error);
@@ -125,6 +131,7 @@ export class HardenedAuthService {
     return jwt.sign(payload, this.privateKey, {
       algorithm: 'RS256',
       expiresIn: this.jwtExpiry,
+      keyid: this.keyId,
     });
   }
 
@@ -216,6 +223,10 @@ export class HardenedAuthService {
   }
 
   setupRoutes(app: Express): void {
+    const publicJwk = createPublicKey(this.publicKey).export({ format: 'jwk' });
+    app.get('/auth/.well-known/jwks.json', (_req, res) => {
+      res.json({ keys: [{ ...publicJwk, kid: this.keyId, use: 'sig', alg: 'RS256' }] });
+    });
     // Setup OpenAPI documentation
     this.setupSwagger(app);
 

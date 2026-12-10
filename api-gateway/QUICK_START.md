@@ -89,7 +89,7 @@ curl -H "Authorization: Bearer $TOKEN" \
 2. **JWT validation failing**
    - Ensure Keycloak is running on port 8080
    - Check KEYCLOAK_SERVER_URL in .env
-   - For development, simple tokens are supported
+   - Verify the configured audience and use a token signed by your configured issuer with RS256.
 
 3. **Service connectivity issues**
    - Verify downstream services are running

@@ -1,5 +1,7 @@
 # API Gateway Implementation Summary
 
+Historical implementation notes. The [current gateway contract and verification commands](README.md) cover the reconstructed source and take precedence over the original checklist.
+
 ## ✅ Requirements Completed
 
 This implementation successfully fulfills all the specified requirements for Step 7: API-Gateway Hardening & Routing.

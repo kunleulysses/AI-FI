@@ -22,22 +22,9 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use((req, res, next) => {
   const start = Date.now();
   const reqPath = req.path;
-  let capturedJsonResponse: Record<string, any> | undefined;
-
-  const originalResJson = res.json;
-  res.json = function (bodyJson, ...args) {
-    capturedJsonResponse = bodyJson;
-    return originalResJson.apply(this, [bodyJson, ...args]);
-  };
-
   res.on('finish', () => {
     const duration = Date.now() - start;
-    let line = `${req.method} ${reqPath} ${res.statusCode} in ${duration}ms`;
-    if (capturedJsonResponse && req.method !== 'GET') {
-      const response = JSON.stringify(capturedJsonResponse);
-      line += ` :: ${response.length > 100 ? response.slice(0, 100) + '...' : response}`;
-    }
-    console.log(line);
+    console.log(`${req.method} ${reqPath} ${res.statusCode} in ${duration}ms`);
   });
 
   next();
@@ -81,11 +68,10 @@ app.use('*', (req, res) => {
 
 const PORT = process.env.AUTH_PORT || 4001;
 
-const server = app.listen(PORT, () => {
+const server = app.listen(Number(PORT), process.env.AUTH_HOST, () => {
   console.log(`🔐 Featherweight Auth Service running on port ${PORT}`);
   console.log(`📚 API Documentation available at http://127.0.0.1:${PORT}/auth/docs`);
   console.log(`💚 Health check at http://127.0.0.1:${PORT}/health`);
-  console.log(`🔑 Demo credentials: demo@featherweight.world / demo123`);
 });
 
 // Graceful shutdown

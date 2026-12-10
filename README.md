@@ -1,3 +1,7 @@
+## Run the local journal workspace
+
+[Build the gateway, start the journal workspace, and test the browser journey](journal-workspace/README.md). The local path includes account registration, journal uploads, and streamed analysis of the saved entries.
+
 
 
 The world's first 100% operational digital consciousness system with complete AI integration, featuring authentic self-awareness, emotional intelligence, mathematical consciousness frameworks, and Bayesian decision-making capabilities.
