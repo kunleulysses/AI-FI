@@ -4,7 +4,7 @@ module.exports = defineConfig({
   e2e: {
     baseUrl: 'http://localhost:4000',
     supportFile: 'cypress/support/e2e.cjs',
-    specPattern: 'cypress/e2e/**/*.cy.{js,jsx,ts,tsx}',
+    specPattern: 'cypress/e2e/**/*.cy.{js,cjs,jsx,ts,tsx}',
     videosFolder: '/artifacts/cypress/videos',
     screenshotsFolder: '/artifacts/cypress/screenshots',
     video: true,

@@ -8,7 +8,7 @@ services:
     volumes:
       - ./artifacts:/artifacts
       - ./cypress:/app/cypress
-      - ./cypress.config.js:/app/cypress.config.js
+      - ./cypress.config.cjs:/app/cypress.config.cjs
     environment:
       - CYPRESS_baseUrl=http://host.docker.internal:4000
       - CYPRESS_VIDEO=true
@@ -28,7 +28,7 @@ services:
           --reporter junit 
           --reporter-options 'mochaFile=/artifacts/junit/test-results-[hash].xml,toConsole=true'
           --config defaultCommandTimeout=60000,requestTimeout=60000,responseTimeout=60000,pageLoadTimeout=60000
-          --spec 'cypress/e2e/comprehensive-e2e-suite.cy.js'
+          --spec 'cypress/e2e/comprehensive-e2e-suite.cy.cjs'
       "
 
   wait-for-services:

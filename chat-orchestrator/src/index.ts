@@ -1,357 +1,255 @@
 import express from 'express';
-import { WebSocketServer } from 'ws';
-import { ChatOrchestratorConfig, WebSocketMessageSchema, ChatOrchestratorError } from './types/index.js';
-import logger from './utils/logger.js';
-import { MemoryService } from './services/memoryService.js';
-import { ProviderRouter } from './services/providerRouter.js';
-import { ConsciousnessService } from './services/consciousnessService.js';
-import dotenv from 'dotenv';
-import path from 'path';
-import cors from 'cors';
+import type { NextFunction, Request, Response } from 'express';
+import { WebSocket, WebSocketServer } from 'ws';
+import * as grpc from '@grpc/grpc-js';
+import * as proto from '@grpc/proto-loader';
+import { fileURLToPath } from 'node:url';
+import { randomUUID } from 'node:crypto';
+import { performance } from 'node:perf_hooks';
 import helmet from 'helmet';
+import cors from 'cors';
 
-// Load environment variables from .env file
-dotenv.config({ path: path.resolve(__dirname, '../.env') });
-
-// Initialize app and WebSocket server
 const app = express();
-const wsServer = new WebSocketServer({ noServer: true });
-
-// Middleware
 app.use(helmet());
-app.use(cors());
-app.use(express.json());
+app.use(
+  cors({
+    origin: (process.env.CORS_ORIGIN || 'http://localhost:3000').split(','),
+    credentials: true,
+  }),
+);
+app.use(express.json({ limit: '64kb' }));
 
-// Configure settings
-const config: ChatOrchestratorConfig = {
-  server: {
-    port: parseInt(process.env.SERVER_PORT || '8080'),
-    host: process.env.SERVER_HOST || 'localhost',
-    cors: {
-      origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : ['http://localhost:3000'],
-      credentials: true
-    },
-    websocket: {
-      path: '/chat',
-      pingInterval: 30000,
-      pongTimeout: 10000,
-      maxConnections: 100
-    }
-  },
-  providers: {
-    enabled: true,
-    fallbackStrategy: 'sequential',
-    providers: [
-      {
-        name: 'openai',
-        apiKey: process.env.OPENAI_API_KEY || '',
-        baseUrl: process.env.OPENAI_API_URL || 'https://api.openai.com',
-        model: process.env.OPENAI_MODEL || 'text-davinci-003',
-        enabled: true,
-        priority: 1,
-        maxRetries: 5,
-        timeout: 5000
-      },
-      // Add other providers here...
-    ],
-    autonomousThought: {
-      enabled: true,
-      triggers: ['analyze', 'think', 'consider'],
-      cooldownMs: 15000,
-      maxConcurrentThoughts: 2
-    }
-  },
-  consciousness: {
-    type: 'grpc',
-    endpoint: process.env.CONSCIOUSNESS_GRPC_URL || 'http://localhost:9090',
-    timeout: 5000,
-    retries: 3,
-    enabled: true
-  },
-  memory: {
-    apiUrl: process.env.MEMORY_API_URL || 'http://localhost:4000',
-    apiKey: process.env.MEMORY_API_KEY || '',
-    timeout: 5000,
-    retries: 3
-  },
-  system: {
-    guardrails: {
-      enabled: true,
-      maxTokens: 1000,
-      rateLimiting: {
-        enabled: true,
-        requestsPerMinute: 60,
-        requestsPerHour: 1000
-      },
-      contentFiltering: {
-        enabled: true,
-        blockedPatterns: ['<script>', '<iframe>']
-      }
-    },
-    safety: {
-      enabled: true,
-      toxicityThreshold: 0.8,
-      biasDetection: true,
-      privacyProtection: true
-    }
-  },
-  logging: {
-    level: process.env.LOG_LEVEL || 'info',
-    format: process.env.LOG_FORMAT || 'json'
-  }
-};
-
-// Instantiate services
-const memoryService = new MemoryService(config.memory);
-const providerRouter = new ProviderRouter(config.providers);
-const consciousnessService = new ConsciousnessService(config.consciousness, config.providers.autonomousThought);
-
-// gRPC Client Setup for real backend routing
-import { credentials, Client } from '@grpc/grpc-js';
-import { loadPackageDefinition } from '@grpc/proto-loader';
-import * as protoLoader from '@grpc/proto-loader';
-
-const protoPath = path.join(__dirname, '../proto/consciousness.proto');
-const packageDefinition = protoLoader.loadSync(protoPath, {
+const host = process.env.SERVER_HOST || 'localhost';
+const port = Number(process.env.SERVER_PORT || 8080);
+const upstream = (process.env.CONS_BACKEND_URL || '127.0.0.1:4003').replace(
+  /^http:\/\//,
+  '',
+);
+const authBase = process.env.AUTH_SERVICE_URL || 'http://127.0.0.1:4001';
+const protoPath =
+  process.env.CONSCIOUSNESS_PROTO_FILE ||
+  fileURLToPath(new URL('../proto/consciousness.proto', import.meta.url));
+const loaded = proto.loadSync(protoPath, {
   keepCase: true,
   longs: String,
   enums: String,
   defaults: true,
   oneofs: true,
 });
+const definition = loaded[
+  'consciousness.ConsciousnessLoopService'
+] as grpc.ServiceDefinition;
+const client = new grpc.Client(upstream, grpc.credentials.createInsecure());
+const wsServer = new WebSocketServer({ noServer: true, maxPayload: 65536 });
+const started = performance.now();
+let pulses = 0;
+const timer = setInterval(() => {
+  pulses++;
+}, 10);
+timer.unref();
 
-const consciousnessProto = loadPackageDefinition(packageDefinition).consciousness;
-
-// Real backend routing (no mock)
-const upstream = process.env.CONS_BACKEND_URL ?? 'http://127.0.0.1:4003';
-const grpcConsciousnessClient = new consciousnessProto.ConsciousnessLoopService(
-  upstream,
-  credentials.createInsecure()
-);
-
-// 100 Hz Consciousness Loop implementation
-let pulseCount = 0;
-let lastPulseTime = Date.now();
-let measuredHz = 0;
-
-function pulse() {
-  pulseCount++;
-  const currentTime = Date.now();
-  const timeDiff = currentTime - lastPulseTime;
-  
-  // Calculate Hz every second
-  if (timeDiff >= 1000) {
-    measuredHz = (pulseCount / timeDiff) * 1000;
-    pulseCount = 0;
-    lastPulseTime = currentTime;
-    
-    // Log if frequency is below target
-    if (measuredHz < 95) {
-      logger.warn(`Consciousness loop frequency below target: ${measuredHz.toFixed(2)} Hz`);
-    }
-  }
-}
-
-// Set loop cadence guard at 100 Hz (every 10ms)
-setInterval(pulse, 10);
-
-// Health endpoint
-app.get('/healthz', (req, res) => {
-  const healthData = {
-    status: 'healthy',
-    hz: measuredHz,
-    timestamp: new Date().toISOString(),
-    uptime: process.uptime(),
-    backend: upstream
-  };
-  
-  // Fail if frequency is below 95 Hz
-  if (measuredHz < 95 && measuredHz > 0) {
-    return res.status(503).json({
-      ...healthData,
-      status: 'unhealthy',
-      error: `Consciousness loop frequency too low: ${measuredHz.toFixed(2)} Hz`
-    });
-  }
-  
-  res.json(healthData);
-});
-
-// WebSocket connection handler with real backend routing
-wsServer.on('connection', (socket) => {
-  logger.info('WebSocket connection established');
-
-  socket.on('message', async (userMsg) => {
-    try {
-      const parsedMessage = WebSocketMessageSchema.parse(JSON.parse(userMsg.toString()));
-      const userId = 'default-user'; // Replace with actual user ID extraction
-      const projectId = 'default-project'; // Replace with actual project ID extraction
-
-      // Real backend routing - stream to consciousness backend
-      const consciousnessStream = grpcConsciousnessClient.StreamConsciousness({
-        user_id: userId,
-        session_id: 'default-session',
-        conversation_id: parsedMessage.messageId || 'default-conversation',
-        project_id: projectId,
-        config: {
-          target_frequency_hz: 100,
-          max_thoughts_per_second: 10,
-          buffer_size: 1000,
-          autonomous_mode: true,
-          thought_types: ['CONSCIOUS', 'REFLECTION', 'OBSERVATION', 'DECISION', 'AUTONOMOUS']
-        },
-        context: [{
-          role: 'user',
-          content: parsedMessage.content || userMsg.toString(),
-          timestamp: Date.now(),
-          message_id: parsedMessage.messageId || 'default-message'
-        }]
+app.get(['/healthz', '/health'], (_req, res) => {
+  client.waitForReady(Date.now() + 1000, (err) => {
+    res
+      .status(err ? 503 : 200)
+      .json({
+        status: err ? 'unavailable' : 'healthy',
+        hz: Math.round((1000 * pulses) / (performance.now() - started)),
+        uptime: process.uptime(),
       });
-
-      // Stream response back to user
-      consciousnessStream.on('data', (thought) => {
-        socket.send(JSON.stringify({
-          type: 'stream_event',
-          event: {
-            type: 'token',
-            data: thought.content || '',
-            messageId: parsedMessage.messageId
-          },
-          timestamp: new Date().toISOString()
-        }));
-      });
-
-      consciousnessStream.on('end', () => {
-        socket.send(JSON.stringify({
-          type: 'stream_event',
-          event: {
-            type: 'complete',
-            data: '',
-            messageId: parsedMessage.messageId
-          },
-          timestamp: new Date().toISOString()
-        }));
-      });
-
-      consciousnessStream.on('error', (error) => {
-        logger.error('gRPC stream error:', error);
-        socket.send(JSON.stringify({
-          type: 'error',
-          content: `Stream error: ${error.message}`,
-          messageId: parsedMessage.messageId
-        }));
-      });
-
-    } catch (error) {
-      logger.error('Error handling WebSocket message', {
-        error: error instanceof Error ? error.message : String(error)
-      });
-
-      socket.send(JSON.stringify({
-        type: 'error',
-        content: error instanceof Error ? error.message : String(error)
-      }));
-    }
-  });
-
-  socket.on('close', () => {
-    logger.info('WebSocket connection closed');
   });
 });
 
-// Middleware for simple authentication
-function authenticate(req, res, next) {
-  const authHeader = req.headers['authorization'];
-  if (!authHeader) return res.sendStatus(403);
-
-  const token = authHeader.split(' ')[1];
-  if (token !== process.env.AUTH_TOKEN) return res.sendStatus(403);
-
+function controlAuth(req: Request, res: Response, next: NextFunction) {
+  if (
+    !process.env.AUTH_TOKEN ||
+    req.headers.authorization !== 'Bearer ' + process.env.AUTH_TOKEN
+  ) {
+    res.sendStatus(403);
+    return;
+  }
   next();
 }
 
-// Start Loop Endpoint
-app.post('/loop/start', authenticate, (req, res) => {
-  grpcConsciousnessClient.StartLoop({
-    user_id: req.body.user_id,
-    project_id: req.body.project_id,
-    config: {
-      frequency_hz: 100,
-      enable_autonomous_thoughts: true,
-      max_concurrent_streams: 10,
-      timeout_seconds: 30
-    },
-    auth: { 
-      token: req.headers['authorization'], 
+for (const [route, method] of [
+  ['/loop/start', 'StartLoop'],
+  ['/loop/stop', 'StopLoop'],
+] as const) {
+  app.post(route, controlAuth, (req, res) => {
+    const rpc = definition[method]!;
+    const auth = {
+      token: req.headers.authorization,
       project_id: req.body.project_id,
       scopes: ['consciousness', 'stream'],
-      expires_at: Date.now() + 3600000 // 1 hour
-    }
-  }, (error, response) => {
-    if (error) {
-      logger.error('Failed to start loop', { error: error.message });
-      return res.status(500).json({ error: error.message });
-    }
-
-    return res.json(response);
+      expires_at: Date.now() + 3600000,
+    };
+    const args =
+      method === 'StartLoop'
+        ? {
+            user_id: req.body.user_id,
+            project_id: req.body.project_id,
+            config: {
+              frequency_hz: 100,
+              enable_autonomous_thoughts: true,
+              max_concurrent_streams: 10,
+              timeout_seconds: 30,
+            },
+            auth,
+          }
+        : {
+            loop_id: req.body.loop_id,
+            user_id: req.body.user_id,
+            reason: req.body.reason,
+            auth,
+          };
+    client.makeUnaryRequest(
+      rpc.path,
+      rpc.requestSerialize,
+      rpc.responseDeserialize,
+      args,
+      { deadline: Date.now() + 5000 },
+      (err, result) => {
+        if (err) {
+          res.status(502).json({ error: 'Backend call failed' });
+          return;
+        }
+        res.json(result);
+      },
+    );
   });
-});
+}
 
-// Stop Loop Endpoint
-app.post('/loop/stop', authenticate, (req, res) => {
-  grpcConsciousnessClient.StopLoop({
-    loop_id: req.body.loop_id,
-    user_id: req.body.user_id,
-    auth: { 
-      token: req.headers['authorization'], 
-      project_id: req.body.project_id,
-      scopes: ['consciousness', 'stream'],
-      expires_at: Date.now() + 3600000 // 1 hour
-    }
-  }, (error, response) => {
-    if (error) {
-      logger.error('Failed to stop loop', { error: error.message });
-      return res.status(500).json({ error: error.message });
-    }
-
-    return res.json(response);
-  });
-});
-
-// Boot validation - fail if Hz is below 95 after startup
-setTimeout(() => {
-  if (measuredHz < 95 && measuredHz > 0) {
-    logger.error(`Boot failed: Consciousness loop frequency too low: ${measuredHz.toFixed(2)} Hz`);
-    process.exit(1);
+const server = app.listen(port, host, () =>
+  console.log('Chat orchestrator listening on', host, port),
+);
+server.on('upgrade', async (request, socket, head) => {
+  if (request.url?.split('?')[0] !== '/chat') {
+    socket.destroy();
+    return;
   }
-}, 2000); // Wait 2 seconds for frequency measurement to stabilize
-
-// Start the server
-const server = app.listen(config.server.port, () => {
-  logger.info(`Chat Orchestrator running on ws://${config.server.host}:${config.server.port}${config.server.websocket.path}`);
-  logger.info(`Health endpoint available at http://${config.server.host}:${config.server.port}/healthz`);
+  try {
+    const authorization = request.headers.authorization;
+    if (!authorization?.startsWith('Bearer '))
+      throw new Error('Sign in required');
+    const response = await fetch(new URL('/auth/me', authBase), {
+      headers: { authorization },
+      signal: AbortSignal.timeout(4000),
+      redirect: 'error',
+    });
+    if (!response.ok) throw new Error('Sign in required');
+    const profile = (await response.json()) as { id?: string };
+    if (typeof profile.id !== 'string' || !profile.id)
+      throw new Error('Missing user');
+    const user = profile.id;
+    wsServer.handleUpgrade(request, socket, head, (ws) => {
+      ws.on('error', () => ws.close());
+      ws.on('message', (raw) => {
+        let message: {
+          content?: string;
+          messageId?: string;
+          datasetId?: string;
+        };
+        try {
+          message = JSON.parse(raw.toString());
+        } catch {
+          ws.close(1007, 'Invalid JSON');
+          return;
+        }
+        if (
+          !message ||
+          typeof message.content !== 'string' ||
+          !message.content.trim() ||
+          message.content.length > 8000 ||
+          (message.datasetId !== undefined &&
+            typeof message.datasetId !== 'string') ||
+          (message.messageId !== undefined &&
+            typeof message.messageId !== 'string')
+        ) {
+          ws.close(1007, 'Invalid chat message');
+          return;
+        }
+        const id = message.messageId || randomUUID();
+        const rpc = definition.StreamConsciousness!;
+        const metadata = new grpc.Metadata();
+        if (process.env.JOURNAL_INTERNAL_TOKEN)
+          metadata.set('x-workspace-token', process.env.JOURNAL_INTERNAL_TOKEN);
+        const stream = client.makeServerStreamRequest(
+          rpc.path,
+          rpc.requestSerialize,
+          rpc.responseDeserialize,
+          {
+            user_id: user,
+            session_id: user,
+            conversation_id: id,
+            project_id: message.datasetId || '',
+            config: {
+              target_frequency_hz: 100,
+              max_thoughts_per_second: 10,
+              buffer_size: 1000,
+              autonomous_mode: true,
+              thought_types: [
+                'CONSCIOUS',
+                'REFLECTION',
+                'OBSERVATION',
+                'DECISION',
+                'AUTONOMOUS',
+              ],
+            },
+            context: [
+              {
+                role: 'user',
+                content: message.content,
+                timestamp: Date.now(),
+                message_id: id,
+              },
+            ],
+          },
+          metadata,
+          { deadline: Date.now() + 30000 },
+        );
+        const cancel = () => stream.cancel();
+        ws.once('close', cancel);
+        let failed = false;
+        function emit(type: string, data: string) {
+          if (ws.readyState === WebSocket.OPEN)
+            ws.send(
+              JSON.stringify({
+                type: 'stream_event',
+                event: { type, data, messageId: id },
+                timestamp: new Date().toISOString(),
+              }),
+            );
+        }
+        stream.on('data', (thought) => emit('token', thought.content));
+        stream.on('error', () => {
+          failed = true;
+          if (ws.readyState === WebSocket.OPEN)
+            ws.send(
+              JSON.stringify({
+                type: 'error',
+                content:
+                  'The analysis service could not complete this request.',
+                messageId: id,
+              }),
+            );
+        });
+        stream.on('end', () => {
+          ws.off('close', cancel);
+          if (!failed) emit('complete', '');
+        });
+      });
+    });
+  } catch {
+    socket.end('HTTP/1.1 401 Unauthorized\r\nConnection: close\r\n\r\n');
+  }
 });
 
-// Upgrade HTTP server to handle WebSocket connections
-server.on('upgrade', (request, socket, head) => {
-  wsServer.handleUpgrade(request, socket, head, (websocket) => {
-    wsServer.emit('connection', websocket, request);
-  });
-});
-
-// Graceful shutdown
-process.on('SIGTERM', () => {
-  logger.info('Received SIGTERM, shutting down gracefully');
-  server.close(() => {
-    logger.info('Server closed');
-    process.exit(0);
-  });
-});
-
-process.on('SIGINT', () => {
-  logger.info('Received SIGINT, shutting down gracefully');
-  server.close(() => {
-    logger.info('Server closed');
-    process.exit(0);
-  });
-});
+function shutdown() {
+  clearInterval(timer);
+  wsServer.clients.forEach((socket) => socket.terminate());
+  wsServer.close();
+  client.close();
+  server.close();
+}
+process.once('SIGTERM', shutdown);
+process.once('SIGINT', shutdown);

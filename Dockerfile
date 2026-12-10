@@ -32,8 +32,7 @@ WORKDIR /app
 COPY server ./server
 COPY ai-fi ./ai-fi
 COPY eliza-os ./eliza-os
-# Copy other necessary directories
-COPY .env* ./
+# Supply environment settings through the container runtime.
 
 # Copy Built Frontend from Stage 1
 # Server expects it at client/ai-fi/dist

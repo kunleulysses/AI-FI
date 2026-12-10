@@ -1,39 +1,18 @@
-FROM node:18-alpine AS builder
-
+FROM node:22-alpine AS build
 WORKDIR /app
-
-# Copy package files
-COPY package*.json ./
-RUN npm ci --only=production
-
-# Copy source code
-COPY src ./src
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
 COPY tsconfig.json ./
+COPY src ./src
+RUN npm run typecheck && npm run build && npm prune --omit=dev --ignore-scripts --no-audit --no-fund
 
-# Build the application
-RUN npm run build
-
-# Production stage
-FROM node:18-alpine AS production
-
-RUN addgroup -g 1001 -S nodejs
-RUN adduser -S gateway -u 1001
-
+FROM node:22-alpine
+ENV NODE_ENV=production
 WORKDIR /app
-
-# Copy built application
-COPY --from=builder --chown=gateway:nodejs /app/dist ./dist
-COPY --from=builder --chown=gateway:nodejs /app/node_modules ./node_modules
-COPY --from=builder --chown=gateway:nodejs /app/package*.json ./
-
-# Create logs directory
-RUN mkdir -p logs && chown gateway:nodejs logs
-
-USER gateway
-
-EXPOSE 3000
-
-HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-  CMD node -e "require('http').get('http://localhost:3000/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) }).on('error', () => process.exit(1))"
-
-CMD ["npm", "start"]
+COPY --from=build /app/package.json ./
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+USER node
+EXPOSE 4000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s CMD node -e "fetch('http://127.0.0.1:'+(process.env.GATEWAY_PORT||4000)+'/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+CMD ["node", "dist/index.js"]

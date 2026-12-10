@@ -8,11 +8,14 @@ services:
     environment:
       - NODE_ENV=production
       - GATEWAY_PORT=3000
-      - KEYCLOAK_SERVER_URL=http://keycloak:8080
+      - KEYCLOAK_SERVER_URL=${KEYCLOAK_SERVER_URL:?Set the HTTPS URL of your Keycloak server}
+      - OIDC_AUDIENCE=${OIDC_AUDIENCE:-featherweight-api}
       - AUTH_SERVICE_URL=http://auth-service:8081
       - JOURNAL_SERVICE_URL=http://journal-service:5000
       - WEBSOCKET_SERVICE_URL=http://websocket-service:5001
       - FRONTEND_SERVICE_URL=http://frontend:3001
+      - CHAT_ORCHESTRATOR_URL=${CHAT_ORCHESTRATOR_URL:-http://chat-orchestrator:5002}
+      - DATASET_SERVICE_URL=${DATASET_SERVICE_URL:-http://journal-service:5000}
       - REDIS_HOST=redis
       - TRUST_PROXY=true
     depends_on:
@@ -22,12 +25,6 @@ services:
     networks:
       - gateway-network
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
 
   redis:
     image: redis:7-alpine

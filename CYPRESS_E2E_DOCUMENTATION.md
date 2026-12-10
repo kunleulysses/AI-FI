@@ -35,12 +35,12 @@ This comprehensive Cypress E2E test suite implements the complete workflow as sp
 ```
 ├── cypress/
 │   ├── e2e/
-│   │   ├── comprehensive-e2e-suite.cy.js    # Main E2E test suite
-│   │   ├── end-to-end-flow.cy.js            # Original E2E tests
+│   │   ├── comprehensive-e2e-suite.cy.cjs    # Main E2E test suite
+│   │   ├── end-to-end-flow.cy.cjs            # Original E2E tests
 │   │   └── ...
 │   └── support/
-├── cypress.config.js                         # Standard Cypress config
-├── cypress.junit.config.js                   # JUnit reporter config
+├── cypress.config.cjs                         # Standard Cypress config
+├── cypress.junit.config.cjs                   # JUnit reporter config
 ├── Dockerfile.cypress                        # Docker container setup
 ├── docker-compose.cypress.yml                # Docker Compose for tests
 ├── run-cypress-e2e.sh                       # Test runner script
@@ -49,11 +49,13 @@ This comprehensive Cypress E2E test suite implements the complete workflow as sp
 
 ## Usage
 
-### Method 1: Docker (Recommended)
+Run `bash verify-cypress-setup.sh` to check the local runner files, Cypress binary, and JUnit reporter. This command inspects the checkout without installing packages. The browser suite also needs the UI, gateway, authentication, chat, and consciousness services running.
+
+### Method 1: Docker
 
 ```bash
-# Run with Docker (includes all setup)
-./run-cypress-e2e.sh
+# Run the Docker harness against the application services
+bash ./run-cypress-e2e.sh
 ```
 
 ### Method 2: Make Commands
@@ -80,8 +82,8 @@ npm install cypress mocha-junit-reporter --save-dev
 
 # Run specific test suite
 npx cypress run \
-  --config-file cypress.junit.config.js \
-  --spec "cypress/e2e/comprehensive-e2e-suite.cy.js"
+  --config-file cypress.junit.config.cjs \
+  --spec "cypress/e2e/comprehensive-e2e-suite.cy.cjs"
 ```
 
 ### Method 4: Docker Compose
@@ -222,7 +224,7 @@ pipeline {
     stages {
         stage('E2E Tests') {
             steps {
-                sh './run-cypress-e2e.sh'
+                sh 'bash ./run-cypress-e2e.sh'
             }
             post {
                 always {
@@ -311,7 +313,7 @@ DEBUG=cypress:* npx cypress run
 npm start
 
 # 2. Run E2E tests with Docker
-./run-cypress-e2e.sh
+bash ./run-cypress-e2e.sh
 
 # 3. Check results
 ls -la ./artifacts/
